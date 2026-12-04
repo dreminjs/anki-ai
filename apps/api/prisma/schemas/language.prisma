@@ -1,0 +1,10 @@
+
+model Language {
+  id                String          @id @default(uuid())
+  code              String          @unique  // also use for translation
+  name              String
+  userInfos         UserInfo[]
+  userLanguages     UserLanguage[]
+  cards             Card[]
+  userCards         UserCard[]
+}

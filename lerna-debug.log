@@ -1,0 +1,32 @@
+0 silly argv {
+0 silly argv   _: [ 'run' ],
+0 silly argv   scope: 'api',
+0 silly argv   lernaVersion: '10.1.3',
+0 silly argv   '$0': 'node_modules\\lerna\\dist\\cli.js',
+0 silly argv   script: 'start:dev'
+0 silly argv }
+1 notice cli v10.1.3
+2 verbose packageConfigs Explicit "packages" configuration found in lerna.json. Resolving packages using the configured glob(s): ["apps/*","packages/*"]
+3 verbose rootPath C:\Users\Andrew Dremin\Documents\projects\anki-ai
+4 error - .nx/ea8c21e9c13b1483/cache/5271836673991493241/dist/storybook/ngx-studio/project.json:
+4 error        Error: ENOENT: no such file or directory, open 'C:\Users\Andrew Dremin\.nx\ea8c21e9c13b1483\cache\5271836673991493241\dist\storybook\ngx-studio\project.json'
+4 error            at readFileSync (node:fs:440:20)
+4 error            at readJsonFile (C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\utils\fileutils.js:24:48)
+4 error            at C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\plugins\project-json\build-nodes\project-json.js:14:59
+4 error            at C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\project-graph\plugins\utils.js:8:33
+4 error            at Array.map (<anonymous>)
+4 error            at createNodesFromFiles (C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\project-graph\plugins\utils.js:6:51)
+4 error            at exports.ProjectJsonProjectsPlugin.createNodes (C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\plugins\project-json\build-nodes\project-json.js:13:55)
+4 error            at LoadedNxPlugin.createNodes (C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\project-graph\plugins\loaded-nx-plugin.js:30:60)
+4 error            at LoadedNxPlugin.createNodes.<computed> (C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\project-graph\plugins\loaded-nx-plugin.js:41:43)
+4 error            at createProjectConfigurationsWithPlugins (C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\project-graph\utils\project-configuration-utils.js:65:17)
+4 error          Error: ENOENT: no such file or directory, open 'C:\Users\Andrew Dremin\.nx\ea8c21e9c13b1483\cache\5271836673991493241\dist\storybook\ngx-studio\project.json'
+4 error              at readFileSync (node:fs:440:20)
+4 error              at readJsonFile (C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\utils\fileutils.js:24:48)
+4 error              at C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\plugins\project-json\build-nodes\project-json.js:14:59
+4 error              at C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\project-graph\plugins\utils.js:8:33
+4 error              at Array.map (<anonymous>)
+4 error              at createNodesFromFiles (C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\project-graph\plugins\utils.js:6:51)
+4 error              at exports.ProjectJsonProjectsPlugin.createNodes (C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\plugins\project-json\build-nodes\project-json.js:13:55)
+4 error              at LoadedNxPlugin.createNodes (C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\project-graph\plugins\loaded-nx-plugin.js:30:60)
+4 error              at LoadedNxPlugin.createNodes.<computed> (C:\Users\Andrew Dremin\Documents\projects\anki-ai\node_modules\nx\dist\src\project-graph\plugins\loaded-nx-plugin.js:41:43)

@@ -1,0 +1,118 @@
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service.js';
+import {
+  IUserRepository,
+  TUserWithInfo,
+  userWithInfoInclude,
+} from './user.interface.js';
+import { TCreateUserDto, TCreateUserInfoDto } from './types/create-user.types.js';
+import { TUpdateUserDto, TUpdateUserInfoDto } from './types/update-user.types.js';
+
+@Injectable()
+export class UserRepository implements IUserRepository {
+  constructor(private readonly prisma: PrismaService) { }
+
+  async findOneById(userId: string): Promise<TUserWithInfo | null> {
+    return this.prisma.user.findUnique({
+      where: {
+        id: userId,
+      },
+      include: userWithInfoInclude,
+    });
+  }
+
+  async findOneByEmail(email: string): Promise<TUserWithInfo | null> {
+    return this.prisma.user.findUnique({
+      where: {
+        email,
+      },
+      include: userWithInfoInclude,
+    });
+  }
+
+  async createOne(dto: TCreateUserDto): Promise<TUserWithInfo> {
+    return this.prisma.user.create({
+      data: {
+        email: dto.email,
+        passwordHash: dto.passwordHash,
+        emailConfirmed: dto.emailConfirmed,
+      },
+      include: userWithInfoInclude,
+    });
+  }
+
+  async updateOneById(
+    dto: TUpdateUserDto,
+    userId: string,
+  ): Promise<TUserWithInfo> {
+    return this.prisma.user.update({
+      data: {
+        email: dto.email,
+        passwordHash: dto.passwordHash,
+        emailConfirmed: dto.emailConfirmed,
+      },
+      where: {
+        id: userId,
+      },
+      include: userWithInfoInclude,
+    });
+  }
+
+  async createUserInfo(
+    dto: TCreateUserInfoDto,
+    userId: string,
+  ): Promise<TUserWithInfo> {
+    return this.prisma.user.update({
+      where: {
+        id: userId,
+      },
+      data: {
+        userInfo: {
+          create: {
+            username: dto.username,
+            nativeLanguage: {
+              connect: {
+                id: dto.nativeLanguageId,
+              },
+            },
+            timezone: dto.timezone,
+            uiLocale: dto.uiLocale,
+            reminderTime: dto.reminderTime,
+          },
+        },
+      },
+      include: userWithInfoInclude,
+    });
+  }
+
+  async updateUserInfo(
+    dto: TUpdateUserInfoDto,
+    userId: string,
+  ): Promise<TUserWithInfo> {
+    return this.prisma.user.update({
+      where: {
+        id: userId,
+      },
+      data: {
+        userInfo: {
+          update: {
+            username: dto.username,
+            ...(dto.nativeLanguageId
+              ? {
+                nativeLanguage: {
+                  connect: {
+                    id: dto.nativeLanguageId,
+                  },
+                },
+              }
+              : {}),
+            timezone: dto.timezone,
+            uiLocale: dto.uiLocale,
+            reminderTime: dto.reminderTime,
+          },
+        },
+      },
+      include: userWithInfoInclude,
+    });
+  }
+}

@@ -1,0 +1,72 @@
+model User {
+  id String @id @default(uuid())
+
+  email        String  @unique
+  passwordHash String?
+
+  emailConfirmed Boolean @default(false)
+
+  userInfo       UserInfo?
+  userLanguages  UserLanguage[]
+  userInterestes UserInterest[]
+
+  token Token?
+}
+
+model UserInfo {
+  id String @id @default(uuid())
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  username String
+
+  nativeLanguage   Language @relation(fields: [nativeLanguageId], references: [id])
+  nativeLanguageId String
+
+  timezone String @default("UTC")
+  uiLocale String @default("ru")
+
+  reminderTime String?
+}
+
+model UserLanguage {
+  id String @id @default(uuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  languageId String
+  language   Language @relation(fields: [languageId], references: [id])
+
+  dailyNewWordsLimit Int?
+
+  userCards UserCard[]
+}
+
+model UserInterest {
+  id String @id @default(uuid())
+
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
+
+  interest   Interest @relation(fields: [interestId], references: [id])
+  interestId String
+
+  selfReportedLevel CefrLevel  @default(A1)
+  assessedLevel     CefrLevel?
+  assessedAt        DateTime?
+
+  levelProgress Int?
+
+  createdAt DateTime @default(now())
+}
+
+enum CefrLevel {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}

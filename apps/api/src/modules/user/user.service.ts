@@ -1,0 +1,57 @@
+import { Injectable } from '@nestjs/common';
+import { InjectUserRepository } from './user-repository.provider.js';
+import type { IUserRepository, TUserWithInfo } from './user.interface.js';
+import { TUser, UserSchema } from 'types';
+import { TCreateUserDto, TCreateUserInfoDto } from './types/create-user.types.js';
+import { TUpdateUserDto, TUpdateUserInfoDto } from './types/update-user.types.js';
+
+@Injectable()
+export class UserService {
+  constructor(
+    @InjectUserRepository() private readonly userRepository: IUserRepository,
+  ) {}
+
+  async findOneById(id: string): Promise<TUser | null> {
+    const user = await this.userRepository.findOneById(id);
+    return user ? this.toUser(user) : null;
+  }
+
+  async findOneByEmail(email: string): Promise<TUser | null> {
+    const user = await this.userRepository.findOneByEmail(email);
+    return user ? this.toUser(user) : null;
+  }
+
+  async findAuthByEmail(email: string): Promise<TUserWithInfo | null> {
+    return this.userRepository.findOneByEmail(email);
+  }
+
+  async createOne(dto: TCreateUserDto): Promise<TUser> {
+    const user = await this.userRepository.createOne(dto);
+    return this.toUser(user);
+  }
+
+  async updateOne(dto: TUpdateUserDto, userId: string): Promise<TUser> {
+    const updatedUser = await this.userRepository.updateOneById(dto, userId);
+    return this.toUser(updatedUser);
+  }
+
+  async createUserInfo(
+    dto: TCreateUserInfoDto,
+    userId: string,
+  ): Promise<TUser> {
+    const user = await this.userRepository.createUserInfo(dto, userId);
+    return this.toUser(user);
+  }
+
+  async updateUserInfo(
+    dto: TUpdateUserInfoDto,
+    userId: string,
+  ): Promise<TUser> {
+    const user = await this.userRepository.updateUserInfo(dto, userId);
+    return this.toUser(user);
+  }
+
+  private toUser(input: TUserWithInfo): TUser {
+    return UserSchema.parse(input);
+  }
+}

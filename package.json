@@ -1,11 +1,22 @@
-{
-  "name": "root",
-  "private": true,
-  "workspaces": [
-    "packages/*"
-  ],
-  "dependencies": {},
-  "devDependencies": {
-    "lerna": "^10.1.3"
+  {
+    "name": "root",
+    "private": true,
+    "workspaces": [
+      "apps/*",
+      "packages/*"
+    ],
+    "dependencies": {},
+    "devDependencies": {
+      "lerna": "^10.1.3"
+    },
+    "scripts": {
+      "test": "echo \"Error: no test specified\" && exit 1",
+      "api:dev": "lerna run start:dev --scope=api",
+      "client:dev": "lerna run start:dev --scope=client",
+      "types:build": "lerna run build --scope=types",
+      "contracts:build": "lerna run build --scope=contracts",
+      "client:build": "lerna run build --scope=client",
+      "api:build": "lerna run build --scope=api",
+      "api:test": "lerna run test:e2e --scope=api"
+    }
   }
-}
