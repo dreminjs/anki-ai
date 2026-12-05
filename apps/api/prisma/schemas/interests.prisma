@@ -7,11 +7,11 @@ model InterestCategory {
 }
 
 model Interest {
-    id                 String               @id @default(uuid())
-    name               String
-    key                String               // translation
-    interestCategoryId String
-    interestCategory   InterestCategory     @relation(fields:[interestCategoryId], references:[id])
-    userInterestes     UserInterest[]
-    cardPacks          CardPack[]
+  id                 String               @id @default(uuid())
+  name               String
+  key                String               // translation
+  interestCategoryId String
+  interestCategory   InterestCategory     @relation(fields:[interestCategoryId], references:[id])
+  userInterestes     UserInterest[]
+  cardPacks          CardPack[]
 }

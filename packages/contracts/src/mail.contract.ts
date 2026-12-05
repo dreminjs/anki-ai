@@ -6,9 +6,9 @@ export const MAIL_PATTERNS = {
     SEND_VERIFICATION: 'mail.send_verification',
 } as const;
 
-export const SendVerificationSchema = z.object({
-    email: z.email(),
-    code: z.string().min(1),
-});
+export const SendVerificationMailSchema = z.object({
+  email: z.email(),
+  code: z.string().min(6),
+})
 
-export type TSendVerificationSchema = z.infer<typeof SendVerificationSchema>
+export type TSendVerificationMailDto = z.infer<typeof SendVerificationMailSchema>

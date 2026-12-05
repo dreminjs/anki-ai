@@ -1,19 +1,23 @@
 
 model Card {
-  id            String              @id @default(uuid())
-  meaning       String              // Translation
-  word          String              // Origin language
-  example       String
-  languageId    String
-  language      Language            @relation(fields:[languageId], references:[id])
-  cardPackCards CardPackCard[]
-  userCards     UserCard[]
+  id              String              @id @default(uuid())
+  meaning         String              // Translation
+  word            String              // Origin language
+  example         String
+
+  languageId      String
+  language        Language            @relation(fields:[languageId], references:[id])
+  cardPackCards   CardPackCard[]
+  userCards       UserCard[]
 }
 
 model UserCard {
   id                String          @id @default(uuid())
   meaning           String          // Translation
   word              String          // Origin language
+  successDays       Int                 @default(0)
+  status            UserCardStatus
+  lastSuccessDay    DateTime?
   languageId        String
   language          Language        @relation(fields:[languageId], references:[id])
   userLanguageId    String
@@ -53,4 +57,10 @@ enum CardOrigin {
   PACK
   AI_CONTEXT
   MANUAL
+}
+
+enum UserCardStatus {
+  NEW
+  LEARNING
+  REVIEW
 }

@@ -17,6 +17,7 @@
       "contracts:build": "lerna run build --scope=contracts",
       "client:build": "lerna run build --scope=client",
       "api:build": "lerna run build --scope=api",
-      "api:test": "lerna run test:e2e --scope=api"
+      "api:test": "lerna run test:e2e --scope=api",
+      "mail:dev": "lerna run start:dev --scope=mail-service"
     }
   }

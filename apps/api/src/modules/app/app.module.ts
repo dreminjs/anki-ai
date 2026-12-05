@@ -6,18 +6,8 @@ import { APP_FILTER } from '@nestjs/core';
 import { AppErrorFilter } from '../../filters/app-filter.filter';
 import { ClientsModule, RmqOptions, Transport } from '@nestjs/microservices';
 import { AI_SERVICE, MAIL_SERVICE } from './app-microservices';
-
-function createRmqClientOptions(queue: string): RmqOptions {
-  return {
-    transport: Transport.RMQ,
-    options: {
-      urls: [
-        `amqp://guest:guest@localhost:${process.env.RABBIT_MQ_PORT ?? 5672}`,
-      ],
-      queue,
-    },
-  };
-}
+import { createRmqClientOptions } from './app-microservice-register.helper';
+import { MAIL_QUEUE } from 'contracts';
 
 @Module({
   imports: [
@@ -31,7 +21,7 @@ function createRmqClientOptions(queue: string): RmqOptions {
         },
         {
           name: MAIL_SERVICE,
-          useFactory: () => createRmqClientOptions('mail_queue'),
+          useFactory: () => createRmqClientOptions(MAIL_QUEUE),
         },
       ],
     }),
@@ -39,4 +29,4 @@ function createRmqClientOptions(queue: string): RmqOptions {
   controllers: [AppController],
   providers: [AppService, { provide: APP_FILTER, useClass: AppErrorFilter }],
 })
-export class AppModule { }
+export class AppModule {}
