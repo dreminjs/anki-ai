@@ -1,4 +1,4 @@
-import { Module } from "@nestjs/common";
+import { forwardRef, Module } from "@nestjs/common";
 import { TokenService } from "./token.service.js";
 import { UserModule } from "../user/user.module.js";
 import { TokenController } from "./token.controller.js";
@@ -11,7 +11,7 @@ import { WsSessionModule } from "../infra/ws-session/ws-session.module.js";
 import { RedisClientModule } from "../infra/redis/redis.module.js";
 @Module({
   imports: [
-    UserModule,
+    forwardRef(() => UserModule),
     JwtModule,
     PrismaModule,
     WsSessionModule,

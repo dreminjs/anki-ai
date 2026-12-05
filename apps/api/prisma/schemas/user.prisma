@@ -6,11 +6,12 @@ model User {
 
   emailConfirmed Boolean @default(false)
 
-  userInfo       UserInfo?
   userLanguages  UserLanguage[]
   userInterestes UserInterest[]
 
-  token Token?
+  userInfo         UserInfo?
+  token            Token?
+  verificationCode VerificationCode?
 }
 
 model UserInfo {
@@ -39,7 +40,9 @@ model UserLanguage {
   languageId String
   language   Language @relation(fields: [languageId], references: [id])
 
-  dailyNewWordsLimit Int?
+  selfAssessed CefrLevel @default(A1)
+
+  dailyRepeatWordsLimit Int
 
   userCards UserCard[]
 }
@@ -53,13 +56,23 @@ model UserInterest {
   interest   Interest @relation(fields: [interestId], references: [id])
   interestId String
 
-  selfReportedLevel CefrLevel  @default(A1)
-  assessedLevel     CefrLevel?
-  assessedAt        DateTime?
-
-  levelProgress Int?
-
   createdAt DateTime @default(now())
+}
+
+model VerificationCode {
+  id        String   @id @default(uuid())
+  type      CodeType
+  code      String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+}
+
+enum CodeType {
+  VERIFICATION_EMAIL
 }
 
 enum CefrLevel {

@@ -1,17 +1,16 @@
-import { Injectable, UnauthorizedException } from "@nestjs/common";
-import { ConfigService } from "@nestjs/config";
-import { JwtService } from "@nestjs/jwt";
-import { PrismaService } from "../prisma/prisma.service.js";
+import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { JwtService } from '@nestjs/jwt';
+import { PrismaService } from '../prisma/prisma.service.js';
 import type {
   IAuthTokenPayload,
-  IEmailConfirmationTokenPayload,
   ITokens,
-} from "../token/token.interface.js";
-import type { FastifyReply } from "fastify";
-import * as crypto from "crypto";
-import { Transactional } from "@nestjs-cls/transactional";
-import { UnauthorizedError } from "../../classes/app.error.js";
-import { TStandartResponse } from "types";
+} from '../token/token.interface.js';
+import type { FastifyReply } from 'fastify';
+import * as crypto from 'crypto';
+import { Transactional } from '@nestjs-cls/transactional';
+import { UnauthorizedError } from '../../classes/app.error.js';
+import { TStandartResponse } from 'types';
 
 @Injectable()
 export class TokenService {
@@ -19,7 +18,7 @@ export class TokenService {
     private readonly jwtService: JwtService,
     private readonly prisma: PrismaService,
     private readonly configService: ConfigService,
-  ) {}
+  ) { }
 
   @Transactional()
   public async generateAuthTokens(
@@ -29,27 +28,27 @@ export class TokenService {
     const accessToken = this.jwtService.sign(
       { userId: payload.userId },
       {
-        expiresIn: "15m",
-        secret: this.configService.get<string>("ACCESS_TOKEN"),
+        expiresIn: '15m',
+        secret: this.configService.get<string>('ACCESS_TOKEN'),
       },
     );
 
     const refreshToken = this.jwtService.sign(
       { userId: payload.userId },
       {
-        expiresIn: "7d",
-        secret: this.configService.get<string>("REFRESH_TOKEN"),
+        expiresIn: '7d',
+        secret: this.configService.get<string>('REFRESH_TOKEN'),
       },
     );
 
     const hashedToken = this.hashToken(refreshToken);
 
-    await this.prisma.token.deleteMany({
+    await this.prisma.token.upsert({
       where: { userId: payload.userId },
-    });
-
-    await this.prisma.token.create({
-      data: {
+      update: {
+        token: hashedToken,
+      },
+      create: {
         userId: payload.userId,
         token: hashedToken,
       },
@@ -73,10 +72,10 @@ export class TokenService {
     let payload: IAuthTokenPayload;
     try {
       payload = this.jwtService.verify(rawRefreshToken, {
-        secret: this.configService.get<string>("REFRESH_TOKEN"),
+        secret: this.configService.get<string>('REFRESH_TOKEN'),
       });
     } catch {
-      throw new UnauthorizedError("Invalid or expired refresh token");
+      throw new UnauthorizedError('Invalid or expired refresh token');
     }
 
     const hashedToken = this.hashToken(rawRefreshToken);
@@ -91,9 +90,7 @@ export class TokenService {
       await this.prisma.token.deleteMany({
         where: { userId: payload.userId },
       });
-      throw new UnauthorizedError(
-        "Access revoked due to security violation",
-      );
+      throw new UnauthorizedError('Access revoked due to security violation');
     }
 
     return this.generateAuthTokens(
@@ -110,46 +107,46 @@ export class TokenService {
       where: { userId },
     });
 
-    res.clearCookie("accessToken", { path: "/" });
-    res.clearCookie("refreshToken", { path: "/" });
+    res.clearCookie('accessToken', { path: '/' });
+    res.clearCookie('refreshToken', { path: '/' });
 
-    return { message: "Logged out successfully" };
+    return { message: 'Logged out successfully' };
   }
 
   private hashToken(token: string): string {
-    return crypto.createHash("sha256").update(token).digest("hex");
+    return crypto.createHash('sha256').update(token).digest('hex');
   }
 
   private buildTokensResponse(
     dto: ITokens,
     res: FastifyReply,
   ): TStandartResponse {
-    const isProduction = this.configService.get("NODE_ENV") === "production";
-    res.clearCookie("accessToken", { path: "/" });
-    res.clearCookie("refreshToken", { path: "/" });
+    const isProduction = this.configService.get('NODE_ENV') === 'production';
+    res.clearCookie('accessToken', { path: '/' });
+    res.clearCookie('refreshToken', { path: '/' });
 
-    res.setCookie("accessToken", dto.accessToken, {
+    res.setCookie('accessToken', dto.accessToken, {
       httpOnly: true,
       secure: isProduction,
-      sameSite: "lax",
+      sameSite: 'lax',
       maxAge: 15 * 60 * 1000,
-      path: "/",
+      path: '/',
     });
 
-    res.setCookie("refreshToken", dto.refreshToken, {
+    res.setCookie('refreshToken', dto.refreshToken, {
       httpOnly: true,
       secure: isProduction,
-      sameSite: "lax",
+      sameSite: 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000,
-      path: "/",
+      path: '/',
     });
 
-    return { message: "OK." };
+    return { message: 'OK.' };
   }
 
   public async validateAuthToken(token: string): Promise<IAuthTokenPayload> {
     return this.jwtService.verify(token, {
-      secret: this.configService.getOrThrow("ACCESS_TOKEN"),
+      secret: this.configService.getOrThrow('ACCESS_TOKEN'),
     });
   }
 }

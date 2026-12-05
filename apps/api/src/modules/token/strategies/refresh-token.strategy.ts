@@ -6,6 +6,7 @@ import { UserService } from "../../user/user.service.js";
 import { IAuthTokenPayload } from "../../token/token.interface.js";
 import { TokenService } from "../token.service.js";
 import { TUser } from "types";
+import { ForbiddenError } from "../../../classes/app.error.js";
 
 @Injectable()
 export class RefreshTokenStrategy extends PassportStrategy(
@@ -35,8 +36,8 @@ export class RefreshTokenStrategy extends PassportStrategy(
   async validate({ userId }: IAuthTokenPayload): Promise<TUser | null> {
     const token = await this.tokenService.findUserRefreshTokenByUserId(userId);
     if (!token) {
-      throw new ForbiddenException("No access.")
+      throw new ForbiddenError("No access.")
     }
     return await this.userService.findOneById(userId);
-  }
+  };
 }

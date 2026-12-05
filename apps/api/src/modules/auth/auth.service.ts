@@ -2,22 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 import { UserService } from '../user/user.service.js';
 import { TokenService } from '../token/token.service.js';
 import { hashPassword, comparePasswords } from './helpers/hash.js';
-import { MailService } from '../mail/mail.service.js';
 import { FastifyReply } from 'fastify';
-// import {
-//   AuthDto,
-//   IStandartResponse,
-//   SignUpDto,
-//   TChangePassword,
-//   TForgotPasswordDto,
-//   TVerifyCodeDto,
-//   type IRequestChangePasswordResult,
-// } from "types";
-// import { NotFoundError } from "../../classes/app.error.js";
-// import { validatePassword } from "./helpers/comparePasswords.js";
-import { generateSixDigitsCode } from './helpers/generate-6-digits-code.js';
 import { NotFoundError } from '../../classes/app.error.js';
-import { TUser, TAuthDto, TStandartResponse } from 'types';
+import { TUser, TAuthDto, TStandartResponse, TVerificationCode } from 'types';
 import { MAIL_SERVICE } from '../app/app-microservices.js';
 import { ClientProxy } from '@nestjs/microservices';
 import { MAIL_PATTERNS, TSendVerificationMailDto } from 'contracts';
@@ -28,7 +15,6 @@ export class AuthService {
   constructor(
     private readonly userService: UserService,
     private readonly tokenService: TokenService,
-    private readonly mailService: MailService,
     @Inject(MAIL_SERVICE) private client: ClientProxy,
   ) {}
 
@@ -92,12 +78,11 @@ export class AuthService {
     );
   }
 
-  // async verifyEmailConfirmationToken(token: string): Promise<User> {
-  //   const email = this.tokenService.verifyEmailConfirmationToken(token).email;
-  //   return await this.userService.confirmEmail(email);
-  // }
+  async confirmEmail(dto: TVerificationCode) {
+    const user = await this.userService.findOneByCode(dto.code)
+  }
 
-  // async logout(userId: string, res: FastifyReply): Promise<void> {
-  //   await this.tokenService.logout(userId, res);
-  // }
+  async logout(userId: string, res: FastifyReply): Promise<void> {
+    await this.tokenService.logout(userId, res);
+  }
 }

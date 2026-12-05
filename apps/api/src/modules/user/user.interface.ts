@@ -1,6 +1,12 @@
-import { Prisma } from '../../../generated/prisma/client.js';
-import { TCreateUserDto, TCreateUserInfoDto } from './types/create-user.types.js';
-import { TUpdateUserDto, TUpdateUserInfoDto } from './types/update-user.types.js';
+import { Prisma, User } from '../../../generated/prisma/client.js';
+import {
+  TCreateUserDto,
+  TCreateUserInfoDto,
+} from './types/create-user.types.js';
+import {
+  TUpdateUserDto,
+  TUpdateUserInfoDto,
+} from './types/update-user.types.js';
 
 export const userWithInfoInclude = {
   userInfo: {
@@ -17,8 +23,15 @@ export type TUserWithInfo = Prisma.UserGetPayload<{
 export interface IUserRepository {
   findOneById(userId: string): Promise<TUserWithInfo | null>;
   findOneByEmail(email: string): Promise<TUserWithInfo | null>;
+  findOneByCode(code: string): Promise<User | null>;
   createOne(dto: TCreateUserDto): Promise<TUserWithInfo>;
   updateOneById(dto: TUpdateUserDto, userId: string): Promise<TUserWithInfo>;
-  createUserInfo(dto: TCreateUserInfoDto, userId: string): Promise<TUserWithInfo>;
-  updateUserInfo(dto: TUpdateUserInfoDto, userId: string): Promise<TUserWithInfo>;
+  createUserInfo(
+    dto: TCreateUserInfoDto,
+    userId: string,
+  ): Promise<TUserWithInfo>;
+  updateUserInfo(
+    dto: TUpdateUserInfoDto,
+    userId: string,
+  ): Promise<TUserWithInfo>;
 }

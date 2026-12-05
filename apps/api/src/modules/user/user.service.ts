@@ -2,8 +2,16 @@ import { Injectable } from '@nestjs/common';
 import { InjectUserRepository } from './user-repository.provider.js';
 import type { IUserRepository, TUserWithInfo } from './user.interface.js';
 import { TUser, UserSchema } from 'types';
-import { TCreateUserDto, TCreateUserInfoDto } from './types/create-user.types.js';
-import { TUpdateUserDto, TUpdateUserInfoDto } from './types/update-user.types.js';
+import {
+  TCreateUserDto,
+  TCreateUserInfoDto,
+} from './types/create-user.types.js';
+import {
+  TUpdateUserDto,
+  TUpdateUserInfoDto,
+} from './types/update-user.types.js';
+import { NotFoundError } from '../../classes/app.error.js';
+import { User } from '../../../generated/prisma/client.js';
 
 @Injectable()
 export class UserService {
@@ -19,6 +27,16 @@ export class UserService {
   async findOneByEmail(email: string): Promise<TUser | null> {
     const user = await this.userRepository.findOneByEmail(email);
     return user ? this.toUser(user) : null;
+  }
+
+  async findOneByCode(code: string): Promise<User> {
+    const user = await this.userRepository.findOneByCode(code);
+
+    if (!user) {
+      throw new NotFoundError('User is not found.');
+    }
+
+    return user;
   }
 
   async findAuthByEmail(email: string): Promise<TUserWithInfo | null> {

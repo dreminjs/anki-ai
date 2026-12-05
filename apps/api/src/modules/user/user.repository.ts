@@ -5,12 +5,19 @@ import {
   TUserWithInfo,
   userWithInfoInclude,
 } from './user.interface.js';
-import { TCreateUserDto, TCreateUserInfoDto } from './types/create-user.types.js';
-import { TUpdateUserDto, TUpdateUserInfoDto } from './types/update-user.types.js';
+import {
+  TCreateUserDto,
+  TCreateUserInfoDto,
+} from './types/create-user.types.js';
+import {
+  TUpdateUserDto,
+  TUpdateUserInfoDto,
+} from './types/update-user.types.js';
+import { User } from '../../../generated/prisma/client.js';
 
 @Injectable()
 export class UserRepository implements IUserRepository {
-  constructor(private readonly prisma: PrismaService) { }
+  constructor(private readonly prisma: PrismaService) {}
 
   async findOneById(userId: string): Promise<TUserWithInfo | null> {
     return this.prisma.user.findUnique({
@@ -85,6 +92,16 @@ export class UserRepository implements IUserRepository {
     });
   }
 
+  async findOneByCode(code: string): Promise<User | null> {
+    return await this.prisma.user.findFirst({
+      where: {
+        verificationCode: {
+          code,
+        },
+      },
+    });
+  }
+
   async updateUserInfo(
     dto: TUpdateUserInfoDto,
     userId: string,
@@ -99,12 +116,12 @@ export class UserRepository implements IUserRepository {
             username: dto.username,
             ...(dto.nativeLanguageId
               ? {
-                nativeLanguage: {
-                  connect: {
-                    id: dto.nativeLanguageId,
+                  nativeLanguage: {
+                    connect: {
+                      id: dto.nativeLanguageId,
+                    },
                   },
-                },
-              }
+                }
               : {}),
             timezone: dto.timezone,
             uiLocale: dto.uiLocale,

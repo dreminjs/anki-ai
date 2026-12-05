@@ -20,3 +20,5 @@ __exportStar(require("./user/user.interface"), exports);
 __exportStar(require("./user/user.schema"), exports);
 __exportStar(require("./auth/auth.schema"), exports);
 __exportStar(require("./auth/auth.interface"), exports);
+__exportStar(require("./interest/interest.schema"), exports);
+__exportStar(require("./interest/interest.interface"), exports);

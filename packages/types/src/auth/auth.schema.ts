@@ -6,3 +6,7 @@ export const AuthSchema = UserSchema.pick({
 }).extend({
     password: z.string()
 })
+
+export const VerificationCodeSchema = z.object({
+  code: z.string()
+})

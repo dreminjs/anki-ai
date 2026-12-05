@@ -8,10 +8,20 @@ import { ClientsModule, RmqOptions, Transport } from '@nestjs/microservices';
 import { AI_SERVICE, MAIL_SERVICE } from './app-microservices';
 import { createRmqClientOptions } from './app-microservice-register.helper';
 import { MAIL_QUEUE } from 'contracts';
+import { AuthModule } from '../auth/auth.module';
+import { TokenModule } from '../token/token.module';
+import { UserModule } from '../user/user.module';
+import { InterestsModule } from '../interests/interests.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
     PrismaModule,
+    AuthModule,
+    TokenModule,
+    UserModule,
+    InterestsModule,
+    ConfigModule.forRoot({ isGlobal: true }),
     ClientsModule.registerAsync({
       isGlobal: true,
       clients: [
@@ -29,4 +39,4 @@ import { MAIL_QUEUE } from 'contracts';
   controllers: [AppController],
   providers: [AppService, { provide: APP_FILTER, useClass: AppErrorFilter }],
 })
-export class AppModule {}
+export class AppModule { }

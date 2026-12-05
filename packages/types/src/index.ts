@@ -6,3 +6,6 @@ export * from "./user/user.schema";
 
 export * from "./auth/auth.schema"
 export * from "./auth/auth.interface"
+
+export * from "./interest/interest.schema"
+export * from "./interest/interest.interface"
