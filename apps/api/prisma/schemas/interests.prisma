@@ -1,6 +1,6 @@
 
 model InterestCategory {
-  id              String                    @id @default(uuid())
+  id              String                   @id @default(uuid())
   name            String
   key             String                    // translation
   interests       Interest[]

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectUserRepository } from './user-repository.provider.js';
 import type { IUserRepository, TUserWithInfo } from './user.interface.js';
-import { TUser, UserSchema } from 'types';
+import { TUser, UserSchema, type TSetupUserDto } from 'types';
 import {
   TCreateUserDto,
   TCreateUserInfoDto,
@@ -66,6 +66,11 @@ export class UserService {
     userId: string,
   ): Promise<TUser> {
     const user = await this.userRepository.updateUserInfo(dto, userId);
+    return this.toUser(user);
+  }
+
+  async setupProfile(userId: string, dto: TSetupUserDto): Promise<TUser> {
+    const user = await this.userRepository.setupProfile(userId, dto);
     return this.toUser(user);
   }
 

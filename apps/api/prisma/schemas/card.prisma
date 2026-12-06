@@ -47,7 +47,9 @@ model CardPackCard {
 
 model CardPack {
   id              String          @id @default(uuid())
-  name            String
+  name            Json
+  key             String          @unique
+  level           String
   interest        Interest        @relation(fields:[interestId], references:[id])
   interestId      String
   cardPackCards   CardPackCard[]

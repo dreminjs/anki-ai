@@ -12,6 +12,8 @@ import { AuthModule } from '../auth/auth.module';
 import { TokenModule } from '../token/token.module';
 import { UserModule } from '../user/user.module';
 import { InterestsModule } from '../interests/interests.module';
+import { CardPacksModule } from '../card-packs/card-packs.module';
+import { UserCardsModule } from '../user-cards/user-cards.module';
 import { ConfigModule } from '@nestjs/config';
 
 @Module({
@@ -21,6 +23,8 @@ import { ConfigModule } from '@nestjs/config';
     TokenModule,
     UserModule,
     InterestsModule,
+    CardPacksModule,
+    UserCardsModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ClientsModule.registerAsync({
       isGlobal: true,

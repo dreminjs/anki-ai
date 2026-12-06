@@ -3,10 +3,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateUserLanguageSchema = exports.CreateUserLanguageSchema = exports.UserSchema = exports.UserInfoSchema = void 0;
+exports.SetupUserSchema = exports.UpdateUserLanguageSchema = exports.CreateUserLanguageSchema = exports.UserSchema = exports.UserInfoSchema = void 0;
 const zod_1 = __importDefault(require("zod"));
 const language_schema_1 = require("../language/language.schema");
-const interest_schema_1 = require("../interest/interest.schema");
 exports.UserInfoSchema = zod_1.default.object({
     id: zod_1.default.string(),
     username: zod_1.default.string(),
@@ -23,10 +22,25 @@ exports.UserSchema = zod_1.default.object({
 });
 exports.CreateUserLanguageSchema = zod_1.default.object({
     languageId: zod_1.default.string().uuid(),
-    selfAssessed: interest_schema_1.CefrLevelSchema.optional(),
+    selfAssessed: language_schema_1.CefrLevelSchema,
     dailyRepeatWordsLimit: zod_1.default.number().int().min(1),
 });
 exports.UpdateUserLanguageSchema = zod_1.default.object({
-    selfAssessed: interest_schema_1.CefrLevelSchema.optional(),
+    selfAssessed: language_schema_1.CefrLevelSchema,
     dailyRepeatWordsLimit: zod_1.default.number().int().min(1).optional(),
+});
+exports.SetupUserSchema = zod_1.default.object({
+    username: zod_1.default.string().min(1),
+    nativeLanguageId: zod_1.default.uuid(),
+    timezone: zod_1.default.string().optional(),
+    uiLocale: zod_1.default.string().optional(),
+    reminderTime: zod_1.default.string().nullable().optional(),
+    learningLanguage: exports.CreateUserLanguageSchema,
+    userInterests: zod_1.default
+        .array(zod_1.default.uuid())
+        .min(3, "Select at least 3 interests")
+        .max(5, "Select at most 5 interests")
+        .refine((ids) => new Set(ids).size === ids.length, {
+        message: "Interests must be unique",
+    }),
 });

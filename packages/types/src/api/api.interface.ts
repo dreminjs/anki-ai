@@ -1,4 +1,6 @@
 import z from "zod";
-import { StandartResponseSchema } from "./api.schema";
+import { PaginationQuerySchema, StandartResponseSchema } from "./api.schema";
 
 export type TStandartResponse = z.infer<typeof StandartResponseSchema>
+
+export type TPaginationQuery = z.infer<typeof PaginationQuerySchema>

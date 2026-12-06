@@ -1,12 +1,18 @@
 import { UserSchema } from "../user/user.schema";
-import z from "zod"
+import z from "zod";
 
 export const AuthSchema = UserSchema.pick({
-    email: true
+  email: true,
 }).extend({
-    password: z.string()
-})
+  password: z.string(),
+});
 
 export const VerificationCodeSchema = z.object({
-  code: z.string()
-})
+  code: z.string(),
+});
+
+export const SetupAccountSchema = z.object({
+  languageId: z.uuid(),
+  nativeLanguageId: z.uuid(),
+  username: z.string("required!")
+});

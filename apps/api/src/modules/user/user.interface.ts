@@ -1,4 +1,5 @@
 import { Prisma, User } from '../../../generated/prisma/client.js';
+import type { TSetupUserDto } from 'types';
 import {
   TCreateUserDto,
   TCreateUserInfoDto,
@@ -34,4 +35,5 @@ export interface IUserRepository {
     dto: TUpdateUserInfoDto,
     userId: string,
   ): Promise<TUserWithInfo>;
+  setupProfile(userId: string, dto: TSetupUserDto): Promise<TUserWithInfo>;
 }

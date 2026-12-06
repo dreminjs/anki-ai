@@ -1,7 +1,6 @@
 import z from "zod";
-import { LanguageSchema } from "../language/language.schema";
+import { CefrLevelSchema, LanguageSchema } from "../language/language.schema";
 
-export const CefrLevelSchema = z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]);
 
 export const UserInfoSchema = z.object({
   id: z.string(),
@@ -21,11 +20,27 @@ export const UserSchema = z.object({
 
 export const CreateUserLanguageSchema = z.object({
   languageId: z.string().uuid(),
-  selfAssessed: CefrLevelSchema.optional(),
+  selfAssessed: CefrLevelSchema,
   dailyRepeatWordsLimit: z.number().int().min(1),
 });
 
 export const UpdateUserLanguageSchema = z.object({
-  selfAssessed: CefrLevelSchema.optional(),
+  selfAssessed: CefrLevelSchema,
   dailyRepeatWordsLimit: z.number().int().min(1).optional(),
+});
+
+export const SetupUserSchema = z.object({
+  username: z.string().min(1),
+  nativeLanguageId: z.uuid(),
+  timezone: z.string().optional(),
+  uiLocale: z.string().optional(),
+  reminderTime: z.string().nullable().optional(),
+  learningLanguage: CreateUserLanguageSchema,
+  userInterests: z
+    .array(z.uuid())
+    .min(3, "Select at least 3 interests")
+    .max(5, "Select at most 5 interests")
+    .refine((ids) => new Set(ids).size === ids.length, {
+      message: "Interests must be unique",
+    }),
 });

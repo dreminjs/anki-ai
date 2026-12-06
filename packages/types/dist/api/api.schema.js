@@ -33,8 +33,12 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.StandartResponseSchema = void 0;
+exports.PaginationQuerySchema = exports.StandartResponseSchema = void 0;
 const z = __importStar(require("zod"));
 exports.StandartResponseSchema = z.object({
     message: z.string().min(3, "Please write longer than 3 symbols"),
+});
+exports.PaginationQuerySchema = z.object({
+    cursor: z.uuid().optional(),
+    limit: z.number().optional()
 });

@@ -5,3 +5,5 @@ export const LanguageSchema = z.object({
   code: z.string(),
   name: z.string(),
 });
+
+export const CefrLevelSchema = z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]);

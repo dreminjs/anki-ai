@@ -47,7 +47,9 @@ export class UserLanguageController {
   async updateMyLanguage(
     @CurrentUser('id') userId: string,
     @Param('languageId', ParseUUIDPipe) languageId: string,
-    @Body(new ZodValidationPipe(UpdateUserLanguageSchema))
+    @Body({
+      schema: UpdateUserLanguageSchema
+    })
     dto: TUpdateUserLanguageDto,
   ) {
     return this.userLanguageService.update(userId, languageId, dto);

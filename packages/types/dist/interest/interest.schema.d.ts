@@ -4,6 +4,12 @@ export declare const CreateInterestSchema: z.ZodObject<{
     key: z.ZodString;
     interestCategoryId: z.ZodString;
 }, z.core.$strip>;
+export declare const InterestSchema: z.ZodObject<{
+    name: z.ZodString;
+    key: z.ZodString;
+    interestCategoryId: z.ZodString;
+    id: z.ZodUUID;
+}, z.core.$strip>;
 export declare const UpdateInterestSchema: z.ZodObject<{
     name: z.ZodOptional<z.ZodString>;
     key: z.ZodOptional<z.ZodString>;

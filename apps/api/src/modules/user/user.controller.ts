@@ -20,27 +20,26 @@ import {
   type UploadedMultipartFile,
 } from '@nestjs/platform-fastify/multipart';
 import { UserService } from './user.service.js';
+import { ZodValidationPipe } from '../../pipes/zod-validation.pipe.js';
+import { SetupUserSchema, type TSetupUserDto, type TUser } from 'types';
 
 @UseGuards(AccessTokenGuard)
 @Controller('user')
 export class UserController {
-  constructor(private readonly userService: UserService) {}
+  constructor(private readonly userService: UserService) { }
+
+  @Post('setup')
+  async setupProfile(
+    @CurrentUser('id') userId: string,
+    @Body({
+      schema: SetupUserSchema
+    }) dto: TSetupUserDto,
+  ): Promise<TUser> {
+    return this.userService.setupProfile(userId, dto);
+  }
 
   // @Get("me")
   // async findMe(@CurrentUser() user: TUser): Promise<TUser> {
   //   return userSchema.parse(user);
-  // }
-
-  // @Patch("me")
-  // async updateMe(
-  //   @Body({ schema: updateUserDtoSchema }) dto: TUpdateUserDto,
-  //   @CurrentUser("id") userId: string,
-  // ) {
-  //   return await this.userService.updateOne({
-  //     where: { id: userId },
-  //     data: {
-  //       ...dto,
-  //     },
-  //   });
   // }
 }

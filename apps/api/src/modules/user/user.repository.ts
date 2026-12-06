@@ -14,6 +14,12 @@ import {
   TUpdateUserInfoDto,
 } from './types/update-user.types.js';
 import { User } from '../../../generated/prisma/client.js';
+import type { TSetupUserDto } from 'types';
+import {
+  ConflictError,
+  ForbiddenError,
+  NotFoundError,
+} from '../../classes/app.error.js';
 
 @Injectable()
 export class UserRepository implements IUserRepository {
@@ -130,6 +136,82 @@ export class UserRepository implements IUserRepository {
         },
       },
       include: userWithInfoInclude,
+    });
+  }
+
+  async setupProfile(
+    userId: string,
+    dto: TSetupUserDto,
+  ): Promise<TUserWithInfo> {
+    return this.prisma.$transaction(async (tx) => {
+      const user = await tx.user.findUnique({
+        where: { id: userId },
+        select: {
+          id: true,
+          emailConfirmed: true,
+          userInfo: { select: { id: true } },
+        },
+      });
+      if (!user) {
+        throw new NotFoundError('User');
+      }
+      if (!user.emailConfirmed) {
+        throw new ForbiddenError(
+          'Email must be confirmed before profile setup',
+        );
+      }
+      if (user.userInfo) {
+        throw new ConflictError('User profile is already set up');
+      }
+
+      const languageIds = Array.from(
+        new Set([dto.nativeLanguageId, dto.learningLanguage.languageId]),
+      );
+      const languages = await tx.language.findMany({
+        where: { id: { in: languageIds } },
+        select: { id: true },
+      });
+      if (languages.length !== languageIds.length) {
+        throw new NotFoundError('Language');
+      }
+
+      const interests = await tx.interest.findMany({
+        where: { id: { in: dto.userInterests } },
+        select: { id: true },
+      });
+      if (interests.length !== dto.userInterests.length) {
+        throw new NotFoundError('Interest');
+      }
+
+      return tx.user.update({
+        where: { id: userId },
+        data: {
+          userInfo: {
+            create: {
+              username: dto.username,
+              nativeLanguage: {
+                connect: { id: dto.nativeLanguageId },
+              },
+              timezone: dto.timezone,
+              uiLocale: dto.uiLocale,
+              reminderTime: dto.reminderTime,
+            },
+          },
+          userLanguages: {
+            create: {
+              languageId: dto.learningLanguage.languageId,
+              selfAssessed: dto.learningLanguage.selfAssessed,
+              dailyRepeatWordsLimit: dto.learningLanguage.dailyRepeatWordsLimit,
+            },
+          },
+          userInterestes: {
+            create: dto.userInterests.map((interestId) => ({
+              interestId,
+            })),
+          },
+        },
+        include: userWithInfoInclude,
+      });
     });
   }
 }

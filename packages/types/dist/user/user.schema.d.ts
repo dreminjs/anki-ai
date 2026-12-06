@@ -30,11 +30,45 @@ export declare const UserSchema: z.ZodObject<{
 }, z.core.$strip>;
 export declare const CreateUserLanguageSchema: z.ZodObject<{
     languageId: z.ZodString;
-    selfAssessed: any;
+    selfAssessed: z.ZodEnum<{
+        A1: "A1";
+        A2: "A2";
+        B1: "B1";
+        B2: "B2";
+        C1: "C1";
+        C2: "C2";
+    }>;
     dailyRepeatWordsLimit: z.ZodNumber;
 }, z.core.$strip>;
 export declare const UpdateUserLanguageSchema: z.ZodObject<{
-    selfAssessed: any;
+    selfAssessed: z.ZodEnum<{
+        A1: "A1";
+        A2: "A2";
+        B1: "B1";
+        B2: "B2";
+        C1: "C1";
+        C2: "C2";
+    }>;
     dailyRepeatWordsLimit: z.ZodOptional<z.ZodNumber>;
+}, z.core.$strip>;
+export declare const SetupUserSchema: z.ZodObject<{
+    username: z.ZodString;
+    nativeLanguageId: z.ZodUUID;
+    timezone: z.ZodOptional<z.ZodString>;
+    uiLocale: z.ZodOptional<z.ZodString>;
+    reminderTime: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    learningLanguage: z.ZodObject<{
+        languageId: z.ZodString;
+        selfAssessed: z.ZodEnum<{
+            A1: "A1";
+            A2: "A2";
+            B1: "B1";
+            B2: "B2";
+            C1: "C1";
+            C2: "C2";
+        }>;
+        dailyRepeatWordsLimit: z.ZodNumber;
+    }, z.core.$strip>;
+    userInterests: z.ZodArray<z.ZodUUID>;
 }, z.core.$strip>;
 //# sourceMappingURL=user.schema.d.ts.map
