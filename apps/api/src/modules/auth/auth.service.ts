@@ -61,6 +61,12 @@ export class AuthService {
     });
 
     const verificationCode = generateVerificationCode();
+    const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
+    await this.userService.saveVerificationCode(
+      newUser.id,
+      verificationCode,
+      expiresAt,
+    );
 
     await firstValueFrom(
       this.client.emit<void, TSendVerificationMailDto>(
@@ -78,8 +84,9 @@ export class AuthService {
     );
   }
 
-  async confirmEmail(dto: TVerificationCode) {
-    const user = await this.userService.findOneByCode(dto.code)
+  async confirmEmail(dto: TVerificationCode): Promise<TStandartResponse> {
+    await this.userService.confirmEmailByCode(dto.code);
+    return { message: 'Email confirmed successfully' };
   }
 
   async logout(userId: string, res: FastifyReply): Promise<void> {

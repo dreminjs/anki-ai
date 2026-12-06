@@ -74,6 +74,18 @@ export class UserService {
     return this.toUser(user);
   }
 
+  async saveVerificationCode(
+    userId: string,
+    code: string,
+    expiresAt: Date,
+  ): Promise<void> {
+    await this.userRepository.saveVerificationCode(userId, code, expiresAt);
+  }
+
+  async confirmEmailByCode(code: string): Promise<void> {
+    await this.userRepository.confirmEmailByCode(code);
+  }
+
   private toUser(input: TUserWithInfo): TUser {
     return UserSchema.parse(input);
   }

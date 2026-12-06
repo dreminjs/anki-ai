@@ -13,9 +13,10 @@ import {
   TUpdateUserDto,
   TUpdateUserInfoDto,
 } from './types/update-user.types.js';
-import { User } from '../../../generated/prisma/client.js';
+import { CodeType, User } from '../../../generated/prisma/client.js';
 import type { TSetupUserDto } from 'types';
 import {
+  BadRequestError,
   ConflictError,
   ForbiddenError,
   NotFoundError,
@@ -211,6 +212,55 @@ export class UserRepository implements IUserRepository {
           },
         },
         include: userWithInfoInclude,
+      });
+    });
+  }
+
+  async saveVerificationCode(
+    userId: string,
+    code: string,
+    expiresAt: Date,
+  ): Promise<void> {
+    await this.prisma.verificationCode.upsert({
+      where: { userId },
+      create: {
+        userId,
+        code,
+        type: CodeType.VERIFICATION_EMAIL,
+        expiresAt,
+      },
+      update: {
+        code,
+        type: CodeType.VERIFICATION_EMAIL,
+        expiresAt,
+      },
+    });
+  }
+
+  async confirmEmailByCode(code: string): Promise<void> {
+    await this.prisma.$transaction(async (tx) => {
+      const record = await tx.verificationCode.findFirst({
+        where: {
+          code,
+          type: CodeType.VERIFICATION_EMAIL,
+        },
+      });
+
+      if (!record) {
+        throw new NotFoundError('Verification code');
+      }
+
+      if (record.expiresAt < new Date()) {
+        throw new BadRequestError('Verification code has expired');
+      }
+
+      await tx.user.update({
+        where: { id: record.userId },
+        data: { emailConfirmed: true },
+      });
+
+      await tx.verificationCode.delete({
+        where: { id: record.id },
       });
     });
   }

@@ -22,4 +22,8 @@ export declare const UpdateUserCardSchema: z.ZodObject<{
     }>>;
     lastSuccessDay: z.ZodOptional<z.ZodNullable<z.ZodCoercedDate<unknown>>>;
 }, z.core.$strip>;
+export declare const AddUserCardsFromPackSchema: z.ZodObject<{
+    cardPackId: z.ZodUUID;
+    cards: z.ZodArray<z.ZodUUID>;
+}, z.core.$strip>;
 //# sourceMappingURL=card.schema.d.ts.map

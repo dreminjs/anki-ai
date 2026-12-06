@@ -19,3 +19,7 @@ export const UpdateUserCardSchema = z.object({
   lastSuccessDay: z.coerce.date().nullable().optional(),
 });
 
+export const AddUserCardsFromPackSchema = z.object({
+  cardPackId: z.uuid(),
+  cards: z.array(z.uuid()).min(1),
+})

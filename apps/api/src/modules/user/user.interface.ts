@@ -36,4 +36,10 @@ export interface IUserRepository {
     userId: string,
   ): Promise<TUserWithInfo>;
   setupProfile(userId: string, dto: TSetupUserDto): Promise<TUserWithInfo>;
+  saveVerificationCode(
+    userId: string,
+    code: string,
+    expiresAt: Date,
+  ): Promise<void>;
+  confirmEmailByCode(code: string): Promise<void>;
 }

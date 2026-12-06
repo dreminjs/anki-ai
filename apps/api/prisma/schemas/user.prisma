@@ -31,6 +31,22 @@ model UserInfo {
   reminderTime String?
 }
 
+model UserCard {
+  id               String            @id @default(uuid())
+  meaning          String // Translation
+  word             String // Origin language
+  successDays      Int               @default(0)
+  status           UserCardStatus
+  lastSuccessDay   DateTime?
+  languageId       String
+  language         Language          @relation(fields: [languageId], references: [id])
+  userLanguageId   String
+  userLanguage     UserLanguage      @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  cardId           String
+  card             Card              @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  userCardExamples UserCardExample[]
+}
+
 model UserLanguage {
   id String @id @default(uuid())
 

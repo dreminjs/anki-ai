@@ -1,58 +1,43 @@
-
 model Card {
-  id              String              @id @default(uuid())
-  meaning         String              // Translation
-  word            String              // Origin language
-  example         String
+  id      String @id @default(uuid())
+  meaning String // Translation
+  word    String // Origin language
+  example String
 
-  languageId      String
-  language        Language            @relation(fields:[languageId], references:[id])
-  cardPackCards   CardPackCard[]
-  userCards       UserCard[]
-}
-
-model UserCard {
-  id                String          @id @default(uuid())
-  meaning           String          // Translation
-  word              String          // Origin language
-  successDays       Int                 @default(0)
-  status            UserCardStatus
-  lastSuccessDay    DateTime?
-  languageId        String
-  language          Language        @relation(fields:[languageId], references:[id])
-  userLanguageId    String
-  userLanguage      UserLanguage    @relation(fields:[userLanguageId], references: [id], onDelete: Cascade)
-  cardId            String
-  card              Card            @relation(fields:[cardId], references:[id], onDelete: Cascade)
-  userCardExamples  UserCardExample[]
+  languageId    String
+  language      Language       @relation(fields: [languageId], references: [id])
+  cardPackCards CardPackCard[]
+  userCards     UserCard[]
 }
 
 model UserCardExample {
-  id              String          @id @default(uuid())
-  sentence        String
-  wordForm        String
-  position        Int             @default(0)
-  userCard        UserCard        @relation(fields: [userCardId], references:[id])
-  userCardId      String
-  createdAt       DateTime        @default(now())
+  id         String   @id @default(uuid())
+  sentence   String
+  wordForm   String
+  position   Int      @default(0)
+  userCard   UserCard @relation(fields: [userCardId], references: [id])
+  userCardId String
+  createdAt  DateTime @default(now())
 }
 
 model CardPackCard {
-  id              String          @id @default(uuid())
-  card            Card            @relation(fields:[cardId], references:[id])
-  cardId          String
-  cardPack        CardPack        @relation(fields:[cardPackId], references:[id])
-  cardPackId      String
+  id         String   @id @default(uuid())
+  card       Card     @relation(fields: [cardId], references: [id])
+  cardId     String
+  cardPack   CardPack @relation(fields: [cardPackId], references: [id])
+  cardPackId String
 }
 
 model CardPack {
-  id              String          @id @default(uuid())
-  name            Json
-  key             String          @unique
-  level           String
-  interest        Interest        @relation(fields:[interestId], references:[id])
-  interestId      String
-  cardPackCards   CardPackCard[]
+  id            String         @id @default(uuid())
+  name          Json
+  key           String         @unique
+  level         String
+  interest      Interest       @relation(fields: [interestId], references: [id])
+  interestId    String
+  language      Language       @relation(fields: [languageId], references: [id])
+  languageId    String
+  cardPackCards CardPackCard[]
 }
 
 enum CardOrigin {
