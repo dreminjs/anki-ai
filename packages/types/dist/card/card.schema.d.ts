@@ -20,7 +20,7 @@ export declare const UpdateUserCardSchema: z.ZodObject<{
         LEARNING: "LEARNING";
         REVIEW: "REVIEW";
     }>>;
-    lastSuccessDay: z.ZodOptional<z.ZodNullable<z.ZodCoercedDate<unknown>>>;
+    lastSuccessDay: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
 }, z.core.$strip>;
 export declare const AddUserCardsFromPackSchema: z.ZodObject<{
     cardPackId: z.ZodUUID;

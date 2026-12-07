@@ -16,4 +16,15 @@ export class CardsRepository {
       },
     });
   }
+
+  async findManyCardsByIds(cardsIds: string[], languageId: string) {
+    return await this.prisma.card.findMany({
+      where: {
+        id: {
+          in: cardsIds,
+        },
+        languageId
+      },
+    });
+  }
 }

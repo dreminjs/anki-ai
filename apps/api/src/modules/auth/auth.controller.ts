@@ -1,11 +1,8 @@
 import {
   Body,
   Controller,
-  Get,
   Post,
   Res,
-  Param,
-  Render,
   Delete,
   UseGuards,
 } from '@nestjs/common';
@@ -21,7 +18,6 @@ import {
   type TStandartResponse,
   type TVerificationCode,
 } from 'types';
-import { ZodValidationPipe } from '../../pipes/zod-validation.pipe.js';
 
 @Controller('auth')
 export class AuthController {

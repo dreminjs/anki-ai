@@ -8,7 +8,7 @@ export const CreateUserCardSchema = z.object({
 });
 
 export const AddPackToUserCardsSchema = z.object({
-  userLanguageId: z.string().uuid(),
+  userLanguageId: z.uuid(),
 });
 
 export const UpdateUserCardSchema = z.object({
@@ -16,10 +16,10 @@ export const UpdateUserCardSchema = z.object({
   word: z.string().min(1).optional(),
   successDays: z.number().int().min(0).optional(),
   status: UserCardStatusSchema.optional(),
-  lastSuccessDay: z.coerce.date().nullable().optional(),
+  lastSuccessDay: z.iso.datetime().nullable().optional(),
 });
 
 export const AddUserCardsFromPackSchema = z.object({
   cardPackId: z.uuid(),
-  cards: z.array(z.uuid()).min(1),
+  cardIds: z.array(z.uuid()).min(1),
 })

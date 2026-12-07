@@ -26,3 +26,5 @@ __exportStar(require("./card/card.schema"), exports);
 __exportStar(require("./card/card.interface"), exports);
 __exportStar(require("./card-packs/card-packes.schema"), exports);
 __exportStar(require("./card-packs/card-packes.interface"), exports);
+__exportStar(require("./user-card/user-card.schema"), exports);
+__exportStar(require("./user-card/user-card.interface"), exports);

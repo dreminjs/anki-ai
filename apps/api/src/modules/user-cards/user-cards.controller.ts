@@ -12,9 +12,8 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { AccessTokenGuard } from '../../token/guards/accees-token.guard.js';
-import { CurrentUser } from '../decorators/user.decorator.js';
-import { ZodValidationPipe } from '../../../pipes/zod-validation.pipe.js';
+import { AccessTokenGuard } from '../token/guards/accees-token.guard.js';
+import { CurrentUser } from '../user/decorators/user.decorator.js';
 import {
   AddPackToUserCardsSchema,
   AddUserCardsFromPackSchema,
@@ -55,12 +54,14 @@ export class UserCardsController {
   @Post()
   async createOne(
     @CurrentUser('id') userId: string,
-    @Body(new ZodValidationPipe(CreateUserCardSchema)) dto: TCreateUserCardDto,
+    @Body({
+      schema: CreateUserCardSchema
+    }) dto: TCreateUserCardDto,
   ) {
     return this.userCardsService.createOne(userId, dto);
   }
 
-  @Post('from-pack/:cardPackId')
+  @Post('from-pack')
   async addFromPack(
     @CurrentUser('id') userId: string,
     @Body({ schema: AddUserCardsFromPackSchema }) body: TAddUserCardsFromPackDto

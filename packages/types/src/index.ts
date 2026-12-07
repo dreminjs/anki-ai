@@ -15,3 +15,8 @@ export * from "./card/card.interface"
 
 export * from "./card-packs/card-packes.schema"
 export * from "./card-packs/card-packes.interface"
+
+
+export * from "./user-card/user-card.schema"
+
+export * from "./user-card/user-card.interface"

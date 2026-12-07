@@ -15,7 +15,6 @@ import {
 import { InterestsService } from './interests.service.js';
 import { AccessTokenGuard } from '../token/guards/accees-token.guard.js';
 import { CurrentUser } from '../user/decorators/user.decorator.js';
-import { ZodValidationPipe } from '../../pipes/zod-validation.pipe.js';
 import {
   AttachUserInterestSchema,
   CreateInterestSchema,
@@ -29,7 +28,7 @@ import {
 
 @Controller('interests')
 export class InterestsController {
-  constructor(private readonly interestsService: InterestsService) {}
+  constructor(private readonly interestsService: InterestsService) { }
 
   @UseGuards(AccessTokenGuard)
   @Get('me')
@@ -41,7 +40,9 @@ export class InterestsController {
   @Post('me')
   async attachMyInterest(
     @CurrentUser('id') userId: string,
-    @Body(new ZodValidationPipe(AttachUserInterestSchema))
+    @Body({
+      schema: AttachUserInterestSchema
+    })
     dto: TAttachUserInterestDto,
   ) {
     return this.interestsService.attachToUser(userId, dto);
@@ -51,7 +52,9 @@ export class InterestsController {
   @Put('me')
   async setMyInterests(
     @CurrentUser('id') userId: string,
-    @Body(new ZodValidationPipe(SetUserInterestsSchema))
+    @Body({
+      schema: SetUserInterestsSchema
+    })
     dto: TSetUserInterestsDto,
   ) {
     return this.interestsService.setUserInterests(userId, dto);
@@ -77,24 +80,28 @@ export class InterestsController {
     return this.interestsService.findById(id);
   }
 
-  @Post()
-  async create(
-    @Body(new ZodValidationPipe(CreateInterestSchema)) dto: TCreateInterestDto,
-  ) {
-    return this.interestsService.create(dto);
-  }
+  // @Post()
+  // async create(
+  //   @Body({
+  //     schema: CreateInterestSchema
+  //   }) dto: TCreateInterestDto,
+  // ) {
+  //   return this.interestsService.create(dto);
+  // }
 
-  @Patch(':id')
-  async update(
-    @Param('id', ParseUUIDPipe) id: string,
-    @Body(new ZodValidationPipe(UpdateInterestSchema)) dto: TUpdateInterestDto,
-  ) {
-    return this.interestsService.update(id, dto);
-  }
+  // @Patch(':id')
+  // async update(
+  //   @Param('id', ParseUUIDPipe) id: string,
+  //   @Body({
+  //     schema: UpdateInterestSchema
+  //   }) dto: TUpdateInterestDto,
+  // ) {
+  //   return this.interestsService.update(id, dto);
+  // }
 
-  @Delete(':id')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  async delete(@Param('id', ParseUUIDPipe) id: string) {
-    await this.interestsService.delete(id);
-  }
+  // @Delete(':id')
+  // @HttpCode(HttpStatus.NO_CONTENT)
+  // async delete(@Param('id', ParseUUIDPipe) id: string) {
+  //   await this.interestsService.delete(id);
+  // }
 }

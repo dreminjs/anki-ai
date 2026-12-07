@@ -18,7 +18,7 @@ exports.UpdateUserCardSchema = zod_1.default.object({
     word: zod_1.default.string().min(1).optional(),
     successDays: zod_1.default.number().int().min(0).optional(),
     status: exports.UserCardStatusSchema.optional(),
-    lastSuccessDay: zod_1.default.coerce.date().nullable().optional(),
+    lastSuccessDay: zod_1.default.iso.datetime().nullable().optional(),
 });
 exports.AddUserCardsFromPackSchema = zod_1.default.object({
     cardPackId: zod_1.default.uuid(),

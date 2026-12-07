@@ -1,49 +1,73 @@
 model Card {
-  id      String @id @default(uuid())
-  meaning String // Translation
-  word    String // Origin language
-  example String
-
-  languageId    String
+  id            String         @id @default(uuid()) @db.Uuid
+  meaning       String
+  word          String
+  example       String
+  languageId    String         @db.Uuid
   language      Language       @relation(fields: [languageId], references: [id])
   cardPackCards CardPackCard[]
   userCards     UserCard[]
 }
 
 model UserCardExample {
-  id         String   @id @default(uuid())
+  id         String   @id @default(uuid()) @db.Uuid
   sentence   String
   wordForm   String
   position   Int      @default(0)
   userCard   UserCard @relation(fields: [userCardId], references: [id])
-  userCardId String
+  userCardId String   @db.Uuid
   createdAt  DateTime @default(now())
 }
 
 model CardPackCard {
-  id         String   @id @default(uuid())
+  id         String   @id @default(uuid()) @db.Uuid
   card       Card     @relation(fields: [cardId], references: [id])
-  cardId     String
+  cardId     String   @db.Uuid
   cardPack   CardPack @relation(fields: [cardPackId], references: [id])
-  cardPackId String
+  cardPackId String   @db.Uuid
 }
 
 model CardPack {
-  id            String         @id @default(uuid())
+  id            String         @id @default(uuid()) @db.Uuid
   name          Json
   key           String         @unique
   level         String
   interest      Interest       @relation(fields: [interestId], references: [id])
-  interestId    String
+  interestId    String         @db.Uuid
   language      Language       @relation(fields: [languageId], references: [id])
-  languageId    String
+  languageId    String         @db.Uuid
   cardPackCards CardPackCard[]
 }
 
+model CardReview {
+  id         String          @id @default(uuid()) @db.Uuid
+  grade      Int
+  inputKind  InputCardKind
+  swipeDir   SwipeDirection?
+  answerMs   Int?
+  userCardId String          @db.Uuid
+  userCard   UserCard        @relation(fields: [userCardId], references: [id])
+  createdAt  DateTime        @default(now())
+  userId     String          @db.Uuid
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userCardId, createdAt])
+}
 enum CardOrigin {
   PACK
   AI_CONTEXT
   MANUAL
+}
+
+enum SwipeDirection {
+  LEFT
+  RIGHT
+}
+
+enum InputCardKind {
+  SWIPE
+  AUTO_TYPED
 }
 
 enum UserCardStatus {

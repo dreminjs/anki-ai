@@ -11,9 +11,8 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { AccessTokenGuard } from '../../token/guards/accees-token.guard.js';
-import { CurrentUser } from '../decorators/user.decorator.js';
-import { ZodValidationPipe } from '../../../pipes/zod-validation.pipe.js';
+import { AccessTokenGuard } from '../token/guards/accees-token.guard.js';
+import { CurrentUser } from '../user/decorators/user.decorator.js';
 import {
   CreateUserLanguageSchema,
   UpdateUserLanguageSchema,

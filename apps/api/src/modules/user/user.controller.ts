@@ -20,7 +20,6 @@ import {
   type UploadedMultipartFile,
 } from '@nestjs/platform-fastify/multipart';
 import { UserService } from './user.service.js';
-import { ZodValidationPipe } from '../../pipes/zod-validation.pipe.js';
 import { SetupUserSchema, type TSetupUserDto, type TUser } from 'types';
 
 @UseGuards(AccessTokenGuard)

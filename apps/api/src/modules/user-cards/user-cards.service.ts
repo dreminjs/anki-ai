@@ -6,12 +6,16 @@ import type {
   TUpdateUserCardDto,
   TUserCardStatus,
 } from 'types';
-import { NotFoundError } from '../../../classes/app.error.js';
+import { NotFoundError } from '../../classes/app.error.js';
 import { Transactional } from '@nestjs-cls/transactional';
+import { CardsService } from '../cards/core/cards.service.js';
 
 @Injectable()
 export class UserCardsService {
-  constructor(private readonly userCardsRepository: UserCardsRepository) { }
+  constructor(
+    private readonly userCardsRepository: UserCardsRepository,
+    private readonly cardsService: CardsService,
+  ) {}
 
   async findManyByUser(
     userId: string,
@@ -41,40 +45,25 @@ export class UserCardsService {
       throw new NotFoundError('CardPack');
     }
 
-    const packCards = pack.cardPackCards.map((item) => item.card);
-    if (packCards.length === 0) {
-      return [];
-    }
-
     const userLanguage =
       await this.userCardsRepository.findUserLanguageByUserAndLanguage(
         userId,
-        packCards[0].languageId,
+        pack.languageId,
       );
     if (!userLanguage) {
       throw new NotFoundError('UserLanguage');
     }
 
-    const cardIds = packCards.map((c) => c.id);
-    const existingIds = new Set(
-      await this.userCardsRepository.findExistingCardIds(
-        userLanguage.id,
-        cardIds,
-      ),
-    );
+    const foundCardsToCreateUserCards =
+      await this.cardsService.findManyCardsByIds(dto.cards, userLanguage.id);
 
-    const cardsToCreate = packCards.filter((c) => !existingIds.has(c.id));
-    if (cardsToCreate.length > 0) {
-      await this.userCardsRepository.createManyFromCards(
-        userLanguage.id,
-        cardsToCreate,
-      );
-    }
-
-    return this.userCardsRepository.findManyByUserLanguageAndCardIds(
+    await this.userCardsRepository.createManyFromCards(
       userLanguage.id,
-      cardIds,
+      userId,
+      foundCardsToCreateUserCards,
     );
+
+    return foundCardsToCreateUserCards;
   }
 
   async updateOne(id: string, userId: string, dto: TUpdateUserCardDto) {

@@ -4,9 +4,9 @@ import type {
   TUpdateUserCardDto,
   TUserCardStatus,
 } from 'types';
-import { UserCardStatus } from '../../../../generated/prisma/enums.js';
-import { ConflictError, NotFoundError } from '../../../classes/app.error.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
+import { UserCardStatus } from '../../../generated/prisma/enums.js';
+import { ConflictError, NotFoundError } from '../../classes/app.error.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 const userCardInclude = {
   card: true,
@@ -83,6 +83,7 @@ export class UserCardsRepository {
           word: card.word,
           meaning: card.meaning,
           status: UserCardStatus.NEW,
+          userId
         },
         include: userCardInclude,
       });
@@ -115,19 +116,19 @@ export class UserCardsRepository {
     });
   }
 
-  async findExistingCardIds(userLanguageId: string, cardIds: string[]) {
-    const existing = await this.prisma.userCard.findMany({
-      where: {
-        userLanguageId,
-        cardId: { in: cardIds },
-      },
-      select: { cardId: true },
-    });
-    return existing.map((c) => c.cardId);
-  }
+  // async findCards(userLanguageId: string, cardIds: string[]) {
+  //  return await this.prisma.userCard.findMany({
+  //     where: {
+  //       userLanguageId,
+  //       cardId: { in: cardIds },
+  //     },
+  //     select: { cardId: true },
+  //   });
+  // }
 
   async createManyFromCards(
     userLanguageId: string,
+    userId:string,
     cards: Array<{
       id: string;
       languageId: string;
@@ -143,6 +144,7 @@ export class UserCardsRepository {
         word: card.word,
         meaning: card.meaning,
         status: UserCardStatus.NEW,
+        userId
       })),
     });
   }

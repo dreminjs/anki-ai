@@ -1,6 +1,5 @@
 import { Controller, Get, Param, ParseUUIDPipe, Query } from '@nestjs/common';
 import { CardPacksService } from './card-packs.service.js';
-import { ZodValidationPipe } from '../../pipes/zod-validation.pipe.js';
 import {
   FindManyCardPacksQueryParamsSchema,
   type TFindManyCardPacksQueryParams,

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../../prisma/prisma.service.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 import type {
   TCreateUserLanguageDto,
   TUpdateUserLanguageDto,
@@ -8,7 +8,7 @@ import {
   BadRequestError,
   ConflictError,
   NotFoundError,
-} from '../../../classes/app.error.js';
+} from '../../classes/app.error.js';
 
 @Injectable()
 export class UserLanguageService {
