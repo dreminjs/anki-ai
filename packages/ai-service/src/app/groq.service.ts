@@ -1,14 +1,21 @@
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
+import { Injectable, InternalServerErrorException, Logger } from '@nestjs/common';
 import Groq from 'groq-sdk';
 import { AiService, GenerateJsonOptions } from './app.interface.js';
 import z from 'zod';
+import OpenAI from 'openai';
 @Injectable()
 export class GroqService implements AiService {
-  private ai: Groq;
-  private defaultModel = 'openai/gpt-oss-120b';
+  private ai: OpenAI;
+  private defaultModel = '~recursive/flint-latest:free';
+  private logger = new Logger(GroqService.name)
   constructor() {
-    this.ai = new Groq({
-      apiKey: process.env.GROQ_API_KEY,
+
+    this.ai = new OpenAI({
+      baseURL: 'https://openrouter.ai/api/v1',
+      apiKey: `blabla`,
+      defaultHeaders: {
+        Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+      },
     });
   }
 
@@ -32,14 +39,19 @@ export class GroqService implements AiService {
       ],
     });
 
+
     const raw = completion.choices[0]?.message?.content;
     if (!raw) {
       throw new InternalServerErrorException('Empty response from Groq');
     }
 
     try {
+
       const parsed = JSON.parse(raw);
-      return schema.parse(parsed);
+
+      this.logger.log(parsed)
+
+      return parsed
     } catch (error) {
       throw new InternalServerErrorException(
         'Failed to parse or validate AI JSON response',
@@ -47,3 +59,4 @@ export class GroqService implements AiService {
     }
   }
 }
+1

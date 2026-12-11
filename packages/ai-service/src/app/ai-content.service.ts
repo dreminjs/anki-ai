@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 
 import { buildStoryPrompt } from './prompts/story.prompt.js';
 import { InjectAiService } from './ai-service.provider.js';
@@ -24,6 +24,8 @@ import { buildCheckWordPrompt } from './prompts/word.prompt.js';
 @Injectable()
 export class AiContentService {
   constructor(@InjectAiService() private readonly ai: AiService) {}
+
+  private logger = new Logger(AiContentService.name)
 
   generateStory(params: TGenerateStoryDto) {
     const prompt = buildStoryPrompt({
@@ -81,7 +83,7 @@ export class AiContentService {
     });
   }
 
-  checkWordCorrectness(
+  async checkWordCorrectness(
     dto: TCheckCardCorrectnessDto,
   ): Promise<TCheckCardCorrectnessResultDto> {
     const prompt = buildCheckWordPrompt(
@@ -90,7 +92,9 @@ export class AiContentService {
       dto.nativeLanguageCode,
     );
 
-    return this.ai.generateJson({
+    this.logger.log(prompt)
+
+    return await this.ai.generateJson({
       ...prompt,
       schema: CheckCardCorrectnessResultSchema,
       temperature: 0.8,
