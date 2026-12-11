@@ -1,0 +1,27 @@
+import { Body, Controller, Get } from '@nestjs/common';
+import { AppService } from './app.service.js';
+import { MessagePattern } from '@nestjs/microservices';
+import { AiContentService } from './ai-content.service.js';
+import { AI_PATTERNS, GenerateStorySchema, type TGenerateStoryDto } from 'contracts';
+import { CheckCardCorrectnessSchema, type TCheckCardCorrectnessDto } from 'types';
+
+@Controller()
+export class AppController {
+  constructor(private readonly aiContentService: AiContentService) {}
+
+  @MessagePattern('story.generate')
+  async generateStory(
+    @Body({ schema: GenerateStorySchema }) dto: TGenerateStoryDto,
+  ) {
+    return await this.aiContentService.generateStory(dto)
+  }
+
+  @MessagePattern(AI_PATTERNS.CHECK_WORD_CORRECTNESS)
+  async checkWorkCorrectness(
+    @Body({
+      schema: CheckCardCorrectnessSchema
+    }) dto: TCheckCardCorrectnessDto
+  ) {
+    return await this.aiContentService.checkWordCorrectness(dto)
+  }
+}

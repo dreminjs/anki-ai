@@ -12,14 +12,14 @@ export const UserInfoSchema = z.object({
 });
 
 export const UserSchema = z.object({
-  id: z.string(),
-  email: z.string(),
+  id: z.uuid(),
+  email: z.email(),
   emailConfirmed: z.boolean(),
   userInfo: UserInfoSchema.nullable(),
 });
 
 export const CreateUserLanguageSchema = z.object({
-  languageId: z.string().uuid(),
+  languageId: z.uuid(),
   selfAssessed: CefrLevelSchema,
   dailyRepeatWordsLimit: z.number().int().min(1),
 });

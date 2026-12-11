@@ -7,3 +7,12 @@ export const LanguageSchema = z.object({
 });
 
 export const CefrLevelSchema = z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]);
+
+export const PartOfSpeechSchema = z.enum([
+  "noun",
+  "verb",
+  "adjective",
+  "adverb",
+  "phrase",
+  "other",
+]);

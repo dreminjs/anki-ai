@@ -18,6 +18,7 @@
       "client:build": "lerna run build --scope=client",
       "api:build": "lerna run build --scope=api",
       "api:test": "lerna run test:e2e --scope=api",
-      "mail:dev": "lerna run start:dev --scope=mail-service"
+      "mail:dev": "lerna run start:dev --scope=mail-service",
+      "ai:dev": "lerna run start:dev --scope=ai-service"
     }
   }

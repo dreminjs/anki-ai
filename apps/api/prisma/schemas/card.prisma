@@ -54,6 +54,7 @@ model CardReview {
   @@index([userId, createdAt])
   @@index([userCardId, createdAt])
 }
+
 enum CardOrigin {
   PACK
   AI_CONTEXT

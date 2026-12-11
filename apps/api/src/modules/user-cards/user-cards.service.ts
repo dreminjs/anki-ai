@@ -3,7 +3,7 @@ import { UserCardsRepository } from './user-cards.repository.js';
 import type {
   TAddUserCardsFromPackDto,
   TCreateUserCardDto,
-  TUpdateUserCardDto,
+  // TUpdateUserCardDto,
   TUserCardStatus,
 } from 'types';
 import { NotFoundError } from '../../classes/app.error.js';
@@ -32,8 +32,17 @@ export class UserCardsService {
     return card;
   }
 
-  async createOne(userId: string, dto: TCreateUserCardDto) {
-    return this.userCardsRepository.createOne(userId, dto);
+  // async createOne(userId: string, dto: TCreateUserCardDto) {
+
+  //   if (dto.id) {
+  //     await this.createAlreadyCreatedUserCard(id, dto.)
+  //   }
+
+  //   // return this.userCardsRepository.createOne(userId, dto);
+  // }
+
+  private async createAlreadyCreatedUserCard(id: string, alternativesIds: string[]) {
+
   }
 
   @Transactional()
@@ -55,7 +64,7 @@ export class UserCardsService {
     }
 
     const foundCardsToCreateUserCards =
-      await this.cardsService.findManyCardsByIds(dto.cards, userLanguage.id);
+      await this.cardsService.findManyCardsByIds(dto.cardsIds, userLanguage.id);
 
     await this.userCardsRepository.createManyFromCards(
       userLanguage.id,
@@ -66,9 +75,9 @@ export class UserCardsService {
     return foundCardsToCreateUserCards;
   }
 
-  async updateOne(id: string, userId: string, dto: TUpdateUserCardDto) {
-    return this.userCardsRepository.updateOne(id, userId, dto);
-  }
+  // async updateOne(id: string, userId: string, dto: TUpdateUserCardDto) {
+  //   return this.userCardsRepository.updateOne(id, userId, dto);
+  // }
 
   async deleteOne(id: string, userId: string): Promise<void> {
     await this.userCardsRepository.deleteOne(id, userId);

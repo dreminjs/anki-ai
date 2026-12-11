@@ -15,13 +15,10 @@ import {
 import { AccessTokenGuard } from '../token/guards/accees-token.guard.js';
 import { CurrentUser } from '../user/decorators/user.decorator.js';
 import {
-  AddPackToUserCardsSchema,
   AddUserCardsFromPackSchema,
   CreateUserCardSchema,
-  UpdateUserCardSchema,
   type TAddUserCardsFromPackDto,
   type TCreateUserCardDto,
-  type TUpdateUserCardDto,
   type TUserCardStatus,
 } from 'types';
 import { UserCardsService } from './user-cards.service.js';
@@ -51,15 +48,15 @@ export class UserCardsController {
     return this.userCardsService.findOneById(id, userId);
   }
 
-  @Post()
-  async createOne(
-    @CurrentUser('id') userId: string,
-    @Body({
-      schema: CreateUserCardSchema
-    }) dto: TCreateUserCardDto,
-  ) {
-    return this.userCardsService.createOne(userId, dto);
-  }
+  // @Post()
+  // async createOne(
+  //   @CurrentUser('id') userId: string,
+  //   @Body({
+  //     schema: CreateUserCardSchema
+  //   }) dto: TCreateUserCardDto,
+  // ) {
+  //   return this.userCardsService.createOne(userId, dto);
+  // }
 
   @Post('from-pack')
   async addFromPack(
@@ -69,16 +66,16 @@ export class UserCardsController {
     return this.userCardsService.addFromPack(body, userId);
   }
 
-  @Patch(':id')
-  async updateOne(
-    @CurrentUser('id') userId: string,
-    @Param('id', ParseUUIDPipe) id: string,
-    @Body({
-      schema: UpdateUserCardSchema
-    }) dto: TUpdateUserCardDto,
-  ) {
-    return this.userCardsService.updateOne(id, userId, dto);
-  }
+  // @Patch(':id')
+  // async updateOne(
+  //   @CurrentUser('id') userId: string,
+  //   @Param('id', ParseUUIDPipe) id: string,
+  //   @Body({
+  //     schema: UpdateUserCardSchema
+  //   }) dto: TUpdateUserCardDto,
+  // ) {
+  //   return this.userCardsService.updateOne(id, userId, dto);
+  // }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)

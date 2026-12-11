@@ -12,4 +12,10 @@ export * from "./card-packs/card-packes.schema";
 export * from "./card-packs/card-packes.interface";
 export * from "./user-card/user-card.schema";
 export * from "./user-card/user-card.interface";
+export * from "./language/language.interface";
+export * from "./language/language.schema";
+export * from "./questions/question.schema";
+export * from "./questions/question.interface";
+export * from "./texts/texts.interface";
+export * from "./texts/texts.schema";
 //# sourceMappingURL=index.d.ts.map

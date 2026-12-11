@@ -1,6 +1,6 @@
 import z from "zod";
 export declare const AuthSchema: z.ZodObject<{
-    email: z.ZodString;
+    email: z.ZodEmail;
     password: z.ZodString;
 }, z.core.$strip>;
 export declare const VerificationCodeSchema: z.ZodObject<{

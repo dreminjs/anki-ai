@@ -16,11 +16,11 @@ export declare const UpdateInterestSchema: z.ZodObject<{
     interestCategoryId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export declare const AttachUserInterestSchema: z.ZodObject<{
-    interestId: z.ZodString;
+    interestId: z.ZodUUID;
 }, z.core.$strip>;
 export declare const SetUserInterestsSchema: z.ZodObject<{
     interests: z.ZodArray<z.ZodObject<{
-        interestId: z.ZodString;
+        interestId: z.ZodUUID;
     }, z.core.$strip>>;
 }, z.core.$strip>;
 //# sourceMappingURL=interest.schema.d.ts.map

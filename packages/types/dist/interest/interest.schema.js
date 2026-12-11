@@ -15,7 +15,7 @@ exports.InterestSchema = exports.CreateInterestSchema.extend({
 });
 exports.UpdateInterestSchema = exports.CreateInterestSchema.partial();
 exports.AttachUserInterestSchema = zod_1.default.object({
-    interestId: zod_1.default.string().uuid(),
+    interestId: zod_1.default.uuid(),
 });
 exports.SetUserInterestsSchema = zod_1.default.object({
     interests: zod_1.default.array(exports.AttachUserInterestSchema).max(5),

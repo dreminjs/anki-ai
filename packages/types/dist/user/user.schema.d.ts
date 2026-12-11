@@ -12,8 +12,8 @@ export declare const UserInfoSchema: z.ZodObject<{
     reminderTime: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export declare const UserSchema: z.ZodObject<{
-    id: z.ZodString;
-    email: z.ZodString;
+    id: z.ZodUUID;
+    email: z.ZodEmail;
     emailConfirmed: z.ZodBoolean;
     userInfo: z.ZodNullable<z.ZodObject<{
         id: z.ZodString;
@@ -29,7 +29,7 @@ export declare const UserSchema: z.ZodObject<{
     }, z.core.$strip>>;
 }, z.core.$strip>;
 export declare const CreateUserLanguageSchema: z.ZodObject<{
-    languageId: z.ZodString;
+    languageId: z.ZodUUID;
     selfAssessed: z.ZodEnum<{
         A1: "A1";
         A2: "A2";
@@ -58,7 +58,7 @@ export declare const SetupUserSchema: z.ZodObject<{
     uiLocale: z.ZodOptional<z.ZodString>;
     reminderTime: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     learningLanguage: z.ZodObject<{
-        languageId: z.ZodString;
+        languageId: z.ZodUUID;
         selfAssessed: z.ZodEnum<{
             A1: "A1";
             A2: "A2";

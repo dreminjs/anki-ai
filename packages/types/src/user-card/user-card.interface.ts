@@ -1,4 +1,28 @@
 import z from "zod";
-import { CreateUserCardReviewSchema } from "./user-card.schema";
+import {
+  AddUserCardsFromPackSchema,
+  CreateUserCardReviewSchema,
+  CreateUserCardSchema,
+  UserCardStatusSchema,
+} from "./user-card.schema";
+import { TLanguage, TPartOfSpeech } from "../language/language.interface";
 
-export type TCreateUserCardReviewSchema = z.infer<typeof CreateUserCardReviewSchema>
+export type TCreateUserCardReviewSchema = z.infer<
+  typeof CreateUserCardReviewSchema
+>;
+
+export type TUserCardStatus = z.infer<typeof UserCardStatusSchema>;
+export type TCreateUserCardDto = z.infer<typeof CreateUserCardSchema>;
+export type TAddUserCardsFromPackDto = z.infer<
+  typeof AddUserCardsFromPackSchema
+>;
+
+// export interface ICreateUserCardDto {
+//   id?: string;
+//   word?: string;
+//   meaning?: string;
+//   example?: string;
+//   partOfSpeech?: TPartOfSpeech;
+//   language?: TLanguage;
+//   alternatives?: ICreateUserCardDto[];
+// }

@@ -23,7 +23,15 @@ export class CardsRepository {
         id: {
           in: cardsIds,
         },
-        languageId
+        languageId,
+      },
+    });
+  }
+
+  async findOneById(id: string) {
+    return await this.prisma.card.findFirst({
+      where: {
+        id: id,
       },
     });
   }

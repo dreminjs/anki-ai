@@ -1,98 +1,109 @@
 model User {
-  id               String  @id @default(uuid()) @db.Uuid
-  email            String  @unique
-  passwordHash     String?
+  id                 String     @id @default(uuid()) @db.Uuid
+  email              String     @unique
+  passwordHash       String?
 
-  emailConfirmed   Boolean @default(false)
+  emailConfirmed     Boolean    @default(false)
 
-  userInfo         UserInfo?
+  userInfo           UserInfo?
 
-  token            Token?
-  verificationCode VerificationCode?
-  userInterestes   UserInterest[]
-  userLanguages    UserLanguage[]
-  cardReviews      CardReview[]
-  userCards        UserCard[]
+  token              Token?
+  verificationCode   VerificationCode?
+  userInterestes     UserInterest[]
+  userLanguages      UserLanguage[]
+  cardReviews        CardReview[]
+  userCards          UserCard[]
 }
 
 model UserInfo {
-  id               String     @id @default(uuid()) @db.Uuid
+  id                 String     @id @default(uuid()) @db.Uuid
 
-  userId           String     @unique @db.Uuid
-  user             User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId             String     @unique @db.Uuid
+  user               User       @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  username         String
+  username           String
 
-  nativeLanguage   Language   @relation(fields: [nativeLanguageId], references: [id])
-  nativeLanguageId String     @unique @db.Uuid
+  nativeLanguage     Language   @relation(fields: [nativeLanguageId], references: [id])
+  nativeLanguageId   String     @unique @db.Uuid
 
-  timezone         String     @default("UTC")
-  uiLocale         String     @default("ru")
+  timezone           String     @default("UTC")
+  uiLocale           String     @default("ru")
 
-  reminderTime     String?
+  reminderTime       String?
 }
 
 model UserCard {
-  id               String            @id @default(uuid()) @db.Uuid
-  meaning          String // Translation
-  word             String // Origin language
-  successDays      Int               @default(0)
-  status           UserCardStatus
-  lastSuccessDay   DateTime?
-  user             User              @relation(fields: [userId], references: [id])
-  userId           String            @db.Uuid
-  languageId       String            @db.Uuid
-  language         Language          @relation(fields: [languageId], references: [id])
-  userLanguageId   String            @db.Uuid
-  userLanguage     UserLanguage      @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
-  cardId           String            @db.Uuid
-  card             Card              @relation(fields: [cardId], references: [id], onDelete: Cascade)
-  userCardExamples UserCardExample[]
-  cardReviews      CardReview[]
+  id                 String            @id @default(uuid()) @db.Uuid
+  meaning            String            // Translation
+  word               String            // Origin language
+  successDays        Int               @default(0)
+  status             UserCardStatus
+  lastSuccessDay     DateTime?
+  user               User              @relation(fields: [userId], references: [id])
+  userId             String            @db.Uuid
+  languageId         String            @db.Uuid
+  language           Language          @relation(fields: [languageId], references: [id])
+  userLanguageId     String            @db.Uuid
+  userLanguage       UserLanguage      @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  cardId             String            @db.Uuid
+  card               Card              @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  userCardExamples   UserCardExample[]
+  cardReviews        CardReview[]
 }
 
 model UserLanguage {
-  id     String @id @default(uuid()) @db.Uuid
+  id                    String            @id @default(uuid()) @db.Uuid
 
-  userId String @db.Uuid
-  user   User   @relation(fields: [userId], references: [id])
+  userId                String            @db.Uuid
+  user                  User              @relation(fields: [userId], references: [id])
 
-  languageId String   @db.Uuid
-  language   Language @relation(fields: [languageId], references: [id])
+  languageId            String            @db.Uuid
+  language              Language          @relation(fields: [languageId], references: [id])
 
-  selfAssessed CefrLevel @default(A1)
+
+  selfReportedLevel     CefrLevel
+
+  assessedLevel         CefrLevel?
+
+  levelConfidence       LevelConfidence @default(UNVERIFIED)
 
   dailyRepeatWordsLimit Int
 
-  userCards UserCard[]
+  userCards             UserCard[]
 }
 
 model UserInterest {
-  id String @id @default(uuid()) @db.Uuid
+  id         String   @id @default(uuid()) @db.Uuid
 
-  user   User   @relation(fields: [userId], references: [id])
-  userId String @db.Uuid
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String   @db.Uuid
 
   interest   Interest @relation(fields: [interestId], references: [id])
   interestId String   @db.Uuid
 
-  createdAt DateTime @default(now())
+  createdAt  DateTime @default(now())
 }
 
 model VerificationCode {
-  id        String   @id @default(uuid()) @db.Uuid
-  type      CodeType
-  code      String
-  createdAt DateTime @default(now())
-  expiresAt DateTime
-  userId    String   @unique  @db.Uuid
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id         String   @id @default(uuid()) @db.Uuid
+  type       CodeType
+  code       String
+  createdAt  DateTime @default(now())
+  expiresAt  DateTime
+  userId     String   @unique  @db.Uuid
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, type])
 }
 
 enum CodeType {
   VERIFICATION_EMAIL
+}
+
+enum LevelConfidence {
+  UNVERIFIED
+  PROVISIONAL
+  CONFIRMED
 }
 
 enum CefrLevel {

@@ -1,4 +1,9 @@
 import z from "zod";
+export declare const UserCardStatusSchema: z.ZodEnum<{
+    NEW: "NEW";
+    LEARNING: "LEARNING";
+    REVIEW: "REVIEW";
+}>;
 export declare const CreateUserCardReviewSchema: z.ZodObject<{
     userCardId: z.ZodUUID;
     swipeDir: z.ZodEnum<{
@@ -7,5 +12,29 @@ export declare const CreateUserCardReviewSchema: z.ZodObject<{
     }>;
     answerMs: z.ZodNumber;
     clientEventId: z.ZodUUID;
+}, z.core.$strip>;
+export declare const CreateUserCardSchema: z.ZodObject<{
+    id: z.ZodOptional<z.ZodUUID>;
+    word: z.ZodOptional<z.ZodString>;
+    meaning: z.ZodOptional<z.ZodString>;
+    example: z.ZodOptional<z.ZodString>;
+    partOfSpeech: z.ZodOptional<z.ZodEnum<{
+        noun: "noun";
+        verb: "verb";
+        adjective: "adjective";
+        adverb: "adverb";
+        phrase: "phrase";
+        other: "other";
+    }>>;
+    language: z.ZodOptional<z.ZodObject<{
+        id: z.ZodString;
+        code: z.ZodString;
+        name: z.ZodString;
+    }, z.core.$strip>>;
+    alternativesIds: z.ZodArray<z.ZodString>;
+}, z.core.$strip>;
+export declare const AddUserCardsFromPackSchema: z.ZodObject<{
+    cardPackId: z.ZodUUID;
+    cardsIds: z.ZodArray<z.ZodUUID>;
 }, z.core.$strip>;
 //# sourceMappingURL=user-card.schema.d.ts.map

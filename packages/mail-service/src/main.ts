@@ -1,6 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { MicroserviceOptions, Transport } from '@nestjs/microservices';
+import { MAIL_QUEUE } from 'contracts';
 
 async function bootstrap() {
   const app = await NestFactory.createMicroservice<MicroserviceOptions>(
@@ -12,7 +13,7 @@ async function bootstrap() {
         queueOptions: {
           durable: false,
         },
-        queue: ""
+        queue: MAIL_QUEUE,
       },
     },
   );

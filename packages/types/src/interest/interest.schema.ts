@@ -13,7 +13,7 @@ export const InterestSchema = CreateInterestSchema.extend({
 export const UpdateInterestSchema = CreateInterestSchema.partial();
 
 export const AttachUserInterestSchema = z.object({
-  interestId: z.string().uuid(),
+  interestId: z.uuid(),
 });
 
 export const SetUserInterestsSchema = z.object({

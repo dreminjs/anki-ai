@@ -15,13 +15,13 @@ exports.UserInfoSchema = zod_1.default.object({
     reminderTime: zod_1.default.string().nullable(),
 });
 exports.UserSchema = zod_1.default.object({
-    id: zod_1.default.string(),
-    email: zod_1.default.string(),
+    id: zod_1.default.uuid(),
+    email: zod_1.default.email(),
     emailConfirmed: zod_1.default.boolean(),
     userInfo: exports.UserInfoSchema.nullable(),
 });
 exports.CreateUserLanguageSchema = zod_1.default.object({
-    languageId: zod_1.default.string().uuid(),
+    languageId: zod_1.default.uuid(),
     selfAssessed: language_schema_1.CefrLevelSchema,
     dailyRepeatWordsLimit: zod_1.default.number().int().min(1),
 });

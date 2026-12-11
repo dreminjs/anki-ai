@@ -1,1 +1,1 @@
-{"version":3,"file":"user-card.schema.d.ts","sourceRoot":"","sources":["../../src/user-card/user-card.schema.ts"],"names":[],"mappings":"AAAA,OAAO,CAAC,MAAM,KAAK,CAAC;AAIpB,eAAO,MAAM,0BAA0B;;;;;;;;iBAKrC,CAAA"}
+{"version":3,"file":"user-card.schema.d.ts","sourceRoot":"","sources":["../../src/user-card/user-card.schema.ts"],"names":[],"mappings":"AAAA,OAAO,CAAC,MAAM,KAAK,CAAC;AAIpB,eAAO,MAAM,oBAAoB;;;;EAAwC,CAAC;AAE1E,eAAO,MAAM,0BAA0B;;;;;;;;iBAKrC,CAAC;AAEH,eAAO,MAAM,oBAAoB;;;;;;;;;;;;;;;;;;;iBAS7B,CAAA;AAEJ,eAAO,MAAM,0BAA0B;;;iBAGrC,CAAC"}

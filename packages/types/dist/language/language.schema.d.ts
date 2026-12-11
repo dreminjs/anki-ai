@@ -12,4 +12,12 @@ export declare const CefrLevelSchema: z.ZodEnum<{
     C1: "C1";
     C2: "C2";
 }>;
+export declare const PartOfSpeechSchema: z.ZodEnum<{
+    noun: "noun";
+    verb: "verb";
+    adjective: "adjective";
+    adverb: "adverb";
+    phrase: "phrase";
+    other: "other";
+}>;
 //# sourceMappingURL=language.schema.d.ts.map

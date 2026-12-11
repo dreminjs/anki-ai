@@ -1,1 +1,1 @@
-{"version":3,"file":"ai.contract.d.ts","sourceRoot":"","sources":["../src/ai.contract.ts"],"names":[],"mappings":""}
+{"version":3,"file":"ai.contract.d.ts","sourceRoot":"","sources":["../src/ai.contract.ts"],"names":[],"mappings":"AAAA,OAAO,CAAC,MAAM,KAAK,CAAC;AAEpB,eAAO,MAAM,QAAQ,EAAG,UAAmB,CAAC;AAE5C,eAAO,MAAM,WAAW;;;CAGd,CAAC;AAEX,eAAO,MAAM,mBAAmB;;;;;iBAK9B,CAAC;AAEH,MAAM,MAAM,iBAAiB,GAAG,CAAC,CAAC,KAAK,CAAC,OAAO,mBAAmB,CAAC,CAAC"}

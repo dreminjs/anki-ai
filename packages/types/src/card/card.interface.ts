@@ -1,14 +1,7 @@
-import z from "zod";
-import {
-  AddPackToUserCardsSchema,
-  AddUserCardsFromPackSchema,
-  CreateUserCardSchema,
-  UpdateUserCardSchema,
-  UserCardStatusSchema,
-} from "./card.schema";
+import { CheckCardCorrectnessResultSchema, CheckCardCorrectnessSchema } from "./card.schema";
 
-export type TUserCardStatus = z.infer<typeof UserCardStatusSchema>;
-export type TCreateUserCardDto = z.infer<typeof CreateUserCardSchema>;
-export type TAddPackToUserCardsDto = z.infer<typeof AddPackToUserCardsSchema>;
-export type TUpdateUserCardDto = z.infer<typeof UpdateUserCardSchema>;
-export type TAddUserCardsFromPackDto = z.infer<typeof AddUserCardsFromPackSchema>;
+import z from "zod"
+
+export type TCheckCardCorrectnessDto = z.infer<typeof CheckCardCorrectnessSchema>
+
+export type TCheckCardCorrectnessResultDto = z.infer<typeof CheckCardCorrectnessResultSchema>
