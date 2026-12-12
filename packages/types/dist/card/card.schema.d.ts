@@ -1,8 +1,22 @@
 import z from "zod";
+export declare const WordDirectionSchema: z.ZodEnum<{
+    TARGET_TO_NATIVE: "TARGET_TO_NATIVE";
+    NATIVE_TO_TARGET: "NATIVE_TO_TARGET";
+}>;
+export declare const WordInputDirectionSchema: z.ZodEnum<{
+    TARGET_TO_NATIVE: "TARGET_TO_NATIVE";
+    NATIVE_TO_TARGET: "NATIVE_TO_TARGET";
+    AUTO: "AUTO";
+}>;
 export declare const CheckCardCorrectnessSchema: z.ZodObject<{
     content: z.ZodString;
     nativeLanguageCode: z.ZodString;
     targetLanguageCode: z.ZodString;
+    direction: z.ZodDefault<z.ZodOptional<z.ZodEnum<{
+        TARGET_TO_NATIVE: "TARGET_TO_NATIVE";
+        NATIVE_TO_TARGET: "NATIVE_TO_TARGET";
+        AUTO: "AUTO";
+    }>>>;
 }, z.core.$strip>;
 export declare const WordFrequencySchema: z.ZodEnum<{
     EVERYDAY: "EVERYDAY";
@@ -16,6 +30,8 @@ export declare const WordValidationStatusSchema: z.ZodEnum<{
     INVALID: "INVALID";
 }>;
 export declare const WordTranslationOptionSchema: z.ZodObject<{
+    id: z.ZodOptional<z.ZodUUID>;
+    word: z.ZodString;
     translation: z.ZodString;
     partOfSpeech: z.ZodEnum<{
         noun: "noun";
@@ -25,6 +41,17 @@ export declare const WordTranslationOptionSchema: z.ZodObject<{
         phrase: "phrase";
         other: "other";
     }>;
+    cefrLevel: z.ZodEnum<{
+        A1: "A1";
+        A2: "A2";
+        B1: "B1";
+        B2: "B2";
+        C1: "C1";
+        C2: "C2";
+    }>;
+    explanation: z.ZodString;
+    explanationTranslation: z.ZodString;
+    synonyms: z.ZodArray<z.ZodString>;
     example: z.ZodString;
     exampleTranslation: z.ZodString;
 }, z.core.$strip>;
@@ -33,6 +60,10 @@ export declare const CheckCardCorrectnessResultSchema: z.ZodObject<{
     output: z.ZodNullable<z.ZodString>;
     nativeLanguageCode: z.ZodString;
     targetLanguageCode: z.ZodString;
+    direction: z.ZodNullable<z.ZodEnum<{
+        TARGET_TO_NATIVE: "TARGET_TO_NATIVE";
+        NATIVE_TO_TARGET: "NATIVE_TO_TARGET";
+    }>>;
     valid: z.ZodEnum<{
         VALID: "VALID";
         TYPO: "TYPO";
@@ -45,15 +76,9 @@ export declare const CheckCardCorrectnessResultSchema: z.ZodObject<{
         RARE: "RARE";
         ARCHAIC: "ARCHAIC";
     }>>;
-    cefrLevel: z.ZodNullable<z.ZodEnum<{
-        A1: "A1";
-        A2: "A2";
-        B1: "B1";
-        B2: "B2";
-        C1: "C1";
-        C2: "C2";
-    }>>;
     translations: z.ZodArray<z.ZodObject<{
+        id: z.ZodOptional<z.ZodUUID>;
+        word: z.ZodString;
         translation: z.ZodString;
         partOfSpeech: z.ZodEnum<{
             noun: "noun";
@@ -63,8 +88,101 @@ export declare const CheckCardCorrectnessResultSchema: z.ZodObject<{
             phrase: "phrase";
             other: "other";
         }>;
+        cefrLevel: z.ZodEnum<{
+            A1: "A1";
+            A2: "A2";
+            B1: "B1";
+            B2: "B2";
+            C1: "C1";
+            C2: "C2";
+        }>;
+        explanation: z.ZodString;
+        explanationTranslation: z.ZodString;
+        synonyms: z.ZodArray<z.ZodString>;
         example: z.ZodString;
         exampleTranslation: z.ZodString;
     }, z.core.$strip>>;
+}, z.core.$strip>;
+export declare const AddCardExampleSchema: z.ZodObject<{
+    sentence: z.ZodString;
+    translation: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export declare const AddDictionaryCardItemSchema: z.ZodObject<{
+    meaningId: z.ZodUUID;
+    translation: z.ZodOptional<z.ZodString>;
+    examples: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        sentence: z.ZodString;
+        translation: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>;
+export declare const AddCustomCardItemSchema: z.ZodObject<{
+    meaningId: z.ZodOptional<z.ZodUndefined>;
+    word: z.ZodString;
+    translation: z.ZodString;
+    targetLanguageCode: z.ZodString;
+    partOfSpeech: z.ZodOptional<z.ZodEnum<{
+        noun: "noun";
+        verb: "verb";
+        adjective: "adjective";
+        adverb: "adverb";
+        phrase: "phrase";
+        other: "other";
+    }>>;
+    examples: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        sentence: z.ZodString;
+        translation: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>;
+export declare const AddCardItemSchema: z.ZodUnion<readonly [z.ZodObject<{
+    meaningId: z.ZodUUID;
+    translation: z.ZodOptional<z.ZodString>;
+    examples: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        sentence: z.ZodString;
+        translation: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>, z.ZodObject<{
+    meaningId: z.ZodOptional<z.ZodUndefined>;
+    word: z.ZodString;
+    translation: z.ZodString;
+    targetLanguageCode: z.ZodString;
+    partOfSpeech: z.ZodOptional<z.ZodEnum<{
+        noun: "noun";
+        verb: "verb";
+        adjective: "adjective";
+        adverb: "adverb";
+        phrase: "phrase";
+        other: "other";
+    }>>;
+    examples: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        sentence: z.ZodString;
+        translation: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>>;
+}, z.core.$strip>]>;
+export declare const AddCardsSchema: z.ZodObject<{
+    cards: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+        meaningId: z.ZodUUID;
+        translation: z.ZodOptional<z.ZodString>;
+        examples: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            sentence: z.ZodString;
+            translation: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>, z.ZodObject<{
+        meaningId: z.ZodOptional<z.ZodUndefined>;
+        word: z.ZodString;
+        translation: z.ZodString;
+        targetLanguageCode: z.ZodString;
+        partOfSpeech: z.ZodOptional<z.ZodEnum<{
+            noun: "noun";
+            verb: "verb";
+            adjective: "adjective";
+            adverb: "adverb";
+            phrase: "phrase";
+            other: "other";
+        }>>;
+        examples: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            sentence: z.ZodString;
+            translation: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>]>>;
 }, z.core.$strip>;
 //# sourceMappingURL=card.schema.d.ts.map

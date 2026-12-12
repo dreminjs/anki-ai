@@ -24,7 +24,7 @@ import {
 
 @Injectable()
 export class UserRepository implements IUserRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   async findOneById(userId: string): Promise<TUserWithInfo | null> {
     return this.prisma.user.findUnique({
@@ -123,12 +123,12 @@ export class UserRepository implements IUserRepository {
             username: dto.username,
             ...(dto.nativeLanguageId
               ? {
-                  nativeLanguage: {
-                    connect: {
-                      id: dto.nativeLanguageId,
-                    },
+                nativeLanguage: {
+                  connect: {
+                    id: dto.nativeLanguageId,
                   },
-                }
+                },
+              }
               : {}),
             timezone: dto.timezone,
             uiLocale: dto.uiLocale,
@@ -201,7 +201,7 @@ export class UserRepository implements IUserRepository {
           userLanguages: {
             create: {
               languageId: dto.learningLanguage.languageId,
-              selfAssessed: dto.learningLanguage.selfAssessed,
+              selfReportedLevel: dto.learningLanguage.selfAssessed,
               dailyRepeatWordsLimit: dto.learningLanguage.dailyRepeatWordsLimit,
             },
           },

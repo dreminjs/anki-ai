@@ -64,11 +64,12 @@ export class UserCardsService {
     }
 
     const foundCardsToCreateUserCards =
-      await this.cardsService.findManyCardsByIds(dto.cardsIds, userLanguage.id);
+      await this.cardsService.findManyCardsByIds(dto.cardsIds);
 
     await this.userCardsRepository.createManyFromCards(
       userLanguage.id,
       userId,
+      pack.languageId,
       foundCardsToCreateUserCards,
     );
 

@@ -6,17 +6,14 @@ import OpenAI from 'openai';
 @Injectable()
 export class GroqService implements AiService {
   private ai: OpenAI;
-  private defaultModel = '~recursive/flint-latest:free';
+  private defaultModel = 'models/gemini-3.5-flash-lite';
   private logger = new Logger(GroqService.name)
   constructor() {
 
     this.ai = new OpenAI({
-      baseURL: 'https://openrouter.ai/api/v1',
-      apiKey: `blabla`,
-      defaultHeaders: {
-        Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-      },
-    });
+      baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
+      apiKey: process.env.GEMINI_API_KEY,
+    })
   }
 
   async generateJson<T extends z.ZodTypeAny>({
@@ -59,4 +56,3 @@ export class GroqService implements AiService {
     }
   }
 }
-1

@@ -1,0 +1,34 @@
+import type { TCheckCardCorrectnessResultDto } from 'types';
+import type { LexemeRepository } from '../lexeme.repository';
+
+export type LexemeWithMeanings = NonNullable<
+  Awaited<ReturnType<LexemeRepository['findByLemma']>>
+>;
+
+export const toCheckWordResult = (
+  input: string,
+  lexeme: LexemeWithMeanings,
+  output: string,
+  valid: 'VALID' | 'TYPO',
+): TCheckCardCorrectnessResultDto => ({
+  input,
+  output,
+  valid,
+  direction: 'TARGET_TO_NATIVE',
+  nativeLanguageCode: lexeme.nativeLanguageCode,
+  targetLanguageCode: lexeme.targetLanguageCode,
+  lemma: lexeme.lemma,
+  frequency: lexeme.frequency,
+  translations: lexeme.meanings.map((meaning) => ({
+    id: meaning.id,
+    word: meaning.word,
+    translation: meaning.translation,
+    partOfSpeech: meaning.partOfSpeech,
+    cefrLevel: meaning.cefrLevel,
+    explanation: meaning.explanation,
+    explanationTranslation: meaning.explanationTranslation,
+    synonyms: meaning.synonyms,
+    example: meaning.example,
+    exampleTranslation: meaning.exampleTranslation,
+  })),
+});

@@ -25,7 +25,7 @@ export class CardPacksService {
     return {
       ...packData,
       wordsCount: _count.cardPackCards,
-      cards: cardPackCards.map((item) => item.card),
+      cards: cardPackCards.map((item) => item.lexemeMeaning),
     };
   }
 }

@@ -10,7 +10,11 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { Transactional } from '@nestjs-cls/transactional';
 
 const userCardInclude = {
-  card: true,
+  lexemeMeaning: {
+    include: {
+      lexeme: true,
+    },
+  },
   language: true,
   userCardExamples: {
     orderBy: { position: 'asc' as const },
@@ -110,7 +114,7 @@ export class UserCardsRepository {
       include: {
         cardPackCards: {
           include: {
-            card: true,
+            lexemeMeaning: true,
           },
         },
       },
@@ -140,23 +144,24 @@ export class UserCardsRepository {
   async createManyFromCards(
     userLanguageId: string,
     userId: string,
+    languageId: string,
     cards: Array<{
       id: string;
-      languageId: string;
       word: string;
-      meaning: string;
+      translation: string;
     }>,
   ) {
     return this.prisma.userCard.createMany({
       data: cards.map((card) => ({
         userLanguageId,
-        cardId: card.id,
-        languageId: card.languageId,
+        lexemeMeaningId: card.id,
+        languageId,
         word: card.word,
-        meaning: card.meaning,
+        meaning: card.translation,
         status: UserCardStatus.NEW,
         userId,
       })),
+      skipDuplicates: true,
     });
   }
 
@@ -167,7 +172,7 @@ export class UserCardsRepository {
     return this.prisma.userCard.findMany({
       where: {
         userLanguageId,
-        cardId: { in: cardIds },
+        lexemeMeaningId: { in: cardIds },
       },
       include: userCardInclude,
     });

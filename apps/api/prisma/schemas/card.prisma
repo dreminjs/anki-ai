@@ -1,30 +1,21 @@
-model Card {
-  id            String         @id @default(uuid()) @db.Uuid
-  meaning       String
-  word          String
-  example       String
-  languageId    String         @db.Uuid
-  language      Language       @relation(fields: [languageId], references: [id])
-  cardPackCards CardPackCard[]
-  userCards     UserCard[]
-}
-
 model UserCardExample {
-  id         String   @id @default(uuid()) @db.Uuid
-  sentence   String
-  wordForm   String
-  position   Int      @default(0)
-  userCard   UserCard @relation(fields: [userCardId], references: [id])
-  userCardId String   @db.Uuid
-  createdAt  DateTime @default(now())
+  id          String   @id @default(uuid()) @db.Uuid
+  sentence    String
+  translation String?
+  position    Int      @default(0)
+  userCard    UserCard @relation(fields: [userCardId], references: [id], onDelete: Cascade)
+  userCardId  String   @db.Uuid
+  createdAt   DateTime @default(now())
 }
 
 model CardPackCard {
-  id         String   @id @default(uuid()) @db.Uuid
-  card       Card     @relation(fields: [cardId], references: [id])
-  cardId     String   @db.Uuid
-  cardPack   CardPack @relation(fields: [cardPackId], references: [id])
-  cardPackId String   @db.Uuid
+  id              String        @id @default(uuid()) @db.Uuid
+  lexemeMeaning   LexemeMeaning @relation(fields: [lexemeMeaningId], references: [id], onDelete: Cascade)
+  lexemeMeaningId String        @db.Uuid
+  cardPack        CardPack      @relation(fields: [cardPackId], references: [id], onDelete: Cascade)
+  cardPackId      String        @db.Uuid
+
+  @@unique([cardPackId, lexemeMeaningId])
 }
 
 model CardPack {
@@ -37,6 +28,7 @@ model CardPack {
   language      Language       @relation(fields: [languageId], references: [id])
   languageId    String         @db.Uuid
   cardPackCards CardPackCard[]
+  achievements  Achievement[]
 }
 
 model CardReview {

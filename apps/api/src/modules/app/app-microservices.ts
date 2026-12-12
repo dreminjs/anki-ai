@@ -1,4 +1,5 @@
+export const AI_SERVICE = "AI_SERVICE";
 
-export const AI_SERVICE = "AI_SERVICE"
+export const MAIL_SERVICE = "MAIL_SERVICE";
 
-export const MAIL_SERVICE = "MAIL_SERVICE"
+export const LEXEME_SERVICE = "LEXEME_SERVICE";

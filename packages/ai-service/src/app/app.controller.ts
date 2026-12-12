@@ -1,5 +1,4 @@
 import { Body, Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service.js';
 import { MessagePattern } from '@nestjs/microservices';
 import { AiContentService } from './ai-content.service.js';
 import { AI_PATTERNS, GenerateStorySchema, type TGenerateStoryDto } from 'contracts';
@@ -7,7 +6,7 @@ import { CheckCardCorrectnessSchema, type TCheckCardCorrectnessDto } from 'types
 
 @Controller()
 export class AppController {
-  constructor(private readonly aiContentService: AiContentService) {}
+  constructor(private readonly aiContentService: AiContentService) { }
 
   @MessagePattern('story.generate')
   async generateStory(

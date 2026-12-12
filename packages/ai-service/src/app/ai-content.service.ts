@@ -23,7 +23,7 @@ import type { TGenerateStoryDto } from 'contracts';
 import { buildCheckWordPrompt } from './prompts/word.prompt.js';
 @Injectable()
 export class AiContentService {
-  constructor(@InjectAiService() private readonly ai: AiService) {}
+  constructor(@InjectAiService() private readonly ai: AiService) { }
 
   private logger = new Logger(AiContentService.name)
 
@@ -86,18 +86,37 @@ export class AiContentService {
   async checkWordCorrectness(
     dto: TCheckCardCorrectnessDto,
   ): Promise<TCheckCardCorrectnessResultDto> {
+    const direction = dto.direction ?? 'AUTO';
     const prompt = buildCheckWordPrompt(
       dto.content,
       dto.targetLanguageCode,
       dto.nativeLanguageCode,
+      direction,
     );
 
-    this.logger.log(prompt)
+    this.logger.log(prompt);
 
-    return await this.ai.generateJson({
+    const aiResult = await this.ai.generateJson({
       ...prompt,
-      schema: CheckCardCorrectnessResultSchema,
-      temperature: 0.8,
+      schema: CheckCardCorrectnessResultSchema.omit({
+        input: true,
+        nativeLanguageCode: true,
+        targetLanguageCode: true,
+      }).partial({ direction: true }),
+      temperature: 0.2,
     });
+
+    return {
+      ...aiResult,
+      input: dto.content,
+      nativeLanguageCode: dto.nativeLanguageCode,
+      targetLanguageCode: dto.targetLanguageCode,
+      direction:
+        aiResult.valid === 'INVALID'
+          ? null
+          : direction === 'AUTO'
+            ? (aiResult.direction ?? null)
+            : direction,
+    };
   }
 }

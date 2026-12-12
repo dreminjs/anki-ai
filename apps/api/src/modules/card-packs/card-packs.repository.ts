@@ -49,9 +49,9 @@ export class CardPacksRepository {
         },
         cardPackCards: {
           include: {
-            card: {
+            lexemeMeaning: {
               include: {
-                language: true,
+                lexeme: true,
               },
             },
           },

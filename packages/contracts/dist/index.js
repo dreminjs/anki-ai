@@ -16,3 +16,4 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./mail.contract"), exports);
 __exportStar(require("./ai.contract"), exports);
+__exportStar(require("./lexeme.contract"), exports);

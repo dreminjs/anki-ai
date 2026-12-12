@@ -1,27 +1,41 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { CardsRepository } from './cards.repository';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { CardsRepository, type SaveUserCardInput } from './cards.repository';
 import { NotFoundError } from '../../../classes/app.error';
-import { AI_SERVICE } from '../../app/app-microservices';
+import { AI_SERVICE, LEXEME_SERVICE } from '../../app/app-microservices';
 import { ClientProxy } from '@nestjs/microservices';
 import {
+  TAddCardsDto,
+  TAddCustomCardItemDto,
+  TAddDictionaryCardItemDto,
   TCheckCardCorrectnessDto,
   TCheckCardCorrectnessResultDto,
 } from 'types';
 import { firstValueFrom } from 'rxjs';
-import { AI_PATTERNS } from 'contracts';
+import {
+  AI_PATTERNS,
+  LEXEME_PATTERNS,
+  type TEnrichCustomWordEvent,
+} from 'contracts';
+import { LexemeService } from '../../lexeme/lexeme.service';
+import { CardOrigin } from '../../../../generated/prisma/enums';
+
+const isDictionaryCard = (
+  item: TAddDictionaryCardItemDto | TAddCustomCardItemDto,
+): item is TAddDictionaryCardItemDto => item.meaningId !== undefined;
 
 @Injectable()
 export class CardsService {
+  private readonly logger = new Logger(CardsService.name);
+
   constructor(
     private readonly cardsRepository: CardsRepository,
-    @Inject(AI_SERVICE) private client: ClientProxy,
+    private readonly lexemeService: LexemeService,
+    @Inject(AI_SERVICE) private readonly client: ClientProxy,
+    @Inject(LEXEME_SERVICE) private readonly lexemeQueueClient: ClientProxy,
   ) {}
 
-  async findManyCardsByIds(cardsIds: string[], languageId: string) {
-    const cards = await this.cardsRepository.findManyCardsByIds(
-      cardsIds,
-      languageId,
-    );
+  async findManyCardsByIds(cardsIds: string[]) {
+    const cards = await this.cardsRepository.findManyCardsByIds(cardsIds);
 
     if (cards.length === 0) {
       throw new NotFoundError('Cards');
@@ -43,11 +57,133 @@ export class CardsService {
   async checkWordCorrectness(
     body: TCheckCardCorrectnessDto,
   ): Promise<TCheckCardCorrectnessResultDto> {
-    return await firstValueFrom(
+    const cached = await this.lexemeService.findCached(body);
+    if (cached) {
+      return cached;
+    }
+
+    const aiResult = await firstValueFrom(
       this.client.send<
         TCheckCardCorrectnessResultDto,
         TCheckCardCorrectnessDto
       >(AI_PATTERNS.CHECK_WORD_CORRECTNESS, body),
     );
+
+    return this.lexemeService.saveFromAi(body.content, aiResult);
+  }
+
+  /**
+   * Создаёт карточки пользователя:
+   * 1) Из словаря по `meaningId` (с возможностью переопределить `translation` и добавить свои `examples`);
+   * 2) Полностью кастомные без `meaningId` — сразу сохраняет и отдаёт ответ, а проверку в AI
+   *    и пополнение базы знаний (`Lexeme`) отправляет fire-and-forget в очередь RabbitMQ (`lexeme_queue`).
+   */
+  async addCards(userId: string, dto: TAddCardsDto) {
+    const dictionaryItems = dto.cards.filter(isDictionaryCard);
+    const customItems = dto.cards.filter(
+      (item): item is TAddCustomCardItemDto => !isDictionaryCard(item),
+    );
+
+    const uniqueMeaningIds = [
+      ...new Set(dictionaryItems.map((item) => item.meaningId)),
+    ];
+
+    const meanings =
+      uniqueMeaningIds.length > 0
+        ? await this.cardsRepository.findMeaningsWithLexeme(uniqueMeaningIds)
+        : [];
+
+    if (meanings.length !== uniqueMeaningIds.length) {
+      throw new NotFoundError('LexemeMeaning');
+    }
+
+    const meaningById = new Map(meanings.map((m) => [m.id, m]));
+
+    const languageCodes = [
+      ...new Set([
+        ...meanings.map((m) => m.lexeme.targetLanguageCode),
+        ...customItems.map((c) => c.targetLanguageCode),
+      ]),
+    ];
+
+    const [userLanguages, nativeLanguageCode] = await Promise.all([
+      this.cardsRepository.findUserLanguagesByCodes(userId, languageCodes),
+      customItems.length > 0
+        ? this.cardsRepository.findUserNativeLanguageCode(userId)
+        : Promise.resolve('ru'),
+    ]);
+
+    const userLanguageByCode = new Map(
+      userLanguages.map((ul) => [ul.language.code, ul]),
+    );
+
+    const inputs: SaveUserCardInput[] = dto.cards.map((item) => {
+      if (isDictionaryCard(item)) {
+        const meaning = meaningById.get(item.meaningId)!;
+        const userLanguage = userLanguageByCode.get(
+          meaning.lexeme.targetLanguageCode,
+        );
+        if (!userLanguage) {
+          throw new NotFoundError('UserLanguage');
+        }
+
+        return {
+          userId,
+          userLanguageId: userLanguage.id,
+          languageId: userLanguage.languageId,
+          lexemeMeaningId: meaning.id,
+          word: meaning.word,
+          meaning: item.translation ?? meaning.translation,
+          hasCustomTranslation: item.translation !== undefined,
+          partOfSpeech: meaning.partOfSpeech,
+          origin: CardOrigin.AI_CONTEXT,
+          examples: item.examples,
+        };
+      }
+
+      const userLanguage = userLanguageByCode.get(item.targetLanguageCode);
+      if (!userLanguage) {
+        throw new NotFoundError('UserLanguage');
+      }
+
+      return {
+        userId,
+        userLanguageId: userLanguage.id,
+        languageId: userLanguage.languageId,
+        lexemeMeaningId: null,
+        word: item.word,
+        meaning: item.translation,
+        hasCustomTranslation: true,
+        partOfSpeech: item.partOfSpeech ?? null,
+        origin: CardOrigin.MANUAL,
+        examples: item.examples,
+      };
+    });
+
+    const savedCards = await this.cardsRepository.saveUserCards(inputs);
+
+    for (const card of savedCards) {
+      if (card.lexemeMeaningId !== null) continue;
+
+      const event: TEnrichCustomWordEvent = {
+        userCardId: card.id,
+        userLanguageId: card.userLanguageId,
+        word: card.word,
+        userTranslation: card.meaning,
+        targetLanguageCode: card.language.code,
+        nativeLanguageCode,
+      };
+
+      this.lexemeQueueClient
+        .emit(LEXEME_PATTERNS.ENRICH_CUSTOM_WORD, event)
+        .subscribe({
+          error: (err) =>
+            this.logger.warn(
+              `Failed to enqueue lexeme enrichment for "${card.word}": ${err instanceof Error ? err.message : String(err)}`,
+            ),
+        });
+    }
+
+    return savedCards;
   }
 }

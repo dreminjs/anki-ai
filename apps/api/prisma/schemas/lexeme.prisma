@@ -1,0 +1,70 @@
+enum WordAliasKind {
+    FORM // словоформа: "went" -> lemma "go"
+    TYPO // опечатка: "acquaintence" -> "acquaintance"
+}
+
+enum WordFrequency {
+    EVERYDAY
+    COMMON
+    RARE
+    ARCHAIC
+}
+
+enum PartOfSpeech {
+    noun
+    verb
+    adjective
+    adverb
+    phrase
+    other
+}
+
+model Lexeme {
+    id                 String          @id @default(uuid()) @db.Uuid
+    lemma              String // базовая словарная форма: "charge", "go"
+    targetLanguageCode String // изучаемый язык ("en")
+    nativeLanguageCode String // родной язык ("ru")
+    frequency          WordFrequency?
+  meaningsComplete   Boolean         @default(false) // true — значения получены полным разбором слова (TARGET_TO_NATIVE), можно отдавать из кэша
+    meanings           LexemeMeaning[]
+    aliases            LexemeAlias[]
+    createdAt          DateTime        @default(now())
+    updatedAt          DateTime        @updatedAt
+
+    @@unique([targetLanguageCode, nativeLanguageCode, lemma])
+}
+
+model LexemeMeaning {
+    id                     String       @id @default(uuid()) @db.Uuid
+    lexemeId               String       @db.Uuid
+    lexeme                 Lexeme       @relation(fields: [lexemeId], references: [id], onDelete: Cascade)
+    word                   String // слово/фраза на изучаемом языке
+    translation            String // перевод на родной язык
+    partOfSpeech           PartOfSpeech
+    cefrLevel              CefrLevel
+    explanation            String // объяснение значения и контекста на изучаемом языке
+    explanationTranslation String // перевод объяснения на родной язык
+    synonyms               String[] // 0–3 синонима на изучаемом языке
+    example                String // пример предложения на изучаемом языке
+    exampleTranslation     String // перевод примера на родной язык
+    position               Int            @default(0) // порядок по частотности (0 — самое частое)
+    cardPackCards          CardPackCard[]
+    userCards              UserCard[]
+    createdAt              DateTime       @default(now())
+
+    @@index([lexemeId, position])
+}
+
+model LexemeAlias {
+    id                 String        @id @default(uuid()) @db.Uuid
+    rawInput           String // нормализованный ввод: trim().toLowerCase()
+    targetLanguageCode String // изучаемый язык ("en")
+    nativeLanguageCode String // родной язык ("ru")
+    kind               WordAliasKind
+    correctedForm      String // поле "output" от LLM ("acquaintance", "went")
+    lexemeId           String        @db.Uuid
+    lexeme             Lexeme        @relation(fields: [lexemeId], references: [id], onDelete: Cascade)
+    createdAt          DateTime      @default(now())
+
+    @@unique([targetLanguageCode, nativeLanguageCode, rawInput])
+}

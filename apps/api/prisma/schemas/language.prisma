@@ -4,7 +4,6 @@ model Language {
   name              String
   userInfos         UserInfo[]
   userLanguages     UserLanguage[]
-  cards             Card[]
   userCards         UserCard[]
   cardPacks         CardPack[]
 }

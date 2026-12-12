@@ -1,0 +1,36 @@
+// enum AchievementCategory {
+//   VOCABULARY_AGE // ступени словарного запаса по возрасту носителя (3, 6, 12, 16, 18 лет)
+//   STREAK // серия дней подряд
+//   CARDS_LEARNED // общее количество выученных карточек
+//   PACK_COMPLETED // полное прохождение набора карточек
+// }
+
+// model Achievement {
+//   id               String              @id @default(uuid()) @db.Uuid
+//   key              String              @unique // например "vocab_age_3"
+//   // category         AchievementCategory
+//   title            Json // { ru: "...", en: "..." }
+//   description      Json // { ru: "...", en: "..." }
+//   icon             String? // эмодзи или ключ иконки на фронте
+//   // targetAgeYears     Int? // 3 | 6 | 12 | 16 | 18
+  // requiredWordsCount Int? // порог выученных слов для разблокировки
+//   order            Int                 @default(0)
+//   cardPackId       String?             @db.Uuid
+//   cardPack         CardPack?           @relation(fields: [cardPackId], references: [id], onDelete: SetNull)
+//   userAchievements UserAchievement[]
+//   createdAt        DateTime            @default(now())
+// }
+
+// model UserAchievement {
+//   id             String        @id @default(uuid()) @db.Uuid
+//   userId         String        @db.Uuid
+//   user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+//   achievementId  String        @db.Uuid
+//   achievement    Achievement   @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+//   userLanguageId String?       @db.Uuid
+//   userLanguage   UserLanguage? @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+//   unlockedAt     DateTime      @default(now())
+
+//   @@unique([userId, achievementId, userLanguageId])
+//   @@index([userId, unlockedAt])
+// }

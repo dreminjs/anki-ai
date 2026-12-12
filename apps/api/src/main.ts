@@ -6,6 +6,9 @@ import {
 } from '@nestjs/platform-fastify';
 import fastifyCookie from '@fastify/cookie';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { MicroserviceOptions } from '@nestjs/microservices';
+import { LEXEME_QUEUE } from 'contracts';
+import { createRmqClientOptions } from './modules/app/app-microservice-register.helper';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
@@ -13,6 +16,10 @@ async function bootstrap() {
     new FastifyAdapter(),
   );
   app.register(fastifyCookie);
+
+  app.connectMicroservice<MicroserviceOptions>(
+    createRmqClientOptions(LEXEME_QUEUE),
+  );
 
   const config = new DocumentBuilder()
     .setTitle('Anki AI API')
@@ -23,6 +30,7 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('docs', app, document);
 
+  await app.startAllMicroservices();
   await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();

@@ -12,7 +12,7 @@ import {
 
 @Injectable()
 export class UserLanguageService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   async findAllByUserId(userId: string) {
     return this.prisma.userLanguage.findMany({
@@ -42,7 +42,7 @@ export class UserLanguageService {
       data: {
         userId,
         languageId: dto.languageId,
-        selfAssessed: dto.selfAssessed,
+        selfReportedLevel: dto.selfAssessed,
         dailyRepeatWordsLimit: dto.dailyRepeatWordsLimit,
       },
       include: { language: true },
@@ -74,7 +74,7 @@ export class UserLanguageService {
     return this.prisma.userLanguage.update({
       where: { id: existing.id },
       data: {
-        selfAssessed: dto.selfAssessed,
+        selfReportedLevel: dto.selfAssessed,
         dailyRepeatWordsLimit: dto.dailyRepeatWordsLimit,
       },
       include: { language: true },
