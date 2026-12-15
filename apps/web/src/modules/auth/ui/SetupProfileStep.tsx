@@ -6,6 +6,7 @@ import {
   AuthFormHeader,
   authFormStyles as styles,
 } from './AuthForm';
+import commonStyles from './auth-common.module.css';
 import { RegistrationSteps } from './RegistrationSteps';
 
 export function SetupProfileStep() {
@@ -31,14 +32,14 @@ export function SetupProfileStep() {
       <div className={styles.actions}>
         <button
           type="button"
-          className={styles.submitButton}
+          className={commonStyles.submitButton}
           onClick={() => navigate('/')}
         >
           {t('form.setupBackHome')}
         </button>
         <button
           type="button"
-          className={styles.secondaryButton}
+          className={commonStyles.secondaryButton}
           onClick={handleRestart}
         >
           {t('form.restartRegister')}

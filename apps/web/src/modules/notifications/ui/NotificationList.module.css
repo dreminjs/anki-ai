@@ -12,56 +12,45 @@
 .item {
   pointer-events: auto;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
   background: var(--color-surface-container-lowest);
   border: 1px solid var(--color-outline-variant);
-  border-left: 4px solid var(--color-on-surface-variant);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   color: var(--color-on-surface);
 }
 
-.success {
-  border-left-color: var(--color-primary);
-}
-
-.error {
-  border-left-color: #c24136;
-}
-
-.warning {
-  border-left-color: var(--color-accent-honey);
-}
-
-.info {
-  border-left-color: var(--color-on-surface-variant);
-}
-
 .icon {
   flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 1px;
 }
 
 .iconSuccess {
   color: var(--color-primary);
+  background: rgba(167, 227, 207, 0.45);
 }
 
 .iconError {
   color: #c24136;
+  background: rgba(194, 65, 54, 0.14);
 }
 
 .iconWarning {
-  color: var(--color-accent-honey);
+  color: #b86f16;
+  background: rgba(230, 157, 69, 0.22);
 }
 
 .iconInfo {
   color: var(--color-on-surface-variant);
+  background: var(--color-surface-container);
 }
 
 .content {

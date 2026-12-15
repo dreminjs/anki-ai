@@ -6,6 +6,7 @@ export type TCreateUserDto = {
 
 export type TCreateUserInfoDto = {
   username: string;
+  affectionateName?: string | null;
   nativeLanguageId: string;
   timezone?: string;
   uiLocale?: string;

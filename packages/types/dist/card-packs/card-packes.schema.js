@@ -8,4 +8,16 @@ const zod_1 = __importDefault(require("zod"));
 const api_schema_1 = require("../api/api.schema");
 exports.FindManyCardPacksQueryParamsSchema = api_schema_1.PaginationQuerySchema.extend({
     interestId: zod_1.default.uuid().optional(),
+    interestIds: zod_1.default.preprocess((value) => {
+        if (typeof value === "string") {
+            return value
+                .split(",")
+                .map((id) => id.trim())
+                .filter(Boolean);
+        }
+        if (Array.isArray(value)) {
+            return value;
+        }
+        return undefined;
+    }, zod_1.default.array(zod_1.default.uuid()).optional()),
 });

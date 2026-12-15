@@ -13,7 +13,6 @@ model User {
   userLanguages    UserLanguage[]
   cardReviews      CardReview[]
   userCards        UserCard[]
-  userAchievements UserAchievement[]
 }
 
 model UserInfo {
@@ -22,9 +21,10 @@ model UserInfo {
   userId String @unique @db.Uuid
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  username String
+  username         String
+  affectionateName String?
 
-  nativeLanguage   Language @relation(fields: [nativeLanguageId], references: [id])
+  nativeLanguage   Language @relation(fields: [nativeLanguageId], references: [id], onDelete: Cascade)
   nativeLanguageId String   @unique @db.Uuid
 
   timezone String @default("UTC")
@@ -42,10 +42,10 @@ model UserCard {
   successDays     Int            @default(0)
   status          UserCardStatus
   lastSuccessDay  DateTime?
-  user            User           @relation(fields: [userId], references: [id])
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId          String         @db.Uuid
   languageId      String         @db.Uuid
-  language        Language       @relation(fields: [languageId], references: [id])
+  language        Language       @relation(fields: [languageId], references: [id], onDelete: Cascade)
   userLanguageId  String         @db.Uuid
   userLanguage    UserLanguage   @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
   lexemeMeaningId  String?           @db.Uuid
@@ -60,10 +60,10 @@ model UserLanguage {
   id String @id @default(uuid()) @db.Uuid
 
   userId String @db.Uuid
-  user   User   @relation(fields: [userId], references: [id])
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   languageId String   @db.Uuid
-  language   Language @relation(fields: [languageId], references: [id])
+  language   Language @relation(fields: [languageId], references: [id], onDelete: Cascade)
 
   selfReportedLevel CefrLevel
 
@@ -74,16 +74,15 @@ model UserLanguage {
   dailyRepeatWordsLimit Int
 
   userCards        UserCard[]
-  userAchievements UserAchievement[]
 }
 
 model UserInterest {
   id String @id @default(uuid()) @db.Uuid
 
-  user   User   @relation(fields: [userId], references: [id])
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId String @db.Uuid
 
-  interest   Interest @relation(fields: [interestId], references: [id])
+  interest   Interest @relation(fields: [interestId], references: [id], onDelete: Cascade)
   interestId String   @db.Uuid
 
   createdAt DateTime @default(now())

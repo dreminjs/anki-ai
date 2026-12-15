@@ -12,7 +12,7 @@ export class CardPacksRepository {
 
   async findMany(query: TFindManyCardPacksQueryParams) {
     const queryArgs = new CardPackQueryBuilder()
-      .withInterest(query.interestId)
+      .withInterest(query.interestId, query.interestIds)
       .withPagination(query.cursor, query.limit)
       .build();
 

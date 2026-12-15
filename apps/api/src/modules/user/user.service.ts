@@ -1,4 +1,13 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { ClientProxy } from '@nestjs/microservices';
+import { firstValueFrom } from 'rxjs';
+import {
+  AI_PATTERNS,
+  type TGenerateAffectionateNameDto,
+  type TGenerateAffectionateNameEvent,
+  type TGenerateAffectionateNameResult,
+} from 'contracts';
+import { AI_SERVICE } from '../app/app-microservices.js';
 import { InjectUserRepository } from './user-repository.provider.js';
 import type { IUserRepository, TUserWithInfo } from './user.interface.js';
 import { TUser, UserSchema, type TSetupUserDto } from 'types';
@@ -11,12 +20,15 @@ import {
   TUpdateUserInfoDto,
 } from './types/update-user.types.js';
 import { NotFoundError } from '../../classes/app.error.js';
-import { User } from '../../../generated/prisma/client.js';
+import { User, VerificationCode } from '../../../generated/prisma/client.js';
 
 @Injectable()
 export class UserService {
+  private readonly logger = new Logger(UserService.name);
+
   constructor(
     @InjectUserRepository() private readonly userRepository: IUserRepository,
+    @Inject(AI_SERVICE) private readonly aiClient: ClientProxy,
   ) {}
 
   async findOneById(id: string): Promise<TUser | null> {
@@ -74,6 +86,37 @@ export class UserService {
     return this.toUser(user);
   }
 
+  async generateAffectionateName(
+    dto: TGenerateAffectionateNameDto,
+  ): Promise<TGenerateAffectionateNameResult> {
+    return firstValueFrom(
+      this.aiClient.send<
+        TGenerateAffectionateNameResult,
+        TGenerateAffectionateNameDto
+      >(AI_PATTERNS.GENERATE_AFFECTIONATE_NAME, dto),
+    );
+  }
+
+  async processAffectionateName(
+    payload: TGenerateAffectionateNameEvent,
+  ): Promise<void> {
+    try {
+      const result = await this.generateAffectionateName({
+        name: payload.name,
+        locale: payload.locale,
+      });
+      await this.userRepository.updateAffectionateName(
+        payload.userId,
+        result.affectionateName,
+      );
+    } catch (error) {
+      this.logger.error(
+        `Failed to generate affectionate name for user ${payload.userId}`,
+        error instanceof Error ? error.stack : String(error),
+      );
+    }
+  }
+
   async saveVerificationCode(
     userId: string,
     code: string,
@@ -82,8 +125,15 @@ export class UserService {
     await this.userRepository.saveVerificationCode(userId, code, expiresAt);
   }
 
-  async confirmEmailByCode(code: string): Promise<void> {
-    await this.userRepository.confirmEmailByCode(code);
+  async findVerificationCodeByUserId(
+    userId: string,
+  ): Promise<VerificationCode | null> {
+    return this.userRepository.findVerificationCodeByUserId(userId);
+  }
+
+  async confirmEmailByCode(code: string): Promise<TUser> {
+    const user = await this.userRepository.confirmEmailByCode(code);
+    return this.toUser(user);
   }
 
   private toUser(input: TUserWithInfo): TUser {

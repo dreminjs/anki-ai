@@ -2,7 +2,6 @@ import { loadEnvFile } from 'node:process';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../generated/prisma/client.js';
 import {
-  AchievementCategory,
   CefrLevel,
   PartOfSpeech,
   WordAliasKind,
@@ -57,36 +56,43 @@ const LANGUAGES = [
 
 const INTEREST_CATEGORIES = [
   {
-    key: 'tech',
-    name: 'Технологии и IT',
+    key: 'life',
+    name: 'Жизнь',
     interests: [
-      { key: 'programming', name: 'Программирование и разработка' },
-      { key: 'ai', name: 'Искусственный интеллект' },
-    ],
-  },
-  {
-    key: 'lifestyle',
-    name: 'Жизнь и путешествия',
-    interests: [
+      { key: 'daily_life_household', name: 'Быт и повседневная жизнь' },
+      { key: 'food_cooking', name: 'Еда и готовка' },
+      { key: 'health_fitness', name: 'Здоровье и фитнес' },
       { key: 'travel', name: 'Путешествия' },
-      { key: 'daily_life', name: 'Повседневное общение' },
     ],
   },
   {
-    key: 'career',
-    name: 'Карьера и бизнес',
-    interests: [{ key: 'work_meetings', name: 'Рабочие созвоны' }],
-  },
-  {
-    key: 'culture',
-    name: 'Кино и культура',
-    interests: [{ key: 'movies', name: 'Кино и сериалы' }],
-  },
-  {
-    key: 'milestones',
-    name: 'Возрастные ступени словаря',
+    key: 'people_culture',
+    name: 'Люди и культура',
     interests: [
-      { key: 'native_milestones', name: 'Словарь носителя по возрастам' },
+      { key: 'movies_tv_music', name: 'Кино, сериалы и музыка' },
+      { key: 'books_reading', name: 'Книги и чтение' },
+      { key: 'relationships_family', name: 'Отношения и семья' },
+      { key: 'culture_traditions', name: 'Культура и традиции' },
+    ],
+  },
+  {
+    key: 'work_money',
+    name: 'Работа и деньги',
+    interests: [
+      { key: 'it_technology', name: 'IT и технологии' },
+      { key: 'business_career', name: 'Бизнес и карьера' },
+      { key: 'money_finance', name: 'Деньги и финансы' },
+    ],
+  },
+  {
+    key: 'world_knowledge',
+    name: 'Мир и знания',
+    interests: [
+      { key: 'news_society', name: 'Новости и общество' },
+      { key: 'science_inventions', name: 'Наука и изобретения' },
+      { key: 'history', name: 'История' },
+      { key: 'psychology_self_development', name: 'Психология и саморазвитие' },
+      { key: 'nature_environment', name: 'Природа и экология' },
     ],
   },
 ] as const;
@@ -1049,7 +1055,7 @@ const CARD_PACKS = [
   {
     key: 'en_it_essentials_b2',
     level: 'B2',
-    interestKey: 'programming',
+    interestKey: 'it_technology',
     name: {
       en: 'IT & Software Engineering',
       ru: 'Английский для IT и разработки',
@@ -1081,7 +1087,7 @@ const CARD_PACKS = [
   {
     key: 'en_work_meetings_b2',
     level: 'B2',
-    interestKey: 'work_meetings',
+    interestKey: 'business_career',
     name: {
       en: 'Standups & Work Meetings',
       ru: 'Рабочие созвоны и стендапы',
@@ -1096,7 +1102,7 @@ const CARD_PACKS = [
   {
     key: 'en_everyday_polysemy_a2',
     level: 'A2',
-    interestKey: 'daily_life',
+    interestKey: 'daily_life_household',
     name: {
       en: 'Everyday Multi-Meaning Words',
       ru: 'Многозначные слова на каждый день',
@@ -1112,7 +1118,7 @@ const CARD_PACKS = [
   {
     key: 'en_movies_series_b2',
     level: 'B2',
-    interestKey: 'movies',
+    interestKey: 'movies_tv_music',
     name: {
       en: 'Movies & TV Series',
       ru: 'Кино и сериалы в оригинале',
@@ -1122,7 +1128,7 @@ const CARD_PACKS = [
   {
     key: 'en_age_0_3_a1',
     level: 'A1',
-    interestKey: 'native_milestones',
+    interestKey: 'relationships_family',
     name: {
       en: 'Native Child Vocabulary: Ages 0–3',
       ru: 'Слова ребёнка 0–3 лет',
@@ -1138,7 +1144,7 @@ const CARD_PACKS = [
   {
     key: 'en_age_3_6_a1',
     level: 'A1',
-    interestKey: 'native_milestones',
+    interestKey: 'relationships_family',
     name: {
       en: 'Native Child Vocabulary: Ages 3–6',
       ru: 'Слова ребёнка 3–6 лет',
@@ -1154,7 +1160,7 @@ const CARD_PACKS = [
   {
     key: 'en_age_6_12_a2',
     level: 'A2',
-    interestKey: 'native_milestones',
+    interestKey: 'relationships_family',
     name: {
       en: 'Native Schoolkid Vocabulary: Ages 6–12',
       ru: 'Слова ребёнка 6–12 лет',
@@ -1170,7 +1176,7 @@ const CARD_PACKS = [
   {
     key: 'en_age_12_16_b1',
     level: 'B1',
-    interestKey: 'native_milestones',
+    interestKey: 'relationships_family',
     name: {
       en: 'Native Teen Vocabulary: Ages 12–16',
       ru: 'Слова подростка 12–16 лет',
@@ -1186,7 +1192,7 @@ const CARD_PACKS = [
   {
     key: 'en_age_16_18_b2',
     level: 'B2',
-    interestKey: 'native_milestones',
+    interestKey: 'relationships_family',
     name: {
       en: 'Native Young Adult Vocabulary: Ages 16–18',
       ru: 'Слова выпускника 16–18 лет',
@@ -1198,128 +1204,6 @@ const CARD_PACKS = [
       'age16_18_perspective',
       'age16_18_articulate',
     ],
-  },
-] as const;
-
-const ACHIEVEMENTS = [
-  {
-    key: 'vocab_age_3',
-    category: AchievementCategory.VOCABULARY_AGE,
-    icon: '👶',
-    targetAgeYears: 3,
-    requiredWordsCount: 300,
-    order: 1,
-    cardPackKey: 'en_age_0_3_a1',
-    title: {
-      ru: 'Вокабуляр 3-летнего ребёнка',
-      en: 'Vocabulary of a 3-Year-Old',
-    },
-    description: {
-      ru: 'Твой словарный запас достиг уровня 3-летнего малыша-носителя: базовые желания, эмоции и мир вокруг.',
-      en: 'Your vocabulary matches a 3-year-old native toddler: basic needs, feelings, and everyday surroundings.',
-    },
-  },
-  {
-    key: 'vocab_age_6',
-    category: AchievementCategory.VOCABULARY_AGE,
-    icon: '🧒',
-    targetAgeYears: 6,
-    requiredWordsCount: 1000,
-    order: 2,
-    cardPackKey: 'en_age_3_6_a1',
-    title: {
-      ru: 'Вокабуляр 6-летнего дошкольника',
-      en: 'Vocabulary of a 6-Year-Old',
-    },
-    description: {
-      ru: 'У тебя словарный запас как у 6-летнего ребёнка-носителя: игры, вежливость, простые истории и общение с друзьями.',
-      en: 'Your vocabulary matches a 6-year-old native child: play, manners, simple stories, and talking with friends.',
-    },
-  },
-  {
-    key: 'vocab_age_12',
-    category: AchievementCategory.VOCABULARY_AGE,
-    icon: '🎒',
-    targetAgeYears: 12,
-    requiredWordsCount: 2500,
-    order: 3,
-    cardPackKey: 'en_age_6_12_a2',
-    title: {
-      ru: 'Вокабуляр 12-летнего школьника',
-      en: 'Vocabulary of a 12-Year-Old',
-    },
-    description: {
-      ru: 'У тебя словарный запас как у 12-летнего школьника-носителя: учёба, хобби, приключения и уверенные бытовые диалоги.',
-      en: 'Your vocabulary matches a 12-year-old native schoolkid: school, hobbies, adventures, and confident daily conversations.',
-    },
-  },
-  {
-    key: 'vocab_age_16',
-    category: AchievementCategory.VOCABULARY_AGE,
-    icon: '🎧',
-    targetAgeYears: 16,
-    requiredWordsCount: 5000,
-    order: 4,
-    cardPackKey: 'en_age_12_16_b1',
-    title: {
-      ru: 'Вокабуляр 16-летнего подростка',
-      en: 'Vocabulary of a 16-Year-Old',
-    },
-    description: {
-      ru: 'Твой словарь на уровне 16-летнего подростка-носителя: тонкие эмоции, социальный контекст, сериалы и живой современный язык.',
-      en: 'Your vocabulary matches a 16-year-old native teen: nuanced emotions, social context, shows, and modern speech.',
-    },
-  },
-  {
-    key: 'vocab_age_18',
-    category: AchievementCategory.VOCABULARY_AGE,
-    icon: '🎓',
-    targetAgeYears: 18,
-    requiredWordsCount: 8000,
-    order: 5,
-    cardPackKey: 'en_age_16_18_b2',
-    title: {
-      ru: 'Вокабуляр 18-летнего носителя',
-      en: 'Vocabulary of an 18-Year-Old',
-    },
-    description: {
-      ru: 'Взрослый словарный запас 18-летнего выпускника-носителя: абстрактные идеи, аргументация и свободное выражение мыслей.',
-      en: 'Full young-adult vocabulary of an 18-year-old native graduate: abstract ideas, argumentation, and fluent expression.',
-    },
-  },
-  {
-    key: 'cards_first_10',
-    category: AchievementCategory.CARDS_LEARNED,
-    icon: '🌱',
-    targetAgeYears: null,
-    requiredWordsCount: 10,
-    order: 10,
-    cardPackKey: null,
-    title: {
-      ru: 'Первые 10 слов',
-      en: 'First 10 Words',
-    },
-    description: {
-      ru: 'Выучены первые 10 карточек — начало положено!',
-      en: 'You learned your first 10 flashcards — great start!',
-    },
-  },
-  {
-    key: 'streak_7_days',
-    category: AchievementCategory.STREAK,
-    icon: '🔥',
-    targetAgeYears: null,
-    requiredWordsCount: null,
-    order: 20,
-    cardPackKey: null,
-    title: {
-      ru: 'Неделя без пропусков',
-      en: '7-Day Streak',
-    },
-    description: {
-      ru: 'Повторяй карточки 7 дней подряд.',
-      en: 'Practice your flashcards 7 days in a row.',
-    },
   },
 ] as const;
 
@@ -1369,6 +1253,26 @@ async function upsertInterestGraph() {
   return interestIdByKey;
 }
 
+async function cleanupObsoleteInterests() {
+  const validCategoryKeys = INTEREST_CATEGORIES.map((cat) => cat.key);
+  const validInterestKeys = INTEREST_CATEGORIES.flatMap((cat) =>
+    cat.interests.map((item) => item.key),
+  );
+
+  const deletedInterests = await prisma.interest.deleteMany({
+    where: { key: { notIn: validInterestKeys } },
+  });
+  const deletedCategories = await prisma.interestCategory.deleteMany({
+    where: { key: { notIn: validCategoryKeys } },
+  });
+
+  if (deletedInterests.count > 0 || deletedCategories.count > 0) {
+    console.log(
+      `🧹 Removed ${deletedInterests.count} obsolete interests and ${deletedCategories.count} obsolete categories`,
+    );
+  }
+}
+
 async function upsertLexemes() {
   const meaningIdByKey = new Map<string, string>();
 
@@ -1407,33 +1311,33 @@ async function upsertLexemes() {
 
       const saved = found
         ? await prisma.lexemeMeaning.update({
-            where: { id: found.id },
-            data: {
-              word: m.word,
-              cefrLevel: m.cefrLevel,
-              explanation: m.explanation,
-              explanationTranslation: m.explanationTranslation,
-              synonyms: m.synonyms,
-              example: m.example,
-              exampleTranslation: m.exampleTranslation,
-              position,
-            },
-          })
+          where: { id: found.id },
+          data: {
+            word: m.word,
+            cefrLevel: m.cefrLevel,
+            explanation: m.explanation,
+            explanationTranslation: m.explanationTranslation,
+            synonyms: m.synonyms,
+            example: m.example,
+            exampleTranslation: m.exampleTranslation,
+            position,
+          },
+        })
         : await prisma.lexemeMeaning.create({
-            data: {
-              lexemeId: lexeme.id,
-              word: m.word,
-              translation: m.translation,
-              partOfSpeech: m.partOfSpeech,
-              cefrLevel: m.cefrLevel,
-              explanation: m.explanation,
-              explanationTranslation: m.explanationTranslation,
-              synonyms: m.synonyms,
-              example: m.example,
-              exampleTranslation: m.exampleTranslation,
-              position,
-            },
-          });
+          data: {
+            lexemeId: lexeme.id,
+            word: m.word,
+            translation: m.translation,
+            partOfSpeech: m.partOfSpeech,
+            cefrLevel: m.cefrLevel,
+            explanation: m.explanation,
+            explanationTranslation: m.explanationTranslation,
+            synonyms: m.synonyms,
+            example: m.example,
+            exampleTranslation: m.exampleTranslation,
+            position,
+          },
+        });
 
       meaningIdByKey.set(m.key, saved.id);
     }
@@ -1543,40 +1447,11 @@ async function main() {
     }
   }
 
-  console.log('🌱 Seeding achievements...');
-  for (const ach of ACHIEVEMENTS) {
-    const cardPackId = ach.cardPackKey
-      ? (packIdByKey.get(ach.cardPackKey) ?? null)
-      : null;
-
-    await prisma.achievement.upsert({
-      where: { key: ach.key },
-      update: {
-        category: ach.category,
-        title: ach.title,
-        description: ach.description,
-        icon: ach.icon,
-        targetAgeYears: ach.targetAgeYears,
-        requiredWordsCount: ach.requiredWordsCount,
-        order: ach.order,
-        cardPackId,
-      },
-      create: {
-        key: ach.key,
-        category: ach.category,
-        title: ach.title,
-        description: ach.description,
-        icon: ach.icon,
-        targetAgeYears: ach.targetAgeYears,
-        requiredWordsCount: ach.requiredWordsCount,
-        order: ach.order,
-        cardPackId,
-      },
-    });
-  }
+  console.log('🧹 Cleaning up obsolete interests...');
+  await cleanupObsoleteInterests();
 
   console.log(
-    `✅ Seed completed: ${LANGUAGES.length} languages, ${LEXEMES_EN_RU.length} lexemes (${meaningIdByKey.size} card meanings), ${CARD_PACKS.length} card packs, ${ACHIEVEMENTS.length} achievements.`,
+    `✅ Seed completed: ${LANGUAGES.length} languages, ${LEXEMES_EN_RU.length} lexemes (${meaningIdByKey.size} card meanings), ${CARD_PACKS.length} card packs.`,
   );
 }
 

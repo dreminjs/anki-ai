@@ -9,6 +9,7 @@ const language_schema_1 = require("../language/language.schema");
 exports.UserInfoSchema = zod_1.default.object({
     id: zod_1.default.string(),
     username: zod_1.default.string(),
+    affectionateName: zod_1.default.string().nullable(),
     nativeLanguage: language_schema_1.LanguageSchema,
     timezone: zod_1.default.string(),
     uiLocale: zod_1.default.string(),
@@ -39,7 +40,7 @@ exports.SetupUserSchema = zod_1.default.object({
     userInterests: zod_1.default
         .array(zod_1.default.uuid())
         .min(3, "Select at least 3 interests")
-        .max(5, "Select at most 5 interests")
+        .max(10, "Select at most 10 interests")
         .refine((ids) => new Set(ids).size === ids.length, {
         message: "Interests must be unique",
     }),

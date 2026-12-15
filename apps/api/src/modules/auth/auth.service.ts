@@ -3,20 +3,34 @@ import { UserService } from '../user/user.service.js';
 import { TokenService } from '../token/token.service.js';
 import { hashPassword, comparePasswords } from './helpers/hash.js';
 import { FastifyReply } from 'fastify';
-import { NotFoundError } from '../../classes/app.error.js';
-import { TUser, TAuthDto, TStandartResponse, TVerificationCode } from 'types';
+import {
+  BadRequestError,
+  ForbiddenError,
+  NotFoundError,
+  TooManyRequestsError,
+} from '../../classes/app.error.js';
+import {
+  TAuthDto,
+  TResendVerificationCodeDto,
+  TStandartResponse,
+  TUser,
+  TVerificationCode,
+} from 'types';
 import { MAIL_SERVICE } from '../app/app-microservices.js';
 import { ClientProxy } from '@nestjs/microservices';
 import { MAIL_PATTERNS, TSendVerificationMailDto } from 'contracts';
 import { firstValueFrom } from 'rxjs';
 import { generateVerificationCode } from '../../helpers/generate-6-code.js';
+
+const VERIFICATION_CODE_TTL_MS = 15 * 60 * 1000;
+
 @Injectable()
 export class AuthService {
   constructor(
     private readonly userService: UserService,
     private readonly tokenService: TokenService,
     @Inject(MAIL_SERVICE) private client: ClientProxy,
-  ) {}
+  ) { }
 
   async loginValidate({
     email,
@@ -28,7 +42,8 @@ export class AuthService {
     const candidate = await this.userService.findOneByEmail(email);
     if (isUserRequired && !candidate) {
       throw new NotFoundError('User not found');
-    } else if (!isUserRequired && candidate) {
+    }
+    else if (!isUserRequired && candidate) {
       throw new NotFoundError('User already exists');
     }
 
@@ -43,6 +58,10 @@ export class AuthService {
 
     await comparePasswords(dto.password, user.passwordHash!);
 
+    if (!user.emailConfirmed) {
+      throw new ForbiddenError('Email is not confirmed');
+    }
+
     return await this.tokenService.generateAuthTokens(
       {
         email: user.email,
@@ -52,7 +71,7 @@ export class AuthService {
     );
   }
 
-  async register(dto: TAuthDto, res: FastifyReply): Promise<TStandartResponse> {
+  async register(dto: TAuthDto): Promise<TStandartResponse> {
     await this.loginValidate({ email: dto.email, isUserRequired: false });
     const hashedPassword = await hashPassword(dto.password);
     const newUser = await this.userService.createOne({
@@ -60,10 +79,52 @@ export class AuthService {
       passwordHash: hashedPassword,
     });
 
+    await this.sendVerificationCode(newUser.id, newUser.email);
+
+    return { message: 'Verification code sent to email' };
+  }
+
+  async resendVerificationCode(
+    dto: TResendVerificationCodeDto,
+  ): Promise<TStandartResponse> {
+    const user = await this.userService.findOneByEmail(dto.email);
+    if (!user) {
+      throw new NotFoundError('User');
+    }
+
+    if (user.emailConfirmed) {
+      throw new BadRequestError('Email is already confirmed');
+    }
+
+    const existing = await this.userService.findVerificationCodeByUserId(
+      user.id,
+    );
+
+    if (existing) {
+      const elapsedMs = Date.now() - existing.createdAt.getTime();
+      if (elapsedMs < VERIFICATION_CODE_TTL_MS) {
+        const retryAfterMinutes = Math.ceil(
+          (VERIFICATION_CODE_TTL_MS - elapsedMs) / 60_000,
+        );
+        throw new TooManyRequestsError(
+          `Verification code can be resent in ${retryAfterMinutes} min`,
+        );
+      }
+    }
+
+    await this.sendVerificationCode(user.id, user.email);
+
+    return { message: 'Verification code sent to email' };
+  }
+
+  private async sendVerificationCode(
+    userId: string,
+    email: string,
+  ): Promise<void> {
     const verificationCode = generateVerificationCode();
-    const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
+    const expiresAt = new Date(Date.now() + VERIFICATION_CODE_TTL_MS);
     await this.userService.saveVerificationCode(
-      newUser.id,
+      userId,
       verificationCode,
       expiresAt,
     );
@@ -71,22 +132,23 @@ export class AuthService {
     await firstValueFrom(
       this.client.emit<void, TSendVerificationMailDto>(
         MAIL_PATTERNS.SEND_VERIFICATION,
-        { email: newUser.email, code: verificationCode },
+        { email, code: verificationCode },
       ),
-    );
-
-    return await this.tokenService.generateAuthTokens(
-      {
-        email: dto.email,
-        userId: newUser.id,
-      },
-      res,
     );
   }
 
-  async confirmEmail(dto: TVerificationCode): Promise<TStandartResponse> {
-    await this.userService.confirmEmailByCode(dto.code);
-    return { message: 'Email confirmed successfully' };
+  async confirmEmail(
+    dto: TVerificationCode,
+    res: FastifyReply,
+  ): Promise<TStandartResponse> {
+    const user = await this.userService.confirmEmailByCode(dto.code);
+    return await this.tokenService.generateAuthTokens(
+      {
+        email: user.email,
+        userId: user.id,
+      },
+      res,
+    );
   }
 
   async logout(userId: string, res: FastifyReply): Promise<void> {

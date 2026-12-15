@@ -1,34 +1,45 @@
-import type { InputHTMLAttributes, Ref } from 'react';
-import clsx from 'clsx';
+import { useState } from 'react';
+import { Input, type InputProps } from '../../../../shared/ui';
+import eyeIcon from './eye.svg';
+import eyeOffIcon from './eye-off.svg';
 import styles from './AuthForm.module.css';
 
-interface AuthInputProps extends InputHTMLAttributes<HTMLInputElement> {
-  label: string;
-  error?: string;
-  ref?: Ref<HTMLInputElement>;
-}
+export type AuthInputProps = InputProps;
 
 export function AuthInput({
-  label,
-  error,
-  className,
-  ref,
+  type,
+  rightSlot,
   ...props
 }: AuthInputProps) {
-  return (
-    <label className={styles.field}>
-      <span className={styles.label}>{label}</span>
-      <input
-        ref={ref}
-        aria-invalid={Boolean(error)}
-        className={clsx(styles.input, error && styles.inputError, className)}
-        {...props}
+  const [showPassword, setShowPassword] = useState(false);
+  const isPassword = type === 'password';
+  const resolvedType = isPassword
+    ? showPassword
+      ? 'text'
+      : 'password'
+    : type;
+
+  const passwordToggle = isPassword ? (
+    <button
+      type="button"
+      className={styles.passwordToggle}
+      aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
+      onClick={() => setShowPassword((prev) => !prev)}
+    >
+      <img
+        src={showPassword ? eyeOffIcon : eyeIcon}
+        alt=""
+        width={20}
+        height={20}
       />
-      {error && (
-        <span role="alert" className={styles.errorText}>
-          {error}
-        </span>
-      )}
-    </label>
+    </button>
+  ) : null;
+
+  return (
+    <Input
+      type={resolvedType}
+      rightSlot={rightSlot ?? passwordToggle}
+      {...props}
+    />
   );
 }

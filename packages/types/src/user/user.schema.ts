@@ -5,6 +5,7 @@ import { CefrLevelSchema, LanguageSchema } from "../language/language.schema";
 export const UserInfoSchema = z.object({
   id: z.string(),
   username: z.string(),
+  affectionateName: z.string().nullable(),
   nativeLanguage: LanguageSchema,
   timezone: z.string(),
   uiLocale: z.string(),
@@ -39,7 +40,7 @@ export const SetupUserSchema = z.object({
   userInterests: z
     .array(z.uuid())
     .min(3, "Select at least 3 interests")
-    .max(5, "Select at most 5 interests")
+    .max(10, "Select at most 10 interests")
     .refine((ids) => new Set(ids).size === ids.length, {
       message: "Interests must be unique",
     }),

@@ -11,6 +11,10 @@ export const VerificationCodeSchema = z.object({
   code: z.string(),
 });
 
+export const ResendVerificationCodeSchema = UserSchema.pick({
+  email: true,
+});
+
 export const SetupAccountSchema = z.object({
   languageId: z.uuid(),
   nativeLanguageId: z.uuid(),

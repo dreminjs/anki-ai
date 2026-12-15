@@ -2,6 +2,7 @@ import z from "zod";
 export declare const UserInfoSchema: z.ZodObject<{
     id: z.ZodString;
     username: z.ZodString;
+    affectionateName: z.ZodNullable<z.ZodString>;
     nativeLanguage: z.ZodObject<{
         id: z.ZodString;
         code: z.ZodString;
@@ -18,6 +19,7 @@ export declare const UserSchema: z.ZodObject<{
     userInfo: z.ZodNullable<z.ZodObject<{
         id: z.ZodString;
         username: z.ZodString;
+        affectionateName: z.ZodNullable<z.ZodString>;
         nativeLanguage: z.ZodObject<{
             id: z.ZodString;
             code: z.ZodString;

@@ -7,7 +7,7 @@ import {
 import fastifyCookie from '@fastify/cookie';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { MicroserviceOptions } from '@nestjs/microservices';
-import { LEXEME_QUEUE } from 'contracts';
+import { LEXEME_QUEUE, USER_QUEUE } from 'contracts';
 import { createRmqClientOptions } from './modules/app/app-microservice-register.helper';
 
 async function bootstrap() {
@@ -27,6 +27,9 @@ async function bootstrap() {
 
   app.connectMicroservice<MicroserviceOptions>(
     createRmqClientOptions(LEXEME_QUEUE),
+  );
+  app.connectMicroservice<MicroserviceOptions>(
+    createRmqClientOptions(USER_QUEUE),
   );
 
   const config = new DocumentBuilder()

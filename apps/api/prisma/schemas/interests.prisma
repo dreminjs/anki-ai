@@ -10,7 +10,7 @@ model Interest {
   name               String
   key                String // translation
   interestCategoryId String           @db.Uuid
-  interestCategory   InterestCategory @relation(fields: [interestCategoryId], references: [id])
+  interestCategory   InterestCategory @relation(fields: [interestCategoryId], references: [id], onDelete: Cascade)
   userInterestes     UserInterest[]
   cardPacks          CardPack[]
 }

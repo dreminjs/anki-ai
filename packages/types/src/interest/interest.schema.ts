@@ -17,5 +17,5 @@ export const AttachUserInterestSchema = z.object({
 });
 
 export const SetUserInterestsSchema = z.object({
-  interests: z.array(AttachUserInterestSchema).max(5),
+  interests: z.array(AttachUserInterestSchema).max(10),
 });

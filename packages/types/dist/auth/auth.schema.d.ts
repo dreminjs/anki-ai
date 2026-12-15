@@ -6,6 +6,9 @@ export declare const AuthSchema: z.ZodObject<{
 export declare const VerificationCodeSchema: z.ZodObject<{
     code: z.ZodString;
 }, z.core.$strip>;
+export declare const ResendVerificationCodeSchema: z.ZodObject<{
+    email: z.ZodEmail;
+}, z.core.$strip>;
 export declare const SetupAccountSchema: z.ZodObject<{
     languageId: z.ZodUUID;
     nativeLanguageId: z.ZodUUID;

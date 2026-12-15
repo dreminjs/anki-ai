@@ -74,6 +74,16 @@ services:
     networks:
       - app-network
 
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: app_mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - app-network
+
 volumes:
   pgdata:
   pgadmin_data:

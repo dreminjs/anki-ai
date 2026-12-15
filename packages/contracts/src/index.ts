@@ -4,3 +4,5 @@ export * from "./mail.contract"
 export * from "./ai.contract"
 
 export * from "./lexeme.contract"
+
+export * from "./user.contract"

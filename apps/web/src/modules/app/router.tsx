@@ -1,11 +1,15 @@
 import { createBrowserRouter } from 'react-router';
 import {
+  AcquaintancePage,
   ConfirmEmailPage,
   GuestOnlyGuard,
+  InterestsPage,
   LoginPage,
+  OnboardingLayout,
   RegisterPage,
   RegistrationStepGuard,
-  SetupProfilePage,
+  SetupLevelAndPacePage,
+  StarterPacksPage,
 } from '../auth';
 import { App } from './App';
 
@@ -40,8 +44,25 @@ export const router = createBrowserRouter([
     element: <RegistrationStepGuard requiredStep="setup-profile" />,
     children: [
       {
-        path: '/setup-profile',
-        element: <SetupProfilePage />,
+        element: <OnboardingLayout />,
+        children: [
+          {
+            path: '/acquaintance',
+            element: <AcquaintancePage />,
+          },
+          {
+            path: '/setup-level-and-pace',
+            element: <SetupLevelAndPacePage />,
+          },
+          {
+            path: '/interests',
+            element: <InterestsPage />,
+          },
+          {
+            path: '/starter-packs',
+            element: <StarterPacksPage />,
+          },
+        ],
       },
     ],
   },

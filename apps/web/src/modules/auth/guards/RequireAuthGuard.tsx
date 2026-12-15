@@ -19,7 +19,7 @@ export function RequireAuthGuard() {
   }
 
   if (step === 'setup-profile') {
-    return <Navigate to="/setup-profile" replace />;
+    return <Navigate to="/acquaintance" replace />;
   }
 
   return <Outlet />;

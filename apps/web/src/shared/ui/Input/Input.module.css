@@ -1,0 +1,78 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--color-on-surface);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+}
+
+.inputWithLeftSlot {
+  padding-left: 42px;
+}
+
+.inputWithRightSlot {
+  padding-right: 42px;
+}
+
+.leftSlot,
+.rightSlot {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-surface-variant);
+}
+
+.leftSlot {
+  left: 12px;
+}
+
+.rightSlot {
+  right: 8px;
+  min-width: 30px;
+  min-height: 30px;
+}
+
+.inputError {
+  border-color: #c24136;
+}
+
+.errorText {
+  font-size: 12px;
+  color: #c24136;
+}
+
+.hintText {
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+}

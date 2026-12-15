@@ -17,13 +17,9 @@ import { AccessTokenGuard } from '../token/guards/accees-token.guard.js';
 import { CurrentUser } from '../user/decorators/user.decorator.js';
 import {
   AttachUserInterestSchema,
-  CreateInterestSchema,
   SetUserInterestsSchema,
-  UpdateInterestSchema,
   type TAttachUserInterestDto,
-  type TCreateInterestDto,
   type TSetUserInterestsDto,
-  type TUpdateInterestDto,
 } from 'types';
 
 @Controller('interests')

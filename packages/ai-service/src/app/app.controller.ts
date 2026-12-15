@@ -1,7 +1,13 @@
 import { Body, Controller, Get } from '@nestjs/common';
 import { MessagePattern } from '@nestjs/microservices';
 import { AiContentService } from './ai-content.service.js';
-import { AI_PATTERNS, GenerateStorySchema, type TGenerateStoryDto } from 'contracts';
+import {
+  AI_PATTERNS,
+  GenerateAffectionateNameSchema,
+  GenerateStorySchema,
+  type TGenerateAffectionateNameDto,
+  type TGenerateStoryDto,
+} from 'contracts';
 import { CheckCardCorrectnessSchema, type TCheckCardCorrectnessDto } from 'types';
 
 @Controller()
@@ -22,5 +28,13 @@ export class AppController {
     }) dto: TCheckCardCorrectnessDto
   ) {
     return await this.aiContentService.checkWordCorrectness(dto)
+  }
+
+  @MessagePattern(AI_PATTERNS.GENERATE_AFFECTIONATE_NAME)
+  async generateAffectionateName(
+    @Body({ schema: GenerateAffectionateNameSchema })
+    dto: TGenerateAffectionateNameDto,
+  ) {
+    return await this.aiContentService.generateAffectionateName(dto);
   }
 }

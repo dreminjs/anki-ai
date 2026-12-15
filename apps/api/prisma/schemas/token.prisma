@@ -1,6 +1,6 @@
 model Token {
     id     String @id @default(uuid()) @db.Uuid
     token  String
-    user   User   @relation(fields: [userId], references: [id])
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
     userId String @unique @db.Uuid
 }

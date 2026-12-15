@@ -15,12 +15,13 @@ import {
 } from '@nestjs/common';
 import { CurrentUser } from './decorators/user.decorator.js';
 import { AccessTokenGuard } from '../token/guards/accees-token.guard.js';
-import {
-  FileInterceptor,
-  type UploadedMultipartFile,
-} from '@nestjs/platform-fastify/multipart';
 import { UserService } from './user.service.js';
 import { SetupUserSchema, UserSchema, type TSetupUserDto, type TUser } from 'types';
+import {
+  GenerateAffectionateNameSchema,
+  type TGenerateAffectionateNameDto,
+  type TGenerateAffectionateNameResult,
+} from 'contracts';
 
 @UseGuards(AccessTokenGuard)
 @Controller('user')
@@ -40,5 +41,15 @@ export class UserController {
   @Get("me")
   async findMe(@CurrentUser() user: TUser): Promise<TUser> {
     return UserSchema.parse(user);
+  }
+
+  @Post('affectionate-name')
+  async generateAffectionateName(
+    @Body({
+      schema: GenerateAffectionateNameSchema,
+    })
+    dto: TGenerateAffectionateNameDto,
+  ): Promise<TGenerateAffectionateNameResult> {
+    return this.userService.generateAffectionateName(dto);
   }
 }

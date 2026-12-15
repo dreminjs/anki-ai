@@ -17,3 +17,4 @@ Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./mail.contract"), exports);
 __exportStar(require("./ai.contract"), exports);
 __exportStar(require("./lexeme.contract"), exports);
+__exportStar(require("./user.contract"), exports);

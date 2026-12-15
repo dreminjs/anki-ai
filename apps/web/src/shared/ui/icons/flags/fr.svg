@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="28" height="20">
+  <clipPath id="fr-clip">
+    <rect width="60" height="40" rx="6" />
+  </clipPath>
+  <g clip-path="url(#fr-clip)">
+    <rect width="20" height="40" x="0" fill="#002395" />
+    <rect width="20" height="40" x="20" fill="#ffffff" />
+    <rect width="20" height="40" x="40" fill="#ED2939" />
+  </g>
+  <rect width="59" height="39" x="0.5" y="0.5" rx="5.5" fill="none" stroke="rgba(0,0,0,0.08)" />
+</svg>

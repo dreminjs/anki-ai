@@ -5,9 +5,9 @@ import { PrismaModule } from '../prisma/prisma.module';
 import { APP_FILTER } from '@nestjs/core';
 import { AppErrorFilter } from '../../filters/app-filter.filter';
 import { ClientsModule, RmqOptions, Transport } from '@nestjs/microservices';
-import { AI_SERVICE, LEXEME_SERVICE, MAIL_SERVICE } from './app-microservices';
+import { AI_SERVICE, LEXEME_SERVICE, MAIL_SERVICE, USER_SERVICE } from './app-microservices';
 import { createRmqClientOptions } from './app-microservice-register.helper';
-import { AI_QUEUE, LEXEME_QUEUE, MAIL_QUEUE } from 'contracts';
+import { AI_QUEUE, LEXEME_QUEUE, MAIL_QUEUE, USER_QUEUE } from 'contracts';
 import { AuthModule } from '../auth/auth.module';
 import { TokenModule } from '../token/token.module';
 import { UserModule } from '../user/user.module';
@@ -60,6 +60,10 @@ import { LexemeModule } from '../lexeme/lexeme.module';
         {
           name: LEXEME_SERVICE,
           useFactory: () => createRmqClientOptions(LEXEME_QUEUE),
+        },
+        {
+          name: USER_SERVICE,
+          useFactory: () => createRmqClientOptions(USER_QUEUE),
         },
       ],
     }),

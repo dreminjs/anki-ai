@@ -15,7 +15,7 @@ export function NotificationListItem({
   return (
     <div
       role={item.type === 'error' ? 'alert' : 'status'}
-      className={clsx(styles.item, styles[item.type])}
+      className={styles.item}
     >
       <NotificationStatusIcon type={item.type} />
 

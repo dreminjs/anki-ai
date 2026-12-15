@@ -1,5 +1,6 @@
 import type {
   TAuthDto,
+  TResendVerificationCodeDto,
   TStandartResponse,
   TVerificationCode,
 } from 'types';
@@ -23,6 +24,16 @@ export const confirmEmail = async (
 ): Promise<TStandartResponse> => {
   const { data } = await apiClient.post<TStandartResponse>(
     '/auth/confirm-email',
+    dto,
+  );
+  return data;
+};
+
+export const resendVerification = async (
+  dto: TResendVerificationCodeDto,
+): Promise<TStandartResponse> => {
+  const { data } = await apiClient.post<TStandartResponse>(
+    '/auth/resend-verification',
     dto,
   );
   return data;

@@ -11,7 +11,7 @@ async function bootstrap() {
       options: {
         urls: ['amqp://localhost:5672'],
         queueOptions: {
-          durable: false,
+          durable: true,
         },
         queue: MAIL_QUEUE,
       },

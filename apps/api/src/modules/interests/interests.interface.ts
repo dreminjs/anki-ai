@@ -5,7 +5,7 @@ import type {
   TUpdateInterestDto,
 } from 'types';
 
-export const MAX_USER_INTERESTS = 5;
+export const MAX_USER_INTERESTS = 10;
 
 export const interestWithCategoryInclude = {
   interestCategory: true,

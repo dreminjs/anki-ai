@@ -19,8 +19,14 @@ import {
   TCheckCardCorrectnessDto,
   CheckCardCorrectnessResultSchema,
 } from 'types';
-import type { TGenerateStoryDto } from 'contracts';
+import {
+  GenerateAffectionateNameResultSchema,
+  type TGenerateAffectionateNameDto,
+  type TGenerateAffectionateNameResult,
+  type TGenerateStoryDto,
+} from 'contracts';
 import { buildCheckWordPrompt } from './prompts/word.prompt.js';
+import { buildAffectionateNamePrompt } from './prompts/affectionate-name.prompt.js';
 @Injectable()
 export class AiContentService {
   constructor(@InjectAiService() private readonly ai: AiService) { }
@@ -118,5 +124,16 @@ export class AiContentService {
             ? (aiResult.direction ?? null)
             : direction,
     };
+  }
+
+  generateAffectionateName(
+    dto: TGenerateAffectionateNameDto,
+  ): Promise<TGenerateAffectionateNameResult> {
+    const prompt = buildAffectionateNamePrompt(dto.name, dto.locale ?? 'ru');
+    return this.ai.generateJson({
+      ...prompt,
+      schema: GenerateAffectionateNameResultSchema,
+      temperature: 0.4,
+    });
   }
 }

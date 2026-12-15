@@ -23,12 +23,11 @@ model CardPack {
   name          Json
   key           String         @unique
   level         String
-  interest      Interest       @relation(fields: [interestId], references: [id])
+  interest      Interest       @relation(fields: [interestId], references: [id], onDelete: Cascade)
   interestId    String         @db.Uuid
-  language      Language       @relation(fields: [languageId], references: [id])
+  language      Language       @relation(fields: [languageId], references: [id], onDelete: Cascade)
   languageId    String         @db.Uuid
   cardPackCards CardPackCard[]
-  achievements  Achievement[]
 }
 
 model CardReview {
@@ -38,7 +37,7 @@ model CardReview {
   swipeDir   SwipeDirection?
   answerMs   Int?
   userCardId String          @db.Uuid
-  userCard   UserCard        @relation(fields: [userCardId], references: [id])
+  userCard   UserCard        @relation(fields: [userCardId], references: [id], onDelete: Cascade)
   createdAt  DateTime        @default(now())
   userId     String          @db.Uuid
   user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)

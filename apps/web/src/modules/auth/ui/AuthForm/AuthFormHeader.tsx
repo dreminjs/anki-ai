@@ -1,4 +1,4 @@
-import styles from './AuthForm.module.css';
+import styles from '../auth-common.module.css';
 
 interface AuthFormHeaderProps {
   title: string;

@@ -6,8 +6,10 @@ export class CardPackQueryBuilder {
     private skipCount?: number;
     private takeCount?: number;
 
-    withInterest(interestId?: string): this {
-        if (interestId) {
+    withInterest(interestId?: string, interestIds?: string[]): this {
+        if (interestIds?.length) {
+            this.where.interestId = { in: interestIds };
+        } else if (interestId) {
             this.where.interestId = interestId;
         }
         return this;

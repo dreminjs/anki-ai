@@ -13,7 +13,11 @@ import {
   TUpdateUserDto,
   TUpdateUserInfoDto,
 } from './types/update-user.types.js';
-import { CodeType, User } from '../../../generated/prisma/client.js';
+import {
+  CodeType,
+  User,
+  VerificationCode,
+} from '../../../generated/prisma/client.js';
 import type { TSetupUserDto } from 'types';
 import {
   BadRequestError,
@@ -121,6 +125,7 @@ export class UserRepository implements IUserRepository {
         userInfo: {
           update: {
             username: dto.username,
+            affectionateName: dto.affectionateName,
             ...(dto.nativeLanguageId
               ? {
                 nativeLanguage: {
@@ -137,6 +142,16 @@ export class UserRepository implements IUserRepository {
         },
       },
       include: userWithInfoInclude,
+    });
+  }
+
+  async updateAffectionateName(
+    userId: string,
+    affectionateName: string,
+  ): Promise<void> {
+    await this.prisma.userInfo.updateMany({
+      where: { userId },
+      data: { affectionateName },
     });
   }
 
@@ -232,13 +247,22 @@ export class UserRepository implements IUserRepository {
       update: {
         code,
         type: CodeType.VERIFICATION_EMAIL,
+        createdAt: new Date(),
         expiresAt,
       },
     });
   }
 
-  async confirmEmailByCode(code: string): Promise<void> {
-    await this.prisma.$transaction(async (tx) => {
+  async findVerificationCodeByUserId(
+    userId: string,
+  ): Promise<VerificationCode | null> {
+    return this.prisma.verificationCode.findUnique({
+      where: { userId },
+    });
+  }
+
+  async confirmEmailByCode(code: string): Promise<TUserWithInfo> {
+    return this.prisma.$transaction(async (tx) => {
       const record = await tx.verificationCode.findFirst({
         where: {
           code,
@@ -254,14 +278,17 @@ export class UserRepository implements IUserRepository {
         throw new BadRequestError('Verification code has expired');
       }
 
-      await tx.user.update({
+      const user = await tx.user.update({
         where: { id: record.userId },
         data: { emailConfirmed: true },
+        include: userWithInfoInclude,
       });
 
       await tx.verificationCode.delete({
         where: { id: record.id },
       });
+
+      return user;
     });
   }
 }

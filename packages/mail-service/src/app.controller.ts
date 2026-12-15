@@ -1,5 +1,5 @@
-import { Body, Controller, Get } from '@nestjs/common';
-import { MessagePattern } from '@nestjs/microservices';
+import { Controller } from '@nestjs/common';
+import { EventPattern, Payload } from '@nestjs/microservices';
 import {
   MAIL_PATTERNS,
   SendVerificationMailSchema,
@@ -12,13 +12,9 @@ import { InjectAppService } from './app-service.provider.js';
 export class AppController {
   constructor(@InjectAppService() private readonly appService: IAppService) {}
 
-  @MessagePattern(MAIL_PATTERNS.SEND_VERIFICATION)
-  async sendMailVerification(
-    @Body({
-      schema: SendVerificationMailSchema,
-    })
-    body: TSendVerificationMailDto,
-  ) {
-    await this.appService.sendMailVerification(body);
+  @EventPattern(MAIL_PATTERNS.SEND_VERIFICATION)
+  async sendMailVerification(@Payload() payload: TSendVerificationMailDto) {
+    const dto = SendVerificationMailSchema.parse(payload);
+    await this.appService.sendMailVerification(dto);
   }
 }

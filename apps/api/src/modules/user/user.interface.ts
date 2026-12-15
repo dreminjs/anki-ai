@@ -1,4 +1,8 @@
-import { Prisma, User } from '../../../generated/prisma/client.js';
+import {
+  Prisma,
+  User,
+  VerificationCode,
+} from '../../../generated/prisma/client.js';
 import type { TSetupUserDto } from 'types';
 import {
   TCreateUserDto,
@@ -35,11 +39,18 @@ export interface IUserRepository {
     dto: TUpdateUserInfoDto,
     userId: string,
   ): Promise<TUserWithInfo>;
+  updateAffectionateName(
+    userId: string,
+    affectionateName: string,
+  ): Promise<void>;
   setupProfile(userId: string, dto: TSetupUserDto): Promise<TUserWithInfo>;
   saveVerificationCode(
     userId: string,
     code: string,
     expiresAt: Date,
   ): Promise<void>;
-  confirmEmailByCode(code: string): Promise<void>;
+  findVerificationCodeByUserId(
+    userId: string,
+  ): Promise<VerificationCode | null>;
+  confirmEmailByCode(code: string): Promise<TUserWithInfo>;
 }

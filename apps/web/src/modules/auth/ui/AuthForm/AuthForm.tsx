@@ -5,7 +5,7 @@ import type { TAuthDto } from 'types';
 import { useAuthFormSchema } from '../../hooks';
 import { AuthFormContainer } from './AuthFormContainer';
 import { AuthInput } from './AuthInput';
-import styles from './AuthForm.module.css';
+import styles from '../auth-common.module.css';
 import { AuthFormHeader } from './AuthFormHeader';
 import { AuthFormFooter } from './AuthFormFooter';
 

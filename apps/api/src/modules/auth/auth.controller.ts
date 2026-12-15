@@ -13,8 +13,10 @@ import { AccessTokenGuard } from '../token/guards/accees-token.guard.js';
 import { minutes, Throttle } from '@nestjs/throttler';
 import {
   AuthSchema,
+  ResendVerificationCodeSchema,
   VerificationCodeSchema,
   type TAuthDto,
+  type TResendVerificationCodeDto,
   type TStandartResponse,
   type TVerificationCode,
 } from 'types';
@@ -35,17 +37,26 @@ export class AuthController {
   @Post('register')
   async register(
     @Body({ schema: AuthSchema }) authDto: TAuthDto,
-    @Res({ passthrough: true }) res: FastifyReply,
   ): Promise<TStandartResponse> {
-    return await this.authService.register(authDto, res);
+    return await this.authService.register(authDto);
   }
 
   @Post('confirm-email')
   async confirmEmail(
     @Body({ schema: VerificationCodeSchema })
     dto: TVerificationCode,
+    @Res({ passthrough: true }) res: FastifyReply,
   ): Promise<TStandartResponse> {
-    return this.authService.confirmEmail(dto);
+    return this.authService.confirmEmail(dto, res);
+  }
+
+  @Throttle({ default: { limit: 1, ttl: minutes(15) } })
+  @Post('resend-verification')
+  async resendVerificationCode(
+    @Body({ schema: ResendVerificationCodeSchema })
+    dto: TResendVerificationCodeDto,
+  ): Promise<TStandartResponse> {
+    return this.authService.resendVerificationCode(dto);
   }
 
   @UseGuards(AccessTokenGuard)
