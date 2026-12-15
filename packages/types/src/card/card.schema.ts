@@ -65,7 +65,6 @@ export const AddDictionaryCardItemSchema = z.object({
 });
 
 export const AddCustomCardItemSchema = z.object({
-  meaningId: z.undefined().optional(),
   word: z.string().trim().min(1),
   translation: z.string().trim().min(1),
   targetLanguageCode: z.string().trim().min(2),

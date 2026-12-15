@@ -59,10 +59,6 @@ export class LexemeService {
     return null;
   }
 
-  /**
-   * Сохраняет ответ нейронки в словарь и возвращает его с id значений (translations[].id),
-   * чтобы по ним можно было добавить карточки. При ошибке записи отдаёт ответ без id.
-   */
   async saveFromAi(
     input: string,
     aiResult: TCheckCardCorrectnessResultDto,

@@ -10,7 +10,7 @@ import {
 import { AccessTokenGuard } from '../../token/guards/accees-token.guard';
 import { CurrentUser } from '../../user/decorators/user.decorator';
 
-@UseGuards(AccessTokenGuard)
+// @UseGuards(AccessTokenGuard)
 @Controller('cards')
 export class CardsController {
   constructor(private readonly cardsService: CardsService) { }

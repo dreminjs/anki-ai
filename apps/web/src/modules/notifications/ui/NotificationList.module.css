@@ -1,0 +1,71 @@
+.container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.item {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-left: 4px solid var(--color-on-surface-variant);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  color: var(--color-on-surface);
+}
+
+.success {
+  border-left-color: var(--color-primary);
+}
+
+.error {
+  border-left-color: #c24136;
+}
+
+.warning {
+  border-left-color: var(--color-accent-honey);
+}
+
+.info {
+  border-left-color: var(--color-on-surface-variant);
+}
+
+.content {
+  display: grid;
+  gap: 2px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.message {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-on-surface);
+}
+
+.messageWithTitle {
+  color: var(--color-on-surface-variant);
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}

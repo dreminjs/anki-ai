@@ -21,7 +21,8 @@ import { CardOrigin } from '../../../../generated/prisma/enums';
 
 const isDictionaryCard = (
   item: TAddDictionaryCardItemDto | TAddCustomCardItemDto,
-): item is TAddDictionaryCardItemDto => item.meaningId !== undefined;
+): item is TAddDictionaryCardItemDto =>
+  'meaningId' in item && item.meaningId !== undefined;
 
 @Injectable()
 export class CardsService {

@@ -1,0 +1,60 @@
+:root {
+    /* === Цвета (Matcha & Warm Oat): Поверхности и фоны === */
+    --color-surface: #fbf9f2;
+    --color-surface-alt: #f6f5ee;
+    --color-surface-bright: #fbf9f2;
+    --color-surface-dim: #dbdad3;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f5f4ed;
+    --color-surface-container: #ebe9df;
+    --color-surface-container-high: #e5e3da;
+
+    /* === Цвета: Акценты === */
+    --color-primary: #2e6f5e;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #a7e3cf;
+    --color-on-primary-container: #11382e;
+    --color-accent-honey: #e69d45;
+
+    /* === Цвета: Текст === */
+    --color-on-surface: #1f2421;
+    --color-on-surface-variant: #5c6460;
+    --color-text-muted: #8a918d;
+
+    /* === Цвета: Границы === */
+    --color-outline: #c4c2b8;
+    --color-outline-variant: #e5e3da;
+
+    /* === Типографика === */
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* === Скругления === */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+
+    /* === Тени === */
+    --shadow-card: 0 2px 8px rgba(31, 36, 33, 0.04);
+    --shadow-button: 0 3px 0 #1f4f42;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    min-height: 100%;
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}

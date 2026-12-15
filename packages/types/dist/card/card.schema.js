@@ -55,15 +55,12 @@ exports.AddCardExampleSchema = zod_1.default.object({
     sentence: zod_1.default.string().trim().min(1),
     translation: zod_1.default.string().trim().min(1).optional(),
 });
-// Карточка на основе значения из словаря (с возможностью указать свой перевод и/или свои примеры)
 exports.AddDictionaryCardItemSchema = zod_1.default.object({
     meaningId: zod_1.default.uuid(),
     translation: zod_1.default.string().trim().min(1).optional(),
     examples: zod_1.default.array(exports.AddCardExampleSchema).max(10).optional(),
 });
-// Полностью своя карточка (если слова нет в словаре или пользователь вводит всё вручную)
 exports.AddCustomCardItemSchema = zod_1.default.object({
-    meaningId: zod_1.default.undefined().optional(),
     word: zod_1.default.string().trim().min(1),
     translation: zod_1.default.string().trim().min(1),
     targetLanguageCode: zod_1.default.string().trim().min(2),

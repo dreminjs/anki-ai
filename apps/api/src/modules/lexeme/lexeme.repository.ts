@@ -79,7 +79,6 @@ export class LexemeRepository {
         aiResult.frequency,
       );
 
-      // Лексема могла быть создана частично (через NATIVE_TO_TARGET) — дополняем значения
       if (!lexeme.meaningsComplete) {
         await this.ensureMeanings(tx, lexeme.id, aiResult.translations);
         await tx.lexeme.update({

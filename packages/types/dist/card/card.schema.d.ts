@@ -116,7 +116,6 @@ export declare const AddDictionaryCardItemSchema: z.ZodObject<{
     }, z.core.$strip>>>;
 }, z.core.$strip>;
 export declare const AddCustomCardItemSchema: z.ZodObject<{
-    meaningId: z.ZodOptional<z.ZodUndefined>;
     word: z.ZodString;
     translation: z.ZodString;
     targetLanguageCode: z.ZodString;
@@ -141,7 +140,6 @@ export declare const AddCardItemSchema: z.ZodUnion<readonly [z.ZodObject<{
         translation: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>>>;
 }, z.core.$strip>, z.ZodObject<{
-    meaningId: z.ZodOptional<z.ZodUndefined>;
     word: z.ZodString;
     translation: z.ZodString;
     targetLanguageCode: z.ZodString;
@@ -167,7 +165,6 @@ export declare const AddCardsSchema: z.ZodObject<{
             translation: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>>;
     }, z.core.$strip>, z.ZodObject<{
-        meaningId: z.ZodOptional<z.ZodUndefined>;
         word: z.ZodString;
         translation: z.ZodString;
         targetLanguageCode: z.ZodString;
