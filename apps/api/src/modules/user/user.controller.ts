@@ -20,7 +20,7 @@ import {
   type UploadedMultipartFile,
 } from '@nestjs/platform-fastify/multipart';
 import { UserService } from './user.service.js';
-import { SetupUserSchema, type TSetupUserDto, type TUser } from 'types';
+import { SetupUserSchema, UserSchema, type TSetupUserDto, type TUser } from 'types';
 
 @UseGuards(AccessTokenGuard)
 @Controller('user')
@@ -37,8 +37,8 @@ export class UserController {
     return this.userService.setupProfile(userId, dto);
   }
 
-  // @Get("me")
-  // async findMe(@CurrentUser() user: TUser): Promise<TUser> {
-  //   return userSchema.parse(user);
-  // }
+  @Get("me")
+  async findMe(@CurrentUser() user: TUser): Promise<TUser> {
+    return UserSchema.parse(user);
+  }
 }

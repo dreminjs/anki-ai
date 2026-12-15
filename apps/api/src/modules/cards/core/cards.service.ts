@@ -33,7 +33,7 @@ export class CardsService {
     private readonly lexemeService: LexemeService,
     @Inject(AI_SERVICE) private readonly client: ClientProxy,
     @Inject(LEXEME_SERVICE) private readonly lexemeQueueClient: ClientProxy,
-  ) {}
+  ) { }
 
   async findManyCardsByIds(cardsIds: string[]) {
     const cards = await this.cardsRepository.findManyCardsByIds(cardsIds);
@@ -73,12 +73,6 @@ export class CardsService {
     return this.lexemeService.saveFromAi(body.content, aiResult);
   }
 
-  /**
-   * Создаёт карточки пользователя:
-   * 1) Из словаря по `meaningId` (с возможностью переопределить `translation` и добавить свои `examples`);
-   * 2) Полностью кастомные без `meaningId` — сразу сохраняет и отдаёт ответ, а проверку в AI
-   *    и пополнение базы знаний (`Lexeme`) отправляет fire-and-forget в очередь RabbitMQ (`lexeme_queue`).
-   */
   async addCards(userId: string, dto: TAddCardsDto) {
     const dictionaryItems = dto.cards.filter(isDictionaryCard);
     const customItems = dto.cards.filter(
@@ -107,11 +101,14 @@ export class CardsService {
       ]),
     ];
 
+    const userLanguagesByCodesQuery = this.cardsRepository.findUserLanguagesByCodes(userId, languageCodes)
+
+    const nativeLanguageCodeQuery =
+      customItems.length > 0 ? this.cardsRepository.findUserNativeLanguageCode(userId) : Promise.resolve('ru')
+
     const [userLanguages, nativeLanguageCode] = await Promise.all([
-      this.cardsRepository.findUserLanguagesByCodes(userId, languageCodes),
-      customItems.length > 0
-        ? this.cardsRepository.findUserNativeLanguageCode(userId)
-        : Promise.resolve('ru'),
+      userLanguagesByCodesQuery,
+      nativeLanguageCodeQuery,
     ]);
 
     const userLanguageByCode = new Map(

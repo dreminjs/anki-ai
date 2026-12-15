@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { notify, useRemoveNotification } from '../../notifications';
+import { useResetUser } from '../../user';
 import { logout } from '../services';
 import { getAuthErrorMessage } from '../helpers';
 
@@ -8,6 +9,7 @@ export const useLogoutMutation = () => {
   const qc = useQueryClient();
   const { t } = useTranslation('auth');
   const removeNotification = useRemoveNotification();
+  const resetUser = useResetUser();
 
   return useMutation({
     mutationFn: () => logout(),
@@ -19,6 +21,7 @@ export const useLogoutMutation = () => {
       if (context?.toastId) {
         removeNotification(context.toastId);
       }
+      resetUser();
       qc.clear();
       notify.success(t('logout.success'));
     },

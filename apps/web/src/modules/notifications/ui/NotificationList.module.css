@@ -40,7 +40,33 @@
   border-left-color: var(--color-on-surface-variant);
 }
 
+.icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.iconSuccess {
+  color: var(--color-primary);
+}
+
+.iconError {
+  color: #c24136;
+}
+
+.iconWarning {
+  color: var(--color-accent-honey);
+}
+
+.iconInfo {
+  color: var(--color-on-surface-variant);
+}
+
 .content {
+  flex: 1;
+  min-width: 0;
   display: grid;
   gap: 2px;
 }

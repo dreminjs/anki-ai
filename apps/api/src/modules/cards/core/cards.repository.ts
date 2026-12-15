@@ -89,9 +89,7 @@ export class CardsRepository {
         id: true,
         languageId: true,
         language: { select: { code: true } },
-
       },
-
     });
   }
 

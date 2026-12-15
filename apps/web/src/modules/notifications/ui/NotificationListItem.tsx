@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import type { NotificationItem } from '../models/notification.interface';
+import { NotificationStatusIcon } from './NotificationStatusIcon';
 import styles from './NotificationList.module.css';
 
 interface NotificationListItemProps {
@@ -16,6 +17,8 @@ export function NotificationListItem({
       role={item.type === 'error' ? 'alert' : 'status'}
       className={clsx(styles.item, styles[item.type])}
     >
+      <NotificationStatusIcon type={item.type} />
+
       <div className={styles.content}>
         {item.title && <strong className={styles.title}>{item.title}</strong>}
         <span

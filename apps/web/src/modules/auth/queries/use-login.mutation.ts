@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { TAuthDto } from 'types';
 import { notify, useRemoveNotification } from '../../notifications';
+import { userKeys } from '../../user';
 import { login } from '../services';
 import { authKeys, getAuthErrorMessage } from '../helpers';
 
@@ -16,10 +17,11 @@ export const useLoginMutation = () => {
       const toastId = notify.info(t('login.loading'), undefined, 0);
       return { toastId };
     },
-    onSuccess: (_data, _variables, context) => {
+    onSuccess: async (_data, _variables, context) => {
       if (context?.toastId) {
         removeNotification(context.toastId);
       }
+      await qc.invalidateQueries({ queryKey: userKeys.me() });
       qc.invalidateQueries({ queryKey: authKeys.all });
       notify.success(t('login.success'));
     },

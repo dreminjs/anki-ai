@@ -15,12 +15,29 @@ import { InterestsModule } from '../interests/interests.module';
 import { CardPacksModule } from '../card-packs/card-packs.module';
 import { UserCardsModule } from '../user-cards/user-cards.module';
 import { ConfigModule } from '@nestjs/config';
+import { ClsModule } from 'nestjs-cls';
+import { ClsPluginTransactional } from '@nestjs-cls/transactional';
+import { TransactionalAdapterPrisma } from '@nestjs-cls/transactional-adapter-prisma';
+import { PrismaService } from '../prisma/prisma.service';
 import { CardsModule } from '../cards/core/cards.module';
 import { LexemeModule } from '../lexeme/lexeme.module';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
     PrismaModule,
+    ClsModule.forRoot({
+      global: true,
+      middleware: { mount: true },
+      plugins: [
+        new ClsPluginTransactional({
+          imports: [PrismaModule],
+          adapter: new TransactionalAdapterPrisma({
+            prismaInjectionToken: PrismaService,
+          }),
+        }),
+      ],
+    }),
     AuthModule,
     TokenModule,
     UserModule,
@@ -29,7 +46,6 @@ import { LexemeModule } from '../lexeme/lexeme.module';
     UserCardsModule,
     CardsModule,
     LexemeModule,
-    ConfigModule.forRoot({ isGlobal: true }),
     ClientsModule.registerAsync({
       isGlobal: true,
       clients: [
@@ -51,4 +67,4 @@ import { LexemeModule } from '../lexeme/lexeme.module';
   controllers: [AppController],
   providers: [AppService, { provide: APP_FILTER, useClass: AppErrorFilter }],
 })
-export class AppModule {}
+export class AppModule { }

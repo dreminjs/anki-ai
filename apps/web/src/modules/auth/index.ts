@@ -1,3 +1,10 @@
 export * from './services';
 export * from './queries';
 export * from './helpers';
+export * from './hooks';
+export * from './guards';
+export { AuthForm, type AuthFormMode } from './ui/AuthForm';
+export { LoginPage } from './pages/LoginPage';
+export { RegisterPage } from './pages/RegisterPage';
+export { ConfirmEmailPage } from './pages/ConfirmEmailPage';
+export { SetupProfilePage } from './pages/SetupProfilePage';

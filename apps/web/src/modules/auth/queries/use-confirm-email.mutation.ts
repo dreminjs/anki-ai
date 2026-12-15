@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { TVerificationCode } from 'types';
 import { notify, useRemoveNotification } from '../../notifications';
+import { userKeys, useSetPendingEmail } from '../../user';
 import { confirmEmail } from '../services';
 import { authKeys, getAuthErrorMessage } from '../helpers';
 
@@ -9,6 +10,7 @@ export const useConfirmEmailMutation = () => {
   const qc = useQueryClient();
   const { t } = useTranslation('auth');
   const removeNotification = useRemoveNotification();
+  const setPendingEmail = useSetPendingEmail();
 
   return useMutation({
     mutationFn: (dto: TVerificationCode) => confirmEmail(dto),
@@ -16,10 +18,12 @@ export const useConfirmEmailMutation = () => {
       const toastId = notify.info(t('confirmEmail.loading'), undefined, 0);
       return { toastId };
     },
-    onSuccess: (_data, _variables, context) => {
+    onSuccess: async (_data, _variables, context) => {
       if (context?.toastId) {
         removeNotification(context.toastId);
       }
+      setPendingEmail(null);
+      await qc.invalidateQueries({ queryKey: userKeys.me() });
       qc.invalidateQueries({ queryKey: authKeys.all });
       notify.success(t('confirmEmail.success'));
     },
