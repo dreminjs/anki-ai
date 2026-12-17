@@ -1,10 +1,18 @@
 import { useTranslation } from 'react-i18next';
 import { RetryBox } from '../../../../shared/ui';
-import { useCardPackDetail } from '../../hooks';
-import { AuthFormContainer, AuthFormHeader } from '../AuthForm';
+import {
+  useExcludedCardIdsSet,
+  useGetCardPackQuery,
+  useIsPackSelected,
+  useSelectedCardIdsSet,
+  useTogglePackCard,
+} from '../../../card-packs';
+import { useOnboardingDraft } from '../../../user';
+import { useCardPackStats, useCardPackTitle } from '../../hooks';
+import { AuthFormContainer } from '../AuthForm';
 import { CardPackDetailFooter } from './CardPackDetailFooter';
+import { CardPackDetailHeader } from './CardPackDetailHeader';
 import { CardPackDetailSkeleton } from './CardPackDetailSkeleton';
-import { CardPackDetailTopMeta } from './CardPackDetailTopMeta';
 import { CardPackWordList } from './CardPackWordList';
 import styles from './CardPackDetail.module.css';
 
@@ -18,38 +26,31 @@ export function CardPackDetailForm({
   onDone,
 }: CardPackDetailFormProps) {
   const { t } = useTranslation('auth');
+  const { dailyRepeatWordsLimit } = useOnboardingDraft();
+
   const {
-    pack,
-    title,
+    data: pack,
     isLoading,
     isError,
     isFetching,
     refetch,
-    isPackSelected,
-    selectedCardIdsSet,
-    excludedCardIdsSet,
-    activeCount,
-    skippedCount,
-    dailyLimit,
-    handleToggleCard,
-  } = useCardPackDetail(packId);
+  } = useGetCardPackQuery(packId);
+
+  const title = useCardPackTitle(pack);
+  const isPackSelected = useIsPackSelected(packId);
+  const selectedCardIdsSet = useSelectedCardIdsSet();
+  const excludedCardIdsSet = useExcludedCardIdsSet();
+  const togglePackCard = useTogglePackCard();
+  const { activeCount, skippedCount } = useCardPackStats(packId, pack?.cards);
 
   return (
     <AuthFormContainer
       header={
-        <div className={styles.container}>
-          {pack && (
-            <CardPackDetailTopMeta
-              level={pack.level}
-              wordsCount={pack.wordsCount}
-              skippedCount={skippedCount}
-            />
-          )}
-          <AuthFormHeader
-            title={title}
-            subtitle={t('form.packDetail.subtitle')}
-          />
-        </div>
+        <CardPackDetailHeader
+          pack={pack}
+          title={title}
+          skippedCount={skippedCount}
+        />
       }
     >
       <div className={styles.container}>
@@ -74,13 +75,13 @@ export function CardPackDetailForm({
             isPackSelected={isPackSelected}
             selectedCardIds={selectedCardIdsSet}
             excludedCardIds={excludedCardIdsSet}
-            onToggleCard={handleToggleCard}
+            onToggleCard={(cardId) => togglePackCard(cardId, isPackSelected)}
           />
         )}
 
         <CardPackDetailFooter
           activeCount={activeCount}
-          dailyLimit={dailyLimit}
+          dailyLimit={dailyRepeatWordsLimit || 10}
           onDone={onDone}
         />
       </div>

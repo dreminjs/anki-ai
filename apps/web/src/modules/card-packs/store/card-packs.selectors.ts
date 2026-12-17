@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useCardPacksStore } from './card-packs.store';
 
 export const useSelectedPackIds = () =>
@@ -6,6 +7,27 @@ export const useSelectedCardIds = () =>
   useCardPacksStore((state) => state.selectedCardIds);
 export const useExcludedCardIds = () =>
   useCardPacksStore((state) => state.excludedCardIds);
+
+export const useSelectedPackIdsSet = (): ReadonlySet<string> => {
+  const selectedPackIds = useSelectedPackIds();
+  return useMemo(() => new Set(selectedPackIds), [selectedPackIds]);
+};
+
+export const useSelectedCardIdsSet = (): ReadonlySet<string> => {
+  const selectedCardIds = useSelectedCardIds();
+  return useMemo(() => new Set(selectedCardIds), [selectedCardIds]);
+};
+
+export const useExcludedCardIdsSet = (): ReadonlySet<string> => {
+  const excludedCardIds = useExcludedCardIds();
+  return useMemo(() => new Set(excludedCardIds), [excludedCardIds]);
+};
+
+export const useIsPackSelected = (packId: string): boolean => {
+  const selectedPackIdsSet = useSelectedPackIdsSet();
+  return selectedPackIdsSet.has(packId);
+};
+
 export const useAddPackId = () =>
   useCardPacksStore((state) => state.addPackId);
 export const useRemovePackId = () =>

@@ -6,6 +6,10 @@ export {
   CardPackDetailForm,
   type CardPackDetailFormProps,
 } from './CardPackDetailForm';
+export {
+  CardPackDetailHeader,
+  type CardPackDetailHeaderProps,
+} from './CardPackDetailHeader';
 export { CardPackDetailSkeleton } from './CardPackDetailSkeleton';
 export {
   CardPackDetailTopMeta,

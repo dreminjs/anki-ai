@@ -1,10 +1,11 @@
-import { useMemo, type FormEvent } from 'react';
+import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RetryBox } from '../../../../shared/ui';
 import {
   CardPackList,
   useGetCardPacksQuery,
   useSelectedPackIds,
+  useSelectedPackIdsSet,
   useTogglePackId,
 } from '../../../card-packs';
 import { useOnboardingDraft } from '../../../user';
@@ -27,6 +28,7 @@ export interface StarterPacksFormProps {
     const { t, i18n } = useTranslation('auth');
     const onboardingDraft = useOnboardingDraft();
     const selectedPackIds = useSelectedPackIds();
+    const selectedPackIdsSet = useSelectedPackIdsSet();
     const togglePackId = useTogglePackId();
 
     const interestIds = onboardingDraft.userInterests;
@@ -43,11 +45,6 @@ export interface StarterPacksFormProps {
         limit: STARTER_PACKS_LIMIT,
       },
       interestIds.length > 0,
-    );
-
-    const selectedPackIdsSet = useMemo(
-      () => new Set(selectedPackIds),
-      [selectedPackIds],
     );
 
     const locale = i18n.language.slice(0, 2);
