@@ -1,8 +1,10 @@
 import z from "zod";
 import {
+  AuthResponseSchema,
   AuthSchema,
   ResendVerificationCodeSchema,
   SetupAccountSchema,
+  TokenResponseSchema,
   VerificationCodeSchema,
 } from "./auth.schema";
 
@@ -15,3 +17,7 @@ export type TResendVerificationCodeDto = z.infer<
 >;
 
 export type TSetupAccountDto = z.infer<typeof SetupAccountSchema>
+
+export type TTokenResponse = z.infer<typeof TokenResponseSchema>
+
+export type TAuthResponse = z.infer<typeof AuthResponseSchema>

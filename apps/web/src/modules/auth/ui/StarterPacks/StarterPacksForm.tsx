@@ -17,11 +17,13 @@ import styles from './StarterPacksForm.module.css';
 const STARTER_PACKS_LIMIT = 5;
 
 export interface StarterPacksFormProps {
+  isSubmitting?: boolean;
   onOpenPack?: (packId: string) => void;
   onSuccess?: (selectedPackIds: string[]) => void;
 }
 
   export function StarterPacksForm({
+    isSubmitting = false,
     onOpenPack,
     onSuccess,
   }: StarterPacksFormProps) {
@@ -93,7 +95,7 @@ export interface StarterPacksFormProps {
             />
           )}
 
-          <AuthSubmitButton>
+          <AuthSubmitButton disabled={isSubmitting}>
             {t('form.starterPacks.submit')}
           </AuthSubmitButton>
         </form>

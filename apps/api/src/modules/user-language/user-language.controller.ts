@@ -26,6 +26,11 @@ import { UserLanguageService } from './user-language.service.js';
 export class UserLanguageController {
   constructor(private readonly userLanguageService: UserLanguageService) { }
 
+  @Get('available')
+  async findAvailableLanguages() {
+    return this.userLanguageService.findAvailableLanguages();
+  }
+
   @Get()
   async findMyLanguages(@CurrentUser('id') userId: string) {
     return this.userLanguageService.findAllByUserId(userId);

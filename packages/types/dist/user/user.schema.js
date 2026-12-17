@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SetupUserSchema = exports.UpdateUserLanguageSchema = exports.CreateUserLanguageSchema = exports.UserSchema = exports.UserInfoSchema = void 0;
+exports.SetupUserSchema = exports.SetupStarterPackSchema = exports.UpdateUserLanguageSchema = exports.CreateUserLanguageSchema = exports.UserSchema = exports.UserInfoSchema = void 0;
 const zod_1 = __importDefault(require("zod"));
 const language_schema_1 = require("../language/language.schema");
 exports.UserInfoSchema = zod_1.default.object({
@@ -30,6 +30,10 @@ exports.UpdateUserLanguageSchema = zod_1.default.object({
     selfAssessed: language_schema_1.CefrLevelSchema,
     dailyRepeatWordsLimit: zod_1.default.number().int().min(1).optional(),
 });
+exports.SetupStarterPackSchema = zod_1.default.object({
+    cardPackId: zod_1.default.uuid(),
+    excludedCardIds: zod_1.default.array(zod_1.default.uuid()).optional(),
+});
 exports.SetupUserSchema = zod_1.default.object({
     username: zod_1.default.string().min(1),
     nativeLanguageId: zod_1.default.uuid(),
@@ -44,4 +48,5 @@ exports.SetupUserSchema = zod_1.default.object({
         .refine((ids) => new Set(ids).size === ids.length, {
         message: "Interests must be unique",
     }),
+    starterPacks: zod_1.default.array(exports.SetupStarterPackSchema).max(20).optional(),
 });

@@ -5,12 +5,14 @@ import styles from './CardPackDetail.module.css';
 export interface CardPackDetailFooterProps {
   activeCount: number;
   dailyLimit: number;
+  isSubmitting?: boolean;
   onDone: () => void;
 }
 
 export function CardPackDetailFooter({
   activeCount,
   dailyLimit,
+  isSubmitting = false,
   onDone,
 }: CardPackDetailFooterProps) {
   const { t } = useTranslation('auth');
@@ -18,8 +20,8 @@ export function CardPackDetailFooter({
 
   return (
     <div className={styles.footer}>
-      <AuthSubmitButton type="button" onClick={onDone}>
-        {t('form.packDetail.submit', { count: activeCount })}
+      <AuthSubmitButton type="button" disabled={isSubmitting} onClick={onDone}>
+        {t('form.packDetail.submit')}
       </AuthSubmitButton>
       {daysEstimate > 0 && (
         <p className={styles.paceHint}>

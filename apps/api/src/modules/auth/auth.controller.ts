@@ -16,9 +16,9 @@ import {
   ResendVerificationCodeSchema,
   VerificationCodeSchema,
   type TAuthDto,
+  type TAuthResponse,
   type TResendVerificationCodeDto,
   type TStandartResponse,
-  type TUser,
   type TVerificationCode,
 } from 'types';
 
@@ -30,7 +30,7 @@ export class AuthController {
   async login(
     @Body({ schema: AuthSchema }) authDto: TAuthDto,
     @Res({ passthrough: true }) res: FastifyReply,
-  ): Promise<TUser> {
+  ): Promise<TAuthResponse> {
     return await this.authService.login(authDto, res);
   }
 
@@ -47,7 +47,7 @@ export class AuthController {
     @Body({ schema: VerificationCodeSchema })
     dto: TVerificationCode,
     @Res({ passthrough: true }) res: FastifyReply,
-  ): Promise<TStandartResponse> {
+  ): Promise<TAuthResponse> {
     return this.authService.confirmEmail(dto, res);
   }
 

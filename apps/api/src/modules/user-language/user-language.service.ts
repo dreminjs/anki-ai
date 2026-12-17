@@ -14,6 +14,12 @@ import {
 export class UserLanguageService {
   constructor(private readonly prisma: PrismaService) { }
 
+  async findAvailableLanguages() {
+    return this.prisma.language.findMany({
+      orderBy: { code: 'asc' },
+    });
+  }
+
   async findAllByUserId(userId: string) {
     return this.prisma.userLanguage.findMany({
       where: { userId },

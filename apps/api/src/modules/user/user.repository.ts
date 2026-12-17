@@ -16,6 +16,7 @@ import {
 import {
   CodeType,
   User,
+  UserCardStatus,
   VerificationCode,
 } from '../../../generated/prisma/client.js';
 import type { TSetupUserDto } from 'types';
@@ -183,23 +184,51 @@ export class UserRepository implements IUserRepository {
       const languageIds = Array.from(
         new Set([dto.nativeLanguageId, dto.learningLanguage.languageId]),
       );
-      const languages = await tx.language.findMany({
+      const starterPackIds = Array.from(
+        new Set((dto.starterPacks ?? []).map((pack) => pack.cardPackId)),
+      );
+
+      const languagesPromise = tx.language.findMany({
         where: { id: { in: languageIds } },
         select: { id: true },
       });
-      if (languages.length !== languageIds.length) {
-        throw new NotFoundError('Language');
-      }
-
-      const interests = await tx.interest.findMany({
+      const interestsPromise = tx.interest.findMany({
         where: { id: { in: dto.userInterests } },
         select: { id: true },
       });
+
+      const starterPacksPromise =
+        starterPackIds.length > 0
+          ? tx.cardPack.findMany({
+            where: { id: { in: starterPackIds } },
+            include: {
+              cardPackCards: {
+                include: {
+                  lexemeMeaning: {
+                    include: {
+                      lexeme: { select: { lemma: true } },
+                    },
+                  },
+                },
+              },
+            },
+          })
+          : Promise.resolve([]);
+
+      const [languages, interests, foundPacks] = await Promise.all([
+        languagesPromise,
+        interestsPromise,
+        starterPacksPromise,
+      ]);
+
+      if (languages.length !== languageIds.length) {
+        throw new NotFoundError('Language');
+      }
       if (interests.length !== dto.userInterests.length) {
         throw new NotFoundError('Interest');
       }
 
-      return tx.user.update({
+      const updatedUser = await tx.user.update({
         where: { id: userId },
         data: {
           userInfo: {
@@ -226,8 +255,67 @@ export class UserRepository implements IUserRepository {
             })),
           },
         },
-        include: userWithInfoInclude,
+        include: {
+          ...userWithInfoInclude,
+          userLanguages: {
+            where: { languageId: dto.learningLanguage.languageId },
+            select: { id: true, languageId: true },
+          },
+        },
       });
+
+      const createdUserLanguage = updatedUser.userLanguages[0];
+      if (createdUserLanguage && foundPacks.length > 0) {
+        const excludedByPack = new Map<string, Set<string>>(
+          (dto.starterPacks ?? []).map((item) => [
+            item.cardPackId,
+            new Set(item.excludedCardIds ?? []),
+          ]),
+        );
+
+        const seenMeaningIds = new Set<string>();
+        const cardsToCreate: Array<{
+          userLanguageId: string;
+          lexemeMeaningId: string;
+          languageId: string;
+          word: string;
+          meaning: string;
+          status: UserCardStatus;
+          userId: string;
+        }> = [];
+
+        for (const pack of foundPacks) {
+          if (pack.languageId !== createdUserLanguage.languageId) continue;
+          const excluded = excludedByPack.get(pack.id);
+
+          for (const item of pack.cardPackCards) {
+            const meaning = item.lexemeMeaning;
+            if (excluded?.has(meaning.id) || seenMeaningIds.has(meaning.id)) {
+              continue;
+            }
+            seenMeaningIds.add(meaning.id);
+            cardsToCreate.push({
+              userLanguageId: createdUserLanguage.id,
+              lexemeMeaningId: meaning.id,
+              languageId: pack.languageId,
+              word: meaning.lexeme.lemma,
+              meaning: meaning.translation,
+              status: UserCardStatus.NEW,
+              userId,
+            });
+          }
+        }
+
+        if (cardsToCreate.length > 0) {
+          await tx.userCard.createMany({
+            data: cardsToCreate,
+            skipDuplicates: true,
+          });
+        }
+      }
+
+      const { userLanguages: _userLanguages, ...userWithInfo } = updatedUser;
+      return userWithInfo;
     });
   }
 

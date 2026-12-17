@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Outlet, useNavigate } from 'react-router';
 import { usePrefetchInterests } from '../../interests';
+import { usePrefetchAvailableLanguages } from '../../user';
 import { BackButton } from './ConfirmEmail/BackButton';
 
 export function OnboardingLayout() {
@@ -8,6 +9,7 @@ export function OnboardingLayout() {
   const navigate = useNavigate();
 
   usePrefetchInterests();
+  usePrefetchAvailableLanguages();
 
   return (
     <>

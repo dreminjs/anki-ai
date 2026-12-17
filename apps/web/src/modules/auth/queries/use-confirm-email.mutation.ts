@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { TVerificationCode } from 'types';
+import { setAccessToken } from '../../infra/api';
 import { notify, useRemoveNotification } from '../../notifications';
 import {
   userKeys,
@@ -23,13 +24,16 @@ export const useConfirmEmailMutation = () => {
       const toastId = notify.info(t('confirmEmail.loading'), undefined, 0);
       return { toastId };
     },
-    onSuccess: async (_data, _variables, context) => {
+    onSuccess: ({ user, accessToken }, _variables, context) => {
       if (context?.toastId) {
         removeNotification(context.toastId);
       }
+      if (accessToken) {
+        setAccessToken(accessToken);
+      }
       setPendingEmail(null);
       setResendAvailableAt(null);
-      await qc.invalidateQueries({ queryKey: userKeys.me() });
+      qc.setQueryData(userKeys.me(), user);
       qc.invalidateQueries({ queryKey: authKeys.all });
       notify.success(t('confirmEmail.success'));
     },

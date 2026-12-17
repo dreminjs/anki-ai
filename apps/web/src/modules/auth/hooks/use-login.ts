@@ -10,7 +10,7 @@ export function useLogin() {
 
   const handleSubmit = (dto: TAuthDto) => {
     loginMutation.mutate(dto, {
-      onSuccess: (user) => {
+      onSuccess: ({ user }) => {
         const step = getRegistrationStep(user);
         if (step === 'confirm-email') {
           setPendingEmail(user.email);

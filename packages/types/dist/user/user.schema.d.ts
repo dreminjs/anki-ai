@@ -53,6 +53,10 @@ export declare const UpdateUserLanguageSchema: z.ZodObject<{
     }>;
     dailyRepeatWordsLimit: z.ZodOptional<z.ZodNumber>;
 }, z.core.$strip>;
+export declare const SetupStarterPackSchema: z.ZodObject<{
+    cardPackId: z.ZodUUID;
+    excludedCardIds: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
+}, z.core.$strip>;
 export declare const SetupUserSchema: z.ZodObject<{
     username: z.ZodString;
     nativeLanguageId: z.ZodUUID;
@@ -72,5 +76,9 @@ export declare const SetupUserSchema: z.ZodObject<{
         dailyRepeatWordsLimit: z.ZodNumber;
     }, z.core.$strip>;
     userInterests: z.ZodArray<z.ZodUUID>;
+    starterPacks: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        cardPackId: z.ZodUUID;
+        excludedCardIds: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
+    }, z.core.$strip>>>;
 }, z.core.$strip>;
 //# sourceMappingURL=user.schema.d.ts.map

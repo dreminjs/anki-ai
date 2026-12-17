@@ -10,7 +10,7 @@ import type { FastifyReply } from 'fastify';
 import * as crypto from 'crypto';
 import { Transactional } from '@nestjs-cls/transactional';
 import { UnauthorizedError } from '../../classes/app.error.js';
-import { TStandartResponse } from 'types';
+import { TStandartResponse, TTokenResponse } from 'types';
 
 @Injectable()
 export class TokenService {
@@ -24,7 +24,7 @@ export class TokenService {
   public async generateAuthTokens(
     payload: IAuthTokenPayload,
     res: FastifyReply,
-  ): Promise<TStandartResponse> {
+  ): Promise<TTokenResponse> {
     const accessToken = this.jwtService.sign(
       { userId: payload.userId },
       {
@@ -68,7 +68,7 @@ export class TokenService {
   public async refreshTokens(
     rawRefreshToken: string,
     res: FastifyReply,
-  ): Promise<TStandartResponse> {
+  ): Promise<TTokenResponse> {
     let payload: IAuthTokenPayload;
     try {
       payload = this.jwtService.verify(rawRefreshToken, {
@@ -120,7 +120,7 @@ export class TokenService {
   private buildTokensResponse(
     dto: ITokens,
     res: FastifyReply,
-  ): TStandartResponse {
+  ): TTokenResponse {
     const isProduction = this.configService.get('NODE_ENV') === 'production';
     res.clearCookie('accessToken', { path: '/' });
     res.clearCookie('refreshToken', { path: '/' });
@@ -141,7 +141,7 @@ export class TokenService {
       path: '/',
     });
 
-    return { message: 'OK.' };
+    return { message: 'OK.', accessToken: dto.accessToken };
   }
 
   public async validateAuthToken(token: string): Promise<IAuthTokenPayload> {

@@ -1,14 +1,14 @@
 import type {
   TAuthDto,
+  TAuthResponse,
   TResendVerificationCodeDto,
   TStandartResponse,
-  TUser,
   TVerificationCode,
 } from 'types';
 import { apiClient } from '../../infra/api';
 
-export const login = async (dto: TAuthDto): Promise<TUser> => {
-  const { data } = await apiClient.post<TUser>('/auth/login', dto);
+export const login = async (dto: TAuthDto): Promise<TAuthResponse> => {
+  const { data } = await apiClient.post<TAuthResponse>('/auth/login', dto);
   return data;
 };
 
@@ -22,8 +22,8 @@ export const register = async (dto: TAuthDto): Promise<TStandartResponse> => {
 
 export const confirmEmail = async (
   dto: TVerificationCode,
-): Promise<TStandartResponse> => {
-  const { data } = await apiClient.post<TStandartResponse>(
+): Promise<TAuthResponse> => {
+  const { data } = await apiClient.post<TAuthResponse>(
     '/auth/confirm-email',
     dto,
   );

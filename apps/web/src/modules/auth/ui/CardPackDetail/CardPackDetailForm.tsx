@@ -18,11 +18,13 @@ import styles from './CardPackDetail.module.css';
 
 export interface CardPackDetailFormProps {
   packId: string;
-  onDone: () => void;
+  isSubmitting?: boolean;
+  onDone: (activeCardIds: string[]) => void;
 }
 
 export function CardPackDetailForm({
   packId,
+  isSubmitting = false,
   onDone,
 }: CardPackDetailFormProps) {
   const { t } = useTranslation('auth');
@@ -42,6 +44,17 @@ export function CardPackDetailForm({
   const excludedCardIdsSet = useExcludedCardIdsSet();
   const togglePackCard = useTogglePackCard();
   const { activeCount, skippedCount } = useCardPackStats(packId, pack?.cards);
+
+  const handleDone = () => {
+    const activeCardIds = (pack?.cards ?? [])
+      .map((card) => card.id)
+      .filter((cardId) =>
+        isPackSelected
+          ? !excludedCardIdsSet.has(cardId)
+          : selectedCardIdsSet.has(cardId),
+      );
+    onDone(activeCardIds);
+  };
 
   return (
     <AuthFormContainer
@@ -82,7 +95,8 @@ export function CardPackDetailForm({
         <CardPackDetailFooter
           activeCount={activeCount}
           dailyLimit={dailyRepeatWordsLimit || 10}
-          onDone={onDone}
+          isSubmitting={isSubmitting}
+          onDone={handleDone}
         />
       </div>
     </AuthFormContainer>

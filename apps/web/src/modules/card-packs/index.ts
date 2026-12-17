@@ -27,7 +27,12 @@ export type {
   GetCardPacksParams,
 } from './models/card-pack.interface';
 export { cardPacksKeys } from './helpers/card-packs.keys';
-export { getCardPackById, getCardPacks } from './services/card-packs.service';
+export {
+  addCardsFromPack,
+  getCardPackById,
+  getCardPacks,
+} from './services/card-packs.service';
+export { useAddCardsFromPackMutation } from './queries/use-add-cards-from-pack.mutation';
 export { useGetCardPackQuery } from './queries/use-get-card-pack.query';
 export { useGetCardPacksQuery } from './queries/use-get-card-packs.query';
 export {

@@ -30,6 +30,11 @@ export const UpdateUserLanguageSchema = z.object({
   dailyRepeatWordsLimit: z.number().int().min(1).optional(),
 });
 
+export const SetupStarterPackSchema = z.object({
+  cardPackId: z.uuid(),
+  excludedCardIds: z.array(z.uuid()).optional(),
+});
+
 export const SetupUserSchema = z.object({
   username: z.string().min(1),
   nativeLanguageId: z.uuid(),
@@ -44,4 +49,5 @@ export const SetupUserSchema = z.object({
     .refine((ids) => new Set(ids).size === ids.length, {
       message: "Interests must be unique",
     }),
+  starterPacks: z.array(SetupStarterPackSchema).max(20).optional(),
 });

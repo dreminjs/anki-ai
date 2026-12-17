@@ -11,6 +11,7 @@ import {
 } from '../../classes/app.error.js';
 import {
   TAuthDto,
+  TAuthResponse,
   TResendVerificationCodeDto,
   TStandartResponse,
   TUser,
@@ -51,7 +52,7 @@ export class AuthService {
     return candidate;
   }
 
-  async login(dto: TAuthDto, res: FastifyReply): Promise<TUser> {
+  async login(dto: TAuthDto, res: FastifyReply): Promise<TAuthResponse> {
     const user = await this.userService.findAuthByEmail(dto.email);
     if (!user) {
       throw new NotFoundError('User not found');
@@ -62,10 +63,10 @@ export class AuthService {
     const safeUser = UserSchema.parse(user);
 
     if (!safeUser.emailConfirmed) {
-      return safeUser;
+      return { user: safeUser, accessToken: null };
     }
 
-    await this.tokenService.generateAuthTokens(
+    const { accessToken } = await this.tokenService.generateAuthTokens(
       {
         email: user.email,
         userId: user.id,
@@ -73,7 +74,7 @@ export class AuthService {
       res,
     );
 
-    return safeUser;
+    return { user: safeUser, accessToken };
   }
 
   async register(dto: TAuthDto): Promise<TStandartResponse> {
@@ -145,15 +146,16 @@ export class AuthService {
   async confirmEmail(
     dto: TVerificationCode,
     res: FastifyReply,
-  ): Promise<TStandartResponse> {
+  ): Promise<TAuthResponse> {
     const user = await this.userService.confirmEmailByCode(dto.code);
-    return await this.tokenService.generateAuthTokens(
+    const { accessToken } = await this.tokenService.generateAuthTokens(
       {
         email: user.email,
         userId: user.id,
       },
       res,
     );
+    return { user: UserSchema.parse(user), accessToken };
   }
 
   async logout(userId: string, res: FastifyReply): Promise<void> {

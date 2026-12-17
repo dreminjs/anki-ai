@@ -1,3 +1,4 @@
+import type { TAddUserCardsFromPackDto } from 'types';
 import { apiClient } from '../../infra/api';
 import type {
   CardPackDetail,
@@ -20,5 +21,12 @@ export const getCardPacks = async (
 
 export const getCardPackById = async (id: string): Promise<CardPackDetail> => {
   const { data } = await apiClient.get<CardPackDetail>(`/card-packs/${id}`);
+  return data;
+};
+
+export const addCardsFromPack = async (
+  dto: TAddUserCardsFromPackDto,
+): Promise<unknown> => {
+  const { data } = await apiClient.post('/user-cards/from-pack', dto);
   return data;
 };
