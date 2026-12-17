@@ -6,22 +6,39 @@ export class CardPackQueryBuilder {
     private skipCount?: number;
     private takeCount?: number;
 
-    withInterest(interestId?: string, interestIds?: string[]): this {
-        if (interestIds?.length) {
-            this.where.interestId = { in: interestIds };
+    withInterest(interestId?: string, interestIds?: string[] | string): this {
+        const normalizedIds = Array.isArray(interestIds)
+            ? interestIds.flatMap((id) =>
+                  id
+                      .split(',')
+                      .map((part) => part.trim())
+                      .filter(Boolean),
+              )
+            : typeof interestIds === 'string'
+              ? interestIds
+                    .split(',')
+                    .map((part) => part.trim())
+                    .filter(Boolean)
+              : [];
+
+        if (normalizedIds.length > 0) {
+            this.where.interestId = { in: normalizedIds };
         } else if (interestId) {
             this.where.interestId = interestId;
         }
         return this;
     }
 
-    withPagination(cursor?: string, limit?: number): this {
+    withPagination(cursor?: string, limit?: number | string): this {
         if (cursor) {
             this.cursorObj = { id: cursor };
             this.skipCount = 1;
         }
         if (limit !== undefined) {
-            this.takeCount = limit;
+            const parsedLimit = Number(limit);
+            if (Number.isInteger(parsedLimit) && parsedLimit > 0) {
+                this.takeCount = parsedLimit;
+            }
         }
         return this;
     }

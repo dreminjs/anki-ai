@@ -1,0 +1,155 @@
+.container {
+  display: grid;
+  gap: 16px;
+}
+
+.topMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.packBadge {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.skippedBadge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+}
+
+.wordList {
+  display: grid;
+  gap: 10px;
+}
+
+.wordCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.wordCard:hover {
+  border-color: var(--color-outline);
+}
+
+.wordCardExcluded {
+  background: var(--color-surface-container-low);
+  border-color: var(--color-outline-variant);
+  color: var(--color-on-surface-variant);
+  box-shadow: none;
+}
+
+.wordBody {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.wordLine {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.wordLemma {
+  font-weight: 700;
+}
+
+.wordCardExcluded .wordLemma {
+  text-decoration: line-through;
+}
+
+.wordTranslation {
+  color: var(--color-on-surface-variant);
+}
+
+.alreadyKnownLabel {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.statusCircle {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.statusCircleExcluded {
+  background: var(--color-surface-container-high);
+  color: var(--color-on-surface-variant);
+}
+
+.footer {
+  display: grid;
+  gap: 8px;
+}
+
+.paceHint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.stateBox {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-low);
+  color: var(--color-on-surface-variant);
+  font-size: 14px;
+  text-align: center;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeletonCard {
+  height: 54px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-container-low) 25%,
+    var(--color-surface-container) 50%,
+    var(--color-surface-container-low) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s ease-in-out infinite;
+}

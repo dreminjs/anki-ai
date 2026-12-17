@@ -4,8 +4,6 @@ import { ConfirmEmailForm } from '../ui/AuthForm';
 export function ConfirmEmailPage() {
   const navigate = useNavigate();
 
-  return <>
+  return <ConfirmEmailForm onSuccess={() => navigate('/acquaintance')} />;
 
-    <ConfirmEmailForm onSuccess={() => navigate('/acquaintance')} />;
-  </>
 }

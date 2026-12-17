@@ -55,10 +55,6 @@
   border-color: var(--color-outline);
 }
 
-.levelCard:active {
-  transform: scale(0.985);
-}
-
 .levelCardSelected {
   background: var(--color-primary);
   border-color: var(--color-primary);
@@ -83,7 +79,7 @@
 }
 
 .levelCardSelected .levelSubtitle {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .checkBadge {
@@ -147,10 +143,6 @@
   border-color: var(--color-outline);
 }
 
-.paceCard:active {
-  transform: scale(0.985);
-}
-
 .paceCardSelected {
   background: var(--color-primary);
   border-color: var(--color-primary);
@@ -189,5 +181,5 @@
 }
 
 .paceCardSelected .paceSubtitle {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.92);
 }

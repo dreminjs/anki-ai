@@ -11,4 +11,5 @@ export { AcquaintancePage } from './pages/AcquaintancePage';
 export { SetupLevelAndPacePage } from './pages/SetupLevelAndPacePage';
 export { InterestsPage } from './pages/InterestsPage';
 export { StarterPacksPage } from './pages/StarterPacksPage';
+export { CardPackDetailPage } from './pages/CardPackDetailPage';
 export { OnboardingLayout } from './ui/OnboardingLayout';

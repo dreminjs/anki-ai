@@ -13,6 +13,24 @@ export interface CardPackItem {
   interest: InterestWithCategory;
 }
 
+export interface CardPackMeaningCard {
+  id: string;
+  translation: string;
+  partOfSpeech: string | null;
+  cefrLevel: string | null;
+  explanation: string | null;
+  explanationTranslation: string | null;
+  examples: unknown;
+  lexeme: {
+    id: string;
+    lemma: string;
+  };
+}
+
+export interface CardPackDetail extends CardPackItem {
+  cards: CardPackMeaningCard[];
+}
+
 export interface GetCardPacksParams {
   interestId?: string;
   interestIds?: string[];
@@ -23,13 +41,15 @@ export interface GetCardPacksParams {
 export interface CardPacksState {
   selectedPackIds: string[];
   selectedCardIds: string[];
+  excludedCardIds: string[];
   addPackId: (packId: string) => void;
   removePackId: (packId: string) => void;
-  togglePackId: (packId: string) => void;
+  togglePackId: (packId: string, packCardIds?: string[]) => void;
   setSelectedPackIds: (packIds: string[]) => void;
   addCardIds: (cardIds: string[]) => void;
   removeCardId: (cardId: string) => void;
   toggleCardId: (cardId: string) => void;
+  togglePackCard: (cardId: string, isPackSelected: boolean) => void;
   setSelectedCardIds: (cardIds: string[]) => void;
   resetCardPacks: () => void;
 }

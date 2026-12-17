@@ -17,11 +17,14 @@ export const useLoginMutation = () => {
       const toastId = notify.info(t('login.loading'), undefined, 0);
       return { toastId };
     },
-    onSuccess: async (_data, _variables, context) => {
+    onSuccess: (user, _variables, context) => {
       if (context?.toastId) {
         removeNotification(context.toastId);
       }
-      await qc.invalidateQueries({ queryKey: userKeys.me() });
+      if (!user.emailConfirmed) {
+        return;
+      }
+      qc.setQueryData(userKeys.me(), user);
       qc.invalidateQueries({ queryKey: authKeys.all });
       notify.success(t('login.success'));
     },

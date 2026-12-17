@@ -15,6 +15,7 @@ import {
   useUpdateOnboardingDraft,
 } from '../../../user';
 import { AuthFormContainer, AuthFormHeader } from '../AuthForm';
+import { AuthSubmitButton } from '../AuthSubmitButton';
 import authStyles from '../auth-common.module.css';
 import { LanguageList } from './LanguageList';
 
@@ -122,9 +123,9 @@ export function AcquaintanceForm({ onSuccess }: AcquaintanceFormProps) {
           }
         />
 
-        <button type="submit" className={authStyles.submitButton}>
+        <AuthSubmitButton>
           {t('form.acquaintance.submit')}
-        </button>
+        </AuthSubmitButton>
       </form>
     </AuthFormContainer>
   );

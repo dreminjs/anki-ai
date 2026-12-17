@@ -15,6 +15,7 @@ import {
 } from '../../queries';
 import { useResendCountdown } from '../../hooks';
 import { AuthFormContainer } from '../AuthForm/AuthFormContainer';
+import { AuthSubmitButton } from '../AuthSubmitButton';
 import { BackButton } from './BackButton';
 import { ConfirmEmailHeader } from './ConfirmEmailHeader';
 import { Meta } from './Meta';
@@ -103,13 +104,11 @@ export function ConfirmEmailForm({ onSuccess }: ConfirmEmailFormProps) {
             )}
           />
 
-          <button
-            type="submit"
-            className={authStyles.submitButton}
+          <AuthSubmitButton
             disabled={code.length !== CODE_LENGTH || confirmEmailMutation.isPending}
           >
             {t('form.confirmSubmit')}
-          </button>
+          </AuthSubmitButton>
         </form>
 
         <Meta

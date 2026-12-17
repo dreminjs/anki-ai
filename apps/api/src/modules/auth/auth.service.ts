@@ -15,6 +15,7 @@ import {
   TStandartResponse,
   TUser,
   TVerificationCode,
+  UserSchema,
 } from 'types';
 import { MAIL_SERVICE } from '../app/app-microservices.js';
 import { ClientProxy } from '@nestjs/microservices';
@@ -50,7 +51,7 @@ export class AuthService {
     return candidate;
   }
 
-  async login(dto: TAuthDto, res: FastifyReply): Promise<TStandartResponse> {
+  async login(dto: TAuthDto, res: FastifyReply): Promise<TUser> {
     const user = await this.userService.findAuthByEmail(dto.email);
     if (!user) {
       throw new NotFoundError('User not found');
@@ -58,17 +59,21 @@ export class AuthService {
 
     await comparePasswords(dto.password, user.passwordHash!);
 
-    if (!user.emailConfirmed) {
-      throw new ForbiddenError('Email is not confirmed');
+    const safeUser = UserSchema.parse(user);
+
+    if (!safeUser.emailConfirmed) {
+      return safeUser;
     }
 
-    return await this.tokenService.generateAuthTokens(
+    await this.tokenService.generateAuthTokens(
       {
         email: user.email,
         userId: user.id,
       },
       res,
     );
+
+    return safeUser;
   }
 
   async register(dto: TAuthDto): Promise<TStandartResponse> {

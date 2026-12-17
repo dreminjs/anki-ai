@@ -2,6 +2,7 @@ export { useCardPacksStore } from './store/card-packs.store';
 export {
   useSelectedPackIds,
   useSelectedCardIds,
+  useExcludedCardIds,
   useAddPackId,
   useRemovePackId,
   useTogglePackId,
@@ -9,15 +10,25 @@ export {
   useAddCardIds,
   useRemoveCardId,
   useToggleCardId,
+  useTogglePackCard,
   useSetSelectedCardIds,
   useResetCardPacks,
 } from './store/card-packs.selectors';
 export type {
+  CardPackDetail,
   CardPackItem,
   CardPackLocalizedName,
+  CardPackMeaningCard,
   CardPacksState,
   GetCardPacksParams,
 } from './models/card-pack.interface';
 export { cardPacksKeys } from './helpers/card-packs.keys';
-export { getCardPacks } from './services/card-packs.service';
+export { getCardPackById, getCardPacks } from './services/card-packs.service';
+export { useGetCardPackQuery } from './queries/use-get-card-pack.query';
 export { useGetCardPacksQuery } from './queries/use-get-card-packs.query';
+export {
+  CardPackList,
+  CardPackListItem,
+  type CardPackListItemProps,
+  type CardPackListProps,
+} from './ui';

@@ -37,10 +37,6 @@
   border-color: var(--color-outline);
 }
 
-.languageCard:active {
-  transform: scale(0.985);
-}
-
 .languageCardSelected {
   background: var(--color-primary);
   border-color: var(--color-primary);

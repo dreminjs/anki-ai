@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { RetryBox } from '../../../../shared/ui';
 import {
   useGetInterestsQuery,
   type InterestGroup,
@@ -9,7 +10,7 @@ import {
   useUpdateOnboardingDraft,
 } from '../../../user';
 import { AuthFormContainer, AuthFormHeader } from '../AuthForm';
-import authStyles from '../auth-common.module.css';
+import { AuthSubmitButton } from '../AuthSubmitButton';
 import { InterestsList } from './InterestsList';
 import { InterestsSkeleton } from './InterestsSkeleton';
 import styles from './InterestsForm.module.css';
@@ -25,7 +26,13 @@ export function InterestsForm({ onSuccess }: InterestsFormProps) {
   const { t } = useTranslation('auth');
   const onboardingDraft = useOnboardingDraft();
   const updateOnboardingDraft = useUpdateOnboardingDraft();
-  const { data: interests, isLoading, isError, refetch } = useGetInterestsQuery();
+  const {
+    data: interests,
+    isLoading,
+    isError,
+    isFetching,
+    refetch,
+  } = useGetInterestsQuery();
 
   const [selectedIds, setSelectedIds] = useState<string[]>(
     () => onboardingDraft?.userInterests ?? [],
@@ -91,7 +98,10 @@ export function InterestsForm({ onSuccess }: InterestsFormProps) {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    console.log("Before Hello")
+
     if (!canSubmit) return;
+    console.log("After Hello")
     updateOnboardingDraft({ userInterests: activeSelectedIds });
     onSuccess?.(activeSelectedIds);
   };
@@ -116,16 +126,12 @@ export function InterestsForm({ onSuccess }: InterestsFormProps) {
         {isLoading && <InterestsSkeleton />}
 
         {isError && (
-          <div className={styles.stateBox}>
-            <span>{t('form.interests.error')}</span>
-            <button
-              type="button"
-              className={authStyles.secondaryButton}
-              onClick={() => refetch()}
-            >
-              {t('form.interests.retry')}
-            </button>
-          </div>
+          <RetryBox
+            message={t('form.interests.error')}
+            retryLabel={t('form.interests.retry')}
+            isRetrying={isFetching}
+            onRetry={() => refetch()}
+          />
         )}
 
         {!isLoading && !isError && groups.length === 0 && (
@@ -141,13 +147,9 @@ export function InterestsForm({ onSuccess }: InterestsFormProps) {
           />
         )}
 
-        <button
-          type="submit"
-          className={authStyles.submitButton}
-          disabled={!canSubmit}
-        >
+        <AuthSubmitButton disabled={!canSubmit}>
           {t('form.interests.submit')}
-        </button>
+        </AuthSubmitButton>
       </form>
     </AuthFormContainer>
   );

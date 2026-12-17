@@ -6,7 +6,7 @@ import {
   type OnboardingCefrLevel,
 } from '../../../user';
 import { AuthFormContainer, AuthFormHeader } from '../AuthForm';
-import authStyles from '../auth-common.module.css';
+import { AuthSubmitButton } from '../AuthSubmitButton';
 import { LevelList } from './LevelList';
 import { PaceList } from './PaceList';
 import styles from './SetupLevelAndPace.module.css';
@@ -51,9 +51,9 @@ export function SetupLevelAndPaceForm({
         <LevelList value={level} onChange={setLevel} />
         <PaceList value={dailyLimit} onChange={setDailyLimit} />
 
-        <button type="submit" className={authStyles.submitButton}>
+        <AuthSubmitButton>
           {t('form.levelAndPace.submit')}
-        </button>
+        </AuthSubmitButton>
       </form>
     </AuthFormContainer>
   );

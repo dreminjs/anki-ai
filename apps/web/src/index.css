@@ -19,7 +19,7 @@
     /* === Цвета: Текст === */
     --color-on-surface: #1f2421;
     --color-on-surface-variant: #5c6460;
-    --color-text-muted: #8a918d;
+    --color-text-muted: #6b726e;
 
     /* === Цвета: Границы === */
     --color-outline: #c4c2b8;
@@ -57,4 +57,20 @@ body,
     color: var(--color-on-surface);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

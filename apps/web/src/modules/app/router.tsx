@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 import {
   AcquaintancePage,
+  CardPackDetailPage,
   ConfirmEmailPage,
   GuestOnlyGuard,
   InterestsPage,
@@ -61,6 +62,10 @@ export const router = createBrowserRouter([
           {
             path: '/starter-packs',
             element: <StarterPacksPage />,
+          },
+          {
+            path: '/card-packs/:packId',
+            element: <CardPackDetailPage />,
           },
         ],
       },

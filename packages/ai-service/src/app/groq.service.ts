@@ -7,7 +7,6 @@ import OpenAI from 'openai';
 export class GroqService implements AiService {
   private ai: OpenAI;
   private defaultModel = 'models/gemini-3.5-flash-lite';
-  private logger = new Logger(GroqService.name)
   constructor() {
 
     this.ai = new OpenAI({
@@ -19,7 +18,6 @@ export class GroqService implements AiService {
   async generateJson<T extends z.ZodTypeAny>({
     system,
     user,
-    schema,
     temperature = 0.4,
     model = this.defaultModel,
   }: GenerateJsonOptions<T>): Promise<z.infer<T>> {
@@ -45,8 +43,6 @@ export class GroqService implements AiService {
     try {
 
       const parsed = JSON.parse(raw);
-
-      this.logger.log(parsed)
 
       return parsed
     } catch (error) {

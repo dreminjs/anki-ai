@@ -1,5 +1,12 @@
+import { useNavigate } from 'react-router';
 import { StarterPacksForm } from '../ui/StarterPacks';
 
 export function StarterPacksPage() {
-  return <StarterPacksForm />;
+  const navigate = useNavigate();
+
+  return (
+    <StarterPacksForm
+      onOpenPack={(packId) => navigate(`/card-packs/${packId}`)}
+    />
+  );
 }

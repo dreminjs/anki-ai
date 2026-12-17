@@ -1,5 +1,6 @@
 import { apiClient } from '../../infra/api';
 import type {
+  CardPackDetail,
   CardPackItem,
   GetCardPacksParams,
 } from '../models/card-pack.interface';
@@ -14,5 +15,10 @@ export const getCardPacks = async (
       ...(interestIds?.length ? { interestIds: interestIds.join(',') } : {}),
     },
   });
+  return data;
+};
+
+export const getCardPackById = async (id: string): Promise<CardPackDetail> => {
+  const { data } = await apiClient.get<CardPackDetail>(`/card-packs/${id}`);
   return data;
 };

@@ -60,10 +60,6 @@
   border-color: var(--color-outline);
 }
 
-.chip:active:not(:disabled) {
-  transform: scale(0.98);
-}
-
 .chipSelected {
   background: var(--color-primary);
   border-color: var(--color-primary);

@@ -15,4 +15,5 @@ export const cardPacksKeys = {
         limit: params.limit,
       },
     ] as const,
+  detail: (id: string) => [...cardPacksKeys.all, 'detail', id] as const,
 };
