@@ -1,0 +1,16 @@
+.page {
+  display: grid;
+  gap: 16px;
+}
+
+.main {
+  display: grid;
+  gap: 14px;
+}
+
+.sampleNotice {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}

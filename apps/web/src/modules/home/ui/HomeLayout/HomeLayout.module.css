@@ -1,0 +1,10 @@
+.shell {
+  min-height: 100dvh;
+  background: var(--color-surface);
+}
+
+.container {
+  width: min(440px, 100%);
+  margin: 0 auto;
+  padding: 16px 16px calc(88px + env(safe-area-inset-bottom, 0px));
+}

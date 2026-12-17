@@ -12,12 +12,39 @@ import {
   SetupLevelAndPacePage,
   StarterPacksPage,
 } from '../auth';
-import { App } from './App';
+import { HomeLayout, HomePage, SectionPlaceholderPage } from '../home';
 
 export const router = createBrowserRouter([
   {
-    path: '/',
-    element: <App />,
+    element: <HomeLayout />,
+    children: [
+      {
+        path: '/',
+        element: <HomePage />,
+      },
+      {
+        path: '/read',
+        element: <SectionPlaceholderPage titleKey="nav.read" />,
+      },
+      {
+        path: '/read/:storyId',
+        element: <SectionPlaceholderPage titleKey="nav.read" />,
+      },
+      {
+        path: '/words',
+        element: <SectionPlaceholderPage titleKey="nav.words" />,
+      },
+      {
+        path: '/practice',
+        element: <SectionPlaceholderPage titleKey="nav.practice" />,
+      },
+      {
+        path: '/analytics',
+        element: (
+          <SectionPlaceholderPage titleKey="placeholders.analyticsTitle" />
+        ),
+      },
+    ],
   },
   {
     element: <GuestOnlyGuard />,
