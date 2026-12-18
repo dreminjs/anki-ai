@@ -72,7 +72,7 @@ export const SAMPLE_HOME_OVERVIEW: HomeOverviewData = {
   },
   initialQuestions: PREFETCHED_DAILY_QUESTIONS,
   wordsSession: {
-    status: 'completed',
+    status: 'pending',
     reviewCount: 12,
     newCount: 5,
     recalledCount: 17,

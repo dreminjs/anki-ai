@@ -39,7 +39,6 @@ export function useDailyQuestionRotator(
 
   useEffect(() => clearTimers, [clearTimers]);
 
-  // Keep a warm prefetched buffer ahead of the cursor
   useEffect(() => {
     const remaining = queue.length - activeIndex - 1;
     if (remaining <= 2) {

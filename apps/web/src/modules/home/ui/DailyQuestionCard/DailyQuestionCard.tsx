@@ -1,28 +1,26 @@
 import { useState } from 'react';
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
-import type {
-  DailyQuestionItem,
-  MascotAnimationPhase,
-} from '../../models/home.interface';
+import { notify } from '../../../notifications';
+import { useDailyQuestionRotator } from '../../hooks/use-daily-question-rotator';
+import type { DailyQuestionItem } from '../../models/home.interface';
 import { GhostMascot } from '../GhostMascot';
 import styles from './DailyQuestionCard.module.css';
 import { QuestionComposerDialog } from './QuestionComposerDialog';
 
 export interface DailyQuestionCardProps {
-  questionItem: DailyQuestionItem;
-  mascotPhase: MascotAnimationPhase;
-  onRotateQuestion: () => void;
+  questions?: DailyQuestionItem[];
   onSubmitAnswer?: (questionId: string, answer: string) => void;
 }
 
 export function DailyQuestionCard({
-  questionItem,
-  mascotPhase,
-  onRotateQuestion,
+  questions,
   onSubmitAnswer,
 }: DailyQuestionCardProps) {
   const { t } = useTranslation('home');
+  const { currentQuestion, phase, rotateQuestion } =
+    useDailyQuestionRotator(questions);
+
   const [isComposerOpen, setIsComposerOpen] = useState(false);
   const [autoVoice, setAutoVoice] = useState(false);
   const [draft, setDraft] = useState('');
@@ -33,7 +31,11 @@ export function DailyQuestionCard({
   };
 
   const handleAnswerSubmit = (answer: string) => {
-    onSubmitAnswer?.(questionItem.id, answer);
+    if (onSubmitAnswer) {
+      onSubmitAnswer(currentQuestion.id, answer);
+    } else {
+      notify.success(t('question.composerSubmittedToast'));
+    }
     setDraft('');
     setIsComposerOpen(false);
   };
@@ -41,35 +43,58 @@ export function DailyQuestionCard({
   return (
     <section className={styles.card} aria-label={t('question.badge')}>
       <GhostMascot
-        phase={mascotPhase}
-        size={76}
+        phase={phase}
+        size={64}
         className={styles.floatingMascot}
       />
 
       <div className={styles.topRow}>
-        <span className={styles.badge}>{t('question.badge')}</span>
+        <span className={styles.eyebrowLeft}>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+            className={styles.eyebrowIcon}
+          >
+            <path
+              d="M12.6 2.6C10.1 2.9 7.2 4.6 5.4 7.4L3.2 12.8L8.6 10.6C11.4 8.8 13.1 5.9 13.4 3.4C13.45 2.95 13.05 2.55 12.6 2.6Z"
+              stroke="currentColor"
+              strokeWidth="1.45"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M2.5 13.5L7.6 8.4"
+              stroke="currentColor"
+              strokeWidth="1.45"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className={styles.badge}>{t('question.badge')}</span>
+        </span>
 
         <button
           type="button"
           className={styles.rotateButton}
           aria-label={t('question.nextAriaLabel')}
-          onClick={onRotateQuestion}
+          onClick={rotateQuestion}
         >
           <svg
-            width="13"
-            height="13"
+            width="12"
+            height="12"
             viewBox="0 0 16 16"
             fill="none"
             aria-hidden="true"
             className={clsx(
               styles.refreshIcon,
-              mascotPhase !== 'idle' && styles.refreshIconSpin,
+              phase !== 'idle' && styles.refreshIconSpin,
             )}
           >
             <path
               d="M13.25 8A5.25 5.25 0 1 1 11.7 4.28M13.25 2.75V5.75H10.25"
               stroke="currentColor"
-              strokeWidth="1.5"
+              strokeWidth="1.55"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -81,12 +106,12 @@ export function DailyQuestionCard({
       <p
         className={clsx(
           styles.questionText,
-          mascotPhase === 'erasing' && styles.questionErasing,
-          mascotPhase === 'writing' && styles.questionWriting,
+          phase === 'erasing' && styles.questionErasing,
+          phase === 'writing' && styles.questionWriting,
         )}
         lang="en"
       >
-        {questionItem.question}
+        {currentQuestion.question}
       </p>
 
       <div className={styles.composerTriggerRow}>
@@ -139,7 +164,7 @@ export function DailyQuestionCard({
 
       <QuestionComposerDialog
         isOpen={isComposerOpen}
-        question={questionItem.question}
+        question={currentQuestion.question}
         initialDraft={draft}
         autoStartVoice={autoVoice}
         onDraftChange={setDraft}

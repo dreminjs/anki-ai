@@ -9,7 +9,7 @@ export function NotificationList() {
   const notifications = useNotifications();
   const removeNotification = useRemoveNotification();
 
-  if (notifications.length === 0) {
+  if (notifications.size === 0) {
     return null;
   }
 
@@ -20,7 +20,7 @@ export function NotificationList() {
       aria-live="polite"
       className={styles.container}
     >
-      {notifications.map((item) => (
+      {Array.from(notifications.values()).map((item) => (
         <NotificationListItem
           key={item.id}
           item={item}

@@ -1,5 +1,9 @@
 export { BottomTabBar } from './BottomTabBar';
 export {
+  ContextPracticeSection,
+  type ContextPracticeSectionProps,
+} from './ContextPracticeSection';
+export {
   DailyQuestionCard,
   QuestionComposerDialog,
   type DailyQuestionCardProps,

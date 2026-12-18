@@ -13,6 +13,7 @@ import {
   StarterPacksPage,
 } from '../auth';
 import { HomeLayout, HomePage, SectionPlaceholderPage } from '../home';
+import { AddWordPage } from '../words';
 
 export const router = createBrowserRouter([
   {
@@ -32,7 +33,11 @@ export const router = createBrowserRouter([
       },
       {
         path: '/words',
-        element: <SectionPlaceholderPage titleKey="nav.words" />,
+        element: <AddWordPage />,
+      },
+      {
+        path: '/words/new',
+        element: <AddWordPage />,
       },
       {
         path: '/practice',

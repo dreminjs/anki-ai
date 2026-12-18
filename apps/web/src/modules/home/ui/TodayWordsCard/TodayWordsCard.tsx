@@ -1,5 +1,7 @@
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
+import { pluralizeRu } from '../../helpers/pluralize-ru';
+import { useTodayWordsSession } from '../../hooks/use-today-words-session';
 import type { TodayWordsSession } from '../../models/home.interface';
 import styles from './TodayWordsCard.module.css';
 
@@ -12,48 +14,65 @@ export interface TodayWordsCardProps {
 
 const MAX_VISIBLE_WORD_CARDS = 3;
 
+function formatDueCountLabel(count: number, locale: string): string {
+  if (locale.startsWith('ru')) {
+    return `${count} ${pluralizeRu(count, ['слово', 'слова', 'слов'])}`;
+  }
+  if (locale.startsWith('de')) {
+    return `${count} ${count === 1 ? 'Wort' : 'Wörter'}`;
+  }
+  return `${count} ${count === 1 ? 'word' : 'words'}`;
+}
+
 export function TodayWordsCard({
   session,
   onStartStudy,
   onRepeatMore,
   onAddWord,
 }: TodayWordsCardProps) {
-  const { t } = useTranslation('home');
-  const isCompleted = session.status === 'completed';
+  const { t, i18n } = useTranslation('home');
+  const { effectiveSession, startStudy, repeatMore, addWord } =
+    useTodayWordsSession(session);
 
-  const visibleWords = session.previewWords.slice(0, MAX_VISIBLE_WORD_CARDS);
-  const totalDue = session.reviewCount + session.newCount;
+  const locale = i18n.language || 'ru';
+  const isCompleted = effectiveSession.status === 'completed';
+
+  const visibleWords = effectiveSession.previewWords.slice(
+    0,
+    MAX_VISIBLE_WORD_CARDS,
+  );
+  const totalDue = effectiveSession.reviewCount + effectiveSession.newCount;
   const remainingWordsCount = Math.max(0, totalDue - visibleWords.length);
 
   if (isCompleted) {
     return (
       <section
-        className={styles.card}
-        aria-label={t('words.badgeCompleted')}
+        className={clsx(styles.card, styles.cardCompleted)}
+        aria-label={t('words.eyebrow')}
       >
-        <div className={styles.completedBadgeRow}>
-          <span className={styles.checkCircle} aria-hidden="true">
-            <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
-              <path
-                d="M3 7.3L5.7 10L11 4.2"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-          <span className={styles.completedBadgeText}>
-            {t('words.badgeCompleted')}
+        <div className={styles.eyebrowRow}>
+          <span className={styles.eyebrowLeft}>
+            <span className={styles.checkCircle} aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+                <path
+                  d="M3 7.3L5.7 10L11 4.2"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <span className={styles.eyebrowText}>{t('words.eyebrow')}</span>
           </span>
         </div>
 
         <div className={styles.headingGroup}>
-          <h2 className={styles.completedTitle}>{t('words.titleCompleted')}</h2>
+          <h2 className={styles.heroTitle}>{t('words.titleCompleted')}</h2>
           <p className={styles.subtitle}>
             {t('words.subtitleCompleted', {
-              recalled: session.recalledCount,
-              total: session.totalTodayCount,
+              recalled: effectiveSession.recalledCount,
+              total: effectiveSession.totalTodayCount,
             })}
           </p>
         </div>
@@ -61,16 +80,16 @@ export function TodayWordsCard({
         <div className={styles.actionsStack}>
           <button
             type="button"
-            className={styles.outlinedActionButton}
-            onClick={onRepeatMore}
+            className={styles.secondaryWhiteButton}
+            onClick={onRepeatMore ?? repeatMore}
           >
             {t('words.repeatMoreCta')}
           </button>
 
           <button
             type="button"
-            className={styles.quietAddButton}
-            onClick={onAddWord}
+            className={styles.secondaryWhiteButton}
+            onClick={onAddWord ?? addWord}
           >
             {t('words.addWordCta')}
           </button>
@@ -79,49 +98,61 @@ export function TodayWordsCard({
     );
   }
 
+  const dueLabel = formatDueCountLabel(totalDue, locale);
+  const waitingHeadingKey =
+    totalDue % 10 === 1 && totalDue % 100 !== 11
+      ? 'words.waitingHeadingSingular'
+      : 'words.waitingHeading';
+
   return (
     <section
-      className={clsx(styles.card, styles.cardStacked)}
-      aria-label={t('words.titlePending')}
+      className={clsx(styles.card, styles.cardHeroPending)}
+      aria-label={t('words.eyebrow')}
     >
-      <div className={styles.headingGroup}>
-        <div className={styles.pendingTitleRow}>
+      <div className={styles.eyebrowRow}>
+        <span className={styles.eyebrowLeft}>
           <svg
-            width="20"
-            height="20"
-            viewBox="0 0 22 22"
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
             fill="none"
             aria-hidden="true"
-            className={styles.deckIcon}
+            className={styles.eyebrowIcon}
           >
             <rect
-              x="3.5"
-              y="5.5"
-              width="11"
-              height="14"
-              rx="2.4"
-              transform="rotate(-10 3.5 5.5)"
-              stroke="currentColor"
-              strokeWidth="1.6"
-            />
-            <rect
-              x="8"
+              x="2.5"
               y="3.5"
-              width="11"
-              height="14"
-              rx="2.4"
-              fill="var(--color-primary)"
-              stroke="var(--color-primary)"
-              strokeWidth="1.4"
+              width="8"
+              height="10.5"
+              rx="1.8"
+              stroke="currentColor"
+              strokeWidth="1.45"
+            />
+            <path
+              d="M6 2.2H11.8C12.7 2.2 13.4 2.9 13.4 3.8V12"
+              stroke="currentColor"
+              strokeWidth="1.45"
+              strokeLinecap="round"
             />
           </svg>
-          <h2 className={styles.pendingTitle}>{t('words.titlePending')}</h2>
-        </div>
+          <span className={styles.eyebrowText}>{t('words.eyebrow')}</span>
+        </span>
 
+        <span className={styles.durationMeta}>
+          {t('words.durationEstimate', {
+            minutes: effectiveSession.estimatedMinutes,
+          })}
+        </span>
+      </div>
+
+      <div className={styles.headingGroup}>
+        <h2 className={styles.heroTitle}>
+          {t(waitingHeadingKey, { label: dueLabel })}
+        </h2>
         <p className={styles.subtitle}>
           {t('words.subtitlePending', {
-            review: session.reviewCount,
-            newCount: session.newCount,
+            review: effectiveSession.reviewCount,
+            newCount: effectiveSession.newCount,
           })}
         </p>
       </div>
@@ -143,7 +174,7 @@ export function TodayWordsCard({
         <button
           type="button"
           className={styles.primaryStudyButton}
-          onClick={onStartStudy}
+          onClick={onStartStudy ?? startStudy}
         >
           <svg
             width="12"
@@ -154,13 +185,13 @@ export function TodayWordsCard({
           >
             <path d="M2.5 1.8L10 6L2.5 10.2V1.8Z" fill="currentColor" />
           </svg>
-          {t('words.startCta', { minutes: session.estimatedMinutes })}
+          {t('words.startCta')}
         </button>
 
         <button
           type="button"
-          className={styles.quietAddButton}
-          onClick={onAddWord}
+          className={styles.secondaryWhiteButton}
+          onClick={onAddWord ?? addWord}
         >
           {t('words.addWordCta')}
         </button>

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 import styles from './HomeHeader.module.css';
 
 export interface HomeHeaderProps {
@@ -13,6 +14,7 @@ export function HomeHeader({
   onOpenProfile,
 }: HomeHeaderProps) {
   const { t } = useTranslation('home');
+  const navigate = useNavigate();
 
   return (
     <header className={styles.header}>
@@ -21,7 +23,7 @@ export function HomeHeader({
         type="button"
         className={styles.avatarButton}
         aria-label={t('header.profileAriaLabel', { name: userName })}
-        onClick={onOpenProfile}
+        onClick={onOpenProfile ?? (() => navigate('/analytics'))}
       >
         <span className={styles.avatarInitial}>{userInitial}</span>
       </button>

@@ -15,8 +15,8 @@ const clearTimer = (id: string) => {
   }
 };
 
-export const useNotificationsStore = create<NotificationsState>((set) => ({
-  notifications: [],
+export const useNotificationsStore = create<NotificationsState>((set, get) => ({
+  notifications: new Map<string, NotificationItem>(),
 
   addNotification: ({ type, message, title, duration = DEFAULT_DURATION }) => {
     const id = crypto.randomUUID();
@@ -29,16 +29,16 @@ export const useNotificationsStore = create<NotificationsState>((set) => ({
       createdAt: Date.now(),
     };
 
-    set((state) => ({
-      notifications: [...state.notifications, item],
-    }));
+    set((state) => {
+      const next = new Map(state.notifications);
+      next.set(id, item);
+      return { notifications: next };
+    });
 
     if (duration > 0) {
       const timer = setTimeout(() => {
         timers.delete(id);
-        set((state) => ({
-          notifications: state.notifications.filter((n) => n.id !== id),
-        }));
+        get().removeNotification(id);
       }, duration);
       timers.set(id, timer);
     }
@@ -48,15 +48,24 @@ export const useNotificationsStore = create<NotificationsState>((set) => ({
 
   removeNotification: (id) => {
     clearTimer(id);
-    set((state) => ({
-      notifications: state.notifications.filter((n) => n.id !== id),
-    }));
+    set((state) => {
+      if (!state.notifications.has(id)) {
+        return state;
+      }
+      const next = new Map(state.notifications);
+      next.delete(id);
+      return { notifications: next };
+    });
   },
 
   clearNotifications: () => {
     timers.forEach((timer) => clearTimeout(timer));
     timers.clear();
-    set({ notifications: [] });
+    set((state) =>
+      state.notifications.size === 0
+        ? state
+        : { notifications: new Map<string, NotificationItem>() },
+    );
   },
 }));
 

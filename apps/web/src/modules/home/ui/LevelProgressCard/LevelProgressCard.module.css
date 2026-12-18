@@ -1,5 +1,7 @@
 .card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 11px;
   padding: 16px 18px;
   background: var(--color-surface-container-lowest);

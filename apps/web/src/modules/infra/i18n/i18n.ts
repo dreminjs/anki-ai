@@ -3,6 +3,7 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 import { authResources } from '../../auth/i18n/auth.messages';
 import { homeResources } from '../../home/i18n/home.messages';
+import { wordsResources } from '../../words/i18n/words.messages';
 
 export type AppLocale = 'ru' | 'en' | 'de';
 
@@ -13,9 +14,21 @@ i18n
   .use(initReactI18next)
   .init({
     resources: {
-      ru: { auth: authResources.ru, home: homeResources.ru },
-      en: { auth: authResources.en, home: homeResources.en },
-      de: { auth: authResources.de, home: homeResources.de },
+      ru: {
+        auth: authResources.ru,
+        home: homeResources.ru,
+        words: wordsResources.ru,
+      },
+      en: {
+        auth: authResources.en,
+        home: homeResources.en,
+        words: wordsResources.en,
+      },
+      de: {
+        auth: authResources.de,
+        home: homeResources.de,
+        words: wordsResources.de,
+      },
     },
     supportedLngs: SUPPORTED_LOCALES,
     fallbackLng: 'ru',

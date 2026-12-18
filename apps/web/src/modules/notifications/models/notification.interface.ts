@@ -12,7 +12,7 @@ export interface NotificationItem {
 export type AddNotificationInput = Omit<NotificationItem, 'id' | 'createdAt'>;
 
 export interface NotificationsState {
-  notifications: NotificationItem[];
+  notifications: Map<string, NotificationItem>;
   addNotification: (input: AddNotificationInput) => string;
   removeNotification: (id: string) => void;
   clearNotifications: () => void;
