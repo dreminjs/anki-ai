@@ -2,10 +2,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-outline-variant);
-  background: var(--color-surface-container-lowest);
-  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
   overflow: hidden;
 }
 
@@ -107,21 +105,18 @@
   gap: 6px;
   padding: 6px 10px;
   border-radius: var(--radius-sm);
-  border: 1px solid #cce2d9;
-  background: #eff7f3;
+  border: none;
+  background: #e7f3ed;
   color: var(--color-on-surface);
   font-family: var(--font-sans);
   font-size: 13px;
   text-align: left;
   cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .collocationChip:hover {
-  background: #e2f2eb;
-  border-color: var(--color-primary);
+  background: #d8ece2;
 }
 
 .collocationPhrase {

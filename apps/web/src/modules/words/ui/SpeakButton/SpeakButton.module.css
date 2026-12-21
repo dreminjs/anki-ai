@@ -1,0 +1,29 @@
+.button {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: #edf6f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.buttonSm {
+  width: 26px;
+  height: 26px;
+}
+
+.button:hover {
+  background: #d8ece2;
+}
+
+.buttonActive {
+  background: #cde7dc;
+}

@@ -1,0 +1,1 @@
+export { WordsListSkeleton } from './WordsListSkeleton';

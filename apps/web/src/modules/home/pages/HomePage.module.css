@@ -18,3 +18,11 @@
   font-size: 12px;
   color: var(--color-text-muted);
 }
+
+.loadingPlaceholder {
+  min-height: 320px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  opacity: 0.65;
+}

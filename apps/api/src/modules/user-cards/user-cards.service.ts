@@ -1,8 +1,10 @@
 import { Injectable } from '@nestjs/common';
+import { calculateSwipeGrade } from './helpers/calculate-swipe-grade.js';
 import { UserCardsRepository } from './user-cards.repository.js';
 import type {
   TAddUserCardsFromPackDto,
   TCreateUserCardDto,
+  TCreateUserCardReviewSchema,
   // TUpdateUserCardDto,
   TUserCardStatus,
 } from 'types';
@@ -19,7 +21,13 @@ export class UserCardsService {
 
   async findManyByUser(
     userId: string,
-    filters?: { userLanguageId?: string; status?: TUserCardStatus },
+    filters?: {
+      userLanguageId?: string;
+      status?: TUserCardStatus;
+      search?: string;
+      cursor?: string;
+      limit?: number;
+    },
   ) {
     return this.userCardsRepository.findManyByUser(userId, filters);
   }
@@ -79,6 +87,22 @@ export class UserCardsService {
   // async updateOne(id: string, userId: string, dto: TUpdateUserCardDto) {
   //   return this.userCardsRepository.updateOne(id, userId, dto);
   // }
+
+  async findStudyQueue(userId: string, limit?: number) {
+    return this.userCardsRepository.findStudyQueue(userId, limit);
+  }
+
+  async submitSwipeReview(userId: string, dto: TCreateUserCardReviewSchema) {
+    const grade = calculateSwipeGrade(dto.swipeDir, dto.answerMs);
+
+    return this.userCardsRepository.recordSwipeReview({
+      userId,
+      userCardId: dto.userCardId,
+      swipeDir: dto.swipeDir,
+      answerMs: dto.answerMs,
+      grade,
+    });
+  }
 
   async deleteOne(id: string, userId: string): Promise<void> {
     await this.userCardsRepository.deleteOne(id, userId);

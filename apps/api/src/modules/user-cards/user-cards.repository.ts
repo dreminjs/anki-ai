@@ -4,7 +4,11 @@ import type {
   // TUpdateUserCardDto,
   TUserCardStatus,
 } from 'types';
-import { UserCardStatus } from '../../../generated/prisma/enums.js';
+import {
+  InputCardKind,
+  SwipeDirection,
+  UserCardStatus,
+} from '../../../generated/prisma/enums.js';
 import { ConflictError, NotFoundError } from '../../classes/app.error.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { Transactional } from '@nestjs-cls/transactional';
@@ -27,18 +31,84 @@ export class UserCardsRepository {
 
   async findManyByUser(
     userId: string,
-    filters?: { userLanguageId?: string; status?: TUserCardStatus },
+    filters?: {
+      userLanguageId?: string;
+      status?: TUserCardStatus;
+      search?: string;
+      cursor?: string;
+      limit?: number;
+    },
   ) {
-    return this.prisma.userCard.findMany({
-      where: {
-        userLanguage: { userId },
-        ...(filters?.userLanguageId
-          ? { userLanguageId: filters.userLanguageId }
+    const limit = Math.min(Math.max(filters?.limit ?? 20, 1), 50);
+    const trimmedSearch = filters?.search?.trim();
+
+    const baseWhere = {
+      userLanguage: { userId },
+      ...(filters?.userLanguageId
+        ? { userLanguageId: filters.userLanguageId }
+        : {}),
+      ...(trimmedSearch
+        ? {
+            OR: [
+              { word: { contains: trimmedSearch, mode: 'insensitive' as const } },
+              {
+                meaning: {
+                  contains: trimmedSearch,
+                  mode: 'insensitive' as const,
+                },
+              },
+            ],
+          }
+        : {}),
+    };
+
+    const listWhere = {
+      ...baseWhere,
+      ...(filters?.status ? { status: filters.status } : {}),
+    };
+
+    const [rows, groupedCounts] = await Promise.all([
+      this.prisma.userCard.findMany({
+        where: listWhere,
+        include: userCardInclude,
+        orderBy: { id: 'desc' },
+        take: limit + 1,
+        ...(filters?.cursor
+          ? {
+              cursor: { id: filters.cursor },
+              skip: 1,
+            }
           : {}),
-        ...(filters?.status ? { status: filters.status } : {}),
-      },
-      include: userCardInclude,
-    });
+      }),
+      this.prisma.userCard.groupBy({
+        by: ['status'],
+        where: baseWhere,
+        _count: { _all: true },
+      }),
+    ]);
+
+    const hasMore = rows.length > limit;
+    const items = hasMore ? rows.slice(0, limit) : rows;
+    const nextCursor = hasMore ? (items[items.length - 1]?.id ?? null) : null;
+
+    const counts: Record<'ALL' | TUserCardStatus, number> = {
+      ALL: 0,
+      NEW: 0,
+      LEARNING: 0,
+      REVIEW: 0,
+    };
+
+    for (const row of groupedCounts) {
+      counts[row.status] = row._count._all;
+      counts.ALL += row._count._all;
+    }
+
+    return {
+      items,
+      nextCursor,
+      hasMore,
+      counts,
+    };
   }
 
   async findOneByIdAndUser(id: string, userId: string) {
@@ -196,6 +266,90 @@ export class UserCardsRepository {
   //     include: userCardInclude,
   //   });
   // }
+
+  async findStudyQueue(userId: string, limit = 20) {
+    const safeLimit = Math.min(Math.max(limit, 1), 50);
+
+    const cards = await this.prisma.userCard.findMany({
+      where: {
+        userLanguage: { userId },
+      },
+      include: userCardInclude,
+      orderBy: [
+        { lastSuccessDay: { sort: 'asc', nulls: 'first' } },
+        { successDays: 'asc' },
+        { id: 'desc' },
+      ],
+      take: safeLimit,
+    });
+
+    return cards;
+  }
+
+  async recordSwipeReview(params: {
+    userId: string;
+    userCardId: string;
+    swipeDir: 'LEFT' | 'RIGHT';
+    answerMs: number;
+    grade: 1 | 2 | 3 | 4;
+  }) {
+    const existing = await this.prisma.userCard.findFirst({
+      where: {
+        id: params.userCardId,
+        userLanguage: { userId: params.userId },
+      },
+      select: { id: true, successDays: true },
+    });
+
+    if (!existing) {
+      throw new NotFoundError('UserCard');
+    }
+
+    const nextSuccessDays =
+      params.grade === 1 ? 0 : existing.successDays + 1;
+    const nextStatus =
+      params.grade === 1
+        ? UserCardStatus.LEARNING
+        : nextSuccessDays >= 3
+          ? UserCardStatus.REVIEW
+          : UserCardStatus.LEARNING;
+
+    const [review, updatedCard] = await this.prisma.$transaction([
+      this.prisma.cardReview.create({
+        data: {
+          userId: params.userId,
+          userCardId: params.userCardId,
+          grade: params.grade,
+          inputKind: InputCardKind.SWIPE,
+          swipeDir:
+            params.swipeDir === 'RIGHT'
+              ? SwipeDirection.RIGHT
+              : SwipeDirection.LEFT,
+          answerMs: Math.max(0, Math.round(params.answerMs)),
+        },
+      }),
+      this.prisma.userCard.update({
+        where: { id: params.userCardId },
+        data: {
+          status: nextStatus,
+          successDays: nextSuccessDays,
+          ...(params.grade >= 2 ? { lastSuccessDay: new Date() } : {}),
+        },
+        select: {
+          id: true,
+          status: true,
+          successDays: true,
+          lastSuccessDay: true,
+        },
+      }),
+    ]);
+
+    return {
+      review,
+      userCard: updatedCard,
+      grade: params.grade,
+    };
+  }
 
   async deleteOne(id: string, userId: string): Promise<void> {
     const result = await this.prisma.userCard.deleteMany({

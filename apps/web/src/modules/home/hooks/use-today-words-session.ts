@@ -1,34 +1,24 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { useNavigate } from 'react-router';
-import type {
-  TodayWordsSession,
-  WordsSessionStatus,
-} from '../models/home.interface';
+import type { TodayWordsSession } from '../models/home.interface';
 
 export function useTodayWordsSession(session: TodayWordsSession) {
   const navigate = useNavigate();
-  const [statusOverride, setStatusOverride] =
-    useState<WordsSessionStatus | null>(null);
-
-  const effectiveSession: TodayWordsSession = {
-    ...session,
-    status: statusOverride ?? session.status,
-  };
 
   const startStudy = useCallback(() => {
-    setStatusOverride('completed');
-  }, []);
+    void navigate('/study');
+  }, [navigate]);
 
   const repeatMore = useCallback(() => {
-    setStatusOverride('pending');
-  }, []);
+    void navigate('/study');
+  }, [navigate]);
 
   const addWord = useCallback(() => {
-    navigate('/words/new');
+    void navigate('/words/new');
   }, [navigate]);
 
   return {
-    effectiveSession,
+    effectiveSession: session,
     startStudy,
     repeatMore,
     addWord,

@@ -6,14 +6,25 @@
   padding-top: 4px;
 }
 
-.title {
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mascot {
+  flex-shrink: 0;
+}
+
+.brandName {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--color-on-surface);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-primary);
 }
 
 .avatarButton {

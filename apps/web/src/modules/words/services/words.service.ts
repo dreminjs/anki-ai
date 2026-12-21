@@ -1,45 +1,32 @@
 import type { TAddCardsDto, TCheckCardCorrectnessResultDto } from 'types';
-import { apiClient, getAccessToken } from '../../infra/api';
-import { buildFallbackLookupResult } from '../helpers/words.mock';
-import type { SaveWordCardItem } from '../models/words.interface';
+import { apiClient } from '../../infra/api';
+import type {
+  SaveWordCardItem,
+  UserCardsPageResponse,
+  UserWordStatus,
+} from '../models/words.interface';
 
 export async function checkWordForCard(params: {
   content: string;
   targetLanguageCode: string;
   nativeLanguageCode: string;
 }): Promise<TCheckCardCorrectnessResultDto> {
-  if (!getAccessToken()) {
-    return buildFallbackLookupResult(
-      params.content,
-      params.targetLanguageCode,
-      params.nativeLanguageCode,
-    );
-  }
-
-  try {
-    const { data } = await apiClient.post<TCheckCardCorrectnessResultDto>(
-      '/cards/check-word',
-      {
-        content: params.content.trim(),
-        targetLanguageCode: params.targetLanguageCode,
-        nativeLanguageCode: params.nativeLanguageCode,
-        direction: 'AUTO',
-      },
-    );
-    return data;
-  } catch {
-    return buildFallbackLookupResult(
-      params.content,
-      params.targetLanguageCode,
-      params.nativeLanguageCode,
-    );
-  }
+  const { data } = await apiClient.post<TCheckCardCorrectnessResultDto>(
+    '/cards/check-word',
+    {
+      content: params.content.trim(),
+      targetLanguageCode: params.targetLanguageCode,
+      nativeLanguageCode: params.nativeLanguageCode,
+      direction: 'AUTO',
+    },
+  );
+  return data;
 }
 
 export async function createUserCards(
   items: SaveWordCardItem[],
 ): Promise<void> {
-  if (items.length === 0 || !getAccessToken()) {
+  if (items.length === 0) {
     return;
   }
 
@@ -69,4 +56,29 @@ export async function createUserCards(
   };
 
   await apiClient.post('/cards', payload);
+}
+
+export async function getMyCards(params?: {
+  status?: UserWordStatus;
+  search?: string;
+  cursor?: string;
+  limit?: number;
+  userLanguageId?: string;
+}): Promise<UserCardsPageResponse> {
+  const { data } = await apiClient.get<UserCardsPageResponse>('/user-cards', {
+    params: {
+      ...(params?.status ? { status: params.status } : {}),
+      ...(params?.search?.trim() ? { search: params.search.trim() } : {}),
+      ...(params?.cursor ? { cursor: params.cursor } : {}),
+      ...(params?.limit ? { limit: params.limit } : {}),
+      ...(params?.userLanguageId
+        ? { userLanguageId: params.userLanguageId }
+        : {}),
+    },
+  });
+  return data;
+}
+
+export async function deleteUserCard(id: string): Promise<void> {
+  await apiClient.delete(`/user-cards/${id}`);
 }

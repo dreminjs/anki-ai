@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type {
   DailyQuestionItem,
@@ -10,7 +9,7 @@ import styles from './ContextPracticeSection.module.css';
 
 export interface ContextPracticeSectionProps {
   questions: DailyQuestionItem[];
-  story: DailyStoryPreview;
+  story: DailyStoryPreview | null;
 }
 
 export function ContextPracticeSection({
@@ -18,17 +17,18 @@ export function ContextPracticeSection({
   story,
 }: ContextPracticeSectionProps) {
   const { t } = useTranslation('home');
-  const headingId = useId();
+
+  if (questions.length === 0 && !story) {
+    return null;
+  }
 
   return (
-    <section className={styles.section} aria-labelledby={headingId}>
-      <h2 id={headingId} className={styles.heading}>
-        {t('sections.contextPractice')}
-      </h2>
+    <section className={styles.section}>
+      <h2 className={styles.heading}>{t('sections.contextPractice')}</h2>
 
       <div className={styles.cards}>
-        <DailyQuestionCard questions={questions} />
-        <DailyStoryCard story={story} />
+        {questions.length > 0 && <DailyQuestionCard questions={questions} />}
+        {story && <DailyStoryCard story={story} />}
       </div>
     </section>
   );

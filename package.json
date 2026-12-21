@@ -20,6 +20,8 @@
       "api:test": "lerna run test:e2e --scope=api",
       "mail:dev": "lerna run start:dev --scope=mail-service",
       "ai:dev": "lerna run start:dev --scope=ai-service",
+      "image:dev": "lerna run start:dev --scope=image-service",
+      "image:build": "lerna run build --scope=image-service",
       "web:dev": "lerna run dev --scope=web",
       "web:build": "lerna run build --scope=web"
     }

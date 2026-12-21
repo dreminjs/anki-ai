@@ -23,7 +23,7 @@ async function bootstrap() {
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
-  app.register(fastifyCookie);
+  await app.register(fastifyCookie);
 
   app.connectMicroservice<MicroserviceOptions>(
     createRmqClientOptions(LEXEME_QUEUE),

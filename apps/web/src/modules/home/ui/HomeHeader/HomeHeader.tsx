@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
+import { GhostMascot } from '../GhostMascot';
 import styles from './HomeHeader.module.css';
 
 export interface HomeHeaderProps {
@@ -18,7 +19,11 @@ export function HomeHeader({
 
   return (
     <header className={styles.header}>
-      <h1 className={styles.title}>{t('header.title')}</h1>
+      <div className={styles.brand}>
+        <GhostMascot size={30} className={styles.mascot} />
+        <span className={styles.brandName}>Senso</span>
+      </div>
+
       <button
         type="button"
         className={styles.avatarButton}

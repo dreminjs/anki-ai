@@ -47,5 +47,5 @@ export interface HomeOverviewData {
   levelProgress: LevelProgressSummary;
   initialQuestions: DailyQuestionItem[];
   wordsSession: TodayWordsSession;
-  dailyStory: DailyStoryPreview;
+  dailyStory: DailyStoryPreview | null;
 }

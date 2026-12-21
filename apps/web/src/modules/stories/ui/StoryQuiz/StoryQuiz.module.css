@@ -1,0 +1,150 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-card);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.counter {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-on-surface-variant);
+}
+
+.progressTrack {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(46, 111, 94, 0.14);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 220ms ease;
+}
+
+.question {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-on-surface);
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+}
+
+.option {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 12px;
+  background: var(--color-surface-alt);
+  color: var(--color-on-surface);
+  text-align: left;
+  font-family: inherit;
+  font-size: 14.5px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.optionCorrect {
+  border-color: var(--color-primary);
+  background: #e3f1eb;
+  color: #164438;
+  font-weight: 600;
+}
+
+.optionWrong {
+  border-color: #b85d4b;
+  background: #fdf0ed;
+  color: #8a3d36;
+}
+
+.optionMuted {
+  opacity: 0.55;
+}
+
+.feedback {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.feedbackCorrect {
+  background: #eaf3ef;
+}
+
+.feedbackWrong {
+  background: #fdf4f2;
+}
+
+.feedbackTitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.explanation {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--color-on-surface-variant);
+}
+
+.nextButton {
+  min-height: 46px;
+  border: none;
+  border-radius: 14px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nextButton:hover {
+  background: #255a4c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressFill,
+  .option {
+    transition: none;
+  }
+}

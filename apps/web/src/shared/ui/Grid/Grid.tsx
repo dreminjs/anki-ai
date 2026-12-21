@@ -5,7 +5,7 @@ import styles from './Grid.module.css';
 export type GridColumns = 1 | 2 | 3 | 4 | 'auto-fit';
 export type GridGap = 'xs' | 'sm' | 'md' | 'lg';
 export type GridAlign = 'stretch' | 'start' | 'center' | 'end';
-export type GridElement = 'div' | 'ul' | 'section';
+export type GridElement = 'div' | 'ul' | 'section' | 'main';
 
 export interface GridProps extends HTMLAttributes<HTMLElement> {
   columns?: GridColumns;

@@ -122,14 +122,12 @@ export class TokenService {
     res: FastifyReply,
   ): TTokenResponse {
     const isProduction = this.configService.get('NODE_ENV') === 'production';
-    res.clearCookie('accessToken', { path: '/' });
-    res.clearCookie('refreshToken', { path: '/' });
 
     res.setCookie('accessToken', dto.accessToken, {
       httpOnly: true,
       secure: isProduction,
       sameSite: 'lax',
-      maxAge: 15 * 60 * 1000,
+      maxAge: 15 * 60,
       path: '/',
     });
 
@@ -137,7 +135,7 @@ export class TokenService {
       httpOnly: true,
       secure: isProduction,
       sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
+      maxAge: 7 * 24 * 60 * 60,
       path: '/',
     });
 

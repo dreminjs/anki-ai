@@ -44,14 +44,14 @@ Return valid JSON:
 Rules:
 - "valid": "VALID" if spelled right, "TYPO" if misspelled ("output"=corrected), "INVALID" if gibberish (null fields, "wordBreakdown":null, "translations":[]).
 - "lemma": dictionary base form of "output" in input language.
-- "wordBreakdown": compact mnemonic breakdown (null if INVALID):
-  - "coreIdea": 1-2 short sentences in ${nativeLanguageCode} explaining the single underlying mental image/logic connecting the meanings (do NOT just list translations).
-  - "collocations": 2-4 high-frequency real-life phrases/prepositions in ${targetLanguageCode} with short ${nativeLanguageCode} translations (e.g. "free of charge", "in charge of").
-  - "usageNote": 1 concise nuance or "don't confuse with..." tip in ${nativeLanguageCode} (e.g. "charge" vs "price"), or null if there is no notable confusion.
+- "wordBreakdown": compact mnemonic breakdown strictly in ${targetLanguageCode} (null if INVALID):
+  - "coreIdea": 1-2 short sentences in ${targetLanguageCode} ONLY explaining the single underlying mental image/logic connecting the meanings (do NOT just list translations and do NOT use ${nativeLanguageCode}).
+  - "collocations": 2-4 high-frequency real-life phrases/prepositions in ${targetLanguageCode} with short ${targetLanguageCode} glosses in "translation" (no ${nativeLanguageCode} words; e.g. "free of charge" -> "at no cost", "in charge of" -> "responsible for").
+  - "usageNote": 1 concise nuance or "don't confuse with..." tip strictly in ${targetLanguageCode} (e.g. "Use 'charge' for a service fee, 'price' for a product tag"), or null if there is no notable confusion.
 - "translations": 1-4 genuinely distinct meanings/equivalents, strictly ordered by real-world frequency (most common first). Never split synonyms/diminutives of the same meaning (return 1 item if 1 core meaning). Multiple items only for distinct concepts or parts of speech.
 - "explanation": concise 1-2 sentences in ${targetLanguageCode} (meaning, register, usage); "explanationTranslation": in ${nativeLanguageCode}.
 - "synonyms": 0-3 common ${targetLanguageCode} synonyms for this meaning ([] if none).
-- "example": natural ${targetLanguageCode} sentence using "word"; "exampleTranslation": in ${nativeLanguageCode}.`,
+- "example": natural sentence strictly in ${targetLanguageCode} using "word" (never in ${nativeLanguageCode}); "exampleTranslation": "".`,
     user: `Input: "${word.trim()}"`,
   };
 };

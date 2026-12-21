@@ -13,7 +13,9 @@ import {
   StarterPacksPage,
 } from '../auth';
 import { HomeLayout, HomePage, SectionPlaceholderPage } from '../home';
-import { AddWordPage } from '../words';
+import { StoriesPage, StoryReaderPage } from '../stories';
+import { StudyPage } from '../study';
+import { AddWordPage, WordsPage } from '../words';
 
 export const router = createBrowserRouter([
   {
@@ -25,15 +27,15 @@ export const router = createBrowserRouter([
       },
       {
         path: '/read',
-        element: <SectionPlaceholderPage titleKey="nav.read" />,
+        element: <StoriesPage />,
       },
       {
         path: '/read/:storyId',
-        element: <SectionPlaceholderPage titleKey="nav.read" />,
+        element: <StoryReaderPage />,
       },
       {
         path: '/words',
-        element: <AddWordPage />,
+        element: <WordsPage />,
       },
       {
         path: '/words/new',
@@ -50,6 +52,10 @@ export const router = createBrowserRouter([
         ),
       },
     ],
+  },
+  {
+    path: '/study',
+    element: <StudyPage />,
   },
   {
     element: <GuestOnlyGuard />,

@@ -1,7 +1,7 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { TTokenResponse } from 'types';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? '/api';
 const ACCESS_TOKEN_STORAGE_KEY = 'anki-ai-access-token';
 
 let accessTokenMemory: string | null =
@@ -44,6 +44,18 @@ const AUTH_SKIP_REFRESH_PATHS = new Set([
   '/token',
 ]);
 
+const PUBLIC_AUTH_ROUTES = new Set(['/login', '/register']);
+
+const redirectToLogin = (): void => {
+  clearAccessToken();
+  if (
+    typeof window !== 'undefined' &&
+    !PUBLIC_AUTH_ROUTES.has(window.location.pathname)
+  ) {
+    window.location.replace('/login');
+  }
+};
+
 let refreshPromise: Promise<string> | null = null;
 
 apiClient.interceptors.request.use((config) => {
@@ -61,6 +73,11 @@ apiClient.interceptors.response.use(
     const status = error.response?.status;
     const rawUrl = originalRequest?.url ?? '';
     const pathname = rawUrl.split('?')[0];
+
+    if (pathname === '/token' && status === 401) {
+      redirectToLogin();
+      return Promise.reject(error);
+    }
 
     const shouldSkip = AUTH_SKIP_REFRESH_PATHS.has(pathname);
 

@@ -1,0 +1,68 @@
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(63px + env(safe-area-inset-bottom, 0px));
+  z-index: 15;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.inner {
+  max-width: 440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 10px;
+  padding: 10px 16px 12px;
+}
+
+.customTriggerButton {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--color-outline);
+  background: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.customTriggerButton:hover {
+  background: #eef6f2;
+  border-color: var(--color-primary);
+}
+
+.submitButton {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 14px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-button);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #255b4d;
+}
+
+.submitButton:disabled {
+  background: var(--color-surface-container-high);
+  color: var(--color-text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}

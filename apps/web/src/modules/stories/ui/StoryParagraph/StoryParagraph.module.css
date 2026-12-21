@@ -1,0 +1,42 @@
+.paragraph {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.72;
+  color: var(--color-on-surface);
+  overflow-wrap: anywhere;
+}
+
+.word {
+  display: inline;
+  padding: 1px 2px;
+  margin: 0 -1px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.word:hover {
+  background: rgba(46, 111, 94, 0.08);
+}
+
+.wordUnknown {
+  border-bottom: 1.5px dashed rgba(46, 111, 94, 0.55);
+  border-radius: 3px 3px 0 0;
+  color: #1c4c3f;
+  font-weight: 500;
+}
+
+.wordSelected {
+  background: rgba(46, 111, 94, 0.16);
+  color: var(--color-primary);
+  border-radius: 5px;
+}
+
+.word:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}

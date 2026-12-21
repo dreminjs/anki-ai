@@ -3,6 +3,8 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 import { authResources } from '../../auth/i18n/auth.messages';
 import { homeResources } from '../../home/i18n/home.messages';
+import { storiesResources } from '../../stories/i18n/stories.messages';
+import { studyResources } from '../../study/i18n/study.messages';
 import { wordsResources } from '../../words/i18n/words.messages';
 
 export type AppLocale = 'ru' | 'en' | 'de';
@@ -17,16 +19,22 @@ i18n
       ru: {
         auth: authResources.ru,
         home: homeResources.ru,
+        stories: storiesResources.ru,
+        study: studyResources.ru,
         words: wordsResources.ru,
       },
       en: {
         auth: authResources.en,
         home: homeResources.en,
+        stories: storiesResources.en,
+        study: studyResources.en,
         words: wordsResources.en,
       },
       de: {
         auth: authResources.de,
         home: homeResources.de,
+        stories: storiesResources.de,
+        study: studyResources.de,
         words: wordsResources.de,
       },
     },

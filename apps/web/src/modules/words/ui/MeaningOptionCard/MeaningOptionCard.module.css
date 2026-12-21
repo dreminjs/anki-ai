@@ -16,17 +16,30 @@
   box-shadow: 0 4px 14px rgba(46, 111, 94, 0.08);
 }
 
-.selectButton {
+.cardContent {
   width: 100%;
   padding: 15px 16px;
-  border: none;
-  background: transparent;
   display: grid;
   gap: 8px;
+}
+
+.selectButton {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
   text-align: left;
   color: inherit;
   font-family: var(--font-sans);
   cursor: pointer;
+}
+
+.headerActions {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .headerRow {
@@ -70,6 +83,7 @@
   flex-shrink: 0;
   width: 24px;
   height: 24px;
+  padding: 0;
   border-radius: var(--radius-full);
   border: 1.5px solid var(--color-outline);
   background: transparent;
@@ -77,6 +91,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease;
@@ -94,8 +109,17 @@
   color: var(--color-text-muted);
 }
 
+.exampleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .exampleText {
   margin: 0;
+  flex: 1;
+  min-width: 0;
   font-size: 14px;
   line-height: 1.45;
   color: var(--color-on-surface);

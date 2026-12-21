@@ -1,0 +1,63 @@
+.boardWrapper {
+  width: 100%;
+  min-width: 0;
+}
+
+.masonry {
+  column-count: 2;
+  column-gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.pinItem {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 10px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.loaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 12px 0;
+}
+
+.loaderDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  opacity: 0.45;
+  animation: dotPulse 1.1s ease-in-out infinite;
+}
+
+.loaderDot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.loaderDot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loaderDot {
+    animation: none;
+  }
+}

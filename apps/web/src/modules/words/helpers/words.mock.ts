@@ -10,7 +10,6 @@ export const DEFAULT_TARGET_LANGUAGES: WordLanguageOption[] = [
   { code: 'fr', label: 'Французский', shortLabel: 'FR' },
 ];
 
-export const QUICK_DEMO_WORDS = ['charge', 'figure out', 'trade-off'] as const;
 
 const DEMO_LOOKUP_MAP: Record<
   string,
@@ -24,14 +23,14 @@ const DEMO_LOOKUP_MAP: Record<
     frequency: 'EVERYDAY',
     wordBreakdown: {
       coreIdea:
-        'Базовый образ charge — «поместить нагрузку»: отсюда и загрузить энергией (телефон), и навесить счёт (плата), и навесить ответственность (быть главным).',
+        'Core image: putting a load on something — power into a battery, a fee onto a bill, or responsibility onto a person.',
       collocations: [
-        { phrase: 'in charge of', translation: 'ответственный за' },
-        { phrase: 'free of charge', translation: 'бесплатно' },
-        { phrase: 'charge for', translation: 'брать плату за' },
+        { phrase: 'in charge of', translation: 'responsible for' },
+        { phrase: 'free of charge', translation: 'at no cost' },
+        { phrase: 'charge for', translation: 'ask money for' },
       ],
       usageNote:
-        'Плата за услугу — charge, а цена товара на ценнике — price.',
+        'Use "charge" for a service fee, and "price" for a product tag.',
     },
     translations: [
       {
@@ -77,13 +76,12 @@ const DEMO_LOOKUP_MAP: Record<
     frequency: 'EVERYDAY',
     wordBreakdown: {
       coreIdea:
-        'Образ «вывести фигуру/схему из хаоса»: разобраться в чём-то не за секунду, а немного подумав.',
+        'Think of pulling a clear shape out of a mess — understanding or solving something after thinking.',
       collocations: [
-        { phrase: 'figure it out', translation: 'разберёмся с этим' },
-        { phrase: 'figure out how to', translation: 'понять, как сделать' },
+        { phrase: 'figure it out', translation: 'solve it' },
+        { phrase: 'figure out how to', translation: 'learn how to' },
       ],
-      usageNote:
-        'Разговорнее и живее, чем формальное «understand» или «determine».',
+      usageNote: 'More natural and conversational than "determine".',
     },
     translations: [
       {
@@ -107,10 +105,10 @@ const DEMO_LOOKUP_MAP: Record<
     frequency: 'COMMON',
     wordBreakdown: {
       coreIdea:
-        'Буквально «отдать одно в обмен на другое»: ситуация, где выигрыш в одном неизбежно стоит потери в другом.',
+        'Giving up one advantage in order to gain another — two good things that cannot both be maxed out.',
       collocations: [
-        { phrase: 'make a trade-off', translation: 'пойти на компромисс' },
-        { phrase: 'trade-off between', translation: 'баланс между' },
+        { phrase: 'make a trade-off', translation: 'accept a compromise' },
+        { phrase: 'trade-off between', translation: 'balance between' },
       ],
       usageNote: null,
     },

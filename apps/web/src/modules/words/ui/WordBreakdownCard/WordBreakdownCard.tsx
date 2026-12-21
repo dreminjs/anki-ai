@@ -1,16 +1,20 @@
 import { useState } from 'react';
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
+import { chevronDownIcon } from '../../../../shared/ui';
 import type { WordBreakdown, WordCollocation } from '../../models/words.interface';
+import sparkIcon from './spark.svg';
 import styles from './WordBreakdownCard.module.css';
 
 export interface WordBreakdownCardProps {
   breakdown: WordBreakdown;
+  targetLanguageCode?: string;
   onSelectCollocation?: (collocation: WordCollocation) => void;
 }
 
 export function WordBreakdownCard({
   breakdown,
+  targetLanguageCode = 'en',
   onSelectCollocation,
 }: WordBreakdownCardProps) {
   const { t } = useTranslation('words');
@@ -31,48 +35,35 @@ export function WordBreakdownCard({
         onClick={() => setIsExpanded((prev) => !prev)}
       >
         <span className={styles.headerLeft}>
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 18 18"
-            fill="none"
+          <img
+            src={sparkIcon}
+            alt=""
+            width={15}
+            height={15}
             aria-hidden="true"
             className={styles.sparkIcon}
-          >
-            <path
-              d="M9 2L10.7 7.3L16 9L10.7 10.7L9 16L7.3 10.7L2 9L7.3 7.3L9 2Z"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            />
-          </svg>
+          />
           <span className={styles.title}>{t('addWord.breakdown.title')}</span>
           {!isExpanded && (
             <span className={styles.collapsedHint}>· {collapsedSummary}</span>
           )}
         </span>
 
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
+        <img
+          src={chevronDownIcon}
+          alt=""
+          width={16}
+          height={16}
           aria-hidden="true"
           className={clsx(styles.chevron, isExpanded && styles.chevronOpen)}
-        >
-          <path
-            d="M4 6L8 10L12 6"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        />
       </button>
 
       {isExpanded && (
         <div className={styles.body}>
-          <p className={styles.coreIdea}>{breakdown.coreIdea}</p>
+          <p className={styles.coreIdea} lang={targetLanguageCode}>
+            {breakdown.coreIdea}
+          </p>
 
           {breakdown.collocations.length > 0 && (
             <div className={styles.collocationsBlock}>
@@ -100,7 +91,7 @@ export function WordBreakdownCard({
           )}
 
           {breakdown.usageNote && (
-            <p className={styles.usageNote}>
+            <p className={styles.usageNote} lang={targetLanguageCode}>
               <span className={styles.usageLabel}>
                 {t('addWord.breakdown.usageNoteLabel')}:{' '}
               </span>
