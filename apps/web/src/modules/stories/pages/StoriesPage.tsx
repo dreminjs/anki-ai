@@ -12,12 +12,16 @@ export function StoriesPage() {
 
   return (
     <Grid as="main" columns={1} gap="md" className={styles.page}>
-      <StoriesHeader />
+      <div className={styles.topBar}>
+        <div className={styles.topBarInner}>
+          <StoriesHeader />
 
-      <StoryLevelTabs
-        activeLevel={feed.levelFilter}
-        onChange={feed.setLevelFilter}
-      />
+          <StoryLevelTabs
+            activeLevel={feed.levelFilter}
+            onChange={feed.setLevelFilter}
+          />
+        </div>
+      </div>
 
       {feed.featuredStory && (
         <StoryFeedCard

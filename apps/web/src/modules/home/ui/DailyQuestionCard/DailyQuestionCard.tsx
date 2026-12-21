@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
+import { apiClient } from '../../../infra/api';
 import { notify } from '../../../notifications';
 import { useDailyQuestionRotator } from '../../hooks/use-daily-question-rotator';
 import type { DailyQuestionItem } from '../../models/home.interface';
@@ -34,7 +35,17 @@ export function DailyQuestionCard({
     if (onSubmitAnswer) {
       onSubmitAnswer(currentQuestion.id, answer);
     } else {
-      notify.success(t('question.composerSubmittedToast'));
+      void apiClient
+        .post('/questions/answer', {
+          questionId: currentQuestion.id,
+          answer,
+        })
+        .then(() => {
+          notify.success(t('question.composerSubmittedToast'));
+        })
+        .catch(() => {
+          notify.error('Не удалось отправить ответ');
+        });
     }
     setDraft('');
     setIsComposerOpen(false);

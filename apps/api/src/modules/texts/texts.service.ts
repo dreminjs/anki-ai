@@ -1,7 +1,16 @@
-import { Injectable } from '@nestjs/common';
-import { CefrLevel, TextProgressStatus } from '../../../generated/prisma/enums.js';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { ClientProxy } from '@nestjs/microservices';
+import { AI_PATTERNS } from 'contracts';
+import {
+  CefrLevel,
+  LevelEventType,
+  TextJobStatus,
+  TextProgressStatus,
+} from '../../../generated/prisma/enums.js';
 import { NotFoundError } from '../../classes/app.error.js';
+import { AI_SERVICE } from '../app/app-microservices.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { ProgressService } from '../progress/progress.service.js';
 import { ReviewService } from '../srs/review.service.js';
 
 const QUIZ_PASS_THRESHOLD = 0.75;
@@ -23,9 +32,13 @@ function isUuid(value: string): boolean {
 
 @Injectable()
 export class TextsService {
+  private readonly logger = new Logger(TextsService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly reviewService: ReviewService,
+    private readonly progressService: ProgressService,
+    @Inject(AI_SERVICE) private readonly aiClient: ClientProxy,
   ) {}
 
   async listTexts(userId: string, level?: CefrLevel) {
@@ -251,6 +264,16 @@ export class TextsService {
         )
       : 0;
 
+    if (passed) {
+      const quizPoints = score >= 0.9 ? 3 : 2;
+      await this.progressService.recordLevelEvent({
+        userId,
+        type: LevelEventType.QUIZ_PASSED,
+        points: quizPoints,
+        referenceId: text.id,
+      });
+    }
+
     return {
       passed,
       onCooldown: false,
@@ -261,5 +284,124 @@ export class TextsService {
       wrongQuestionIds,
       boostedWordsCount,
     };
+  }
+
+  /**
+   * Reuses an existing story already linked to the requested LexemeMeaning IDs
+   * whenever possible (zero LLM cost). Only enqueues a background RMQ job when
+   * no matching story exists in Postgres yet.
+   */
+  async requestStoryForMeanings(
+    userId: string,
+    params: {
+      lexemeMeaningIds: string[];
+      topic?: string;
+      level?: CefrLevel;
+    },
+  ) {
+    const meaningIds = Array.from(
+      new Set(params.lexemeMeaningIds.filter(isUuid)),
+    );
+
+    if (meaningIds.length === 0) {
+      throw new NotFoundError('LexemeMeaning');
+    }
+
+    const level: CefrLevel = params.level ?? CefrLevel.B1;
+    const topic = params.topic?.trim() || 'Everyday Life';
+
+    // 1. Cache lookup: any existing story covering these exact LexemeMeaning IDs
+    const existingText = await this.prisma.text.findFirst({
+      where: {
+        level,
+        words: {
+          some: {
+            lexemeMeaningId: { in: meaningIds },
+          },
+        },
+      },
+      include: {
+        words: { select: { word: true, lexemeMeaningId: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    if (existingText) {
+      return {
+        cached: true,
+        status: TextJobStatus.READY,
+        textId: existingText.slug,
+        jobId: null,
+      };
+    }
+
+    // 2. Load meaning words for the AI background prompt
+    const meanings = await this.prisma.lexemeMeaning.findMany({
+      where: { id: { in: meaningIds } },
+      select: { id: true, word: true },
+    });
+
+    const job = await this.prisma.textGenerationJob.create({
+      data: {
+        userId,
+        lexemeMeaningIds: meaningIds,
+        level,
+        topic,
+        status: TextJobStatus.PENDING,
+      },
+    });
+
+    // Fire-and-forget emit to RabbitMQ so the HTTP request returns immediately
+    try {
+      this.aiClient.emit(AI_PATTERNS.STORY_GENERATE, {
+        jobId: job.id,
+        userId,
+        level,
+        topic,
+        lexemeMeaningIds: meaningIds,
+        targetWords: meanings.map((item) => item.word),
+      });
+    } catch (error) {
+      this.logger.error(
+        `Failed to enqueue story generation job ${job.id}`,
+        error,
+      );
+      await this.prisma.textGenerationJob.update({
+        where: { id: job.id },
+        data: {
+          status: TextJobStatus.FAILED,
+          error: 'Queue unavailable',
+        },
+      });
+      return {
+        cached: false,
+        status: TextJobStatus.FAILED,
+        textId: null,
+        jobId: job.id,
+      };
+    }
+
+    return {
+      cached: false,
+      status: TextJobStatus.PENDING,
+      textId: null,
+      jobId: job.id,
+    };
+  }
+
+  async getGenerationJob(userId: string, jobId: string) {
+    if (!isUuid(jobId)) {
+      throw new NotFoundError('TextGenerationJob');
+    }
+
+    const job = await this.prisma.textGenerationJob.findFirst({
+      where: { id: jobId, userId },
+    });
+
+    if (!job) {
+      throw new NotFoundError('TextGenerationJob');
+    }
+
+    return job;
   }
 }

@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+dist
+**/dist
+.git
+.gitignore
+.env
+.env.*
+!.env.prod.example
+**/.env
+**/.env.*
+.agents
+.ag-kit-backups
+coverage
+**/*.log
+apps/api/generated

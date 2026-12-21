@@ -10,6 +10,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import {
   LEVEL_POINT_THRESHOLDS,
   NEXT_LEVEL_MAP,
+  PROGRESS_RULE_VERSION,
   SKILL_WEIGHTS,
 } from './progress.constants.js';
 
@@ -176,6 +177,57 @@ export class ProgressService {
       },
       verdict,
     };
+  }
+
+  async recordLevelEvent(params: {
+    userId: string;
+    type: LevelEventType;
+    points: number;
+    referenceId: string;
+  }): Promise<boolean> {
+    if (params.points <= 0) return false;
+
+    const activeLang = await this.prisma.userLanguage.findFirst({
+      where: { userId: params.userId },
+      select: { id: true },
+    });
+    if (!activeLang) return false;
+
+    const existing = await this.prisma.levelEvent.findUnique({
+      where: {
+        userLanguageId_type_referenceId: {
+          userLanguageId: activeLang.id,
+          type: params.type,
+          referenceId: params.referenceId,
+        },
+      },
+      select: { id: true },
+    });
+
+    if (existing) {
+      return false;
+    }
+
+    await this.prisma.$transaction([
+      this.prisma.levelEvent.create({
+        data: {
+          userLanguageId: activeLang.id,
+          type: params.type,
+          points: params.points,
+          referenceId: params.referenceId,
+          ruleVersion: PROGRESS_RULE_VERSION,
+        },
+      }),
+      this.prisma.userLanguage.update({
+        where: { id: activeLang.id },
+        data: {
+          levelPoints: { increment: params.points },
+          lastActiveDay: new Date(),
+        },
+      }),
+    ]);
+
+    return true;
   }
 
   private computeStreakDays(dates: Date[], storedStreak: number): number {

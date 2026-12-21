@@ -10,14 +10,22 @@ model DailyQuestion {
   answers      DailyQuestionAnswer[]
 }
 
+enum AnswerReviewStatus {
+  PENDING
+  READY
+  FAILED
+}
+
 model DailyQuestionAnswer {
-  id         String        @id @default(uuid()) @db.Uuid
-  userId     String        @db.Uuid
-  questionId String        @db.Uuid
-  question   DailyQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  id         String             @id @default(uuid()) @db.Uuid
+  userId     String             @db.Uuid
+  questionId String             @db.Uuid
+  question   DailyQuestion      @relation(fields: [questionId], references: [id], onDelete: Cascade)
   answer     String
   wordCount  Int
-  createdAt  DateTime      @default(now())
+  status     AnswerReviewStatus @default(PENDING)
+  feedback   Json?
+  createdAt  DateTime           @default(now())
 
   @@index([userId, createdAt])
 }

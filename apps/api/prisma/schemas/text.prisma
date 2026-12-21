@@ -27,17 +27,42 @@ model Text {
 }
 
 model TextWord {
-  id          String        @id @default(uuid()) @db.Uuid
-  textId      String        @db.Uuid
-  text        Text          @relation(fields: [textId], references: [id], onDelete: Cascade)
-  word        String
-  lemma       String
-  translation String
-  partOfSpeech PartOfSpeech @default(other)
-  explanation String
-  example     String
+  id              String         @id @default(uuid()) @db.Uuid
+  textId          String         @db.Uuid
+  text            Text           @relation(fields: [textId], references: [id], onDelete: Cascade)
+  lexemeMeaningId String?        @db.Uuid
+  lexemeMeaning   LexemeMeaning? @relation(fields: [lexemeMeaningId], references: [id], onDelete: SetNull)
+  word            String
+  lemma           String
+  translation     String
+  partOfSpeech    PartOfSpeech   @default(other)
+  explanation     String
+  example         String
 
   @@unique([textId, lemma])
+  @@index([lexemeMeaningId])
+}
+
+enum TextJobStatus {
+  PENDING
+  PROCESSING
+  READY
+  FAILED
+}
+
+model TextGenerationJob {
+  id               String        @id @default(uuid()) @db.Uuid
+  userId           String        @db.Uuid
+  lexemeMeaningIds String[]      @default([])
+  level            CefrLevel
+  topic            String
+  status           TextJobStatus @default(PENDING)
+  textId           String?       @db.Uuid
+  error            String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([userId, status])
 }
 
 model QuizQuestion {

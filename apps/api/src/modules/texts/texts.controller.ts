@@ -19,6 +19,12 @@ interface SubmitQuizBody {
   }>;
 }
 
+interface GenerateStoryBody {
+  lexemeMeaningIds: string[];
+  topic?: string;
+  level?: CefrLevel;
+}
+
 @UseGuards(AccessTokenGuard)
 @Controller('texts')
 export class TextsController {
@@ -35,6 +41,26 @@ export class TextsController {
   @Get('daily')
   async daily(@CurrentUser('id') userId: string) {
     return this.textsService.getDailyText(userId);
+  }
+
+  @Post('generate')
+  async generate(
+    @CurrentUser('id') userId: string,
+    @Body() body: GenerateStoryBody,
+  ) {
+    return this.textsService.requestStoryForMeanings(userId, {
+      lexemeMeaningIds: body.lexemeMeaningIds ?? [],
+      topic: body.topic,
+      level: body.level,
+    });
+  }
+
+  @Get('jobs/:jobId')
+  async jobStatus(
+    @CurrentUser('id') userId: string,
+    @Param('jobId') jobId: string,
+  ) {
+    return this.textsService.getGenerationJob(userId, jobId);
   }
 
   @Get(':id')

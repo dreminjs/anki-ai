@@ -14,7 +14,8 @@ import {
 } from '../auth';
 import { AnalyticsPage } from '../analytics';
 import { CardPacksPage } from '../card-packs';
-import { HomeLayout, HomePage, SectionPlaceholderPage } from '../home';
+import { HomeLayout, HomePage } from '../home';
+import { PracticePage } from '../practice';
 import { StoriesPage, StoryReaderPage } from '../stories';
 import { StudyPage } from '../study';
 import { AddWordPage, GlobalWordLookup, WordsPage } from '../words';
@@ -58,7 +59,7 @@ export const router = createBrowserRouter([
       },
       {
         path: '/practice',
-        element: <SectionPlaceholderPage titleKey="nav.practice" />,
+        element: <PracticePage />,
       },
       {
         path: '/analytics',

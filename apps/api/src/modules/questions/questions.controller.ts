@@ -18,6 +18,11 @@ export class QuestionsController {
     return this.questionsService.listDailyQuestions();
   }
 
+  @Get('answers')
+  async answers(@CurrentUser('id') userId: string) {
+    return this.questionsService.listUserAnswers(userId);
+  }
+
   @Post('answer')
   async answer(
     @CurrentUser('id') userId: string,

@@ -53,6 +53,7 @@ model LexemeMeaning {
     position               Int            @default(0) // порядок по частотности (0 — самое частое)
     cardPackCards          CardPackCard[]
     userCards              UserCard[]
+    textWords              TextWord[]
     createdAt              DateTime       @default(now())
 
     @@index([lexemeId, position])

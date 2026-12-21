@@ -1,9 +1,12 @@
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { loadEnvFile } from "node:process";
 // @ts-ignore
 
 import { defineConfig } from "prisma/config";
-loadEnvFile(".env");
+if (existsSync(".env")) {
+  loadEnvFile(".env");
+}
 export default defineConfig({
   schema: path.join("prisma/"),
   migrations: {

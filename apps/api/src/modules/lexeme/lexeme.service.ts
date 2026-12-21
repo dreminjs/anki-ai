@@ -3,13 +3,15 @@ import { ClientProxy } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
 import {
   AI_PATTERNS,
+  IMAGE_PATTERNS,
   type TEnrichCustomWordEvent,
+  type TGenerateWordIllustrationDto,
 } from 'contracts';
 import type {
   TCheckCardCorrectnessDto,
   TCheckCardCorrectnessResultDto,
 } from 'types';
-import { AI_SERVICE } from '../app/app-microservices';
+import { AI_SERVICE, IMAGE_SERVICE } from '../app/app-microservices';
 import { LexemeRepository } from './lexeme.repository';
 import { WordAliasKind } from '../../../generated/prisma/enums';
 import { normalizeWordInput } from './utils/normalize-word-input';
@@ -22,6 +24,7 @@ export class LexemeService {
   constructor(
     private readonly lexemeRepository: LexemeRepository,
     @Inject(AI_SERVICE) private readonly aiClient: ClientProxy,
+    @Inject(IMAGE_SERVICE) private readonly imageClient: ClientProxy,
   ) { }
 
   async findCached(
@@ -72,6 +75,15 @@ export class LexemeService {
     try {
       if (aiResult.direction === 'NATIVE_TO_TARGET') {
         const ids = await this.lexemeRepository.saveNativeToTarget(aiResult);
+        this.enqueueWordIllustrations(
+          aiResult.targetLanguageCode,
+          aiResult.translations.map((item) => ({
+            word: item.word,
+            meaning: item.translation,
+            example: item.example,
+            partOfSpeech: item.partOfSpeech,
+          })),
+        );
         return {
           ...aiResult,
           translations: aiResult.translations.map((item, index) => ({
@@ -86,6 +98,15 @@ export class LexemeService {
           rawInput,
           normalizeWordInput(aiResult.lemma),
           aiResult,
+        );
+        this.enqueueWordIllustrations(
+          lexeme.targetLanguageCode,
+          lexeme.meanings.map((item) => ({
+            word: item.word,
+            meaning: item.translation,
+            example: item.example,
+            partOfSpeech: item.partOfSpeech,
+          })),
         );
         return toCheckWordResult(
           aiResult.input,
@@ -154,6 +175,36 @@ export class LexemeService {
       this.logger.warn(
         `Background enrich failed for "${event.word}": ${error instanceof Error ? error.message : String(error)}`,
       );
+    }
+  }
+
+  private enqueueWordIllustrations(
+    languageCode: string,
+    items: Array<{
+      word: string;
+      meaning: string;
+      example?: string;
+      partOfSpeech?: string;
+    }>,
+  ): void {
+    for (const item of items) {
+      const payload: TGenerateWordIllustrationDto = {
+        word: item.word,
+        meaning: item.meaning,
+        languageCode,
+        example: item.example,
+        partOfSpeech: item.partOfSpeech,
+        aspectRatio: '1:1',
+      };
+
+      this.imageClient
+        .emit(IMAGE_PATTERNS.GENERATE_WORD_ILLUSTRATION, payload)
+        .subscribe({
+          error: (err) =>
+            this.logger.warn(
+              `Failed to enqueue illustration for "${item.word}": ${err instanceof Error ? err.message : String(err)}`,
+            ),
+        });
     }
   }
 }

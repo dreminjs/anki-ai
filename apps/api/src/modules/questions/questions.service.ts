@@ -1,6 +1,21 @@
 import { Injectable } from '@nestjs/common';
+import {
+  AnswerReviewStatus,
+  LevelEventType,
+} from '../../../generated/prisma/enums.js';
 import { NotFoundError } from '../../classes/app.error.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { ProgressService } from '../progress/progress.service.js';
+
+const MIN_WORDS_FOR_POINTS = 15;
+const MAX_WRITTEN_POINTS_PER_DAY = 2;
+
+export interface ThreeLayerFeedback {
+  summary: string;
+  corrections: Array<{ before: string; after: string; note: string }>;
+  nativeRewrite: string;
+  praisedPhrases: string[];
+}
 
 function isUuid(value: string): boolean {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
@@ -10,7 +25,10 @@ function isUuid(value: string): boolean {
 
 @Injectable()
 export class QuestionsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly progressService: ProgressService,
+  ) {}
 
   async listDailyQuestions() {
     const rows = await this.prisma.dailyQuestion.findMany({
@@ -24,6 +42,31 @@ export class QuestionsService {
       question: row.question,
       level: row.level,
       starterHint: row.starterHint,
+    }));
+  }
+
+  async listUserAnswers(userId: string) {
+    const rows = await this.prisma.dailyQuestionAnswer.findMany({
+      where: { userId },
+      include: {
+        question: {
+          select: { slug: true, question: true, level: true },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 30,
+    });
+
+    return rows.map((row) => ({
+      id: row.id,
+      questionId: row.question.slug,
+      questionText: row.question.question,
+      level: row.question.level,
+      answer: row.answer,
+      wordCount: row.wordCount,
+      status: row.status,
+      feedback: row.feedback as ThreeLayerFeedback | null,
+      createdAt: row.createdAt.toISOString(),
     }));
   }
 
@@ -41,13 +84,105 @@ export class QuestionsService {
 
     const wordCount = trimmed ? trimmed.split(/\s+/).length : 0;
 
-    return this.prisma.dailyQuestionAnswer.create({
+    const record = await this.prisma.dailyQuestionAnswer.create({
       data: {
         userId,
         questionId: question.id,
         answer: trimmed,
         wordCount,
+        status: AnswerReviewStatus.PENDING,
       },
     });
+
+    // Award level points asynchronously (max 2/day, >= 15 words)
+    if (wordCount >= MIN_WORDS_FOR_POINTS) {
+      const startOfDay = new Date();
+      startOfDay.setUTCHours(0, 0, 0, 0);
+
+      const awardedToday = await this.prisma.levelEvent.count({
+        where: {
+          userLanguage: { userId },
+          type: LevelEventType.WRITTEN_ANSWER,
+          createdAt: { gte: startOfDay },
+        },
+      });
+
+      if (awardedToday < MAX_WRITTEN_POINTS_PER_DAY) {
+        await this.progressService.recordLevelEvent({
+          userId,
+          type: LevelEventType.WRITTEN_ANSWER,
+          points: 4,
+          referenceId: record.id,
+        });
+      }
+    }
+
+    // Background 3-layer review (non-blocking for user)
+    void this.buildBackgroundFeedback(record.id, trimmed, wordCount);
+
+    return record;
+  }
+
+  private async buildBackgroundFeedback(
+    answerId: string,
+    answer: string,
+    wordCount: number,
+  ): Promise<void> {
+    try {
+      const corrections: ThreeLayerFeedback['corrections'] = [];
+
+      if (/\bi\b/.test(answer)) {
+        corrections.push({
+          before: 'i',
+          after: 'I',
+          note: 'Местоимение «I» в английском всегда пишется с заглавной буквы.',
+        });
+      }
+
+      const praisedPhrases: string[] = [];
+      for (const phrase of [
+        'go hand in hand',
+        'figure out',
+        'peer pressure',
+        'overwhelmed',
+        'procrastinate',
+        'momentum',
+        'because',
+        'actually',
+      ]) {
+        if (answer.toLowerCase().includes(phrase)) {
+          praisedPhrases.push(phrase);
+        }
+      }
+
+      const normalizedSentence =
+        answer.length > 0
+          ? answer.charAt(0).toUpperCase() +
+            answer.slice(1).replace(/\bi\b/g, 'I')
+          : answer;
+
+      const feedback: ThreeLayerFeedback = {
+        summary:
+          wordCount >= MIN_WORDS_FOR_POINTS
+            ? 'Хороший развёрнутый ответ — мысль понятна и звучит естественно.'
+            : 'Неплохое начало! Попробуй добавить ещё пару деталей (15+ слов для бонусных очков).',
+        corrections,
+        nativeRewrite: normalizedSentence,
+        praisedPhrases,
+      };
+
+      await this.prisma.dailyQuestionAnswer.update({
+        where: { id: answerId },
+        data: {
+          status: AnswerReviewStatus.READY,
+          feedback: feedback as unknown as object,
+        },
+      });
+    } catch {
+      await this.prisma.dailyQuestionAnswer.update({
+        where: { id: answerId },
+        data: { status: AnswerReviewStatus.FAILED },
+      });
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import closeIcon from './close.svg';
 import searchIcon from './search.svg';
 import styles from './WordSearchInput.module.css';
 
@@ -84,14 +85,13 @@ export function WordSearchInput({
           aria-label={t('addWord.clearAriaLabel')}
           onClick={handleClear}
         >
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-            <path
-              d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </svg>
+          <img
+            src={closeIcon}
+            alt=""
+            width={16}
+            height={16}
+            aria-hidden="true"
+          />
         </button>
       )}
     </div>
