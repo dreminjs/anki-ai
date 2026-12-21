@@ -1,0 +1,151 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.toggleRow {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 16px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.toggleRow:hover {
+  background: var(--color-surface-container-low);
+}
+
+.headerLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.sparkIcon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.collapsedHint {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-on-surface-variant);
+  transition: transform 0.18s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.body {
+  display: grid;
+  gap: 12px;
+  padding: 0 16px 15px;
+  border-top: 1px solid var(--color-surface-container);
+  padding-top: 12px;
+}
+
+.coreIdea {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-on-surface);
+}
+
+.collocationsBlock {
+  display: grid;
+  gap: 7px;
+}
+
+.subLabel {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.collocationsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.collocationChip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #cce2d9;
+  background: #eff7f3;
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.collocationChip:hover {
+  background: #e2f2eb;
+  border-color: var(--color-primary);
+}
+
+.collocationPhrase {
+  font-weight: 700;
+  color: #164438;
+}
+
+.collocationTranslation {
+  font-size: 12.5px;
+  color: var(--color-on-surface-variant);
+}
+
+.usageNote {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+  border-left: 2.5px solid var(--color-primary);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-on-surface);
+}
+
+.usageLabel {
+  font-weight: 700;
+  color: var(--color-primary);
+}

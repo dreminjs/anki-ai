@@ -55,6 +55,18 @@ export declare const WordTranslationOptionSchema: z.ZodObject<{
     example: z.ZodString;
     exampleTranslation: z.ZodString;
 }, z.core.$strip>;
+export declare const WordCollocationSchema: z.ZodObject<{
+    phrase: z.ZodString;
+    translation: z.ZodString;
+}, z.core.$strip>;
+export declare const WordBreakdownSchema: z.ZodObject<{
+    coreIdea: z.ZodString;
+    collocations: z.ZodArray<z.ZodObject<{
+        phrase: z.ZodString;
+        translation: z.ZodString;
+    }, z.core.$strip>>;
+    usageNote: z.ZodNullable<z.ZodString>;
+}, z.core.$strip>;
 export declare const CheckCardCorrectnessResultSchema: z.ZodObject<{
     input: z.ZodString;
     output: z.ZodNullable<z.ZodString>;
@@ -76,6 +88,14 @@ export declare const CheckCardCorrectnessResultSchema: z.ZodObject<{
         RARE: "RARE";
         ARCHAIC: "ARCHAIC";
     }>>;
+    wordBreakdown: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        coreIdea: z.ZodString;
+        collocations: z.ZodArray<z.ZodObject<{
+            phrase: z.ZodString;
+            translation: z.ZodString;
+        }, z.core.$strip>>;
+        usageNote: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>>;
     translations: z.ZodArray<z.ZodObject<{
         id: z.ZodOptional<z.ZodUUID>;
         word: z.ZodString;

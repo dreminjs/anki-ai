@@ -13,6 +13,7 @@ export { Select } from './Select';
 export type { SelectOption, SelectProps } from './Select';
 export {
   chevronDownIcon,
+  chevronRightIcon,
   flagDeIcon,
   flagEsIcon,
   flagFrIcon,

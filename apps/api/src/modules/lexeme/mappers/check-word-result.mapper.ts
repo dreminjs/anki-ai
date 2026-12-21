@@ -1,4 +1,4 @@
-import type { TCheckCardCorrectnessResultDto } from 'types';
+import type { TCheckCardCorrectnessResultDto, TWordBreakdown } from 'types';
 import type { LexemeRepository } from '../lexeme.repository';
 
 export type LexemeWithMeanings = NonNullable<
@@ -10,6 +10,7 @@ export const toCheckWordResult = (
   lexeme: LexemeWithMeanings,
   output: string,
   valid: 'VALID' | 'TYPO',
+  wordBreakdown: TWordBreakdown | null = null,
 ): TCheckCardCorrectnessResultDto => ({
   input,
   output,
@@ -19,6 +20,7 @@ export const toCheckWordResult = (
   targetLanguageCode: lexeme.targetLanguageCode,
   lemma: lexeme.lemma,
   frequency: lexeme.frequency,
+  wordBreakdown,
   translations: lexeme.meanings.map((meaning) => ({
     id: meaning.id,
     word: meaning.word,

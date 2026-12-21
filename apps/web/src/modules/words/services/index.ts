@@ -1,1 +1,1 @@
-export { checkWordForCard, createUserCard } from './words.service';
+export { checkWordForCard, createUserCards } from './words.service';

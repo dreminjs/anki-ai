@@ -41,6 +41,17 @@ export const WordTranslationOptionSchema = z.object({
   exampleTranslation: z.string(),      // Перевод примера на nativeLanguageCode
 });
 
+export const WordCollocationSchema = z.object({
+  phrase: z.string(),
+  translation: z.string(),
+});
+
+export const WordBreakdownSchema = z.object({
+  coreIdea: z.string(),
+  collocations: z.array(WordCollocationSchema).max(4),
+  usageNote: z.string().nullable(),
+});
+
 export const CheckCardCorrectnessResultSchema = z.object({
   input: z.string(),
   output: z.string().nullable(),       // Исправленное слово (если была опечатка) или очищенный ввод; null при INVALID
@@ -50,6 +61,7 @@ export const CheckCardCorrectnessResultSchema = z.object({
   valid: WordValidationStatusSchema,
   lemma: z.string().nullable(),
   frequency: WordFrequencySchema.nullable(),
+  wordBreakdown: WordBreakdownSchema.nullable().optional(),
   translations: z.array(WordTranslationOptionSchema), // Пустой массив при INVALID, 1–4 основных значения при VALID/TYPO
 });
 

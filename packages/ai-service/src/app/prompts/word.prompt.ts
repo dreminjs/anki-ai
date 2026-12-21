@@ -24,6 +24,11 @@ Return valid JSON:
   "output": string|null,
   "lemma": string|null,
   "frequency": "EVERYDAY"|"COMMON"|"RARE"|"ARCHAIC"|null,
+  "wordBreakdown": {
+    "coreIdea": string,
+    "collocations": [{ "phrase": string, "translation": string }],
+    "usageNote": string|null
+  }|null,
   "translations": [{
     "word": string,
     "translation": string,
@@ -37,8 +42,12 @@ Return valid JSON:
   }]
 }
 Rules:
-- "valid": "VALID" if spelled right, "TYPO" if misspelled ("output"=corrected), "INVALID" if gibberish (null fields, "translations":[]).
+- "valid": "VALID" if spelled right, "TYPO" if misspelled ("output"=corrected), "INVALID" if gibberish (null fields, "wordBreakdown":null, "translations":[]).
 - "lemma": dictionary base form of "output" in input language.
+- "wordBreakdown": compact mnemonic breakdown (null if INVALID):
+  - "coreIdea": 1-2 short sentences in ${nativeLanguageCode} explaining the single underlying mental image/logic connecting the meanings (do NOT just list translations).
+  - "collocations": 2-4 high-frequency real-life phrases/prepositions in ${targetLanguageCode} with short ${nativeLanguageCode} translations (e.g. "free of charge", "in charge of").
+  - "usageNote": 1 concise nuance or "don't confuse with..." tip in ${nativeLanguageCode} (e.g. "charge" vs "price"), or null if there is no notable confusion.
 - "translations": 1-4 genuinely distinct meanings/equivalents, strictly ordered by real-world frequency (most common first). Never split synonyms/diminutives of the same meaning (return 1 item if 1 core meaning). Multiple items only for distinct concepts or parts of speech.
 - "explanation": concise 1-2 sentences in ${targetLanguageCode} (meaning, register, usage); "explanationTranslation": in ${nativeLanguageCode}.
 - "synonyms": 0-3 common ${targetLanguageCode} synonyms for this meaning ([] if none).

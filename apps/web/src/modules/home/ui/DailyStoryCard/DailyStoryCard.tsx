@@ -2,6 +2,8 @@ import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { DailyStoryPreview } from '../../models/home.interface';
+import bookIcon from './book.svg';
+import chevronRightIcon from './chevron-right.svg';
 import styles from './DailyStoryCard.module.css';
 
 export interface DailyStoryCardProps {
@@ -26,22 +28,13 @@ export function DailyStoryCard({ story, storyHref }: DailyStoryCardProps) {
     >
       <div className={styles.eyebrowRow}>
         <span className={styles.eyebrowLeft}>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
+          <img
+            src={bookIcon}
+            alt=""
+            width={14}
+            height={14}
             className={styles.eyebrowIcon}
-          >
-            <path
-              d="M8 4C6.9 3.2 5.2 2.9 3.2 3.05C2.8 3.1 2.5 3.4 2.5 3.8V11.8C2.5 12.25 2.85 12.55 3.3 12.5C5.2 12.35 6.9 12.65 8 13.5M8 4C9.1 3.2 10.8 2.9 12.8 3.05C13.2 3.1 13.5 3.4 13.5 3.8V11.8C13.5 12.25 13.15 12.55 12.7 12.5C10.8 12.35 9.1 12.65 8 13.5M8 4V13.5"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          />
           <span className={styles.eyebrowText}>{t('story.eyebrow')}</span>
         </span>
 
@@ -83,22 +76,13 @@ export function DailyStoryCard({ story, storyHref }: DailyStoryCardProps) {
           </p>
         )}
 
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
+        <img
+          src={chevronRightIcon}
+          alt=""
+          width={16}
+          height={16}
           className={styles.chevron}
-        >
-          <path
-            d="M6 3.5L10.5 8L6 12.5"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        />
       </div>
     </Link>
   );

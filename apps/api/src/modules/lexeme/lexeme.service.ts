@@ -92,6 +92,7 @@ export class LexemeService {
           lexeme,
           aiResult.output ?? lexeme.lemma,
           aiResult.valid === 'TYPO' ? 'TYPO' : 'VALID',
+          aiResult.wordBreakdown ?? null,
         );
       }
     } catch (error) {

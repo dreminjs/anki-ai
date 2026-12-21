@@ -1,7 +1,7 @@
 import type { TAddCardsDto, TCheckCardCorrectnessResultDto } from 'types';
 import { apiClient, getAccessToken } from '../../infra/api';
 import { buildFallbackLookupResult } from '../helpers/words.mock';
-import type { AddWordFormValues } from '../models/words.interface';
+import type { SaveWordCardItem } from '../models/words.interface';
 
 export async function checkWordForCard(params: {
   content: string;
@@ -23,7 +23,7 @@ export async function checkWordForCard(params: {
         content: params.content.trim(),
         targetLanguageCode: params.targetLanguageCode,
         nativeLanguageCode: params.nativeLanguageCode,
-        direction: 'TARGET_TO_NATIVE',
+        direction: 'AUTO',
       },
     );
     return data;
@@ -36,38 +36,37 @@ export async function checkWordForCard(params: {
   }
 }
 
-export async function createUserCard(values: AddWordFormValues): Promise<void> {
-  const trimmedWord = values.word.trim();
-  const trimmedTranslation = values.translation.trim();
-  const trimmedExample = values.example.trim();
-
-  if (!getAccessToken()) {
+export async function createUserCards(
+  items: SaveWordCardItem[],
+): Promise<void> {
+  if (items.length === 0 || !getAccessToken()) {
     return;
   }
 
-  const examples = trimmedExample ? [{ sentence: trimmedExample }] : undefined;
+  const payload: TAddCardsDto = {
+    cards: items.map((item) => {
+      const trimmedExample = item.customExample?.trim();
+      const examples = trimmedExample
+        ? [{ sentence: trimmedExample }]
+        : undefined;
 
-  const payload: TAddCardsDto = values.selectedMeaningId
-    ? {
-        cards: [
-          {
-            meaningId: values.selectedMeaningId,
-            translation: trimmedTranslation,
-            examples,
-          },
-        ],
+      if (item.meaningId) {
+        return {
+          meaningId: item.meaningId,
+          translation: item.translation.trim(),
+          examples,
+        };
       }
-    : {
-        cards: [
-          {
-            word: trimmedWord,
-            translation: trimmedTranslation,
-            targetLanguageCode: values.targetLanguageCode,
-            partOfSpeech: values.partOfSpeech,
-            examples,
-          },
-        ],
+
+      return {
+        word: item.word.trim(),
+        translation: item.translation.trim(),
+        targetLanguageCode: item.targetLanguageCode,
+        partOfSpeech: item.partOfSpeech,
+        examples,
       };
+    }),
+  };
 
   await apiClient.post('/cards', payload);
 }
