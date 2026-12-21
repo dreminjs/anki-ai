@@ -2,6 +2,7 @@ import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 import { authResources } from '../../auth/i18n/auth.messages';
+import { cardPacksResources } from '../../card-packs/i18n/card-packs.messages';
 import { homeResources } from '../../home/i18n/home.messages';
 import { storiesResources } from '../../stories/i18n/stories.messages';
 import { studyResources } from '../../study/i18n/study.messages';
@@ -18,6 +19,7 @@ i18n
     resources: {
       ru: {
         auth: authResources.ru,
+        cardPacks: cardPacksResources.ru,
         home: homeResources.ru,
         stories: storiesResources.ru,
         study: studyResources.ru,
@@ -25,6 +27,7 @@ i18n
       },
       en: {
         auth: authResources.en,
+        cardPacks: cardPacksResources.en,
         home: homeResources.en,
         stories: storiesResources.en,
         study: studyResources.en,
@@ -32,6 +35,7 @@ i18n
       },
       de: {
         auth: authResources.de,
+        cardPacks: cardPacksResources.de,
         home: homeResources.de,
         stories: storiesResources.de,
         study: studyResources.de,

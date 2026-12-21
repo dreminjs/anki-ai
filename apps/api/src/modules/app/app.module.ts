@@ -21,6 +21,10 @@ import { TransactionalAdapterPrisma } from '@nestjs-cls/transactional-adapter-pr
 import { PrismaService } from '../prisma/prisma.service';
 import { CardsModule } from '../cards/core/cards.module';
 import { LexemeModule } from '../lexeme/lexeme.module';
+import { ProgressModule } from '../progress/progress.module';
+import { QuestionsModule } from '../questions/questions.module';
+import { SrsModule } from '../srs/srs.module';
+import { TextsModule } from '../texts/texts.module';
 
 @Module({
   imports: [
@@ -46,6 +50,10 @@ import { LexemeModule } from '../lexeme/lexeme.module';
     UserCardsModule,
     CardsModule,
     LexemeModule,
+    ProgressModule,
+    QuestionsModule,
+    SrsModule,
+    TextsModule,
     ClientsModule.registerAsync({
       isGlobal: true,
       clients: [

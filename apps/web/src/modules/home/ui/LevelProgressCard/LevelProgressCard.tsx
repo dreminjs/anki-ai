@@ -34,12 +34,20 @@ export function LevelProgressCard({
       })}
     >
       <div className={styles.topRow}>
-        <span className={styles.levelHeading}>
-          {summary.currentLevel}
-          <span className={styles.levelArrow} aria-hidden="true">
-            →
+        <span className={styles.levelGroup}>
+          <span className={styles.levelHeading}>
+            {summary.currentLevel}
+            <span className={styles.levelArrow} aria-hidden="true">
+              →
+            </span>
+            {summary.targetLevel}
           </span>
-          {summary.targetLevel}
+          {summary.levelConfidence === 'UNVERIFIED' && (
+            <span className={styles.confidenceNote}>вы указали</span>
+          )}
+          {summary.levelConfidence === 'PROVISIONAL' && (
+            <span className={styles.confidenceNote}>примерно</span>
+          )}
         </span>
 
         <span className={styles.analyticsHint}>

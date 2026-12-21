@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { SpeakButton } from '../../../words';
+import { getVocabImageUrlByWord, SpeakButton } from '../../../words';
 import type { SelectedStoryWord } from '../../hooks/use-story-reader';
 import closeIcon from './close.svg';
 import styles from './StoryWordPopover.module.css';
@@ -27,6 +27,9 @@ export function StoryWordPopover({
 }: StoryWordPopoverProps) {
   const { t } = useTranslation('stories');
   const { entry, displayWord } = selected;
+  const imageUrl =
+    getVocabImageUrlByWord(entry?.lemma ?? '') ??
+    getVocabImageUrlByWord(displayWord);
 
   return (
     <aside className={styles.overlay} role="dialog" aria-label={displayWord}>
@@ -60,6 +63,16 @@ export function StoryWordPopover({
             </button>
           </div>
         </div>
+
+        {imageUrl && (
+          <div className={styles.thumbWrap}>
+            <img
+              src={imageUrl}
+              alt={entry?.word ?? displayWord}
+              className={styles.thumbImage}
+            />
+          </div>
+        )}
 
         {isLoadingTranslation && !entry ? (
           <div className={styles.loadingState} aria-busy="true">

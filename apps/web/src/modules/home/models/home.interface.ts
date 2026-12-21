@@ -6,9 +6,12 @@ export type WordsSessionStatus = 'pending' | 'completed';
 
 export type HomeTabId = 'today' | 'read' | 'words' | 'practice';
 
+export type LevelConfidence = 'UNVERIFIED' | 'PROVISIONAL' | 'CONFIRMED';
+
 export interface LevelProgressSummary {
   currentLevel: OnboardingCefrLevel;
   targetLevel: OnboardingCefrLevel;
+  levelConfidence?: LevelConfidence;
   progressPercent: number;
   totalWords: number;
   weeklyAddedWords: number;
@@ -37,6 +40,7 @@ export interface DailyStoryPreview {
   teaser: string;
   readingMinutes: number;
   level: OnboardingCefrLevel;
+  coverUrl?: string | null;
   unknownWords: string[];
 }
 

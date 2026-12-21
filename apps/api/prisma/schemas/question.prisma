@@ -1,0 +1,23 @@
+model DailyQuestion {
+  id           String    @id @default(uuid()) @db.Uuid
+  slug         String    @unique
+  question     String
+  level        CefrLevel
+  languageCode String    @default("en")
+  starterHint  String?
+  createdAt    DateTime  @default(now())
+
+  answers      DailyQuestionAnswer[]
+}
+
+model DailyQuestionAnswer {
+  id         String        @id @default(uuid()) @db.Uuid
+  userId     String        @db.Uuid
+  questionId String        @db.Uuid
+  question   DailyQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answer     String
+  wordCount  Int
+  createdAt  DateTime      @default(now())
+
+  @@index([userId, createdAt])
+}

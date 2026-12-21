@@ -30,10 +30,19 @@
   font-weight: 500;
 }
 
+.wordInVocab {
+  padding: 1px 4px;
+  margin: 0 -1px;
+  border-radius: 6px;
+  background: #dff0e8;
+  color: #164438;
+  font-weight: 600;
+}
+
 .wordSelected {
-  background: rgba(46, 111, 94, 0.16);
+  background: rgba(46, 111, 94, 0.22);
   color: var(--color-primary);
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .word:focus-visible {

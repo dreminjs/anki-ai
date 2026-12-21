@@ -1,0 +1,56 @@
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+import type { CefrLevel } from '../../../generated/prisma/enums.js';
+import { AccessTokenGuard } from '../token/guards/accees-token.guard.js';
+import { CurrentUser } from '../user/decorators/user.decorator.js';
+import { TextsService } from './texts.service.js';
+
+interface SubmitQuizBody {
+  answers: Array<{
+    questionId: string;
+    selectedIndex: number;
+  }>;
+}
+
+@UseGuards(AccessTokenGuard)
+@Controller('texts')
+export class TextsController {
+  constructor(private readonly textsService: TextsService) {}
+
+  @Get()
+  async list(
+    @CurrentUser('id') userId: string,
+    @Query('level') level?: CefrLevel,
+  ) {
+    return this.textsService.listTexts(userId, level);
+  }
+
+  @Get('daily')
+  async daily(@CurrentUser('id') userId: string) {
+    return this.textsService.getDailyText(userId);
+  }
+
+  @Get(':id')
+  async detail(
+    @CurrentUser('id') userId: string,
+    @Param('id') id: string,
+  ) {
+    return this.textsService.getTextByIdOrSlug(userId, id);
+  }
+
+  @Post(':id/quiz-submit')
+  async submitQuiz(
+    @CurrentUser('id') userId: string,
+    @Param('id') id: string,
+    @Body() body: SubmitQuizBody,
+  ) {
+    return this.textsService.submitQuiz(userId, id, body.answers ?? []);
+  }
+}

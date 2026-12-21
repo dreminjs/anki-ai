@@ -12,14 +12,25 @@ import {
   SetupLevelAndPacePage,
   StarterPacksPage,
 } from '../auth';
+import { AnalyticsPage } from '../analytics';
+import { CardPacksPage } from '../card-packs';
 import { HomeLayout, HomePage, SectionPlaceholderPage } from '../home';
 import { StoriesPage, StoryReaderPage } from '../stories';
 import { StudyPage } from '../study';
-import { AddWordPage, WordsPage } from '../words';
+import { AddWordPage, GlobalWordLookup, WordsPage } from '../words';
+
+function AppFrame() {
+  return (
+    <>
+      <HomeLayout />
+      <GlobalWordLookup />
+    </>
+  );
+}
 
 export const router = createBrowserRouter([
   {
-    element: <HomeLayout />,
+    element: <AppFrame />,
     children: [
       {
         path: '/',
@@ -42,14 +53,16 @@ export const router = createBrowserRouter([
         element: <AddWordPage />,
       },
       {
+        path: '/packs',
+        element: <CardPacksPage />,
+      },
+      {
         path: '/practice',
         element: <SectionPlaceholderPage titleKey="nav.practice" />,
       },
       {
         path: '/analytics',
-        element: (
-          <SectionPlaceholderPage titleKey="placeholders.analyticsTitle" />
-        ),
+        element: <AnalyticsPage />,
       },
     ],
   },

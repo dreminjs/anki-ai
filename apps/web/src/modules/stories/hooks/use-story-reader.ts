@@ -7,6 +7,7 @@ import { useGetMeQuery } from '../../user';
 import {
   useAddCardMutation,
   useCheckWordQuery,
+  useGetMyCardsQuery,
   useSetPrefillQuery,
 } from '../../words';
 import type { StoryGlossaryEntry } from '../models/stories.interface';
@@ -27,6 +28,7 @@ export function useStoryReader(storyId: string | undefined) {
   const setPrefillQuery = useSetPrefillQuery();
   const hasToken = Boolean(getAccessToken());
   const { data: user } = useGetMeQuery({ enabled: hasToken });
+  const myCardsQuery = useGetMyCardsQuery({ limit: 50 });
   const nativeLanguageCode = user?.userInfo?.nativeLanguage?.code ?? 'ru';
 
   const [selectedWord, setSelectedWord] = useState<SelectedStoryWord | null>(
@@ -78,6 +80,24 @@ export function useStoryReader(storyId: string | undefined) {
       ),
     [story],
   );
+
+  const vocabWordsSet = useMemo(() => {
+    const next = new Set<string>();
+    if (hasToken && myCardsQuery.data?.pages) {
+      for (const page of myCardsQuery.data.pages) {
+        for (const card of page.items) {
+          const normalized = card.word.trim().toLowerCase();
+          if (normalized) next.add(normalized);
+          const lexemeWord = card.lexemeMeaning?.word?.trim().toLowerCase();
+          if (lexemeWord) next.add(lexemeWord);
+        }
+      }
+    }
+    for (const word of savedWords) {
+      next.add(word.toLowerCase());
+    }
+    return next;
+  }, [hasToken, myCardsQuery.data, savedWords]);
 
   const selectWord = (normalizedWord: string, displayWord: string) => {
     if (!story) return;
@@ -146,6 +166,7 @@ export function useStoryReader(storyId: string | undefined) {
     story,
     isLoading: storyQuery.isPending,
     unknownWordsSet,
+    vocabWordsSet,
     selectedWord: resolvedSelectedWord,
     isLookingUpWord: shouldLookupLive && liveLookupQuery.isFetching,
     selectWord,

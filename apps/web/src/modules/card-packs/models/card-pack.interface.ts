@@ -2,6 +2,8 @@ import type { InterestWithCategory } from '../../interests';
 
 export type CardPackLocalizedName = Record<string, string>;
 
+export type CardPackLevelFilter = 'ALL' | 'A2' | 'B1' | 'B2' | 'C1';
+
 export interface CardPackItem {
   id: string;
   key: string;

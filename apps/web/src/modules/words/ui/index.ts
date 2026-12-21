@@ -5,6 +5,7 @@ export {
   CustomMeaningSheet,
   type CustomMeaningSheetProps,
 } from './CustomMeaningSheet';
+export { GlobalWordLookup } from './GlobalWordLookup';
 export {
   LanguageProfilePill,
   type LanguageProfilePillProps,
@@ -18,6 +19,10 @@ export {
   UserWordCardItem,
   type UserWordCardItemProps,
 } from './UserWordCardItem';
+export {
+  UserWordDetailModal,
+  type UserWordDetailModalProps,
+} from './UserWordDetailModal';
 export {
   VirtualizedWordsList,
   type VirtualizedWordsListProps,

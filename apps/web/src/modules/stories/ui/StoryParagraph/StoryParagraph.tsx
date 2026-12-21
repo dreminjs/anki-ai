@@ -7,6 +7,7 @@ export interface StoryParagraphProps {
   text: string;
   languageCode: string;
   unknownWords: Set<string>;
+  vocabWords: Set<string>;
   selectedWord: string | null;
   onSelectWord: (normalizedWord: string, displayWord: string) => void;
 }
@@ -15,12 +16,13 @@ export function StoryParagraph({
   text,
   languageCode,
   unknownWords,
+  vocabWords,
   selectedWord,
   onSelectWord,
 }: StoryParagraphProps) {
   const tokens = useMemo(
-    () => tokenizeParagraph(text, unknownWords),
-    [text, unknownWords],
+    () => tokenizeParagraph(text, unknownWords, vocabWords),
+    [text, unknownWords, vocabWords],
   );
 
   return (
@@ -39,7 +41,9 @@ export function StoryParagraph({
             type="button"
             className={clsx(
               styles.word,
-              token.isUnknown && styles.wordUnknown,
+              token.isInVocabulary
+                ? styles.wordInVocab
+                : token.isUnknown && styles.wordUnknown,
               isSelected && styles.wordSelected,
             )}
             onClick={() => onSelectWord(normalized, token.text)}

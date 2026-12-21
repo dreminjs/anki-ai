@@ -5,23 +5,17 @@ import styles from './VirtualizedWordsList.module.css';
 
 export interface VirtualizedWordsListProps {
   cards: UserWordCard[];
-  expandedCardId: string | null;
-  deletingCardId: string | null;
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
-  onToggleExpand: (cardId: string) => void;
-  onDelete: (cardId: string) => void;
+  onSelectCard: (cardId: string) => void;
   onLoadMore: () => void;
 }
 
 export function VirtualizedWordsList({
   cards,
-  expandedCardId,
-  deletingCardId,
   hasNextPage,
   isFetchingNextPage,
-  onToggleExpand,
-  onDelete,
+  onSelectCard,
   onLoadMore,
 }: VirtualizedWordsListProps) {
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -49,13 +43,7 @@ export function VirtualizedWordsList({
       <div className={styles.masonry}>
         {cards.map((card) => (
           <div key={card.id} className={styles.pinItem}>
-            <UserWordCardItem
-              card={card}
-              isExpanded={expandedCardId === card.id}
-              isDeleting={deletingCardId === card.id}
-              onToggleExpand={onToggleExpand}
-              onDelete={onDelete}
-            />
+            <UserWordCardItem card={card} onSelect={onSelectCard} />
           </div>
         ))}
       </div>

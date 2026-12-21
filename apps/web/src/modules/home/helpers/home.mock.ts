@@ -94,6 +94,7 @@ export const SAMPLE_HOME_OVERVIEW: HomeOverviewData = {
       'Most people wait for motivation to strike, but tiny daily adjustments reshape how you act without draining willpower.',
     readingMinutes: 2,
     level: 'B2',
+    coverUrl: '/stories/small-habits.jpg',
     unknownWords: [
       'friction',
       'cue',

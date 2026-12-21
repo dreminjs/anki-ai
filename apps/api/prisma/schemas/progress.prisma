@@ -1,0 +1,31 @@
+enum LevelEventType {
+  WORD_GRADUATED
+  WORD_USED_IN_WRITING
+  QUIZ_PASSED
+  WRITTEN_ANSWER
+}
+
+model LevelEvent {
+  id             String         @id @default(uuid()) @db.Uuid
+  userLanguageId String         @db.Uuid
+  userLanguage   UserLanguage   @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  type           LevelEventType
+  occurrence     Int            @default(1)
+  points         Float
+  ruleVersion    Int            @default(1)
+  referenceId    String?
+  createdAt      DateTime       @default(now())
+
+  @@unique([userLanguageId, type, referenceId])
+  @@index([userLanguageId, createdAt])
+}
+
+model VocabCheck {
+  id             String       @id @default(uuid()) @db.Uuid
+  userLanguageId String       @db.Uuid
+  userLanguage   UserLanguage @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  resultByBand   Json
+  createdAt      DateTime     @default(now())
+
+  @@index([userLanguageId, createdAt])
+}

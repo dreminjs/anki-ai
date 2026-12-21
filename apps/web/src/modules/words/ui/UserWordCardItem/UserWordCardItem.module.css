@@ -18,11 +18,6 @@
   box-shadow: 0 6px 18px rgba(31, 36, 33, 0.08);
 }
 
-.cardExpanded {
-  border-color: rgba(46, 111, 94, 0.4);
-  box-shadow: 0 8px 22px rgba(31, 36, 33, 0.1);
-}
-
 .mediaSurface {
   position: relative;
   display: flex;
@@ -75,25 +70,55 @@
   background: linear-gradient(160deg, #ebf0ee 0%, #dae4e1 100%);
 }
 
-.coverImage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.pinTrigger {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  min-width: 0;
 }
 
-.scrim {
+.pinTrigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+  border-radius: 18px;
+}
+
+.imageFrame {
+  position: relative;
+  width: 100%;
+  background: #fbf9f2;
+  overflow: hidden;
+}
+
+.coverImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.topBarOverlay {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(22, 27, 24, 0.82) 0%,
-    rgba(22, 27, 24, 0.25) 52%,
-    rgba(22, 27, 24, 0.14) 100%
-  );
-  pointer-events: none;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.speakFloating {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 2px 6px rgba(31, 36, 33, 0.1);
+}
+
+.caption {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px 12px;
+  background: var(--color-surface-container-lowest);
 }
 
 .topBar {
@@ -188,113 +213,8 @@
   overflow-wrap: anywhere;
 }
 
-.details {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  padding: 12px;
-  background: var(--color-surface-container-lowest);
-  border-top: 1px solid rgba(31, 36, 33, 0.06);
-}
-
-.explanation {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.42;
-  color: var(--color-on-surface);
-}
-
-.examplesBlock {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
-}
-
-.sectionLabel {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.examplesList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
-}
-
-.exampleItem {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 7px 9px;
-  border-radius: 10px;
-  background: var(--color-surface-alt);
-}
-
-.exampleText {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--color-on-surface);
-  overflow-wrap: anywhere;
-}
-
-.synonyms {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--color-on-surface-variant);
-}
-
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 2px;
-}
-
-.statusText {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--color-text-muted);
-}
-
-.deleteButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 28px;
-  padding: 0 8px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: #8a3d36;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 140ms ease, opacity 140ms ease;
-}
-
-.deleteButton:hover:not(:disabled) {
-  background: rgba(138, 61, 54, 0.08);
-}
-
-.deleteButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .card,
-  .deleteButton {
+  .card {
     transition: none;
   }
 }

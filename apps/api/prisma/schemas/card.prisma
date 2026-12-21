@@ -31,16 +31,18 @@ model CardPack {
 }
 
 model CardReview {
-  id         String          @id @default(uuid()) @db.Uuid
-  grade      Int
-  inputKind  InputCardKind
-  swipeDir   SwipeDirection?
-  answerMs   Int?
-  userCardId String          @db.Uuid
-  userCard   UserCard        @relation(fields: [userCardId], references: [id], onDelete: Cascade)
-  createdAt  DateTime        @default(now())
-  userId     String          @db.Uuid
-  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id            String          @id @default(uuid()) @db.Uuid
+  grade         Int
+  inputKind     InputCardKind
+  swipeDir      SwipeDirection?
+  answerMs      Int?
+  clientEventId String?         @unique @db.Uuid
+  ruleVersion   Int             @default(1)
+  userCardId    String          @db.Uuid
+  userCard      UserCard        @relation(fields: [userCardId], references: [id], onDelete: Cascade)
+  createdAt     DateTime        @default(now())
+  userId        String          @db.Uuid
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
   @@index([userCardId, createdAt])

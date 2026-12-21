@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   collectCardExamples,
+  getVocabImageUrl,
   SpeakButton,
   type UserWordCard,
 } from '../../../words';
@@ -46,6 +47,7 @@ export function SwipeFlashcard({
   const cefrLevel = card.lexemeMeaning?.cefrLevel ?? null;
   const explanation = card.lexemeMeaning?.explanation?.trim() || null;
   const examples = collectCardExamples(card).slice(0, 2);
+  const imageUrl = getVocabImageUrl(card);
 
   const metaParts = [
     partOfSpeech?.toLowerCase(),
@@ -101,6 +103,16 @@ export function SwipeFlashcard({
       </div>
 
       <div className={styles.wordCenter}>
+        {imageUrl && (
+          <div className={styles.illustrationWrap}>
+            <img
+              src={imageUrl}
+              alt={card.word}
+              className={styles.illustration}
+              draggable={false}
+            />
+          </div>
+        )}
         <h2 className={styles.word} lang={languageCode}>
           {card.word}
         </h2>

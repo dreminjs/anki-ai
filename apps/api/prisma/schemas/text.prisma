@@ -1,0 +1,70 @@
+enum TextProgressStatus {
+  UNREAD
+  PASSED
+}
+
+model Text {
+  id             String         @id @default(uuid()) @db.Uuid
+  slug           String         @unique
+  title          String
+  teaser         String
+  topic          String
+  languageCode   String         @default("en")
+  level          CefrLevel
+  readingMinutes Int            @default(3)
+  coverUrl       String?
+  isDaily        Boolean        @default(false)
+  paragraphs     String[]
+  openQuestion   String?
+  openTargetWords String[]      @default([])
+  openMinWords   Int            @default(20)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  words          TextWord[]
+  quizQuestions  QuizQuestion[]
+  progresses     TextProgress[]
+}
+
+model TextWord {
+  id          String        @id @default(uuid()) @db.Uuid
+  textId      String        @db.Uuid
+  text        Text          @relation(fields: [textId], references: [id], onDelete: Cascade)
+  word        String
+  lemma       String
+  translation String
+  partOfSpeech PartOfSpeech @default(other)
+  explanation String
+  example     String
+
+  @@unique([textId, lemma])
+}
+
+model QuizQuestion {
+  id           String   @id @default(uuid()) @db.Uuid
+  textId       String   @db.Uuid
+  text         Text     @relation(fields: [textId], references: [id], onDelete: Cascade)
+  position     Int      @default(0)
+  question     String
+  options      String[]
+  correctIndex Int
+  explanation  String
+
+  @@index([textId, position])
+}
+
+model TextProgress {
+  id             String             @id @default(uuid()) @db.Uuid
+  userId         String             @db.Uuid
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  textId         String             @db.Uuid
+  text           Text               @relation(fields: [textId], references: [id], onDelete: Cascade)
+  status         TextProgressStatus @default(UNREAD)
+  bestScore      Float              @default(0)
+  failedAttempts Int                @default(0)
+  cooldownUntil  DateTime?
+  passedAt       DateTime?
+  updatedAt      DateTime           @updatedAt
+
+  @@unique([userId, textId])
+}

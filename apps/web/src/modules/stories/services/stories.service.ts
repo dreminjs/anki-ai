@@ -1,12 +1,34 @@
-import { SAMPLE_STORIES } from '../helpers/stories.mock';
+import { apiClient } from '../../infra/api';
 import type { StoryItem } from '../models/stories.interface';
 
+export interface SubmitStoryQuizResponse {
+  passed: boolean;
+  onCooldown: boolean;
+  cooldownUntil: string | null;
+  score: number;
+  correctCount: number;
+  totalCount: number;
+  wrongQuestionIds: string[];
+  boostedWordsCount: number;
+}
+
 export async function getStories(): Promise<StoryItem[]> {
-  // Contract-ready for GET /texts once apps/api texts endpoints are implemented
-  return Promise.resolve(SAMPLE_STORIES);
+  const { data } = await apiClient.get<StoryItem[]>('/texts');
+  return data;
 }
 
 export async function getStoryById(storyId: string): Promise<StoryItem | null> {
-  const found = SAMPLE_STORIES.find((story) => story.id === storyId);
-  return Promise.resolve(found ?? null);
+  const { data } = await apiClient.get<StoryItem>(`/texts/${storyId}`);
+  return data ?? null;
+}
+
+export async function submitStoryQuiz(
+  storyId: string,
+  answers: Array<{ questionId: string; selectedIndex: number }>,
+): Promise<SubmitStoryQuizResponse> {
+  const { data } = await apiClient.post<SubmitStoryQuizResponse>(
+    `/texts/${storyId}/quiz-submit`,
+    { answers },
+  );
+  return data;
 }

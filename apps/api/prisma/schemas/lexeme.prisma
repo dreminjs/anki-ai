@@ -25,7 +25,8 @@ model Lexeme {
     targetLanguageCode String // изучаемый язык ("en")
     nativeLanguageCode String // родной язык ("ru")
     frequency          WordFrequency?
-  meaningsComplete   Boolean         @default(false) // true — значения получены полным разбором слова (TARGET_TO_NATIVE), можно отдавать из кэша
+    meaningsComplete   Boolean         @default(false) // true — значения получены полным разбором слова (TARGET_TO_NATIVE), можно отдавать из кэша
+    wordBreakdown      Json?
     meanings           LexemeMeaning[]
     aliases            LexemeAlias[]
     createdAt          DateTime        @default(now())
@@ -47,6 +48,8 @@ model LexemeMeaning {
     synonyms               String[] // 0–3 синонима на изучаемом языке
     example                String // пример предложения на изучаемом языке
     exampleTranslation     String // перевод примера на родной язык
+    ipa                    String? // IPA транскрипция для данного значения (омографы)
+    audioUrl               String? // ссылка на TTS-аудио в S3
     position               Int            @default(0) // порядок по частотности (0 — самое частое)
     cardPackCards          CardPackCard[]
     userCards              UserCard[]

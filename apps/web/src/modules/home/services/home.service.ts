@@ -1,10 +1,10 @@
 import { apiClient, getAccessToken } from '../../infra/api';
 import type { OnboardingCefrLevel } from '../../user/models/user.interface';
-import {
-  PREFETCHED_DAILY_QUESTIONS,
-  SAMPLE_HOME_OVERVIEW,
-} from '../helpers/home.mock';
-import type { HomeOverviewData } from '../models/home.interface';
+import type {
+  DailyQuestionItem,
+  DailyStoryPreview,
+  HomeOverviewData,
+} from '../models/home.interface';
 
 const NEXT_LEVEL_MAP: Record<OnboardingCefrLevel, OnboardingCefrLevel> = {
   A1: 'A2',
@@ -19,6 +19,16 @@ function getTargetCefrLevel(
   current: OnboardingCefrLevel,
 ): OnboardingCefrLevel {
   return NEXT_LEVEL_MAP[current];
+}
+
+interface ApiProgressOverview {
+  currentLevel: OnboardingCefrLevel;
+  targetLevel: OnboardingCefrLevel;
+  levelConfidence: 'UNVERIFIED' | 'PROVISIONAL' | 'CONFIRMED';
+  progressPercent: number;
+  totalWords: number;
+  weeklyAddedWords: number;
+  streakDays: number;
 }
 
 interface ApiUserLanguageItem {
@@ -56,12 +66,13 @@ export async function fetchHomeOverview(options?: {
     levelProgress: {
       currentLevel: 'A1',
       targetLevel: 'A2',
+      levelConfidence: 'UNVERIFIED',
       progressPercent: 0,
       totalWords: 0,
       weeklyAddedWords: 0,
       streakDays: 0,
     },
-    initialQuestions: PREFETCHED_DAILY_QUESTIONS,
+    initialQuestions: [],
     wordsSession: {
       status: 'completed',
       reviewCount: 0,
@@ -71,29 +82,34 @@ export async function fetchHomeOverview(options?: {
       estimatedMinutes: 0,
       previewWords: [],
     },
-    dailyStory: SAMPLE_HOME_OVERVIEW.dailyStory,
+    dailyStory: null,
   };
 
   if (!getAccessToken()) {
     return emptyOverview;
   }
 
-  const [languagesRes, cardsRes] = await Promise.allSettled([
-    apiClient.get<ApiUserLanguageItem[]>('/user/languages'),
-    apiClient.get<ApiUserCardsPage | ApiUserCardItem[]>('/user-cards', {
-      params: { limit: 6 },
-    }),
-  ]);
+  const [languagesRes, cardsRes, progressRes, questionsRes, dailyStoryRes] =
+    await Promise.allSettled([
+      apiClient.get<ApiUserLanguageItem[]>('/user/languages'),
+      apiClient.get<ApiUserCardsPage | ApiUserCardItem[]>('/user-cards', {
+        params: { limit: 6 },
+      }),
+      apiClient.get<ApiProgressOverview>('/progress/overview'),
+      apiClient.get<DailyQuestionItem[]>('/questions/daily'),
+      apiClient.get<DailyStoryPreview | null>('/texts/daily'),
+    ]);
 
   const activeLang =
     languagesRes.status === 'fulfilled' ? languagesRes.value.data[0] : null;
+  const progress =
+    progressRes.status === 'fulfilled' ? progressRes.value.data : null;
   const currentLevel: OnboardingCefrLevel =
-    activeLang?.selfReportedLevel ?? 'B1';
-  const targetLevel = getTargetCefrLevel(currentLevel);
+    progress?.currentLevel ?? activeLang?.selfReportedLevel ?? 'B1';
+  const targetLevel = progress?.targetLevel ?? getTargetCefrLevel(currentLevel);
 
   const cardsPayload =
     cardsRes.status === 'fulfilled' ? cardsRes.value.data : null;
-
   const cardsList = Array.isArray(cardsPayload)
     ? cardsPayload
     : (cardsPayload?.items ?? []);
@@ -122,20 +138,26 @@ export async function fetchHomeOverview(options?: {
 
   const dailyLimit = activeLang?.dailyRepeatWordsLimit ?? 20;
   const progressPercent =
-    counts.ALL > 0
+    progress?.progressPercent ??
+    (counts.ALL > 0
       ? Math.min(100, Math.round((counts.REVIEW / counts.ALL) * 100))
-      : 0;
+      : 0);
 
   return {
     ...emptyOverview,
     levelProgress: {
       currentLevel,
       targetLevel,
+      levelConfidence: progress?.levelConfidence ?? 'UNVERIFIED',
       progressPercent,
-      totalWords: counts.ALL,
-      weeklyAddedWords: 0,
-      streakDays: 0,
+      totalWords: progress?.totalWords ?? counts.ALL,
+      weeklyAddedWords: progress?.weeklyAddedWords ?? 0,
+      streakDays: progress?.streakDays ?? 0,
     },
+    initialQuestions:
+      questionsRes.status === 'fulfilled' && Array.isArray(questionsRes.value.data)
+        ? questionsRes.value.data
+        : [],
     wordsSession: {
       status: totalDue > 0 ? 'pending' : 'completed',
       reviewCount,
@@ -146,5 +168,7 @@ export async function fetchHomeOverview(options?: {
         totalDue > 0 ? Math.max(1, Math.round(totalDue * 0.2)) : 0,
       previewWords,
     },
+    dailyStory:
+      dailyStoryRes.status === 'fulfilled' ? dailyStoryRes.value.data : null,
   };
 }

@@ -5,6 +5,7 @@ export {
   filterUserCards,
 } from './filter-user-cards';
 export { formatSubmitLabel } from './format-submit-label';
+export { getVocabImageUrl, getVocabImageUrlByWord } from './get-vocab-image-url';
 export { isSpeechSupported, speakText, stopSpeaking } from './speak-text';
 export { wordsKeys } from './words.keys';
 export {

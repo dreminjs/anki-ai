@@ -82,6 +82,7 @@ export function StoryReaderPage() {
                   text={paragraph}
                   languageCode={story.languageCode}
                   unknownWords={reader.unknownWordsSet}
+                  vocabWords={reader.vocabWordsSet}
                   selectedWord={reader.selectedWord?.normalizedWord ?? null}
                   onSelectWord={reader.selectWord}
                 />
