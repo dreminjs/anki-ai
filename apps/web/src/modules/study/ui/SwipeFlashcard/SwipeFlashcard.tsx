@@ -116,6 +116,22 @@ export function SwipeFlashcard({
         <h2 className={styles.word} lang={languageCode}>
           {card.word}
         </h2>
+
+        {/* When a card has no illustration yet (especially for polysemous words),
+            show its context example on the front face to disambiguate the meaning */}
+        {!imageUrl && !isRevealed && examples.length > 0 && (
+          <div className={styles.frontExampleBox}>
+            <p className={styles.frontExampleText} lang={languageCode}>
+              “{examples[0]}”
+            </p>
+            <SpeakButton
+              text={examples[0]}
+              languageCode={languageCode}
+              ariaLabel={t('card.listenExample')}
+              size="sm"
+            />
+          </div>
+        )}
       </div>
 
       {isRevealed ? (

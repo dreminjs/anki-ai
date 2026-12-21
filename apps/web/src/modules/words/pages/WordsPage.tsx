@@ -25,6 +25,7 @@ export function WordsPage() {
       as="main"
       columns={1}
       gap="md"
+      data-wide-page="true"
       className={showControls ? styles.pageWithControls : styles.page}
     >
       <div className={styles.topBar}>

@@ -1,9 +1,9 @@
 .page,
 .pageWithControls {
   width: 100%;
-  max-width: 440px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: calc(74px + env(safe-area-inset-top, 0px)) 16px 24px;
+  padding: calc(74px + env(safe-area-inset-top, 0px)) 0 24px;
   min-width: 0;
 }
 
@@ -23,7 +23,7 @@
 }
 
 .topBarInner {
-  max-width: 440px;
+  max-width: 1200px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);

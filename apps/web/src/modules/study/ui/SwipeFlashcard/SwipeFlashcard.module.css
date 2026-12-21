@@ -100,6 +100,25 @@
   pointer-events: none;
 }
 
+.frontExampleBox {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--color-surface-alt);
+  text-align: left;
+}
+
+.frontExampleText {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--color-on-surface-variant);
+}
+
 .word {
   margin: 0;
   font-family: var(--font-display);

@@ -9,3 +9,7 @@
   margin: 0 auto;
   padding: 16px 16px calc(88px + env(safe-area-inset-bottom, 0px));
 }
+
+.container:has([data-wide-page='true']) {
+  width: min(1200px, 100%);
+}
