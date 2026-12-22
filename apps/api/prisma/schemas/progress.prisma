@@ -5,6 +5,12 @@ enum LevelEventType {
   WRITTEN_ANSWER
 }
 
+enum LevelAssessmentKind {
+  INITIAL_CALIBRATION
+  PERIODIC_CHECKPOINT
+  LEVEL_UP_CHECK
+}
+
 model LevelEvent {
   id             String         @id @default(uuid()) @db.Uuid
   userLanguageId String         @db.Uuid
@@ -17,6 +23,26 @@ model LevelEvent {
   createdAt      DateTime       @default(now())
 
   @@unique([userLanguageId, type, referenceId])
+  @@index([userLanguageId, createdAt])
+}
+
+model LevelAssessment {
+  id             String              @id @default(uuid()) @db.Uuid
+  userLanguageId String              @db.Uuid
+  userLanguage   UserLanguage        @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  kind           LevelAssessmentKind
+  previousLevel  CefrLevel
+  assessedCefr   CefrLevel
+  confidence     LevelConfidence
+  activeChannels String[]            @default([])
+  bandStats      Json                @default("{}")
+  quizAvgScore   Float?
+  scores         Json                @default("{}")
+  verdictSummary String
+  acknowledgedAt DateTime?
+  ruleVersion    Int                 @default(1)
+  createdAt      DateTime            @default(now())
+
   @@index([userLanguageId, createdAt])
 }
 

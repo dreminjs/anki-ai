@@ -11,9 +11,17 @@ export const homeResources = {
       analyticsLink: 'Аналитика',
       analyticsAriaLabel:
         'Перейти в аналитику прогресса {{from}} — {{to}}, {{percent}}%',
+      calibratingAriaLabel: 'Перейти в аналитику — идёт фоновая калибровка уровня',
+      calibratingTitle: 'Калибровка уровня',
+      provisionalNote: 'ориентировочно',
       weeklyAdded: '+{{count}} за неделю',
       progressAriaLabel: 'Прогресс подтверждения уровня {{to}}',
       sampleNotice: 'Демо-данные превью',
+      calibrationBannerText:
+        'Уровень подстраивается автоматически в фоне по твоим занятиям. Сбросить калибровку всегда можно в Аналитике.',
+      calibrationBannerDismiss: 'Скрыть подсказку',
+      verdictEyebrow: 'Уровень откалиброван',
+      verdictAcknowledge: 'Понятно',
     },
     question: {
       badge: 'ВОПРОС ДНЯ',
@@ -80,9 +88,17 @@ export const homeResources = {
       analyticsLink: 'Analytics',
       analyticsAriaLabel:
         'Open progress analytics {{from}} to {{to}}, {{percent}}%',
+      calibratingAriaLabel: 'Open analytics — background level calibration is active',
+      calibratingTitle: 'Level calibration',
+      provisionalNote: 'estimated',
       weeklyAdded: '+{{count}} this week',
       progressAriaLabel: 'Level {{to}} confirmation progress',
       sampleNotice: 'Sample preview data',
+      calibrationBannerText:
+        'Your level calibrates quietly in the background as you learn. You can reset it anytime in Analytics.',
+      calibrationBannerDismiss: 'Dismiss hint',
+      verdictEyebrow: 'Level calibrated',
+      verdictAcknowledge: 'Got it',
     },
     question: {
       badge: 'DAILY QUESTION',
@@ -148,9 +164,17 @@ export const homeResources = {
       analyticsLink: 'Analytik',
       analyticsAriaLabel:
         'Fortschrittsanalyse {{from}} bis {{to}} öffnen, {{percent}}%',
+      calibratingAriaLabel: 'Analytik öffnen — Hintergrund-Kalibrierung läuft',
+      calibratingTitle: 'Niveau-Kalibrierung',
+      provisionalNote: 'geschätzt',
       weeklyAdded: '+{{count}} diese Woche',
       progressAriaLabel: 'Fortschritt zur Stufe {{to}}',
       sampleNotice: 'Vorschau-Beispieldaten',
+      calibrationBannerText:
+        'Dein Niveau passt sich automatisch im Hintergrund an. Du kannst die Kalibrierung jederzeit in der Analytik zurücksetzen.',
+      calibrationBannerDismiss: 'Hinweis ausblenden',
+      verdictEyebrow: 'Niveau kalibriert',
+      verdictAcknowledge: 'Verstanden',
     },
     question: {
       badge: 'FRAGE DES TAGES',

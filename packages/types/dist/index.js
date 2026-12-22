@@ -34,3 +34,5 @@ __exportStar(require("./questions/question.schema"), exports);
 __exportStar(require("./questions/question.interface"), exports);
 __exportStar(require("./texts/texts.interface"), exports);
 __exportStar(require("./texts/texts.schema"), exports);
+__exportStar(require("./progress/progress.interface"), exports);
+__exportStar(require("./progress/progress.schema"), exports);

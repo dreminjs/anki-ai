@@ -1,18 +1,22 @@
 import { useNavigate } from 'react-router';
 import { chevronRightIcon, Grid, RetryBox } from '../../../shared/ui';
-import { GhostMascot } from '../../home';
+import { CalibrationVerdictBanner, GhostMascot } from '../../home';
 import { useProgressOverviewQuery } from '../queries/use-progress-overview.query';
+import { CalibrationControlCard } from '../ui/CalibrationControlCard/CalibrationControlCard';
 import styles from './AnalyticsPage.module.css';
 
 const CONFIDENCE_LABEL: Record<string, string> = {
-  UNVERIFIED: 'вы указали',
-  PROVISIONAL: 'примерно',
+  UNVERIFIED: 'идёт калибровка',
+  PROVISIONAL: 'ориентировочно',
   CONFIRMED: 'подтверждён',
 };
 
 export function AnalyticsPage() {
   const navigate = useNavigate();
   const { data, isPending, isError, refetch } = useProgressOverviewQuery();
+
+  const confidenceLabel =
+    CONFIDENCE_LABEL[data?.levelConfidence ?? 'UNVERIFIED'] ?? 'ориентировочно';
 
   return (
     <Grid as="main" columns={1} gap="md" className={styles.page}>
@@ -47,30 +51,45 @@ export function AnalyticsPage() {
 
       {!isPending && !isError && data && (
         <>
-          <section className={styles.card}>
-            <div className={styles.levelTop}>
-              <div>
-                <div className={styles.levelHeading}>
-                  {data.currentLevel} → {data.targetLevel}
+          {data.pendingVerdict && (
+            <CalibrationVerdictBanner verdict={data.pendingVerdict} />
+          )}
+
+          {!data.isCalibrating && (
+            <section className={styles.card}>
+              <div className={styles.levelTop}>
+                <div>
+                  <div className={styles.levelHeading}>
+                    {data.currentLevel} → {data.targetLevel}
+                  </div>
+                  <span className={styles.confidence}>{confidenceLabel}</span>
                 </div>
-                <span className={styles.confidence}>
-                  {CONFIDENCE_LABEL[data.levelConfidence] ?? 'вы указали'}
-                </span>
+                <span className={styles.percent}>{data.progressPercent}%</span>
               </div>
-              <span className={styles.percent}>{data.progressPercent}%</span>
-            </div>
 
-            <div className={styles.track} role="progressbar" aria-valuenow={data.progressPercent} aria-valuemin={0} aria-valuemax={100}>
               <div
-                className={styles.fill}
-                style={{ width: `${data.progressPercent}%` }}
-              />
-            </div>
+                className={styles.track}
+                role="progressbar"
+                aria-valuenow={data.progressPercent}
+                aria-valuemin={0}
+                aria-valuemax={100}
+              >
+                <div
+                  className={styles.fill}
+                  style={{ width: `${data.progressPercent}%` }}
+                />
+              </div>
 
-            <p className={styles.pointsMeta}>
-              {data.levelPoints} / {data.thresholdPoints} очков перехода
-            </p>
-          </section>
+              <p className={styles.pointsMeta}>
+                {data.levelPoints} / {data.thresholdPoints} очков перехода
+              </p>
+            </section>
+          )}
+
+          <CalibrationControlCard
+            isCalibrating={data.isCalibrating}
+            confidenceLabel={confidenceLabel}
+          />
 
           <section className={styles.metricsGrid}>
             <div className={styles.metricCard}>
@@ -97,29 +116,34 @@ export function AnalyticsPage() {
                 label: 'Письмо',
                 weight: data.skills.writing.weightPercent,
                 percent: data.skills.writing.progressPercent,
+                isActive: data.skills.writing.isActive ?? data.skills.writing.weightPercent > 0,
               },
               {
                 label: 'Чтение и квизы',
                 weight: data.skills.reading.weightPercent,
                 percent: data.skills.reading.progressPercent,
+                isActive: data.skills.reading.isActive ?? data.skills.reading.weightPercent > 0,
               },
               {
                 label: 'Словарь',
                 weight: data.skills.vocabulary.weightPercent,
                 percent: data.skills.vocabulary.progressPercent,
+                isActive: data.skills.vocabulary.isActive ?? data.skills.vocabulary.weightPercent > 0,
               },
             ].map((skill) => (
               <div key={skill.label} className={styles.skillRow}>
                 <div className={styles.skillHeader}>
                   <span className={styles.skillLabel}>{skill.label}</span>
                   <span className={styles.skillMeta}>
-                    вес {skill.weight}% · {skill.percent}%
+                    {skill.isActive
+                      ? `вес ${skill.weight}% · ${skill.percent}%`
+                      : 'пока не используется'}
                   </span>
                 </div>
                 <div className={styles.trackSmall}>
                   <div
                     className={styles.fill}
-                    style={{ width: `${skill.percent}%` }}
+                    style={{ width: `${skill.isActive ? skill.percent : 0}%` }}
                   />
                 </div>
               </div>

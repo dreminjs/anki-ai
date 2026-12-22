@@ -1,5 +1,23 @@
 import type { CefrLevel } from '../../../generated/prisma/enums.js';
 
+export const CEFR_ORDER: readonly CefrLevel[] = [
+  'A1',
+  'A2',
+  'B1',
+  'B2',
+  'C1',
+  'C2',
+];
+
+export const CEFR_INDEX: Record<CefrLevel, number> = {
+  A1: 0,
+  A2: 1,
+  B1: 2,
+  B2: 3,
+  C1: 4,
+  C2: 5,
+};
+
 export const NEXT_LEVEL_MAP: Record<CefrLevel, CefrLevel> = {
   A1: 'A2',
   A2: 'B1',
@@ -24,4 +42,6 @@ export const SKILL_WEIGHTS = {
   vocabulary: 0.15,
 } as const;
 
-export const PROGRESS_RULE_VERSION = 1;
+export const DEFAULT_CALIBRATION_TARGET = 5;
+export const DAILY_POINTS_CAP = 40;
+export const PROGRESS_RULE_VERSION = 2;

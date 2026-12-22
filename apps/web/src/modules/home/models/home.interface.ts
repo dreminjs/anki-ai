@@ -8,10 +8,24 @@ export type HomeTabId = 'today' | 'read' | 'words' | 'practice';
 
 export type LevelConfidence = 'UNVERIFIED' | 'PROVISIONAL' | 'CONFIRMED';
 
+export type ProgressChannel = 'writing' | 'reading' | 'vocabulary';
+
+export interface PendingLevelVerdict {
+  id: string;
+  kind: 'INITIAL_CALIBRATION' | 'PERIODIC_CHECKPOINT' | 'LEVEL_UP_CHECK';
+  previousLevel: OnboardingCefrLevel;
+  assessedCefr: OnboardingCefrLevel;
+  confidence: LevelConfidence;
+  activeChannels: ProgressChannel[];
+  verdictSummary: string;
+  createdAt: string;
+}
+
 export interface LevelProgressSummary {
   currentLevel: OnboardingCefrLevel;
   targetLevel: OnboardingCefrLevel;
   levelConfidence?: LevelConfidence;
+  isCalibrating?: boolean;
   progressPercent: number;
   totalWords: number;
   weeklyAddedWords: number;
@@ -49,6 +63,7 @@ export interface HomeOverviewData {
   userName: string;
   isSampleData: boolean;
   levelProgress: LevelProgressSummary;
+  pendingVerdict: PendingLevelVerdict | null;
   initialQuestions: DailyQuestionItem[];
   wordsSession: TodayWordsSession;
   dailyStory: DailyStoryPreview | null;

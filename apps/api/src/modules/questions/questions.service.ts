@@ -120,6 +120,9 @@ export class QuestionsService {
       }
     }
 
+    // Background calibration signal (does not require writing to finish)
+    await this.progressService.registerPracticeSignal(userId);
+
     // Background 3-layer review (non-blocking for user)
     void this.buildBackgroundFeedback(record.id, trimmed, wordCount);
 

@@ -6,6 +6,7 @@ export const AI_PATTERNS = {
   STORY_GENERATE: "story.generate",
   CHECK_WORD_CORRECTNESS: "card.word.check-correctness",
   GENERATE_AFFECTIONATE_NAME: "user.name.affectionate",
+  EVALUATE_LEVEL_BATCH: "progress.level.evaluate-batch",
 } as const;
 
 export const GenerateStorySchema = z.object({
@@ -32,6 +33,33 @@ export const GenerateAffectionateNameResultSchema = z.object({
 
 export type TGenerateAffectionateNameResult = z.infer<
   typeof GenerateAffectionateNameResultSchema
+>;
+
+export const BatchLevelCefrSchema = z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]);
+
+export const EvaluateLevelBatchSchema = z.object({
+  samples: z.array(z.string().trim().min(1)).min(1).max(10),
+  nativeLanguage: z.string().trim().min(1).default("Russian"),
+  currentWorkingLevel: BatchLevelCefrSchema,
+  vocabEstimate: BatchLevelCefrSchema.nullable().optional(),
+  readingEstimate: BatchLevelCefrSchema.nullable().optional(),
+  quizAvgScore: z.number().min(0).max(1).nullable().optional(),
+});
+
+export type TEvaluateLevelBatchDto = z.infer<typeof EvaluateLevelBatchSchema>;
+
+export const EvaluateLevelBatchResultSchema = z.object({
+  estimatedCefr: BatchLevelCefrSchema,
+  scores: z.object({
+    vocabulary: z.number().min(0).max(100),
+    grammar: z.number().min(0).max(100),
+    naturalness: z.number().min(0).max(100),
+  }),
+  verdictSummary: z.string().min(1),
+});
+
+export type TEvaluateLevelBatchResult = z.infer<
+  typeof EvaluateLevelBatchResultSchema
 >;
 
 

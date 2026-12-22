@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import {
   CardState,
   InputCardKind,
@@ -7,6 +7,7 @@ import {
 } from '../../../generated/prisma/enums.js';
 import { NotFoundError } from '../../classes/app.error.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { ProgressService } from '../progress/progress.service.js';
 import { FsrsScheduler } from './fsrs.scheduler.js';
 import { GradingService, type SwipeDir } from './grading.service.js';
 import type { SrsGrade } from './srs.types.js';
@@ -28,6 +29,8 @@ export class ReviewService {
     private readonly prisma: PrismaService,
     private readonly scheduler: FsrsScheduler,
     private readonly gradingService: GradingService,
+    @Inject(forwardRef(() => ProgressService))
+    private readonly progressService: ProgressService,
   ) {}
 
   async submitSwipe(input: SubmitSwipeInput) {
@@ -353,6 +356,12 @@ export class ReviewService {
         }),
         ...cardUpdates,
       ]);
+
+      const firstCard = cards[0];
+      void this.progressService.registerPracticeSignal(
+        userId,
+        firstCard?.userLanguageId,
+      );
     }
 
     return {

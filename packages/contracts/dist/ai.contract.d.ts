@@ -4,6 +4,7 @@ export declare const AI_PATTERNS: {
     readonly STORY_GENERATE: "story.generate";
     readonly CHECK_WORD_CORRECTNESS: "card.word.check-correctness";
     readonly GENERATE_AFFECTIONATE_NAME: "user.name.affectionate";
+    readonly EVALUATE_LEVEL_BATCH: "progress.level.evaluate-batch";
 };
 export declare const GenerateStorySchema: z.ZodObject<{
     level: z.ZodString;
@@ -21,4 +22,59 @@ export declare const GenerateAffectionateNameResultSchema: z.ZodObject<{
     affectionateName: z.ZodString;
 }, z.core.$strip>;
 export type TGenerateAffectionateNameResult = z.infer<typeof GenerateAffectionateNameResultSchema>;
+export declare const BatchLevelCefrSchema: z.ZodEnum<{
+    A1: "A1";
+    A2: "A2";
+    B1: "B1";
+    B2: "B2";
+    C1: "C1";
+    C2: "C2";
+}>;
+export declare const EvaluateLevelBatchSchema: z.ZodObject<{
+    samples: z.ZodArray<z.ZodString>;
+    nativeLanguage: z.ZodDefault<z.ZodString>;
+    currentWorkingLevel: z.ZodEnum<{
+        A1: "A1";
+        A2: "A2";
+        B1: "B1";
+        B2: "B2";
+        C1: "C1";
+        C2: "C2";
+    }>;
+    vocabEstimate: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        A1: "A1";
+        A2: "A2";
+        B1: "B1";
+        B2: "B2";
+        C1: "C1";
+        C2: "C2";
+    }>>>;
+    readingEstimate: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        A1: "A1";
+        A2: "A2";
+        B1: "B1";
+        B2: "B2";
+        C1: "C1";
+        C2: "C2";
+    }>>>;
+    quizAvgScore: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+}, z.core.$strip>;
+export type TEvaluateLevelBatchDto = z.infer<typeof EvaluateLevelBatchSchema>;
+export declare const EvaluateLevelBatchResultSchema: z.ZodObject<{
+    estimatedCefr: z.ZodEnum<{
+        A1: "A1";
+        A2: "A2";
+        B1: "B1";
+        B2: "B2";
+        C1: "C1";
+        C2: "C2";
+    }>;
+    scores: z.ZodObject<{
+        vocabulary: z.ZodNumber;
+        grammar: z.ZodNumber;
+        naturalness: z.ZodNumber;
+    }, z.core.$strip>;
+    verdictSummary: z.ZodString;
+}, z.core.$strip>;
+export type TEvaluateLevelBatchResult = z.infer<typeof EvaluateLevelBatchResultSchema>;
 //# sourceMappingURL=ai.contract.d.ts.map

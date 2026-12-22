@@ -1,11 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '../../infra/api';
 import type { OnboardingCefrLevel } from '../../user/models/user.interface';
+import type { PendingLevelVerdict, ProgressChannel } from '../../home/models/home.interface';
 
 export interface ProgressSkillItem {
   weightPercent: number;
+  baseWeightPercent?: number;
   progressPercent: number;
   points: number;
+  isActive?: boolean;
   passedTextsCount?: number;
 }
 
@@ -14,6 +17,8 @@ export interface ProgressOverviewResponse {
   targetLevel: OnboardingCefrLevel;
   assessedLevel: OnboardingCefrLevel | null;
   levelConfidence: 'UNVERIFIED' | 'PROVISIONAL' | 'CONFIRMED';
+  isCalibrating: boolean;
+  activeChannels: ProgressChannel[];
   levelPoints: number;
   thresholdPoints: number;
   progressPercent: number;
@@ -28,6 +33,7 @@ export interface ProgressOverviewResponse {
     vocabulary: ProgressSkillItem;
   };
   verdict: string;
+  pendingVerdict: PendingLevelVerdict | null;
 }
 
 export function useProgressOverviewQuery() {

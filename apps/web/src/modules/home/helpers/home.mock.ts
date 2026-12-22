@@ -65,11 +65,13 @@ export const SAMPLE_HOME_OVERVIEW: HomeOverviewData = {
   levelProgress: {
     currentLevel: 'B1',
     targetLevel: 'B2',
+    isCalibrating: false,
     progressPercent: 68,
     totalWords: 491,
     weeklyAddedWords: 14,
     streakDays: 12,
   },
+  pendingVerdict: null,
   initialQuestions: PREFETCHED_DAILY_QUESTIONS,
   wordsSession: {
     status: 'pending',

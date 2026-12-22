@@ -96,6 +96,10 @@ model UserLanguage {
 
   levelPoints Float @default(0)
 
+  calibrationTarget Int @default(5)
+
+  calibrationCompleted Int @default(0)
+
   streakDays Int @default(0)
 
   streakFreezesLeft Int @default(2)
@@ -104,9 +108,10 @@ model UserLanguage {
 
   dailyRepeatWordsLimit Int
 
-  userCards   UserCard[]
-  levelEvents LevelEvent[]
-  vocabChecks VocabCheck[]
+  userCards        UserCard[]
+  levelEvents      LevelEvent[]
+  levelAssessments LevelAssessment[]
+  vocabChecks      VocabCheck[]
 }
 
 model UserInterest {

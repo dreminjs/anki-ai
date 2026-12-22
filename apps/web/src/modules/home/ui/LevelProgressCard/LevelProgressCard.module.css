@@ -54,6 +54,15 @@
   color: var(--color-primary);
 }
 
+.calibratingHeading {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--color-primary);
+}
+
 .levelArrow {
   font-family: var(--font-sans);
   font-weight: 500;

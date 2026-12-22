@@ -297,8 +297,11 @@ export class TextsService {
         type: LevelEventType.QUIZ_PASSED,
         points: quizPoints,
         referenceId: text.id,
+        contentLevel: text.level,
       });
     }
+
+    await this.progressService.registerPracticeSignal(userId);
 
     return {
       passed,

@@ -7,7 +7,10 @@ import {
   buildDailyQuestionPrompt,
   buildTextQuestionPrompt,
 } from './prompts/text-question.prompt.js';
-import { buildLevelEvalPrompt } from './prompts/level-eval.prompt.js';
+import {
+  buildBatchLevelEvalPrompt,
+  buildLevelEvalPrompt,
+} from './prompts/level-eval.prompt.js';
 import { buildQuizPrompt } from './prompts/quiz.prompt.js';
 import {
   StorySchema,
@@ -20,7 +23,10 @@ import {
   CheckCardCorrectnessResultSchema,
 } from 'types';
 import {
+  EvaluateLevelBatchResultSchema,
   GenerateAffectionateNameResultSchema,
+  type TEvaluateLevelBatchDto,
+  type TEvaluateLevelBatchResult,
   type TGenerateAffectionateNameDto,
   type TGenerateAffectionateNameResult,
   type TGenerateStoryDto,
@@ -85,6 +91,17 @@ export class AiContentService {
     return this.ai.generateJson({
       ...prompt,
       schema: LevelEvaluationSchema,
+      temperature: 0.15,
+    });
+  }
+
+  evaluateEnglishLevelBatch(
+    dto: TEvaluateLevelBatchDto,
+  ): Promise<TEvaluateLevelBatchResult> {
+    const prompt = buildBatchLevelEvalPrompt(dto);
+    return this.ai.generateJson({
+      ...prompt,
+      schema: EvaluateLevelBatchResultSchema,
       temperature: 0.15,
     });
   }

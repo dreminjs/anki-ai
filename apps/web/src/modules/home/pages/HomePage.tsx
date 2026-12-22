@@ -1,5 +1,7 @@
 import { useHomeOverviewQuery } from '../queries/use-home-overview.query';
 import {
+  CalibrationHintBanner,
+  CalibrationVerdictBanner,
   ContextPracticeSection,
   HomeHeader,
   LevelProgressCard,
@@ -26,6 +28,12 @@ export function HomePage() {
               summary={data.levelProgress}
               isSampleData={false}
             />
+
+            {data.pendingVerdict && (
+              <CalibrationVerdictBanner verdict={data.pendingVerdict} />
+            )}
+
+            {data.levelProgress.isCalibrating && <CalibrationHintBanner />}
 
             <TodayWordsCard session={data.wordsSession} />
 

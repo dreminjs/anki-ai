@@ -21,32 +21,45 @@ export function LevelProgressCard({
   const { t, i18n } = useTranslation('home');
   const clampedPercent = Math.min(100, Math.max(0, summary.progressPercent));
   const locale = i18n.language || 'ru';
+  const isCalibrating =
+    summary.isCalibrating ?? summary.levelConfidence === 'UNVERIFIED';
 
   return (
     <Link
       to={analyticsHref}
       className={styles.card}
       data-sample={isSampleData ? 'true' : undefined}
-      aria-label={t('progress.analyticsAriaLabel', {
-        from: summary.currentLevel,
-        to: summary.targetLevel,
-        percent: clampedPercent,
-      })}
+      aria-label={
+        isCalibrating
+          ? t('progress.calibratingAriaLabel')
+          : t('progress.analyticsAriaLabel', {
+              from: summary.currentLevel,
+              to: summary.targetLevel,
+              percent: clampedPercent,
+            })
+      }
     >
       <div className={styles.topRow}>
         <span className={styles.levelGroup}>
-          <span className={styles.levelHeading}>
-            {summary.currentLevel}
-            <span className={styles.levelArrow} aria-hidden="true">
-              →
+          {isCalibrating ? (
+            <span className={styles.calibratingHeading}>
+              {t('progress.calibratingTitle')}
             </span>
-            {summary.targetLevel}
-          </span>
-          {summary.levelConfidence === 'UNVERIFIED' && (
-            <span className={styles.confidenceNote}>вы указали</span>
-          )}
-          {summary.levelConfidence === 'PROVISIONAL' && (
-            <span className={styles.confidenceNote}>примерно</span>
+          ) : (
+            <>
+              <span className={styles.levelHeading}>
+                {summary.currentLevel}
+                <span className={styles.levelArrow} aria-hidden="true">
+                  →
+                </span>
+                {summary.targetLevel}
+              </span>
+              {summary.levelConfidence === 'PROVISIONAL' && (
+                <span className={styles.confidenceNote}>
+                  {t('progress.provisionalNote')}
+                </span>
+              )}
+            </>
           )}
         </span>
 
@@ -83,24 +96,26 @@ export function LevelProgressCard({
         </span>
       </div>
 
-      <div className={styles.progressRow}>
-        <div
-          className={styles.progressTrack}
-          role="progressbar"
-          aria-label={t('progress.progressAriaLabel', {
-            to: summary.targetLevel,
-          })}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={clampedPercent}
-        >
+      {!isCalibrating && (
+        <div className={styles.progressRow}>
           <div
-            className={styles.progressFill}
-            style={{ width: `${clampedPercent}%` }}
-          />
+            className={styles.progressTrack}
+            role="progressbar"
+            aria-label={t('progress.progressAriaLabel', {
+              to: summary.targetLevel,
+            })}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={clampedPercent}
+          >
+            <div
+              className={styles.progressFill}
+              style={{ width: `${clampedPercent}%` }}
+            />
+          </div>
+          <span className={styles.percentValue}>{clampedPercent}%</span>
         </div>
-        <span className={styles.percentValue}>{clampedPercent}%</span>
-      </div>
+      )}
     </Link>
   );
 }

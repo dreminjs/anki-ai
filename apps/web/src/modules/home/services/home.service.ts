@@ -5,6 +5,7 @@ import type {
   DailyQuestionItem,
   DailyStoryPreview,
   HomeOverviewData,
+  PendingLevelVerdict,
 } from '../models/home.interface';
 
 const NEXT_LEVEL_MAP: Record<OnboardingCefrLevel, OnboardingCefrLevel> = {
@@ -26,10 +27,12 @@ interface ApiProgressOverview {
   currentLevel: OnboardingCefrLevel;
   targetLevel: OnboardingCefrLevel;
   levelConfidence: 'UNVERIFIED' | 'PROVISIONAL' | 'CONFIRMED';
+  isCalibrating?: boolean;
   progressPercent: number;
   totalWords: number;
   weeklyAddedWords: number;
   streakDays: number;
+  pendingVerdict?: PendingLevelVerdict | null;
 }
 
 interface ApiUserLanguageItem {
@@ -68,11 +71,13 @@ export async function fetchHomeOverview(options?: {
       currentLevel: 'A1',
       targetLevel: 'A2',
       levelConfidence: 'UNVERIFIED',
+      isCalibrating: true,
       progressPercent: 0,
       totalWords: 0,
       weeklyAddedWords: 0,
       streakDays: 0,
     },
+    pendingVerdict: null,
     initialQuestions: [],
     wordsSession: {
       status: 'completed',
@@ -170,11 +175,15 @@ export async function fetchHomeOverview(options?: {
       currentLevel,
       targetLevel,
       levelConfidence: progress?.levelConfidence ?? 'UNVERIFIED',
+      isCalibrating:
+        progress?.isCalibrating ??
+        (progress?.levelConfidence ?? 'UNVERIFIED') === 'UNVERIFIED',
       progressPercent,
       totalWords: progress?.totalWords ?? counts.ALL,
       weeklyAddedWords: progress?.weeklyAddedWords ?? 0,
       streakDays: progress?.streakDays ?? 0,
     },
+    pendingVerdict: progress?.pendingVerdict ?? null,
     initialQuestions:
       questionsRes.status === 'fulfilled' && Array.isArray(questionsRes.value.data)
         ? questionsRes.value.data

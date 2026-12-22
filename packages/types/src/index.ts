@@ -29,3 +29,6 @@ export * from "./questions/question.interface"
 
 export * from "./texts/texts.interface"
 export * from "./texts/texts.schema"
+
+export * from "./progress/progress.interface"
+export * from "./progress/progress.schema"

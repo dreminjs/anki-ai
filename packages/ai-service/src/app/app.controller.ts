@@ -3,8 +3,10 @@ import { MessagePattern } from '@nestjs/microservices';
 import { AiContentService } from './ai-content.service.js';
 import {
   AI_PATTERNS,
+  EvaluateLevelBatchSchema,
   GenerateAffectionateNameSchema,
   GenerateStorySchema,
+  type TEvaluateLevelBatchDto,
   type TGenerateAffectionateNameDto,
   type TGenerateStoryDto,
 } from 'contracts';
@@ -36,5 +38,13 @@ export class AppController {
     dto: TGenerateAffectionateNameDto,
   ) {
     return await this.aiContentService.generateAffectionateName(dto);
+  }
+
+  @MessagePattern(AI_PATTERNS.EVALUATE_LEVEL_BATCH)
+  async evaluateLevelBatch(
+    @Body({ schema: EvaluateLevelBatchSchema })
+    dto: TEvaluateLevelBatchDto,
+  ) {
+    return await this.aiContentService.evaluateEnglishLevelBatch(dto);
   }
 }
