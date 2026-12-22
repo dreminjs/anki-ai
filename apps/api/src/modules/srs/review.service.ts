@@ -1,4 +1,4 @@
-import { forwardRef, Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import {
   CardState,
   InputCardKind,
@@ -29,7 +29,6 @@ export class ReviewService {
     private readonly prisma: PrismaService,
     private readonly scheduler: FsrsScheduler,
     private readonly gradingService: GradingService,
-    @Inject(forwardRef(() => ProgressService))
     private readonly progressService: ProgressService,
   ) {}
 

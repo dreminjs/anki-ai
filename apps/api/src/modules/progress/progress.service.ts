@@ -1,4 +1,4 @@
-import { forwardRef, Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { Transactional } from '@nestjs-cls/transactional';
 import { AI_PATTERNS, type TEvaluateLevelBatchResult } from 'contracts';
@@ -15,7 +15,6 @@ import {
 import { NotFoundError } from '../../classes/app.error.js';
 import { AI_SERVICE } from '../app/app-microservices.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { TextsService } from '../texts/texts.service.js';
 import { UserCardsService } from '../user-cards/user-cards.service.js';
 import { UserLanguageService } from '../user-language/user-language.service.js';
 import {
@@ -42,8 +41,6 @@ export class ProgressService {
     private readonly prisma: PrismaService,
     private readonly userLanguageService: UserLanguageService,
     private readonly userCardsService: UserCardsService,
-    @Inject(forwardRef(() => TextsService))
-    private readonly textsService: TextsService,
     @Inject(AI_SERVICE)
     private readonly aiClient: ClientProxy,
   ) {}
@@ -89,10 +86,14 @@ export class ProgressService {
         userLanguageId: scopedUserLanguageId,
         take: 120,
       });
-    const passedTextsCountPromise = this.textsService.countPassedTexts(
-      userId,
-      langCode,
-    );
+    const normalizedLang = langCode?.trim().toLowerCase();
+    const passedTextsCountPromise = this.prisma.textProgress.count({
+      where: {
+        userId,
+        status: TextProgressStatus.PASSED,
+        ...(normalizedLang ? { text: { languageCode: normalizedLang } } : {}),
+      },
+    });
     const levelEventsPromise = activeLang
       ? this.prisma.levelEvent.findMany({
           where: { userLanguageId: activeLang.id },
