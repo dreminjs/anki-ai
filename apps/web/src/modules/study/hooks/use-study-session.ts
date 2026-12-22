@@ -18,9 +18,6 @@ import {
   useStudySessionStore,
 } from '../store/study-session.store';
 
-const REVEAL_BEFORE_DISMISS_UNSEEN_MS = 1200;
-const REVEAL_BEFORE_DISMISS_SEEN_MS = 380;
-
 export function useStudySession(limit = 20) {
   const navigate = useNavigate();
   const queueQuery = useStudyQueueQuery(limit);
@@ -44,7 +41,6 @@ export function useStudySession(limit = 20) {
   const shownAtRef = useRef<number>(performance.now());
   const revealedAnswerMsRef = useRef<number | null>(null);
   const feedbackTimerRef = useRef<number | null>(null);
-  const advanceTimerRef = useRef<number | null>(null);
   const pendingReviewsRef = useRef<SubmitSwipeReviewPayload[]>([]);
   const isFlushingRef = useRef(false);
   const submitBatchMutateRef = useRef(submitBatch.mutate);
@@ -91,18 +87,11 @@ export function useStudySession(limit = 20) {
       if (feedbackTimerRef.current !== null) {
         window.clearTimeout(feedbackTimerRef.current);
       }
-      if (advanceTimerRef.current !== null) {
-        window.clearTimeout(advanceTimerRef.current);
-      }
     };
   }, []);
 
   const commitAdvance = useCallback(
     (pending: PendingSwipeState) => {
-      if (advanceTimerRef.current !== null) {
-        window.clearTimeout(advanceTimerRef.current);
-        advanceTimerRef.current = null;
-      }
       commitAdvanceAction(pending);
     },
     [commitAdvanceAction],
@@ -130,7 +119,6 @@ export function useStudySession(limit = 20) {
         return;
       }
 
-      const wasAlreadyRevealed = isRevealed;
       const answerMs =
         revealedAnswerMsRef.current ??
         Math.max(1, Math.round(performance.now() - shownAtRef.current));
@@ -160,19 +148,10 @@ export function useStudySession(limit = 20) {
       feedbackTimerRef.current = window.setTimeout(() => {
         clearFeedback();
       }, 1500);
-
-      const delayMs = wasAlreadyRevealed
-        ? REVEAL_BEFORE_DISMISS_SEEN_MS
-        : REVEAL_BEFORE_DISMISS_UNSEEN_MS;
-
-      advanceTimerRef.current = window.setTimeout(() => {
-        commitAdvance(pending);
-      }, delayMs);
     },
     [
       currentEntry,
       pendingSwipe,
-      isRevealed,
       recordSwipe,
       clearFeedback,
       commitAdvance,
@@ -201,10 +180,6 @@ export function useStudySession(limit = 20) {
 
   const restartSession = useCallback(() => {
     flushPendingReviews();
-    if (advanceTimerRef.current !== null) {
-      window.clearTimeout(advanceTimerRef.current);
-      advanceTimerRef.current = null;
-    }
     resetSession();
     void queueQuery.refetch();
   }, [flushPendingReviews, resetSession, queueQuery]);

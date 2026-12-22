@@ -1,11 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import type { UserCardStatus } from '../../../generated/prisma/enums.js';
-import { calculateSwipeGrade } from './helpers/calculate-swipe-grade.js';
 import { UserCardsRepository } from './user-cards.repository.js';
 import type {
   TAddUserCardsFromPackDto,
   TCreateUserCardDto,
-  TCreateUserCardReviewSchema,
   // TUpdateUserCardDto,
   TUserCardStatus,
 } from 'types';
@@ -127,18 +125,6 @@ export class UserCardsService {
     take?: number;
   }): Promise<Date[]> {
     return this.userCardsRepository.findRecentReviewDates(params);
-  }
-
-  async submitSwipeReview(userId: string, dto: TCreateUserCardReviewSchema) {
-    const grade = calculateSwipeGrade(dto.swipeDir, dto.answerMs);
-
-    return this.userCardsRepository.recordSwipeReview({
-      userId,
-      userCardId: dto.userCardId,
-      swipeDir: dto.swipeDir,
-      answerMs: dto.answerMs,
-      grade,
-    });
   }
 
   async deleteOne(id: string, userId: string): Promise<void> {

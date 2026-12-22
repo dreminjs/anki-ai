@@ -71,6 +71,81 @@
   color: #164438;
 }
 
+.feedbackBox {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(46, 111, 94, 0.22);
+  background: #eaf3ef;
+  text-align: left;
+}
+
+.feedbackEyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.feedbackHeadline {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #164438;
+}
+
+.answerQuote {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid rgba(46, 111, 94, 0.35);
+  border-radius: 0 8px 8px 0;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-on-surface);
+  overflow-wrap: anywhere;
+}
+
+.usedRow {
+  display: grid;
+  gap: 5px;
+}
+
+.usedLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #164438;
+}
+
+.usedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.usedPill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tipsList {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #1e4b3f;
+}
+
 .actions {
   width: 100%;
   display: grid;

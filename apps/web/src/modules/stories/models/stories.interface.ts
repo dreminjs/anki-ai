@@ -1,7 +1,11 @@
 import type { TPartOfSpeech } from 'types';
 import type { OnboardingCefrLevel } from '../../user/models/user.interface';
 
-export type StoryLevelFilter = 'ALL' | OnboardingCefrLevel;
+export type StoryLevelFilter = 'ALL' | 'FAVORITES' | OnboardingCefrLevel;
+
+export type StoryReactionType = 'LOVE' | 'USEFUL' | 'TOO_EASY' | 'TOO_HARD';
+
+export type StoryReactionCounts = Record<StoryReactionType, number>;
 
 export type StoryCheckMode = 'quiz' | 'write';
 
@@ -32,6 +36,12 @@ export interface StoryOpenPrompt {
   minWords: number;
 }
 
+export interface StoryProgressSummary {
+  status: 'UNREAD' | 'PASSED';
+  bestScore?: number;
+  passedAt?: string | null;
+}
+
 export interface StoryItem {
   id: string;
   title: string;
@@ -47,6 +57,10 @@ export interface StoryItem {
   glossary: Record<string, StoryGlossaryEntry>;
   quiz: StoryQuizQuestion[];
   openPrompt: StoryOpenPrompt;
+  isFavorite?: boolean;
+  reaction?: StoryReactionType | null;
+  reactionCounts?: StoryReactionCounts;
+  progress?: StoryProgressSummary | null;
 }
 
 export interface OpenAnswerEvaluation {
@@ -55,6 +69,16 @@ export interface OpenAnswerEvaluation {
   meetsMinimum: boolean;
   gain: number;
   maxGain: number;
+}
+
+export interface StoryAnswerFeedback {
+  tier: 'native' | 'strong' | 'good';
+  answerText: string;
+  usedWords: string[];
+  missingTargetWords: string[];
+  hasLowercaseI: boolean;
+  needsCapitalStart: boolean;
+  needsEndPunctuation: boolean;
 }
 
 export interface StorySkillResult {
@@ -66,4 +90,5 @@ export interface StorySkillResult {
   totalCount?: number;
   wordCount?: number;
   usedWords?: string[];
+  feedback?: StoryAnswerFeedback;
 }

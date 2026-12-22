@@ -35,7 +35,7 @@ export class QuestionsService {
     const rows = await this.prisma.dailyQuestion.findMany({
       where: normalizedLang ? { languageCode: normalizedLang } : undefined,
       orderBy: { createdAt: 'asc' },
-      take: 20,
+      take: 50,
     });
 
     return rows.map((row) => ({

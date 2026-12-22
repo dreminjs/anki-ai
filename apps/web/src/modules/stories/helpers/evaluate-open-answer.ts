@@ -1,5 +1,6 @@
 import type {
   OpenAnswerEvaluation,
+  StoryAnswerFeedback,
   StoryOpenPrompt,
 } from '../models/stories.interface';
 import {
@@ -52,5 +53,48 @@ export function evaluateOpenAnswer(
     meetsMinimum: words.length >= prompt.minWords,
     gain: words.length === 0 ? 0 : lengthGain + vocabGain,
     maxGain: WRITING_MAX_GAIN,
+  };
+}
+
+export function buildAnswerFeedback(
+  text: string,
+  prompt: StoryOpenPrompt,
+  evaluation: OpenAnswerEvaluation,
+): StoryAnswerFeedback {
+  const trimmed = text.trim();
+  const usedSet = new Set(
+    evaluation.usedWords.map((word) => word.toLowerCase()),
+  );
+  const missingTargetWords = prompt.targetWords
+    .filter((word) => !usedSet.has(word.toLowerCase()))
+    .slice(0, 3);
+
+  const hasLowercaseI = /\bi\b/.test(trimmed);
+  const needsCapitalStart = /^[a-z]/.test(trimmed);
+  const needsEndPunctuation =
+    trimmed.length > 0 && !/[.!?…]$/.test(trimmed);
+  const hasStyleIssues =
+    hasLowercaseI || needsCapitalStart || needsEndPunctuation;
+
+  const isNativeLevel =
+    evaluation.meetsMinimum &&
+    !hasStyleIssues &&
+    (evaluation.usedWords.length >= 2 ||
+      (prompt.targetWords.length > 0 && missingTargetWords.length === 0));
+
+  const tier: StoryAnswerFeedback['tier'] = isNativeLevel
+    ? 'native'
+    : evaluation.meetsMinimum && evaluation.usedWords.length >= 1
+      ? 'strong'
+      : 'good';
+
+  return {
+    tier,
+    answerText: trimmed,
+    usedWords: evaluation.usedWords,
+    missingTargetWords,
+    hasLowercaseI,
+    needsCapitalStart,
+    needsEndPunctuation,
   };
 }

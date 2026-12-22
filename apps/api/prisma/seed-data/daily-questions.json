@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q-lazy-sunday",
+    "level": "B1",
+    "question": "What’s your ideal lazy Sunday morning — coffee out or staying in?"
+  },
+  {
+    "id": "q-morning-drink",
+    "level": "B1",
+    "question": "Are you a strict morning coffee person, or could you easily switch to tea?"
+  },
+  {
+    "id": "q-work-noise",
+    "level": "B1",
+    "question": "Do you focus better in a buzzing café or in complete silence at home?"
+  },
+  {
+    "id": "q-small-purchase",
+    "level": "B2",
+    "question": "What’s a small everyday purchase that genuinely improved your routine?"
+  },
+  {
+    "id": "q-rewatch-movie",
+    "level": "B1",
+    "question": "What movie or series could you rewatch anytime without getting bored?"
+  },
+  {
+    "id": "q-cooking-mood",
+    "level": "B1",
+    "question": "After a long day, is cooking dinner relaxing for you or just another chore?"
+  },
+  {
+    "id": "q-morning-person",
+    "level": "A1",
+    "question": "Do you like early mornings or late nights better?"
+  },
+  {
+    "id": "q-favorite-season",
+    "level": "A1",
+    "question": "Which season is your favorite, and what do you like about it?"
+  },
+  {
+    "id": "q-weekend-walk",
+    "level": "A2",
+    "question": "Where do you usually go when you want a quiet walk?"
+  },
+  {
+    "id": "q-comfort-food",
+    "level": "A2",
+    "question": "What simple meal always makes you feel better after a busy day?"
+  },
+  {
+    "id": "q-phone-app",
+    "level": "A2",
+    "question": "Which app on your phone do you open first every morning?"
+  },
+  {
+    "id": "q-short-trip",
+    "level": "A2",
+    "question": "If you had one free weekend anywhere nearby, where would you go?"
+  },
+  {
+    "id": "q-music-focus",
+    "level": "B1",
+    "question": "Do you listen to music while working, or does it distract you?"
+  },
+  {
+    "id": "q-notifications",
+    "level": "B1",
+    "question": "How do you keep your phone from interrupting you when you need to concentrate?"
+  },
+  {
+    "id": "q-good-gift",
+    "level": "B1",
+    "question": "What’s the most thoughtful gift you’ve ever received from a friend?"
+  },
+  {
+    "id": "q-learn-skill",
+    "level": "B1",
+    "question": "If you had five free hours every week, what new skill would you pick up?"
+  },
+  {
+    "id": "q-recharge-habit",
+    "level": "B2",
+    "question": "What’s one small habit that helps you reset when your week feels overwhelming?"
+  },
+  {
+    "id": "q-remote-office",
+    "level": "B2",
+    "question": "What’s the biggest trade-off between working from home and going into an office?"
+  },
+  {
+    "id": "q-changed-mind",
+    "level": "B2",
+    "question": "Is there a strong opinion you used to hold that you’ve quietly changed your mind about?"
+  },
+  {
+    "id": "q-unwritten-rule",
+    "level": "B2",
+    "question": "What unwritten social rule do you think people break too often?"
+  },
+  {
+    "id": "q-good-advice",
+    "level": "B2",
+    "question": "What’s a piece of practical advice that sounded cliché at first but turned out to be true?"
+  },
+  {
+    "id": "q-ai-routine",
+    "level": "C1",
+    "question": "Where do you draw the line between letting tools save you time and losing your own craft?"
+  },
+  {
+    "id": "q-city-design",
+    "level": "C1",
+    "question": "What subtle detail makes a neighborhood genuinely pleasant to live in?"
+  },
+  {
+    "id": "q-slow-down",
+    "level": "C1",
+    "question": "In a culture obsessed with optimization, what activity do you deliberately keep unhurried?"
+  }
+]

@@ -10,13 +10,11 @@ import styles from './LevelProgressCard.module.css';
 export interface LevelProgressCardProps {
   summary: LevelProgressSummary;
   analyticsHref?: string;
-  isSampleData?: boolean;
 }
 
 export function LevelProgressCard({
   summary,
   analyticsHref = '/analytics',
-  isSampleData = false,
 }: LevelProgressCardProps) {
   const { t, i18n } = useTranslation('home');
   const clampedPercent = Math.min(100, Math.max(0, summary.progressPercent));
@@ -28,15 +26,14 @@ export function LevelProgressCard({
     <Link
       to={analyticsHref}
       className={styles.card}
-      data-sample={isSampleData ? 'true' : undefined}
       aria-label={
         isCalibrating
           ? t('progress.calibratingAriaLabel')
           : t('progress.analyticsAriaLabel', {
-              from: summary.currentLevel,
-              to: summary.targetLevel,
-              percent: clampedPercent,
-            })
+            from: summary.currentLevel,
+            to: summary.targetLevel,
+            percent: clampedPercent,
+          })
       }
     >
       <div className={styles.topRow}>

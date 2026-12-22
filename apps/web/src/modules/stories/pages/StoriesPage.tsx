@@ -32,7 +32,11 @@ export function StoriesPage() {
       )}
 
       {feed.totalCount === 0 && !feed.isLoading && (
-        <p className={styles.empty}>{t('feed.emptyLevel')}</p>
+        <p className={styles.empty}>
+          {feed.levelFilter === 'FAVORITES'
+            ? t('feed.emptyFavorites')
+            : t('feed.emptyLevel')}
+        </p>
       )}
 
       {feed.stories.length > 0 && (

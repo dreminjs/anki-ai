@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { evaluateOpenAnswer } from '../helpers/evaluate-open-answer';
+import {
+  buildAnswerFeedback,
+  evaluateOpenAnswer,
+} from '../helpers/evaluate-open-answer';
 import { calculateQuizGain, MIN_SUBMIT_WORDS } from '../helpers/skill-gain';
 import type {
   StoryCheckMode,
@@ -93,7 +96,7 @@ export function useStoryComprehension(story: StoryItem | null) {
   };
 
   const submitOpenAnswer = () => {
-    if (!evaluation || !canSubmitAnswer) return;
+    if (!evaluation || !canSubmitAnswer || !story) return;
 
     completeWith({
       mode: 'write',
@@ -102,6 +105,7 @@ export function useStoryComprehension(story: StoryItem | null) {
       maxGain: evaluation.maxGain,
       wordCount: evaluation.wordCount,
       usedWords: evaluation.usedWords,
+      feedback: buildAnswerFeedback(openAnswer, story.openPrompt, evaluation),
     });
   };
 

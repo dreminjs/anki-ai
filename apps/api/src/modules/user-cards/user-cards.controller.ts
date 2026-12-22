@@ -16,11 +16,9 @@ import { AccessTokenGuard } from '../token/guards/accees-token.guard.js';
 import { CurrentUser } from '../user/decorators/user.decorator.js';
 import {
   AddUserCardsFromPackSchema,
-  CreateUserCardReviewSchema,
   CreateUserCardSchema,
   type TAddUserCardsFromPackDto,
   type TCreateUserCardDto,
-  type TCreateUserCardReviewSchema,
   type TUserCardStatus,
 } from 'types';
 import { UserCardsService } from './user-cards.service.js';
@@ -59,14 +57,6 @@ export class UserCardsController {
       userId,
       Number.isFinite(parsedLimit) ? parsedLimit : undefined,
     );
-  }
-
-  @Post('review')
-  async submitReview(
-    @CurrentUser('id') userId: string,
-    @Body({ schema: CreateUserCardReviewSchema }) body: TCreateUserCardReviewSchema,
-  ) {
-    return this.userCardsService.submitSwipeReview(userId, body);
   }
 
   @Get(':id')

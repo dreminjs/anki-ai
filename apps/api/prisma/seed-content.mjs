@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -16,44 +15,14 @@ function loadEnvDatabaseUrl() {
   return match[1].trim().replace(/^["']|["']$/g, '');
 }
 
-function evalExportedArray(filePath, exportName) {
-  const raw = fs.readFileSync(filePath, 'utf8');
-  const cleaned = raw
-    .replace(/^import[\s\S]*?;$/gm, '')
-    .replace(
-      new RegExp(`export const ${exportName}\\s*:[^=]+=` ),
-      `globalThis.__DATA =`,
-    )
-    .replace(new RegExp(`export const ${exportName}\\s*=`), `globalThis.__DATA =`)
-    .replace(/^export\s+/gm, '');
-
-  const context = { globalThis: {} };
-  vm.runInNewContext(cleaned, context);
-  if (!Array.isArray(context.globalThis.__DATA)) {
-    throw new Error(`Failed to extract ${exportName} from ${filePath}`);
-  }
-  return context.globalThis.__DATA;
-}
-
 const databaseUrl = loadEnvDatabaseUrl();
-const storiesPath = path.resolve(
-  process.cwd(),
-  '../web/src/modules/stories/helpers/stories.mock.ts',
+const seedDataDir = path.resolve(process.cwd(), 'prisma/seed-data');
+const stories = JSON.parse(
+  fs.readFileSync(path.join(seedDataDir, 'stories.json'), 'utf8'),
 );
-const homeMockPath = path.resolve(
-  process.cwd(),
-  '../web/src/modules/home/helpers/home.mock.ts',
+const questions = JSON.parse(
+  fs.readFileSync(path.join(seedDataDir, 'daily-questions.json'), 'utf8'),
 );
-
-const stories = evalExportedArray(storiesPath, 'SAMPLE_STORIES');
-const questionsRaw = fs.readFileSync(homeMockPath, 'utf8');
-const qMatch = questionsRaw.match(
-  /export const PREFETCHED_DAILY_QUESTIONS[^=]*=\s*(\[[\s\S]*?\n\]);/,
-);
-if (!qMatch) {
-  throw new Error('Could not locate PREFETCHED_DAILY_QUESTIONS');
-}
-const questions = vm.runInNewContext(`(${qMatch[1]})`);
 
 const client = new pg.Client({ connectionString: databaseUrl });
 await client.connect();

@@ -3,6 +3,7 @@ import {
   DailyQuestionSchema,
   QuizQuestionSchema,
   QuizSchema,
+  SubmitDailyAnswerBodySchema,
   TextQuestionResponseSchema,
   TextQuestionSchema,
 } from "..";
@@ -12,3 +13,6 @@ export type TQuizQuestion = z.infer<typeof QuizQuestionSchema>;
 export type TQuiz = z.infer<typeof QuizSchema>;
 export type TTextQuestion = z.infer<typeof TextQuestionSchema>;
 export type TTextQuestionResponse = z.infer<typeof TextQuestionResponseSchema>;
+export type TSubmitDailyAnswerBodyDto = z.infer<
+  typeof SubmitDailyAnswerBodySchema
+>;

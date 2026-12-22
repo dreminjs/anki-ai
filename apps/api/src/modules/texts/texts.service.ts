@@ -6,6 +6,7 @@ import {
   LevelEventType,
   TextJobStatus,
   TextProgressStatus,
+  TextReactionType,
 } from '../../../generated/prisma/enums.js';
 import { NotFoundError } from '../../classes/app.error.js';
 import { AI_SERVICE } from '../app/app-microservices.js';
@@ -23,6 +24,22 @@ const textDetailInclude = {
     orderBy: { position: 'asc' as const },
   },
 };
+
+const POSITIVE_REACTIONS: readonly TextReactionType[] = [
+  TextReactionType.LOVE,
+  TextReactionType.USEFUL,
+];
+
+type ReactionCounts = Record<TextReactionType, number>;
+
+function createEmptyReactionCounts(): ReactionCounts {
+  return {
+    LOVE: 0,
+    USEFUL: 0,
+    TOO_EASY: 0,
+    TOO_HARD: 0,
+  };
+}
 
 function isUuid(value: string): boolean {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
@@ -43,14 +60,26 @@ export class TextsService {
 
   async listTexts(
     userId: string,
-    level?: CefrLevel,
-    languageCode?: string,
+    filters?: {
+      level?: CefrLevel;
+      languageCode?: string;
+      favoriteOnly?: boolean;
+      cursor?: string;
+      limit?: number;
+    },
   ) {
-    const normalizedLang = languageCode?.trim().toLowerCase();
-    const texts = await this.prisma.text.findMany({
+    const normalizedLang = filters?.languageCode?.trim().toLowerCase();
+    const limit = Math.min(Math.max(filters?.limit ?? 20, 1), 50);
+    const validCursor =
+      filters?.cursor && isUuid(filters.cursor) ? filters.cursor : undefined;
+
+    const rows = await this.prisma.text.findMany({
       where: {
-        ...(level ? { level } : {}),
+        ...(filters?.level ? { level: filters.level } : {}),
         ...(normalizedLang ? { languageCode: normalizedLang } : {}),
+        ...(filters?.favoriteOnly
+          ? { progresses: { some: { userId, isFavorite: true } } }
+          : {}),
       },
       include: {
         words: { select: { word: true, lemma: true } },
@@ -59,23 +88,51 @@ export class TextsService {
           take: 1,
         },
       },
-      orderBy: [{ isDaily: 'desc' }, { createdAt: 'desc' }],
+      orderBy: [{ isDaily: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }],
+      take: limit + 1,
+      ...(validCursor
+        ? {
+            cursor: { id: validCursor },
+            skip: 1,
+          }
+        : {}),
     });
 
-    return texts.map((text) => ({
-      id: text.slug,
-      dbId: text.id,
-      title: text.title,
-      teaser: text.teaser,
-      topic: text.topic,
-      languageCode: text.languageCode,
-      level: text.level,
-      readingMinutes: text.readingMinutes,
-      coverUrl: text.coverUrl,
-      isDaily: text.isDaily,
-      unknownWords: text.words.map((item) => item.word),
-      progress: text.progresses[0] ?? null,
-    }));
+    const hasMore = rows.length > limit;
+    const texts = hasMore ? rows.slice(0, limit) : rows;
+    const nextCursor = hasMore ? (texts[texts.length - 1]?.id ?? null) : null;
+
+    const reactionCountsMap = await this.getReactionCountsByTextIds(
+      texts.map((text) => text.id),
+    );
+
+    const items = texts.map((text) => {
+      const progress = text.progresses[0] ?? null;
+      return {
+        id: text.slug,
+        dbId: text.id,
+        title: text.title,
+        teaser: text.teaser,
+        topic: text.topic,
+        languageCode: text.languageCode,
+        level: text.level,
+        readingMinutes: text.readingMinutes,
+        coverUrl: text.coverUrl,
+        isDaily: text.isDaily,
+        unknownWords: text.words.map((item) => item.word),
+        isFavorite: Boolean(progress?.isFavorite),
+        reaction: progress?.reaction ?? null,
+        reactionCounts:
+          reactionCountsMap.get(text.id) ?? createEmptyReactionCounts(),
+        progress,
+      };
+    });
+
+    return {
+      items,
+      nextCursor,
+      hasMore,
+    };
   }
 
   async countPassedTexts(
@@ -168,6 +225,9 @@ export class TextsService {
       };
     }
 
+    const progress = text.progresses[0] ?? null;
+    const reactionCountsMap = await this.getReactionCountsByTextIds([text.id]);
+
     return {
       id: text.slug,
       dbId: text.id,
@@ -194,8 +254,142 @@ export class TextsService {
         targetWords: text.openTargetWords,
         minWords: text.openMinWords,
       },
-      progress: text.progresses[0] ?? null,
+      isFavorite: Boolean(progress?.isFavorite),
+      reaction: progress?.reaction ?? null,
+      reactionCounts:
+        reactionCountsMap.get(text.id) ?? createEmptyReactionCounts(),
+      progress,
     };
+  }
+
+  async toggleFavorite(
+    userId: string,
+    idOrSlug: string,
+    isFavorite?: boolean,
+  ) {
+    const text = await this.prisma.text.findFirst({
+      where: isUuid(idOrSlug) ? { id: idOrSlug } : { slug: idOrSlug },
+      select: { id: true, slug: true },
+    });
+
+    if (!text) {
+      throw new NotFoundError('Text');
+    }
+
+    const existing = await this.prisma.textProgress.findUnique({
+      where: { userId_textId: { userId, textId: text.id } },
+      select: { isFavorite: true },
+    });
+
+    const nextFavorite =
+      typeof isFavorite === 'boolean' ? isFavorite : !existing?.isFavorite;
+
+    await this.prisma.textProgress.upsert({
+      where: { userId_textId: { userId, textId: text.id } },
+      create: {
+        userId,
+        textId: text.id,
+        status: TextProgressStatus.UNREAD,
+        isFavorite: nextFavorite,
+      },
+      update: {
+        isFavorite: nextFavorite,
+      },
+    });
+
+    return { id: text.slug, isFavorite: nextFavorite };
+  }
+
+  async setReaction(
+    userId: string,
+    idOrSlug: string,
+    reaction: TextReactionType | null,
+  ) {
+    const text = await this.prisma.text.findFirst({
+      where: isUuid(idOrSlug) ? { id: idOrSlug } : { slug: idOrSlug },
+      select: { id: true, slug: true },
+    });
+
+    if (!text) {
+      throw new NotFoundError('Text');
+    }
+
+    await this.prisma.textProgress.upsert({
+      where: { userId_textId: { userId, textId: text.id } },
+      create: {
+        userId,
+        textId: text.id,
+        status: TextProgressStatus.UNREAD,
+        reaction,
+      },
+      update: {
+        reaction,
+      },
+    });
+
+    const countsMap = await this.getReactionCountsByTextIds([text.id]);
+    return {
+      id: text.slug,
+      reaction,
+      reactionCounts: countsMap.get(text.id) ?? createEmptyReactionCounts(),
+    };
+  }
+
+  /**
+   * Returns top positively reacted stories (LOVE / USEFUL) so AI story
+   * generation can mirror topics and tone that users enjoy.
+   */
+  async getPositiveFeedbackStories(params: {
+    level?: CefrLevel;
+    languageCode?: string;
+    take?: number;
+  }) {
+    const normalizedLang = params.languageCode?.trim().toLowerCase();
+    const groups = await this.prisma.textProgress.groupBy({
+      by: ['textId'],
+      where: {
+        reaction: { in: [...POSITIVE_REACTIONS] },
+        text: {
+          ...(params.level ? { level: params.level } : {}),
+          ...(normalizedLang ? { languageCode: normalizedLang } : {}),
+        },
+      },
+      _count: { reaction: true },
+      orderBy: { _count: { reaction: 'desc' } },
+      take: params.take ?? 5,
+    });
+
+    if (groups.length === 0) return [];
+
+    return this.prisma.text.findMany({
+      where: { id: { in: groups.map((group) => group.textId) } },
+      select: { slug: true, title: true, topic: true, level: true, teaser: true },
+    });
+  }
+
+  private async getReactionCountsByTextIds(
+    textIds: string[],
+  ): Promise<Map<string, ReactionCounts>> {
+    const result = new Map<string, ReactionCounts>();
+    if (textIds.length === 0) return result;
+
+    const grouped = await this.prisma.textProgress.groupBy({
+      by: ['textId', 'reaction'],
+      where: {
+        textId: { in: textIds },
+        reaction: { not: null },
+      },
+      _count: { reaction: true },
+    });
+
+    for (const row of grouped) {
+      if (!row.reaction) continue;
+      const counts = result.get(row.textId) ?? createEmptyReactionCounts();
+      counts[row.reaction] = row._count.reaction;
+      result.set(row.textId, counts);
+    }
+
+    return result;
   }
 
   async submitQuiz(

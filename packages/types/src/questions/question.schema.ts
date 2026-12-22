@@ -44,3 +44,8 @@ export const LevelEvaluationSchema = z.object({
   corrections: z.array(CorrectionSchema),
   nativeRewrite: z.string(),
 });
+
+export const SubmitDailyAnswerBodySchema = z.object({
+  questionId: z.string().trim().min(1),
+  answer: z.string().trim().min(1).max(2000),
+});

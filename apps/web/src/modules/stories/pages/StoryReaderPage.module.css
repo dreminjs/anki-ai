@@ -2,8 +2,10 @@
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
-  padding: 16px 16px 120px;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
   min-width: 0;
+  overflow-x: clip;
 }
 
 .article {

@@ -3,6 +3,13 @@ enum TextProgressStatus {
   PASSED
 }
 
+enum TextReactionType {
+  LOVE
+  USEFUL
+  TOO_EASY
+  TOO_HARD
+}
+
 model Text {
   id             String         @id @default(uuid()) @db.Uuid
   slug           String         @unique
@@ -89,7 +96,11 @@ model TextProgress {
   failedAttempts Int                @default(0)
   cooldownUntil  DateTime?
   passedAt       DateTime?
+  isFavorite     Boolean            @default(false)
+  reaction       TextReactionType?
   updatedAt      DateTime           @updatedAt
 
   @@unique([userId, textId])
+  @@index([userId, isFavorite])
+  @@index([textId, reaction])
 }

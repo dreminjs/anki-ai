@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { StoryLevelFilter } from '../../models/stories.interface';
 import styles from './StoryLevelTabs.module.css';
 
-const LEVEL_TABS: StoryLevelFilter[] = ['ALL', 'A2', 'B1', 'B2', 'C1'];
+const LEVEL_TABS: StoryLevelFilter[] = ['ALL', 'FAVORITES', 'A2', 'B1', 'B2', 'C1'];
 
 export interface StoryLevelTabsProps {
   activeLevel: StoryLevelFilter;
@@ -29,7 +29,11 @@ export function StoryLevelTabs({
             className={clsx(styles.tab, isActive && styles.tabActive)}
             onClick={() => onChange(level)}
           >
-            {level === 'ALL' ? t('feed.allLevels') : level}
+            {level === 'ALL'
+              ? t('feed.allLevels')
+              : level === 'FAVORITES'
+                ? t('feed.favoritesTab')
+                : level}
           </button>
         );
       })}

@@ -14,6 +14,9 @@ export function useStoriesFeed() {
     if (levelFilter === 'ALL') {
       return allStories;
     }
+    if (levelFilter === 'FAVORITES') {
+      return allStories.filter((story) => Boolean(story.isFavorite));
+    }
     return allStories.filter((story) => story.level === levelFilter);
   }, [allStories, levelFilter]);
 

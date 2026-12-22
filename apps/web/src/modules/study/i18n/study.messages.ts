@@ -16,6 +16,7 @@ export const studyResources = {
       again: 'Повторить',
       reveal: 'Проверить',
       know: 'Знаю',
+      next: 'Дальше',
     },
     feedback: {
       grade4: 'Мгновенно · {{sec}} с',
@@ -63,6 +64,7 @@ export const studyResources = {
       again: 'Repeat',
       reveal: 'Check',
       know: 'Know',
+      next: 'Next',
     },
     feedback: {
       grade4: 'Instant · {{sec}}s',
@@ -110,6 +112,7 @@ export const studyResources = {
       again: 'Nochmal',
       reveal: 'Prüfen',
       know: 'Weiß ich',
+      next: 'Weiter',
     },
     feedback: {
       grade4: 'Sofort · {{sec}} s',

@@ -52,4 +52,8 @@ export declare const LevelEvaluationSchema: z.ZodObject<{
     }, z.core.$strip>>;
     nativeRewrite: z.ZodString;
 }, z.core.$strip>;
+export declare const SubmitDailyAnswerBodySchema: z.ZodObject<{
+    questionId: z.ZodString;
+    answer: z.ZodString;
+}, z.core.$strip>;
 //# sourceMappingURL=question.schema.d.ts.map

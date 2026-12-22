@@ -3,12 +3,14 @@ import { Grid } from '../../../shared/ui';
 import { useStoryComprehension } from '../hooks/use-story-comprehension';
 import { useStoryPagination } from '../hooks/use-story-pagination';
 import { useStoryReader } from '../hooks/use-story-reader';
+import { useSetStoryReactionMutation } from '../mutations/use-story-engagement.mutation';
 import { StoryCheckChooser } from '../ui/StoryCheckChooser/StoryCheckChooser';
 import { StoryNotFound } from '../ui/StoryNotFound/StoryNotFound';
 import { StoryOpenAnswer } from '../ui/StoryOpenAnswer/StoryOpenAnswer';
 import { StoryPageNav } from '../ui/StoryPageNav/StoryPageNav';
 import { StoryParagraph } from '../ui/StoryParagraph/StoryParagraph';
 import { StoryQuiz } from '../ui/StoryQuiz/StoryQuiz';
+import { StoryReactionsBar } from '../ui/StoryReactionsBar/StoryReactionsBar';
 import { StoryReaderHeader } from '../ui/StoryReaderHeader/StoryReaderHeader';
 import { StoryResultCard } from '../ui/StoryResultCard/StoryResultCard';
 import { StoryWordPopover } from '../ui/StoryWordPopover/StoryWordPopover';
@@ -24,6 +26,7 @@ export function StoryReaderPage() {
     reader.story?.paragraphs ?? EMPTY_PARAGRAPHS,
   );
   const comprehension = useStoryComprehension(reader.story);
+  const reactionMutation = useSetStoryReactionMutation();
 
   if (!reader.isLoading && !reader.story) {
     return <StoryNotFound onBack={reader.navigateBack} />;
@@ -100,6 +103,17 @@ export function StoryReaderPage() {
             onFinish={handleFinishReading}
           />
 
+          {pagination.isLast && (
+            <StoryReactionsBar
+              activeReaction={story.reaction}
+              counts={story.reactionCounts}
+              disabled={reactionMutation.isPending}
+              onSelect={(reaction) =>
+                reactionMutation.mutate({ storyId: story.id, reaction })
+              }
+            />
+          )}
+
           {reader.selectedWord && (
             <StoryWordPopover
               selected={reader.selectedWord}
@@ -149,13 +163,23 @@ export function StoryReaderPage() {
       )}
 
       {phase === 'result' && comprehension.result && (
-        <StoryResultCard
-          result={comprehension.result}
-          nextMode={comprehension.nextAvailableMode}
-          onTryMode={comprehension.chooseMode}
-          onReread={handleReread}
-          onBackToStories={reader.navigateBack}
-        />
+        <>
+          <StoryResultCard
+            result={comprehension.result}
+            nextMode={comprehension.nextAvailableMode}
+            onTryMode={comprehension.chooseMode}
+            onReread={handleReread}
+            onBackToStories={reader.navigateBack}
+          />
+          <StoryReactionsBar
+            activeReaction={story.reaction}
+            counts={story.reactionCounts}
+            disabled={reactionMutation.isPending}
+            onSelect={(reaction) =>
+              reactionMutation.mutate({ storyId: story.id, reaction })
+            }
+          />
+        </>
       )}
     </Grid>
   );

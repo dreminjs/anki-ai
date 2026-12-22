@@ -26,6 +26,25 @@ export function StoryResultCard({
   const fillPercent =
     result.maxGain > 0 ? (result.gain / result.maxGain) * 100 : 0;
 
+  const feedback = result.feedback;
+  const feedbackTips: string[] = [];
+  if (feedback?.hasLowercaseI) {
+    feedbackTips.push(t('result.feedbackTipLowercaseI'));
+  }
+  if (feedback?.needsCapitalStart) {
+    feedbackTips.push(t('result.feedbackTipCapital'));
+  }
+  if (feedback?.needsEndPunctuation) {
+    feedbackTips.push(t('result.feedbackTipPunctuation'));
+  }
+  if (feedback && feedback.missingTargetWords.length > 0) {
+    feedbackTips.push(
+      t('result.feedbackTipTargetWords', {
+        words: feedback.missingTargetWords.join(', '),
+      }),
+    );
+  }
+
   return (
     <section className={styles.card}>
       <GhostMascot size={72} />
@@ -55,6 +74,50 @@ export function StoryResultCard({
               used: result.usedWords?.length ?? 0,
             })}
       </p>
+
+      {feedback && (
+        <div className={styles.feedbackBox}>
+          <span className={styles.feedbackEyebrow}>
+            {t('result.feedbackEyebrow')}
+          </span>
+          <p className={styles.feedbackHeadline}>
+            {feedback.tier === 'native'
+              ? t('result.feedbackNative')
+              : feedback.tier === 'strong'
+                ? t('result.feedbackStrong')
+                : t('result.feedbackGood')}
+          </p>
+
+          {feedback.answerText && (
+            <blockquote className={styles.answerQuote}>
+              “{feedback.answerText}”
+            </blockquote>
+          )}
+
+          {feedback.usedWords.length > 0 && (
+            <div className={styles.usedRow}>
+              <span className={styles.usedLabel}>
+                {t('result.feedbackUsedLabel')}
+              </span>
+              <div className={styles.usedList}>
+                {feedback.usedWords.map((word) => (
+                  <span key={word} className={styles.usedPill}>
+                    {word}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {feedbackTips.length > 0 && (
+            <ul className={styles.tipsList}>
+              {feedbackTips.map((tip) => (
+                <li key={tip}>{tip}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       {nextMode === 'write' && (
         <p className={styles.tip}>

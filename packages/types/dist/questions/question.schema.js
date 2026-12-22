@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LevelEvaluationSchema = exports.CorrectionSchema = exports.TextQuestionResponseSchema = exports.DailyQuestionSchema = exports.TextQuestionSchema = exports.QuizSchema = exports.QuizQuestionSchema = void 0;
+exports.SubmitDailyAnswerBodySchema = exports.LevelEvaluationSchema = exports.CorrectionSchema = exports.TextQuestionResponseSchema = exports.DailyQuestionSchema = exports.TextQuestionSchema = exports.QuizSchema = exports.QuizQuestionSchema = void 0;
 const zod_1 = __importDefault(require("zod"));
 const language_schema_1 = require("../language/language.schema");
 exports.QuizQuestionSchema = zod_1.default.object({
@@ -42,4 +42,8 @@ exports.LevelEvaluationSchema = zod_1.default.object({
     praise: zod_1.default.string(), // Что получилось круто (метод зелёной ручки)
     corrections: zod_1.default.array(exports.CorrectionSchema),
     nativeRewrite: zod_1.default.string(),
+});
+exports.SubmitDailyAnswerBodySchema = zod_1.default.object({
+    questionId: zod_1.default.string().trim().min(1),
+    answer: zod_1.default.string().trim().min(1).max(2000),
 });

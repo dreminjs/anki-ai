@@ -6,8 +6,6 @@ import type {
 } from 'types';
 import {
   CardState,
-  InputCardKind,
-  SwipeDirection,
   UserCardStatus,
 } from '../../../generated/prisma/enums.js';
 import { ConflictError, NotFoundError } from '../../classes/app.error.js';
@@ -366,71 +364,6 @@ export class UserCardsRepository {
       select: { createdAt: true },
     });
     return rows.map((row) => row.createdAt);
-  }
-
-  async recordSwipeReview(params: {
-    userId: string;
-    userCardId: string;
-    swipeDir: 'LEFT' | 'RIGHT';
-    answerMs: number;
-    grade: 1 | 2 | 3 | 4;
-  }) {
-    const existing = await this.prisma.userCard.findFirst({
-      where: {
-        id: params.userCardId,
-        userLanguage: { userId: params.userId },
-      },
-      select: { id: true, successDays: true },
-    });
-
-    if (!existing) {
-      throw new NotFoundError('UserCard');
-    }
-
-    const nextSuccessDays =
-      params.grade === 1 ? 0 : existing.successDays + 1;
-    const nextStatus =
-      params.grade === 1
-        ? UserCardStatus.LEARNING
-        : nextSuccessDays >= 3
-          ? UserCardStatus.REVIEW
-          : UserCardStatus.LEARNING;
-
-    const [review, updatedCard] = await this.prisma.$transaction([
-      this.prisma.cardReview.create({
-        data: {
-          userId: params.userId,
-          userCardId: params.userCardId,
-          grade: params.grade,
-          inputKind: InputCardKind.SWIPE,
-          swipeDir:
-            params.swipeDir === 'RIGHT'
-              ? SwipeDirection.RIGHT
-              : SwipeDirection.LEFT,
-          answerMs: Math.max(0, Math.round(params.answerMs)),
-        },
-      }),
-      this.prisma.userCard.update({
-        where: { id: params.userCardId },
-        data: {
-          status: nextStatus,
-          successDays: nextSuccessDays,
-          ...(params.grade >= 2 ? { lastSuccessDay: new Date() } : {}),
-        },
-        select: {
-          id: true,
-          status: true,
-          successDays: true,
-          lastSuccessDay: true,
-        },
-      }),
-    ]);
-
-    return {
-      review,
-      userCard: updatedCard,
-      grade: params.grade,
-    };
   }
 
   async deleteOne(id: string, userId: string): Promise<void> {

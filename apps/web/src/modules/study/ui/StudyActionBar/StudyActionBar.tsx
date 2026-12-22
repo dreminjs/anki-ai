@@ -11,6 +11,21 @@ export interface StudyActionBarProps {
 export function StudyActionBar({ onReveal, onSwipe }: StudyActionBarProps) {
   const { t } = useTranslation('study');
   const isRevealed = useStudySessionStore((s) => s.isRevealed);
+  const pendingSwipe = useStudySessionStore((s) => s.pendingSwipe);
+
+  if (pendingSwipe) {
+    return (
+      <div className={styles.bar}>
+        <button
+          type="button"
+          className={styles.revealButton}
+          onClick={onReveal}
+        >
+          {t('actions.next')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.bar}>

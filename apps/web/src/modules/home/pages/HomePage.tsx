@@ -26,7 +26,6 @@ export function HomePage() {
           <>
             <LevelProgressCard
               summary={data.levelProgress}
-              isSampleData={false}
             />
 
             {data.pendingVerdict && (

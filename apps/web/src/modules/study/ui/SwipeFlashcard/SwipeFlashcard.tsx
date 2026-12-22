@@ -32,7 +32,6 @@ export function SwipeFlashcard({
 
   const gesture = useSwipeGesture({
     onSwipe,
-    disabled: Boolean(pendingDirection),
   });
 
   const activeIntent = pendingDirection ?? gesture.swipeIntent;
