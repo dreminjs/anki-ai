@@ -27,6 +27,13 @@
   color: var(--color-primary);
 }
 
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .avatarButton {
   flex-shrink: 0;
   width: 38px;

@@ -9,7 +9,9 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import {
+  BatchCreateUserCardReviewsSchema,
   CreateUserCardReviewSchema,
+  type TBatchCreateUserCardReviewsSchema,
   type TCreateUserCardReviewSchema,
 } from 'types';
 import { AccessTokenGuard } from '../token/guards/accees-token.guard.js';
@@ -50,6 +52,15 @@ export class SrsController {
       answerMs: body.answerMs,
       clientEventId: body.clientEventId,
     });
+  }
+
+  @Post('reviews/batch')
+  async submitReviewsBatch(
+    @CurrentUser('id') userId: string,
+    @Body({ schema: BatchCreateUserCardReviewsSchema })
+    body: TBatchCreateUserCardReviewsSchema,
+  ) {
+    return this.reviewService.submitBatch(userId, body.reviews);
   }
 
   @Post('cards/:id/known')

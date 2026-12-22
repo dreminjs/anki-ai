@@ -1,6 +1,5 @@
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
 import { GhostMascot } from '../GhostMascot';
+import { SettingsMenu } from './SettingsMenu';
 import styles from './HomeHeader.module.css';
 
 export interface HomeHeaderProps {
@@ -9,14 +8,7 @@ export interface HomeHeaderProps {
   onOpenProfile?: () => void;
 }
 
-export function HomeHeader({
-  userInitial,
-  userName,
-  onOpenProfile,
-}: HomeHeaderProps) {
-  const { t } = useTranslation('home');
-  const navigate = useNavigate();
-
+export function HomeHeader({ onOpenProfile }: HomeHeaderProps) {
   return (
     <header className={styles.header}>
       <div className={styles.brand}>
@@ -24,14 +16,7 @@ export function HomeHeader({
         <span className={styles.brandName}>Senso</span>
       </div>
 
-      <button
-        type="button"
-        className={styles.avatarButton}
-        aria-label={t('header.profileAriaLabel', { name: userName })}
-        onClick={onOpenProfile ?? (() => navigate('/analytics'))}
-      >
-        <span className={styles.avatarInitial}>{userInitial}</span>
-      </button>
+      <SettingsMenu onOpenProfile={onOpenProfile} />
     </header>
   );
 }

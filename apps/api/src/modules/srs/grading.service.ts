@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { SrsGrade } from './srs.types.js';
 
 export type SwipeDir = 'LEFT' | 'RIGHT';
 
@@ -24,7 +25,7 @@ export class GradingService {
     swipeDir: SwipeDir;
     answerMs: number | null | undefined;
     recentRightAnswerMs: number[];
-  }): 1 | 2 | 3 | 4 {
+  }): SrsGrade {
     if (params.swipeDir === 'LEFT') {
       return 1;
     }

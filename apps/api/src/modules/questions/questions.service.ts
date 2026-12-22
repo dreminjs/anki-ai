@@ -30,8 +30,10 @@ export class QuestionsService {
     private readonly progressService: ProgressService,
   ) {}
 
-  async listDailyQuestions() {
+  async listDailyQuestions(languageCode?: string) {
+    const normalizedLang = languageCode?.trim().toLowerCase();
     const rows = await this.prisma.dailyQuestion.findMany({
+      where: normalizedLang ? { languageCode: normalizedLang } : undefined,
       orderBy: { createdAt: 'asc' },
       take: 20,
     });
@@ -41,6 +43,7 @@ export class QuestionsService {
       dbId: row.id,
       question: row.question,
       level: row.level,
+      languageCode: row.languageCode,
       starterHint: row.starterHint,
     }));
   }

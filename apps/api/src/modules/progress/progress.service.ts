@@ -1,12 +1,15 @@
-import { Injectable } from '@nestjs/common';
+import { forwardRef, Inject, Injectable } from '@nestjs/common';
+import { Transactional } from '@nestjs-cls/transactional';
 import {
   CefrLevel,
   LevelConfidence,
   LevelEventType,
-  TextProgressStatus,
   UserCardStatus,
 } from '../../../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { TextsService } from '../texts/texts.service.js';
+import { UserCardsService } from '../user-cards/user-cards.service.js';
+import { UserLanguageService } from '../user-language/user-language.service.js';
 import {
   LEVEL_POINT_THRESHOLDS,
   NEXT_LEVEL_MAP,
@@ -16,15 +19,23 @@ import {
 
 @Injectable()
 export class ProgressService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly userLanguageService: UserLanguageService,
+    private readonly userCardsService: UserCardsService,
+    @Inject(forwardRef(() => TextsService))
+    private readonly textsService: TextsService,
+  ) {}
 
-  async getOverview(userId: string) {
+  @Transactional()
+  async getOverview(userId: string, userLanguageId?: string) {
     const now = new Date();
     const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
 
-    const activeLang = await this.prisma.userLanguage.findFirst({
-      where: { userId },
-    });
+    const activeLang = await this.userLanguageService.findProfileByUser(
+      userId,
+      userLanguageId,
+    );
 
     const currentLevel: CefrLevel = activeLang?.selfReportedLevel ?? 'B1';
     const targetLevel: CefrLevel = NEXT_LEVEL_MAP[currentLevel];
@@ -32,48 +43,54 @@ export class ProgressService {
       activeLang?.levelConfidence ?? LevelConfidence.UNVERIFIED;
     const threshold = LEVEL_POINT_THRESHOLDS[currentLevel];
     const storedPoints = activeLang?.levelPoints ?? 0;
+    const langCode = activeLang?.language?.code;
+    const scopedUserLanguageId = activeLang?.id;
+
+    const totalWordsPromise = this.userCardsService.countByScope({
+      userId,
+      userLanguageId: scopedUserLanguageId,
+    });
+    const reviewedWordsPromise = this.userCardsService.countByScope({
+      userId,
+      userLanguageId: scopedUserLanguageId,
+      status: UserCardStatus.REVIEW,
+    });
+    const weeklyAddedWordsPromise = this.userCardsService.countRecentReviews({
+      userId,
+      userLanguageId: scopedUserLanguageId,
+      since: weekAgo,
+    });
+    const recentReviewDatesPromise =
+      this.userCardsService.findRecentReviewDates({
+        userId,
+        userLanguageId: scopedUserLanguageId,
+        take: 120,
+      });
+    const passedTextsCountPromise = this.textsService.countPassedTexts(
+      userId,
+      langCode,
+    );
+    const levelEventsPromise = activeLang
+      ? this.prisma.levelEvent.findMany({
+          where: { userLanguageId: activeLang.id },
+          select: { type: true, points: true },
+        })
+      : Promise.resolve([]);
 
     const [
       totalWords,
       reviewedWords,
       weeklyAddedWords,
-      recentReviews,
+      recentReviewDates,
       passedTextsCount,
       levelEvents,
     ] = await Promise.all([
-      this.prisma.userCard.count({
-        where: { userLanguage: { userId } },
-      }),
-      this.prisma.userCard.count({
-        where: {
-          userLanguage: { userId },
-          status: UserCardStatus.REVIEW,
-        },
-      }),
-      this.prisma.cardReview.count({
-        where: {
-          userId,
-          createdAt: { gte: weekAgo },
-        },
-      }),
-      this.prisma.cardReview.findMany({
-        where: { userId },
-        orderBy: { createdAt: 'desc' },
-        take: 120,
-        select: { createdAt: true },
-      }),
-      this.prisma.textProgress.count({
-        where: {
-          userId,
-          status: TextProgressStatus.PASSED,
-        },
-      }),
-      activeLang
-        ? this.prisma.levelEvent.findMany({
-            where: { userLanguageId: activeLang.id },
-            select: { type: true, points: true },
-          })
-        : Promise.resolve([]),
+      totalWordsPromise,
+      reviewedWordsPromise,
+      weeklyAddedWordsPromise,
+      recentReviewDatesPromise,
+      passedTextsCountPromise,
+      levelEventsPromise,
     ]);
 
     const writingPoints = levelEvents
@@ -131,7 +148,7 @@ export class ProgressService {
     );
 
     const computedStreak = this.computeStreakDays(
-      recentReviews.map((item) => item.createdAt),
+      recentReviewDates,
       activeLang?.streakDays ?? 0,
     );
 
@@ -179,18 +196,20 @@ export class ProgressService {
     };
   }
 
+  @Transactional()
   async recordLevelEvent(params: {
     userId: string;
+    userLanguageId?: string;
     type: LevelEventType;
     points: number;
     referenceId: string;
   }): Promise<boolean> {
     if (params.points <= 0) return false;
 
-    const activeLang = await this.prisma.userLanguage.findFirst({
-      where: { userId: params.userId },
-      select: { id: true },
-    });
+    const activeLang = await this.userLanguageService.findProfileByUser(
+      params.userId,
+      params.userLanguageId,
+    );
     if (!activeLang) return false;
 
     const existing = await this.prisma.levelEvent.findUnique({
@@ -208,24 +227,17 @@ export class ProgressService {
       return false;
     }
 
-    await this.prisma.$transaction([
-      this.prisma.levelEvent.create({
-        data: {
-          userLanguageId: activeLang.id,
-          type: params.type,
-          points: params.points,
-          referenceId: params.referenceId,
-          ruleVersion: PROGRESS_RULE_VERSION,
-        },
-      }),
-      this.prisma.userLanguage.update({
-        where: { id: activeLang.id },
-        data: {
-          levelPoints: { increment: params.points },
-          lastActiveDay: new Date(),
-        },
-      }),
-    ]);
+    await this.prisma.levelEvent.create({
+      data: {
+        userLanguageId: activeLang.id,
+        type: params.type,
+        points: params.points,
+        referenceId: params.referenceId,
+        ruleVersion: PROGRESS_RULE_VERSION,
+      },
+    });
+
+    await this.userLanguageService.addLevelPoints(activeLang.id, params.points);
 
     return true;
   }

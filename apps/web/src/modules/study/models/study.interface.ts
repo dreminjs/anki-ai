@@ -16,6 +16,20 @@ export interface SubmitSwipeReviewPayload {
   clientEventId: string;
 }
 
+export interface SubmitSwipeReviewsBatchPayload {
+  reviews: SubmitSwipeReviewPayload[];
+}
+
+export interface SubmitSwipeReviewsBatchResponse {
+  processedCount: number;
+  duplicateCount: number;
+  results: Array<{
+    userCardId: string;
+    grade: SwipeGrade;
+    duplicate: boolean;
+  }>;
+}
+
 export interface SubmitSwipeReviewResponse {
   grade: SwipeGrade;
   userCard: {

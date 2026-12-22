@@ -41,9 +41,17 @@ export class TextsService {
     @Inject(AI_SERVICE) private readonly aiClient: ClientProxy,
   ) {}
 
-  async listTexts(userId: string, level?: CefrLevel) {
+  async listTexts(
+    userId: string,
+    level?: CefrLevel,
+    languageCode?: string,
+  ) {
+    const normalizedLang = languageCode?.trim().toLowerCase();
     const texts = await this.prisma.text.findMany({
-      where: level ? { level } : undefined,
+      where: {
+        ...(level ? { level } : {}),
+        ...(normalizedLang ? { languageCode: normalizedLang } : {}),
+      },
       include: {
         words: { select: { word: true, lemma: true } },
         progresses: {
@@ -70,9 +78,27 @@ export class TextsService {
     }));
   }
 
-  async getDailyText(userId: string) {
+  async countPassedTexts(
+    userId: string,
+    languageCode?: string,
+  ): Promise<number> {
+    const normalizedLang = languageCode?.trim().toLowerCase();
+    return this.prisma.textProgress.count({
+      where: {
+        userId,
+        status: TextProgressStatus.PASSED,
+        ...(normalizedLang ? { text: { languageCode: normalizedLang } } : {}),
+      },
+    });
+  }
+
+  async getDailyText(userId: string, languageCode?: string) {
+    const normalizedLang = languageCode?.trim().toLowerCase();
     const daily = await this.prisma.text.findFirst({
-      where: { isDaily: true },
+      where: {
+        isDaily: true,
+        ...(normalizedLang ? { languageCode: normalizedLang } : {}),
+      },
       include: {
         words: { select: { word: true } },
         progresses: {

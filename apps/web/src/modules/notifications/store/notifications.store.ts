@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { generateUuid } from '../../../shared/helpers/generate-uuid';
 import type {
   NotificationItem,
   NotificationsState,
@@ -19,7 +20,7 @@ export const useNotificationsStore = create<NotificationsState>((set, get) => ({
   notifications: new Map<string, NotificationItem>(),
 
   addNotification: ({ type, message, title, duration = DEFAULT_DURATION }) => {
-    const id = crypto.randomUUID();
+    const id = generateUuid();
     const item: NotificationItem = {
       id,
       type,

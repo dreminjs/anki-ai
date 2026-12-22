@@ -3,6 +3,8 @@ import type { UserWordCard } from '../../words';
 import type {
   SubmitSwipeReviewPayload,
   SubmitSwipeReviewResponse,
+  SubmitSwipeReviewsBatchPayload,
+  SubmitSwipeReviewsBatchResponse,
 } from '../models/study.interface';
 
 export interface SrsSessionResponse {
@@ -28,6 +30,16 @@ export async function submitCardReview(
 ): Promise<SubmitSwipeReviewResponse> {
   const { data } = await apiClient.post<SubmitSwipeReviewResponse>(
     '/srs/reviews',
+    payload,
+  );
+  return data;
+}
+
+export async function submitCardReviewsBatch(
+  payload: SubmitSwipeReviewsBatchPayload,
+): Promise<SubmitSwipeReviewsBatchResponse> {
+  const { data } = await apiClient.post<SubmitSwipeReviewsBatchResponse>(
+    '/srs/reviews/batch',
     payload,
   );
   return data;

@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AddUserCardsFromPackSchema = exports.CreateUserCardSchema = exports.CreateUserCardReviewSchema = exports.UserCardStatusSchema = void 0;
+exports.AddUserCardsFromPackSchema = exports.CreateUserCardSchema = exports.BatchCreateUserCardReviewsSchema = exports.CreateUserCardReviewSchema = exports.UserCardStatusSchema = void 0;
 const zod_1 = __importDefault(require("zod"));
 const language_schema_1 = require("../language/language.schema");
 const swipeDirSchema = zod_1.default.enum(["RIGHT", "LEFT"]);
@@ -13,6 +13,9 @@ exports.CreateUserCardReviewSchema = zod_1.default.object({
     swipeDir: swipeDirSchema,
     answerMs: zod_1.default.number(),
     clientEventId: zod_1.default.uuid(),
+});
+exports.BatchCreateUserCardReviewsSchema = zod_1.default.object({
+    reviews: zod_1.default.array(exports.CreateUserCardReviewSchema).min(1).max(200),
 });
 exports.CreateUserCardSchema = zod_1.default.object({
     id: zod_1.default.uuid().optional(),

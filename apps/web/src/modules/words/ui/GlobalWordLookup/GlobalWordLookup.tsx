@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { getAccessToken } from '../../../infra/api';
 import { notify } from '../../../notifications';
@@ -47,6 +48,7 @@ function extractSelectedPhrase(): string | null {
 }
 
 export function GlobalWordLookup() {
+  const { t } = useTranslation('words');
   const navigate = useNavigate();
   const hasToken = Boolean(getAccessToken());
   const { data: user } = useGetMeQuery({ enabled: hasToken });
@@ -108,6 +110,10 @@ export function GlobalWordLookup() {
 
   const firstMeaning = lookupQuery.data?.translations?.[0] ?? null;
   const lemma = lookupQuery.data?.output?.trim() || selectedPhrase;
+  const frequency = lookupQuery.data?.frequency;
+  const frequencyLabel = frequency
+    ? t(`addWord.frequency.${frequency}` as 'addWord.frequency.EVERYDAY')
+    : null;
   const isSaved = savedPhrase === selectedPhrase;
 
   const handleSave = async () => {
@@ -152,6 +158,9 @@ export function GlobalWordLookup() {
             </span>
             {firstMeaning?.partOfSpeech && (
               <span className={styles.pos}>{firstMeaning.partOfSpeech}</span>
+            )}
+            {frequencyLabel && (
+              <span className={styles.frequencyPill}>{frequencyLabel}</span>
             )}
           </div>
 

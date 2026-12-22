@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { UserCardStatus } from '../../../generated/prisma/enums.js';
 import { calculateSwipeGrade } from './helpers/calculate-swipe-grade.js';
 import { UserCardsRepository } from './user-cards.repository.js';
 import type {
@@ -90,6 +91,42 @@ export class UserCardsService {
 
   async findStudyQueue(userId: string, limit?: number) {
     return this.userCardsRepository.findStudyQueue(userId, limit);
+  }
+
+  async countIntroducedSince(userId: string, since: Date): Promise<number> {
+    return this.userCardsRepository.countIntroducedSince(userId, since);
+  }
+
+  async findNewCardsByUser(userId: string, limit: number) {
+    return this.userCardsRepository.findNewCardsByUser(userId, limit);
+  }
+
+  async findReviewCardsByUser(userId: string, limit = 200) {
+    return this.userCardsRepository.findReviewCardsByUser(userId, limit);
+  }
+
+  async countByScope(params: {
+    userId: string;
+    userLanguageId?: string;
+    status?: UserCardStatus;
+  }): Promise<number> {
+    return this.userCardsRepository.countByScope(params);
+  }
+
+  async countRecentReviews(params: {
+    userId: string;
+    userLanguageId?: string;
+    since: Date;
+  }): Promise<number> {
+    return this.userCardsRepository.countRecentReviews(params);
+  }
+
+  async findRecentReviewDates(params: {
+    userId: string;
+    userLanguageId?: string;
+    take?: number;
+  }): Promise<Date[]> {
+    return this.userCardsRepository.findRecentReviewDates(params);
   }
 
   async submitSwipeReview(userId: string, dto: TCreateUserCardReviewSchema) {

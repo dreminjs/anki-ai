@@ -1,19 +1,16 @@
 import { useTranslation } from 'react-i18next';
 import type { SwipeDirection } from '../../models/study.interface';
+import { useStudySessionStore } from '../../store/study-session.store';
 import styles from './StudyActionBar.module.css';
 
 export interface StudyActionBarProps {
-  isRevealed: boolean;
   onReveal: () => void;
   onSwipe: (direction: SwipeDirection) => void;
 }
 
-export function StudyActionBar({
-  isRevealed,
-  onReveal,
-  onSwipe,
-}: StudyActionBarProps) {
+export function StudyActionBar({ onReveal, onSwipe }: StudyActionBarProps) {
   const { t } = useTranslation('study');
+  const isRevealed = useStudySessionStore((s) => s.isRevealed);
 
   return (
     <div className={styles.bar}>

@@ -34,13 +34,17 @@ export class TextsController {
   async list(
     @CurrentUser('id') userId: string,
     @Query('level') level?: CefrLevel,
+    @Query('languageCode') languageCode?: string,
   ) {
-    return this.textsService.listTexts(userId, level);
+    return this.textsService.listTexts(userId, level, languageCode);
   }
 
   @Get('daily')
-  async daily(@CurrentUser('id') userId: string) {
-    return this.textsService.getDailyText(userId);
+  async daily(
+    @CurrentUser('id') userId: string,
+    @Query('languageCode') languageCode?: string,
+  ) {
+    return this.textsService.getDailyText(userId, languageCode);
   }
 
   @Post('generate')

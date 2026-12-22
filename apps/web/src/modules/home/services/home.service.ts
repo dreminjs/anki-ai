@@ -1,4 +1,5 @@
 import { apiClient, getAccessToken } from '../../infra/api';
+import { useActiveLanguageStore } from '../../user/store/active-language.store';
 import type { OnboardingCefrLevel } from '../../user/models/user.interface';
 import type {
   DailyQuestionItem,
@@ -89,19 +90,39 @@ export async function fetchHomeOverview(options?: {
     return emptyOverview;
   }
 
+  const { activeUserLanguageId, activeLanguageCode } =
+    useActiveLanguageStore.getState();
+
   const [languagesRes, cardsRes, progressRes, questionsRes, dailyStoryRes] =
     await Promise.allSettled([
       apiClient.get<ApiUserLanguageItem[]>('/user/languages'),
       apiClient.get<ApiUserCardsPage | ApiUserCardItem[]>('/user-cards', {
-        params: { limit: 6 },
+        params: {
+          limit: 6,
+          ...(activeUserLanguageId
+            ? { userLanguageId: activeUserLanguageId }
+            : {}),
+        },
       }),
-      apiClient.get<ApiProgressOverview>('/progress/overview'),
-      apiClient.get<DailyQuestionItem[]>('/questions/daily'),
-      apiClient.get<DailyStoryPreview | null>('/texts/daily'),
+      apiClient.get<ApiProgressOverview>('/progress/overview', {
+        params: activeUserLanguageId
+          ? { userLanguageId: activeUserLanguageId }
+          : undefined,
+      }),
+      apiClient.get<DailyQuestionItem[]>('/questions/daily', {
+        params: activeLanguageCode ? { languageCode: activeLanguageCode } : undefined,
+      }),
+      apiClient.get<DailyStoryPreview | null>('/texts/daily', {
+        params: activeLanguageCode ? { languageCode: activeLanguageCode } : undefined,
+      }),
     ]);
 
+  const userLanguages =
+    languagesRes.status === 'fulfilled' ? languagesRes.value.data : [];
   const activeLang =
-    languagesRes.status === 'fulfilled' ? languagesRes.value.data[0] : null;
+    userLanguages.find((item) => item.id === activeUserLanguageId) ??
+    userLanguages[0] ??
+    null;
   const progress =
     progressRes.status === 'fulfilled' ? progressRes.value.data : null;
   const currentLevel: OnboardingCefrLevel =

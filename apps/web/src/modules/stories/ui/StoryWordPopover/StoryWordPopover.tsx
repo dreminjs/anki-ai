@@ -26,10 +26,16 @@ export function StoryWordPopover({
   onClose,
 }: StoryWordPopoverProps) {
   const { t } = useTranslation('stories');
-  const { entry, displayWord } = selected;
+  const { t: tWords } = useTranslation('words');
+  const { entry, displayWord, frequency } = selected;
   const imageUrl =
     getVocabImageUrlByWord(entry?.lemma ?? '') ??
     getVocabImageUrlByWord(displayWord);
+  const frequencyLabel = frequency
+    ? tWords(
+        `addWord.frequency.${frequency}` as 'addWord.frequency.EVERYDAY',
+      )
+    : null;
 
   return (
     <aside className={styles.overlay} role="dialog" aria-label={displayWord}>
@@ -43,6 +49,9 @@ export function StoryWordPopover({
               <span className={styles.pos}>
                 {entry.partOfSpeech.toLowerCase()}
               </span>
+            )}
+            {frequencyLabel && (
+              <span className={styles.frequencyPill}>{frequencyLabel}</span>
             )}
           </div>
 

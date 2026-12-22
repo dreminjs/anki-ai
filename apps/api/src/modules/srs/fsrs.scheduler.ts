@@ -9,6 +9,7 @@ import {
   type Grade,
 } from 'ts-fsrs';
 import { CardState } from '../../../generated/prisma/enums.js';
+import type { SrsGrade } from './srs.types.js';
 
 export interface SchedulableUserCard {
   state: CardState;
@@ -48,7 +49,7 @@ const FSRS_TO_PRISMA_STATE: Record<State, CardState> = {
   [State.Relearning]: CardState.RELEARNING,
 };
 
-export function numericGradeToFsrsRating(grade: 1 | 2 | 3 | 4): Grade {
+export function numericGradeToFsrsRating(grade: SrsGrade): Grade {
   switch (grade) {
     case 1:
       return Rating.Again;
@@ -90,7 +91,7 @@ export class FsrsScheduler {
 
   schedule(
     card: SchedulableUserCard,
-    grade: 1 | 2 | 3 | 4,
+    grade: SrsGrade,
     now = new Date(),
   ): FsrsScheduleUpdate {
     const fsrsCard = this.toFsrsCard(card, now);

@@ -1,5 +1,6 @@
 import type { TAddCardsDto, TCheckCardCorrectnessResultDto } from 'types';
 import { apiClient } from '../../infra/api';
+import { useActiveLanguageStore } from '../../user/store/active-language.store';
 import type {
   SaveWordCardItem,
   UserCardsPageResponse,
@@ -65,14 +66,19 @@ export async function getMyCards(params?: {
   limit?: number;
   userLanguageId?: string;
 }): Promise<UserCardsPageResponse> {
+  const effectiveUserLanguageId =
+    params?.userLanguageId ??
+    useActiveLanguageStore.getState().activeUserLanguageId ??
+    undefined;
+
   const { data } = await apiClient.get<UserCardsPageResponse>('/user-cards', {
     params: {
       ...(params?.status ? { status: params.status } : {}),
       ...(params?.search?.trim() ? { search: params.search.trim() } : {}),
       ...(params?.cursor ? { cursor: params.cursor } : {}),
       ...(params?.limit ? { limit: params.limit } : {}),
-      ...(params?.userLanguageId
-        ? { userLanguageId: params.userLanguageId }
+      ...(effectiveUserLanguageId
+        ? { userLanguageId: effectiveUserLanguageId }
         : {}),
     },
   });

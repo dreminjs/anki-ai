@@ -11,6 +11,10 @@ export const CreateUserCardReviewSchema = z.object({
   clientEventId: z.uuid(),
 });
 
+export const BatchCreateUserCardReviewsSchema = z.object({
+  reviews: z.array(CreateUserCardReviewSchema).min(1).max(200),
+});
+
 export const CreateUserCardSchema =
   z.object({
     id: z.uuid().optional(),

@@ -27,6 +27,30 @@ export class UserLanguageService {
     });
   }
 
+  async findActiveByUserId(userId: string) {
+    return this.prisma.userLanguage.findFirst({
+      where: { userId },
+      select: { id: true, dailyRepeatWordsLimit: true },
+    });
+  }
+
+  async findProfileByUser(userId: string, userLanguageId?: string) {
+    return this.prisma.userLanguage.findFirst({
+      where: userLanguageId ? { id: userLanguageId, userId } : { userId },
+      include: { language: { select: { code: true } } },
+    });
+  }
+
+  async addLevelPoints(userLanguageId: string, points: number) {
+    return this.prisma.userLanguage.update({
+      where: { id: userLanguageId },
+      data: {
+        levelPoints: { increment: points },
+        lastActiveDay: new Date(),
+      },
+    });
+  }
+
   async create(userId: string, dto: TCreateUserLanguageDto) {
     const language = await this.prisma.language.findUnique({
       where: { id: dto.languageId },

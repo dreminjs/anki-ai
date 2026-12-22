@@ -1,6 +1,7 @@
 import z from "zod";
 import {
   AddUserCardsFromPackSchema,
+  BatchCreateUserCardReviewsSchema,
   CreateUserCardReviewSchema,
   CreateUserCardSchema,
   UserCardStatusSchema,
@@ -9,6 +10,10 @@ import { TLanguage, TPartOfSpeech } from "../language/language.interface";
 
 export type TCreateUserCardReviewSchema = z.infer<
   typeof CreateUserCardReviewSchema
+>;
+
+export type TBatchCreateUserCardReviewsSchema = z.infer<
+  typeof BatchCreateUserCardReviewsSchema
 >;
 
 export type TUserCardStatus = z.infer<typeof UserCardStatusSchema>;

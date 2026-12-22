@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { generateUuid } from '../../../shared/helpers/generate-uuid';
 import type {
   CustomMeaningDraft,
   WordCollocation,
@@ -68,7 +69,7 @@ export const useWordSelectionStore = create<WordSelectionState>((set) => ({
 
   addCustomMeaning: (word, payload) =>
     set((state) => {
-      const tempId = crypto.randomUUID();
+      const tempId = generateUuid();
       return {
         customMeanings: [
           ...state.customMeanings,
@@ -90,7 +91,7 @@ export const useWordSelectionStore = create<WordSelectionState>((set) => ({
       );
       if (exists) return state;
 
-      const tempId = crypto.randomUUID();
+      const tempId = generateUuid();
       return {
         customMeanings: [
           ...state.customMeanings,

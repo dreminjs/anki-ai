@@ -25,7 +25,11 @@ export function AddWordTop({
           onTargetLanguageChange={onTargetLanguageChange}
           onBack={onBack}
         />
-        <WordSearchInput value={query} onChange={onQueryChange} />
+        <WordSearchInput
+          value={query}
+          onChange={onQueryChange}
+          debounceMs={1750}
+        />
       </div>
     </div>
   );

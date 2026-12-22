@@ -61,6 +61,16 @@
   color: var(--color-text-muted);
 }
 
+.frequencyPill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eaf3ef;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .topActions {
   display: flex;
   align-items: center;

@@ -17,6 +17,7 @@ export interface SelectedStoryWord {
   normalizedWord: string;
   displayWord: string;
   meaningId?: string;
+  frequency?: 'EVERYDAY' | 'COMMON' | 'RARE' | 'ARCHAIC' | null;
   entry: StoryGlossaryEntry | null;
 }
 
@@ -62,6 +63,7 @@ export function useStoryReader(storyId: string | undefined) {
     return {
       ...selectedWord,
       meaningId: firstMeaning.id,
+      frequency: liveLookupQuery.data?.frequency,
       entry: {
         word: selectedWord.displayWord,
         lemma,

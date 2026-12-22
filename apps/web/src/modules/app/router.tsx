@@ -1,30 +1,101 @@
+import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 import { createBrowserRouter } from 'react-router';
-import {
-  AcquaintancePage,
-  CardPackDetailPage,
-  ConfirmEmailPage,
-  GuestOnlyGuard,
-  InterestsPage,
-  LoginPage,
-  OnboardingLayout,
-  RegisterPage,
-  RegistrationStepGuard,
-  SetupLevelAndPacePage,
-  StarterPacksPage,
-} from '../auth';
-import { AnalyticsPage } from '../analytics';
-import { CardPacksPage } from '../card-packs';
-import { HomeLayout, HomePage } from '../home';
-import { PracticePage } from '../practice';
-import { StoriesPage, StoryReaderPage } from '../stories';
-import { StudyPage } from '../study';
-import { AddWordPage, GlobalWordLookup, WordsPage } from '../words';
+import { AppLoader } from '../../shared/ui/AppLoader';
+import { GuestOnlyGuard } from '../auth/guards/GuestOnlyGuard';
+import { RegistrationStepGuard } from '../auth/guards/RegistrationStepGuard';
+import { OnboardingLayout } from '../auth/ui/OnboardingLayout';
+import { HomeLayout } from '../home/ui/HomeLayout';
+
+function lazyNamed<TModule extends Record<string, unknown>, TKey extends keyof TModule>(
+  loader: () => Promise<TModule>,
+  exportName: TKey,
+) {
+  return lazy(async () => {
+    const module = await loader();
+    return {
+      default: module[exportName] as ComponentType,
+    };
+  });
+}
+
+function withSuspense(node: ReactNode, variant: 'fullscreen' | 'inline' = 'fullscreen') {
+  return (
+    <Suspense fallback={<AppLoader variant={variant} showBrand={variant === 'fullscreen'} />}>
+      {node}
+    </Suspense>
+  );
+}
+
+const GlobalWordLookup = lazyNamed(
+  () => import('../words/ui/GlobalWordLookup'),
+  'GlobalWordLookup',
+);
+
+const HomePage = lazyNamed(() => import('../home/pages/HomePage'), 'HomePage');
+const StoriesPage = lazyNamed(
+  () => import('../stories/pages/StoriesPage'),
+  'StoriesPage',
+);
+const StoryReaderPage = lazyNamed(
+  () => import('../stories/pages/StoryReaderPage'),
+  'StoryReaderPage',
+);
+const WordsPage = lazyNamed(() => import('../words/pages/WordsPage'), 'WordsPage');
+const AddWordPage = lazyNamed(
+  () => import('../words/pages/AddWordPage'),
+  'AddWordPage',
+);
+const CardPacksPage = lazyNamed(
+  () => import('../card-packs/pages/CardPacksPage'),
+  'CardPacksPage',
+);
+const PracticePage = lazyNamed(
+  () => import('../practice/pages/PracticePage'),
+  'PracticePage',
+);
+const AnalyticsPage = lazyNamed(
+  () => import('../analytics/pages/AnalyticsPage'),
+  'AnalyticsPage',
+);
+const StudyPage = lazyNamed(() => import('../study/pages/StudyPage'), 'StudyPage');
+
+const LoginPage = lazyNamed(() => import('../auth/pages/LoginPage'), 'LoginPage');
+const RegisterPage = lazyNamed(
+  () => import('../auth/pages/RegisterPage'),
+  'RegisterPage',
+);
+const ConfirmEmailPage = lazyNamed(
+  () => import('../auth/pages/ConfirmEmailPage'),
+  'ConfirmEmailPage',
+);
+const AcquaintancePage = lazyNamed(
+  () => import('../auth/pages/AcquaintancePage'),
+  'AcquaintancePage',
+);
+const SetupLevelAndPacePage = lazyNamed(
+  () => import('../auth/pages/SetupLevelAndPacePage'),
+  'SetupLevelAndPacePage',
+);
+const InterestsPage = lazyNamed(
+  () => import('../auth/pages/InterestsPage'),
+  'InterestsPage',
+);
+const StarterPacksPage = lazyNamed(
+  () => import('../auth/pages/StarterPacksPage'),
+  'StarterPacksPage',
+);
+const CardPackDetailPage = lazyNamed(
+  () => import('../auth/pages/CardPackDetailPage'),
+  'CardPackDetailPage',
+);
 
 function AppFrame() {
   return (
     <>
       <HomeLayout />
-      <GlobalWordLookup />
+      <Suspense fallback={null}>
+        <GlobalWordLookup />
+      </Suspense>
     </>
   );
 }
@@ -69,18 +140,18 @@ export const router = createBrowserRouter([
   },
   {
     path: '/study',
-    element: <StudyPage />,
+    element: withSuspense(<StudyPage />),
   },
   {
     element: <GuestOnlyGuard />,
     children: [
       {
         path: '/login',
-        element: <LoginPage />,
+        element: withSuspense(<LoginPage />),
       },
       {
         path: '/register',
-        element: <RegisterPage />,
+        element: withSuspense(<RegisterPage />),
       },
     ],
   },
@@ -89,7 +160,7 @@ export const router = createBrowserRouter([
     children: [
       {
         path: '/confirm-email',
-        element: <ConfirmEmailPage />,
+        element: withSuspense(<ConfirmEmailPage />),
       },
     ],
   },
@@ -101,23 +172,23 @@ export const router = createBrowserRouter([
         children: [
           {
             path: '/acquaintance',
-            element: <AcquaintancePage />,
+            element: withSuspense(<AcquaintancePage />, 'inline'),
           },
           {
             path: '/setup-level-and-pace',
-            element: <SetupLevelAndPacePage />,
+            element: withSuspense(<SetupLevelAndPacePage />, 'inline'),
           },
           {
             path: '/interests',
-            element: <InterestsPage />,
+            element: withSuspense(<InterestsPage />, 'inline'),
           },
           {
             path: '/starter-packs',
-            element: <StarterPacksPage />,
+            element: withSuspense(<StarterPacksPage />, 'inline'),
           },
           {
             path: '/card-packs/:packId',
-            element: <CardPackDetailPage />,
+            element: withSuspense(<CardPackDetailPage />, 'inline'),
           },
         ],
       },

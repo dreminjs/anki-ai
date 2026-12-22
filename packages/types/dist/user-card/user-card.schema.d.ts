@@ -13,6 +13,17 @@ export declare const CreateUserCardReviewSchema: z.ZodObject<{
     answerMs: z.ZodNumber;
     clientEventId: z.ZodUUID;
 }, z.core.$strip>;
+export declare const BatchCreateUserCardReviewsSchema: z.ZodObject<{
+    reviews: z.ZodArray<z.ZodObject<{
+        userCardId: z.ZodUUID;
+        swipeDir: z.ZodEnum<{
+            RIGHT: "RIGHT";
+            LEFT: "LEFT";
+        }>;
+        answerMs: z.ZodNumber;
+        clientEventId: z.ZodUUID;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
 export declare const CreateUserCardSchema: z.ZodObject<{
     id: z.ZodOptional<z.ZodUUID>;
     word: z.ZodOptional<z.ZodString>;

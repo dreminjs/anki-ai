@@ -55,4 +55,12 @@ i18n
     },
   });
 
+if (typeof document !== 'undefined') {
+  const applyHtmlLang = (lng: string) => {
+    document.documentElement.lang = lng.slice(0, 2);
+  };
+  applyHtmlLang(i18n.resolvedLanguage ?? i18n.language ?? 'ru');
+  i18n.on('languageChanged', applyHtmlLang);
+}
+
 export { i18n };

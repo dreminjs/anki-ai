@@ -1,4 +1,5 @@
 import { apiClient } from '../../infra/api';
+import { useActiveLanguageStore } from '../../user/store/active-language.store';
 import type { StoryItem } from '../models/stories.interface';
 
 export interface SubmitStoryQuizResponse {
@@ -13,7 +14,10 @@ export interface SubmitStoryQuizResponse {
 }
 
 export async function getStories(): Promise<StoryItem[]> {
-  const { data } = await apiClient.get<StoryItem[]>('/texts');
+  const languageCode = useActiveLanguageStore.getState().activeLanguageCode;
+  const { data } = await apiClient.get<StoryItem[]>('/texts', {
+    params: languageCode ? { languageCode } : undefined,
+  });
   return data;
 }
 

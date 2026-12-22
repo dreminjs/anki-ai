@@ -5,6 +5,7 @@ import type {
   TUserCardStatus,
 } from 'types';
 import {
+  CardState,
   InputCardKind,
   SwipeDirection,
   UserCardStatus,
@@ -284,6 +285,87 @@ export class UserCardsRepository {
     });
 
     return cards;
+  }
+
+  async countIntroducedSince(userId: string, since: Date): Promise<number> {
+    return this.prisma.userCard.count({
+      where: {
+        userLanguage: { userId },
+        introducedAt: { gte: since },
+      },
+    });
+  }
+
+  async findNewCardsByUser(userId: string, limit: number) {
+    return this.prisma.userCard.findMany({
+      where: {
+        userLanguage: { userId },
+        state: CardState.NEW,
+      },
+      include: userCardInclude,
+      take: limit,
+    });
+  }
+
+  async findReviewCardsByUser(userId: string, limit = 200) {
+    return this.prisma.userCard.findMany({
+      where: {
+        userLanguage: { userId },
+        state: { not: CardState.NEW },
+      },
+      include: userCardInclude,
+      take: limit,
+    });
+  }
+
+  async countByScope(params: {
+    userId: string;
+    userLanguageId?: string;
+    status?: UserCardStatus;
+  }): Promise<number> {
+    return this.prisma.userCard.count({
+      where: {
+        ...(params.userLanguageId
+          ? { userLanguageId: params.userLanguageId }
+          : { userLanguage: { userId: params.userId } }),
+        ...(params.status ? { status: params.status } : {}),
+      },
+    });
+  }
+
+  async countRecentReviews(params: {
+    userId: string;
+    userLanguageId?: string;
+    since: Date;
+  }): Promise<number> {
+    return this.prisma.cardReview.count({
+      where: {
+        userId: params.userId,
+        ...(params.userLanguageId
+          ? { userCard: { userLanguageId: params.userLanguageId } }
+          : {}),
+        createdAt: { gte: params.since },
+      },
+    });
+  }
+
+  async findRecentReviewDates(params: {
+    userId: string;
+    userLanguageId?: string;
+    take?: number;
+  }): Promise<Date[]> {
+    const rows = await this.prisma.cardReview.findMany({
+      where: {
+        userId: params.userId,
+        ...(params.userLanguageId
+          ? { userCard: { userLanguageId: params.userLanguageId } }
+          : {}),
+      },
+      orderBy: { createdAt: 'desc' },
+      take: params.take ?? 120,
+      select: { createdAt: true },
+    });
+    return rows.map((row) => row.createdAt);
   }
 
   async recordSwipeReview(params: {

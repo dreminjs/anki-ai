@@ -52,7 +52,10 @@ export function AuthForm({
     >
       <form
         className={styles.form}
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit((dto) => {
+          if (isSubmitting) return;
+          onSubmit(dto);
+        })}
         noValidate
       >
         <AuthInput
@@ -60,6 +63,7 @@ export function AuthForm({
           type="email"
           autoComplete="email"
           placeholder={t('form.emailPlaceholder')}
+          disabled={isSubmitting}
           error={errors.email?.message}
           {...register('email')}
         />
@@ -69,11 +73,12 @@ export function AuthForm({
           type="password"
           autoComplete={isLogin ? 'current-password' : 'new-password'}
           placeholder={t('form.passwordPlaceholder')}
+          disabled={isSubmitting}
           error={errors.password?.message}
           {...register('password')}
         />
 
-        <AuthSubmitButton disabled={isSubmitting}>
+        <AuthSubmitButton isLoading={isSubmitting}>
           {isLogin ? t('form.loginSubmit') : t('form.registerSubmit')}
         </AuthSubmitButton>
       </form>
