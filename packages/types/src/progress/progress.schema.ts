@@ -1,6 +1,10 @@
 import z from "zod";
 import { CefrLevelSchema } from "../language/language.schema";
 
+export const ProgressQuerySchema = z.object({
+  languageCode: z.string().trim().min(1).max(16),
+});
+
 export const LevelConfidenceSchema = z.enum([
   "UNVERIFIED",
   "PROVISIONAL",
@@ -45,6 +49,7 @@ export const ProgressOverviewSchema = z.object({
   assessedLevel: CefrLevelSchema.nullable(),
   levelConfidence: LevelConfidenceSchema,
   isCalibrating: z.boolean(),
+  calibrationPercent: z.number(),
   activeChannels: z.array(ProgressChannelSchema),
   levelPoints: z.number(),
   thresholdPoints: z.number(),

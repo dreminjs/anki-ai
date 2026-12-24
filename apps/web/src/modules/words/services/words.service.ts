@@ -64,22 +64,23 @@ export async function getMyCards(params?: {
   search?: string;
   cursor?: string;
   limit?: number;
-  userLanguageId?: string;
+  languageCode?: string;
 }): Promise<UserCardsPageResponse> {
-  const effectiveUserLanguageId =
-    params?.userLanguageId ??
-    useActiveLanguageStore.getState().activeUserLanguageId ??
-    undefined;
+  const effectiveLanguageCode =
+    params?.languageCode ??
+    useActiveLanguageStore.getState().activeLanguageCode;
+
+  if (!effectiveLanguageCode) {
+    throw new Error('languageCode is required to fetch user cards');
+  }
 
   const { data } = await apiClient.get<UserCardsPageResponse>('/user-cards', {
     params: {
+      languageCode: effectiveLanguageCode,
       ...(params?.status ? { status: params.status } : {}),
       ...(params?.search?.trim() ? { search: params.search.trim() } : {}),
       ...(params?.cursor ? { cursor: params.cursor } : {}),
       ...(params?.limit ? { limit: params.limit } : {}),
-      ...(effectiveUserLanguageId
-        ? { userLanguageId: effectiveUserLanguageId }
-        : {}),
     },
   });
   return data;

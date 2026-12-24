@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import { LocaleSwitcher } from '../../../../shared/ui/LocaleSwitcher';
 import deFlag from '../../../../shared/ui/icons/flags/de.svg';
 import esFlag from '../../../../shared/ui/icons/flags/es.svg';
 import frFlag from '../../../../shared/ui/icons/flags/fr.svg';
 import gbFlag from '../../../../shared/ui/icons/flags/gb.svg';
-import { apiClient, getAccessToken } from '../../../infra/api';
+import { apiClient } from '../../../infra/api';
 import { storiesKeys } from '../../../stories/helpers/stories.keys';
 import { studyKeys } from '../../../study/helpers/study.keys';
 import { useActiveLanguageStore } from '../../../user/store/active-language.store';
@@ -20,6 +20,8 @@ import styles from './SettingsMenu.module.css';
 interface UserLanguageProfile {
   id: string;
   selfReportedLevel: string;
+  assessedLevel?: string | null;
+  levelConfidence?: 'UNVERIFIED' | 'PROVISIONAL' | 'CONFIRMED';
   language: {
     id: string;
     code: string;
@@ -39,6 +41,7 @@ export interface SettingsMenuProps {
 }
 
 export function SettingsMenu({ onOpenProfile }: SettingsMenuProps) {
+  const { t } = useTranslation('home');
   const [isOpen, setIsOpen] = useState(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -58,7 +61,7 @@ export function SettingsMenu({ onOpenProfile }: SettingsMenuProps) {
       );
       return data;
     },
-    enabled: isOpen && Boolean(getAccessToken()),
+    enabled: isOpen,
   });
 
   useEffect(() => {
@@ -99,6 +102,7 @@ export function SettingsMenu({ onOpenProfile }: SettingsMenuProps) {
     setIsOpen(false);
 
     void queryClient.invalidateQueries({ queryKey: homeKeys.all });
+    void queryClient.invalidateQueries({ queryKey: ['progress'] });
     void queryClient.invalidateQueries({ queryKey: wordsKeys.all });
     void queryClient.invalidateQueries({ queryKey: storiesKeys.all });
     void queryClient.invalidateQueries({ queryKey: studyKeys.all });
@@ -160,7 +164,7 @@ export function SettingsMenu({ onOpenProfile }: SettingsMenuProps) {
                       <span>{profile.language.name}</span>
                     </span>
                     <span className={styles.levelBadge}>
-                      {profile.selfReportedLevel}
+                      {profile.assessedLevel ?? profile.selfReportedLevel}
                     </span>
                   </button>
                 );
@@ -183,15 +187,6 @@ export function SettingsMenu({ onOpenProfile }: SettingsMenuProps) {
 
           <div className={styles.divider} />
 
-          <div className={styles.section}>
-            <p className={styles.sectionLabel}>Интерфейс</p>
-            <div className={styles.localeRow}>
-              <LocaleSwitcher />
-            </div>
-          </div>
-
-          <div className={styles.divider} />
-
           <button
             type="button"
             role="menuitem"
@@ -202,6 +197,19 @@ export function SettingsMenu({ onOpenProfile }: SettingsMenuProps) {
             }}
           >
             <span>Аналитика и профиль</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <button
+            type="button"
+            role="menuitem"
+            className={styles.profileLink}
+            onClick={() => {
+              setIsOpen(false);
+              void navigate('/settings');
+            }}
+          >
+            <span>{t('settings.menuLink')}</span>
             <span aria-hidden="true">→</span>
           </button>
         </div>

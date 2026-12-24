@@ -7,6 +7,7 @@ import styles from './MeaningOptionCard.module.css';
 export interface MeaningCardHeaderProps {
   word: string;
   targetLanguageCode: string;
+  direction?: 'TARGET_TO_NATIVE' | 'NATIVE_TO_TARGET' | null;
   translation: string;
   partOfSpeech?: string;
   cefrLevel?: string;
@@ -18,6 +19,7 @@ export interface MeaningCardHeaderProps {
 export function MeaningCardHeader({
   word,
   targetLanguageCode,
+  direction = null,
   translation,
   partOfSpeech,
   cefrLevel,
@@ -27,6 +29,9 @@ export function MeaningCardHeader({
 }: MeaningCardHeaderProps) {
   const { t } = useTranslation('words');
   const metaParts = [partOfSpeech, cefrLevel].filter(Boolean);
+  const isNativeToTarget = direction === 'NATIVE_TO_TARGET';
+  const primaryTitle = isNativeToTarget ? word : translation;
+  const secondarySubtitle = isNativeToTarget ? translation : null;
 
   return (
     <div className={styles.headerRow}>
@@ -37,7 +42,15 @@ export function MeaningCardHeader({
         onClick={onToggle}
       >
         <div className={styles.titleBlock}>
-          <span className={styles.translation}>{translation}</span>
+          <span
+            className={styles.translation}
+            lang={isNativeToTarget ? targetLanguageCode : undefined}
+          >
+            {primaryTitle}
+          </span>
+          {secondarySubtitle && (
+            <span className={styles.subtitle}>{secondarySubtitle}</span>
+          )}
           <div className={styles.metaRow}>
             {isCustomMeaning ? (
               <span className={styles.metaBadge}>

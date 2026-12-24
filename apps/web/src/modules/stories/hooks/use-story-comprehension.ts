@@ -4,6 +4,7 @@ import {
   evaluateOpenAnswer,
 } from '../helpers/evaluate-open-answer';
 import { calculateQuizGain, MIN_SUBMIT_WORDS } from '../helpers/skill-gain';
+import { evaluateStoryOpenAnswer } from '../services/stories.service';
 import type {
   StoryCheckMode,
   StoryItem,
@@ -19,20 +20,9 @@ export function useStoryComprehension(story: StoryItem | null) {
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [openAnswer, setOpenAnswer] = useState('');
+  const [isSubmittingAnswer, setIsSubmittingAnswer] = useState(false);
   const [result, setResult] = useState<StorySkillResult | null>(null);
   const [completedModes, setCompletedModes] = useState<StoryCheckMode[]>([]);
-
-  const storyId = story?.id;
-
-  useEffect(() => {
-    setPhase('reading');
-    setQuizIndex(0);
-    setSelectedOption(null);
-    setCorrectCount(0);
-    setOpenAnswer('');
-    setResult(null);
-    setCompletedModes([]);
-  }, [storyId]);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -95,18 +85,43 @@ export function useStoryComprehension(story: StoryItem | null) {
     setSelectedOption(null);
   };
 
-  const submitOpenAnswer = () => {
-    if (!evaluation || !canSubmitAnswer || !story) return;
+  const submitOpenAnswer = async () => {
+    if (!evaluation || !canSubmitAnswer || !story || isSubmittingAnswer) return;
 
-    completeWith({
-      mode: 'write',
-      skill: 'writing',
-      gain: evaluation.gain,
-      maxGain: evaluation.maxGain,
-      wordCount: evaluation.wordCount,
-      usedWords: evaluation.usedWords,
-      feedback: buildAnswerFeedback(openAnswer, story.openPrompt, evaluation),
-    });
+    const baseFeedback = buildAnswerFeedback(
+      openAnswer,
+      story.openPrompt,
+      evaluation,
+    );
+
+    setIsSubmittingAnswer(true);
+    try {
+      const aiEvaluation = await evaluateStoryOpenAnswer(story.id, openAnswer);
+      completeWith({
+        mode: 'write',
+        skill: 'writing',
+        gain: evaluation.gain,
+        maxGain: evaluation.maxGain,
+        wordCount: evaluation.wordCount,
+        usedWords: evaluation.usedWords,
+        feedback: {
+          ...baseFeedback,
+          aiEvaluation,
+        },
+      });
+    } catch {
+      completeWith({
+        mode: 'write',
+        skill: 'writing',
+        gain: evaluation.gain,
+        maxGain: evaluation.maxGain,
+        wordCount: evaluation.wordCount,
+        usedWords: evaluation.usedWords,
+        feedback: baseFeedback,
+      });
+    } finally {
+      setIsSubmittingAnswer(false);
+    }
   };
 
   const nextAvailableMode =
@@ -132,7 +147,8 @@ export function useStoryComprehension(story: StoryItem | null) {
       setValue: setOpenAnswer,
       evaluation,
       canSubmit: canSubmitAnswer,
-      submit: submitOpenAnswer,
+      isSubmitting: isSubmittingAnswer,
+      submit: () => void submitOpenAnswer(),
     },
     result,
     nextAvailableMode,

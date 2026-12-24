@@ -1,8 +1,17 @@
+.navContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1;
+}
+
 .nav {
+  width: 100%;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  padding-top: 8px;
+  gap: 10px;
+  padding: 10px 0 0;
 }
 
 .progressTrack {

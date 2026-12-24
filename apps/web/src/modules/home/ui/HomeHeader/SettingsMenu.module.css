@@ -142,10 +142,6 @@
   background: var(--color-outline-variant);
 }
 
-.localeRow {
-  padding: 2px 4px;
-}
-
 .profileLink {
   width: 100%;
   display: flex;

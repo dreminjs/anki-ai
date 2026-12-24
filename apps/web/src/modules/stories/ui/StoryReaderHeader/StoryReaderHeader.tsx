@@ -13,12 +13,14 @@ import styles from './StoryReaderHeader.module.css';
 export interface StoryReaderHeaderProps {
   story: StoryItem;
   speakText: string;
+  showSpeakButton?: boolean;
   onBack: () => void;
 }
 
 export function StoryReaderHeader({
   story,
   speakText,
+  showSpeakButton = true,
   onBack,
 }: StoryReaderHeaderProps) {
   const { t } = useTranslation('stories');
@@ -102,11 +104,13 @@ export function StoryReaderHeader({
           />
         </button>
 
-        <SpeakButton
-          text={speakText}
-          languageCode={story.languageCode}
-          ariaLabel={t('reader.listenPage')}
-        />
+        {showSpeakButton && (
+          <SpeakButton
+            text={speakText}
+            languageCode={story.languageCode}
+            ariaLabel={t('reader.listenPage')}
+          />
+        )}
       </div>
     </header>
   );

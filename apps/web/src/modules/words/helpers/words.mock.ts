@@ -1,3 +1,11 @@
+/**
+ * Local fallback/demo helpers for the `words` module.
+ *
+ * IMPORTANT: Do NOT call `buildFallbackLookupResult` on the initial lookup
+ * request — the first request must always go to the real API (`POST /cards/check-word`).
+ * Use these helpers only as an offline/error fallback or for local UI defaults
+ * (`DEFAULT_TARGET_LANGUAGES`, `buildCustomExampleSuggestion`).
+ */
 import type {
   WordLanguageOption,
   WordLookupResult,

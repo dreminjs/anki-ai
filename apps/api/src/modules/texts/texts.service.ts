@@ -1,6 +1,14 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
-import { AI_PATTERNS } from 'contracts';
+import { Transactional, TransactionHost } from '@nestjs-cls/transactional';
+import { TransactionalAdapterPrisma } from '@nestjs-cls/transactional-adapter-prisma';
+import { AI_PATTERNS, type TEvaluateLevelDto } from 'contracts';
+import { firstValueFrom, timeout } from 'rxjs';
+import type {
+  TLevelEvaluation,
+  TListTextsQueryDto,
+  TSetTextReactionResponseDto,
+} from 'types';
 import {
   CefrLevel,
   LevelEventType,
@@ -9,10 +17,19 @@ import {
   TextReactionType,
 } from '../../../generated/prisma/enums.js';
 import { NotFoundError } from '../../classes/app.error.js';
+import { buildCursorPage } from '../../helpers/cursor-pagination.js';
 import { AI_SERVICE } from '../app/app-microservices.js';
+import { REDIS_KEYS } from '../infra/redis/redis.keys.js';
+import { RedisService } from '../infra/redis/redis.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ProgressService } from '../progress/progress.service.js';
 import { ReviewService } from '../srs/review.service.js';
+import {
+  createEmptyReactionCounts,
+  toPublicText,
+  type PublicText,
+  type TextReactionCounts,
+} from './texts.mapper.js';
 
 const QUIZ_PASS_THRESHOLD = 0.75;
 const QUIZ_COOLDOWN_MS = 45_000;
@@ -30,17 +47,6 @@ const POSITIVE_REACTIONS: readonly TextReactionType[] = [
   TextReactionType.USEFUL,
 ];
 
-type ReactionCounts = Record<TextReactionType, number>;
-
-function createEmptyReactionCounts(): ReactionCounts {
-  return {
-    LOVE: 0,
-    USEFUL: 0,
-    TOO_EASY: 0,
-    TOO_HARD: 0,
-  };
-}
-
 function isUuid(value: string): boolean {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
     value,
@@ -53,31 +59,26 @@ export class TextsService {
 
   constructor(
     private readonly prisma: PrismaService,
+    private readonly txHost: TransactionHost<
+      TransactionalAdapterPrisma<PrismaService>
+    >,
+    private readonly redisService: RedisService,
     private readonly reviewService: ReviewService,
     private readonly progressService: ProgressService,
     @Inject(AI_SERVICE) private readonly aiClient: ClientProxy,
   ) {}
 
-  async listTexts(
-    userId: string,
-    filters?: {
-      level?: CefrLevel;
-      languageCode?: string;
-      favoriteOnly?: boolean;
-      cursor?: string;
-      limit?: number;
-    },
-  ) {
-    const normalizedLang = filters?.languageCode?.trim().toLowerCase();
-    const limit = Math.min(Math.max(filters?.limit ?? 20, 1), 50);
+  async listTexts(userId: string, filters: TListTextsQueryDto) {
+    const languageCode = filters.languageCode.trim().toLowerCase();
+    const limit = Math.min(Math.max(filters.limit ?? 20, 1), 50);
     const validCursor =
-      filters?.cursor && isUuid(filters.cursor) ? filters.cursor : undefined;
+      filters.cursor && isUuid(filters.cursor) ? filters.cursor : undefined;
 
     const rows = await this.prisma.text.findMany({
       where: {
-        ...(filters?.level ? { level: filters.level } : {}),
-        ...(normalizedLang ? { languageCode: normalizedLang } : {}),
-        ...(filters?.favoriteOnly
+        languageCode,
+        ...(filters.level ? { level: filters.level } : {}),
+        ...(filters.favoriteOnly
           ? { progresses: { some: { userId, isFavorite: true } } }
           : {}),
       },
@@ -98,40 +99,20 @@ export class TextsService {
         : {}),
     });
 
-    const hasMore = rows.length > limit;
-    const texts = hasMore ? rows.slice(0, limit) : rows;
-    const nextCursor = hasMore ? (texts[texts.length - 1]?.id ?? null) : null;
+    const page = buildCursorPage(rows, limit, (row) => row.id);
 
     const reactionCountsMap = await this.getReactionCountsByTextIds(
-      texts.map((text) => text.id),
+      page.items.map((text) => text.id),
     );
 
-    const items = texts.map((text) => {
-      const progress = text.progresses[0] ?? null;
-      return {
-        id: text.slug,
-        dbId: text.id,
-        title: text.title,
-        teaser: text.teaser,
-        topic: text.topic,
-        languageCode: text.languageCode,
-        level: text.level,
-        readingMinutes: text.readingMinutes,
-        coverUrl: text.coverUrl,
-        isDaily: text.isDaily,
-        unknownWords: text.words.map((item) => item.word),
-        isFavorite: Boolean(progress?.isFavorite),
-        reaction: progress?.reaction ?? null,
-        reactionCounts:
-          reactionCountsMap.get(text.id) ?? createEmptyReactionCounts(),
-        progress,
-      };
-    });
+    const items: PublicText[] = page.items.map((text) =>
+      toPublicText(text, reactionCountsMap.get(text.id)),
+    );
 
     return {
       items,
-      nextCursor,
-      hasMore,
+      nextCursor: page.nextCursor,
+      hasMore: page.hasMore,
     };
   }
 
@@ -170,20 +151,8 @@ export class TextsService {
       return null;
     }
 
-    return {
-      id: daily.slug,
-      dbId: daily.id,
-      title: daily.title,
-      teaser: daily.teaser,
-      topic: daily.topic,
-      languageCode: daily.languageCode,
-      level: daily.level,
-      readingMinutes: daily.readingMinutes,
-      coverUrl: daily.coverUrl,
-      isDaily: daily.isDaily,
-      unknownWords: daily.words.map((item) => item.word),
-      progress: daily.progresses[0] ?? null,
-    };
+    const reactionCountsMap = await this.getReactionCountsByTextIds([daily.id]);
+    return toPublicText(daily, reactionCountsMap.get(daily.id));
   }
 
   async getTextByIdOrSlug(userId: string, idOrSlug: string) {
@@ -227,6 +196,7 @@ export class TextsService {
 
     const progress = text.progresses[0] ?? null;
     const reactionCountsMap = await this.getReactionCountsByTextIds([text.id]);
+    void this.recordView(userId, text.id);
 
     return {
       id: text.slug,
@@ -239,6 +209,7 @@ export class TextsService {
       readingMinutes: text.readingMinutes,
       coverUrl: text.coverUrl,
       isDaily: text.isDaily,
+      viewsCount: text.viewsCount,
       unknownWords: text.words.map((item) => item.word),
       paragraphs: text.paragraphs,
       glossary,
@@ -260,6 +231,112 @@ export class TextsService {
         reactionCountsMap.get(text.id) ?? createEmptyReactionCounts(),
       progress,
     };
+  }
+
+  async getViewHistory(
+    userId: string,
+    query?: { languageCode?: string; limit?: number },
+  ): Promise<PublicText[]> {
+    const normalizedLang = query?.languageCode?.trim().toLowerCase();
+    const limit = Math.min(Math.max(query?.limit ?? 20, 1), 50);
+
+    const rows = await this.prisma.textProgress.findMany({
+      where: {
+        userId,
+        lastViewedAt: { not: null },
+        ...(normalizedLang ? { text: { languageCode: normalizedLang } } : {}),
+      },
+      orderBy: { lastViewedAt: 'desc' },
+      take: limit,
+      include: {
+        text: {
+          include: {
+            words: { select: { word: true } },
+            progresses: {
+              where: { userId },
+              take: 1,
+            },
+          },
+        },
+      },
+    });
+
+    const reactionCountsMap = await this.getReactionCountsByTextIds(
+      rows.map((row) => row.text.id),
+    );
+
+    return rows.map((row) =>
+      toPublicText(row.text, reactionCountsMap.get(row.text.id)),
+    );
+  }
+
+  /**
+   * Records a unique story view per user per 24h using atomic Redis `SET ... EX NX`.
+   * Updates `Text.viewsCount` and `TextProgress.lastViewedAt` without blocking the response.
+   */
+  private async recordView(userId: string, textId: string): Promise<void> {
+    const now = new Date();
+    let shouldIncrement = false;
+
+    try {
+      shouldIncrement = await this.redisService.setIfAbsentTyped(
+        REDIS_KEYS.textView,
+        { userId, textId },
+        { viewedAt: now.toISOString() },
+      );
+    } catch (error) {
+      this.logger.warn(
+        `Redis view deduplication failed for text ${textId}; skipping counter increment`,
+        error,
+      );
+      return;
+    }
+
+    if (!shouldIncrement) {
+      return;
+    }
+
+    try {
+      await this.persistView(userId, textId, now);
+    } catch (error) {
+      this.logger.warn(`Failed to persist view for text ${textId}`, error);
+    }
+  }
+
+  @Transactional()
+  private async persistView(
+    userId: string,
+    textId: string,
+    viewedAt: Date,
+  ): Promise<void> {
+    await this.incrementTextViewsCount(textId);
+    await this.upsertTextLastViewedAt(userId, textId, viewedAt);
+  }
+
+  private async incrementTextViewsCount(textId: string): Promise<void> {
+    await this.txHost.tx.text.update({
+      where: { id: textId },
+      data: { viewsCount: { increment: 1 } },
+    });
+  }
+
+  private async upsertTextLastViewedAt(
+    userId: string,
+    textId: string,
+    viewedAt: Date,
+  ): Promise<void> {
+    await this.txHost.tx.textProgress.upsert({
+      where: { userId_textId: { userId, textId } },
+      create: {
+        userId,
+        textId,
+        status: TextProgressStatus.UNREAD,
+        lastViewedAt: viewedAt,
+      },
+      update: {
+        lastViewedAt: viewedAt,
+      },
+    });
   }
 
   async toggleFavorite(
@@ -304,7 +381,7 @@ export class TextsService {
     userId: string,
     idOrSlug: string,
     reaction: TextReactionType | null,
-  ) {
+  ): Promise<TSetTextReactionResponseDto> {
     const text = await this.prisma.text.findFirst({
       where: isUuid(idOrSlug) ? { id: idOrSlug } : { slug: idOrSlug },
       select: { id: true, slug: true },
@@ -369,8 +446,8 @@ export class TextsService {
 
   private async getReactionCountsByTextIds(
     textIds: string[],
-  ): Promise<Map<string, ReactionCounts>> {
-    const result = new Map<string, ReactionCounts>();
+  ): Promise<Map<string, TextReactionCounts>> {
+    const result = new Map<string, TextReactionCounts>();
     if (textIds.length === 0) return result;
 
     const grouped = await this.prisma.textProgress.groupBy({
@@ -390,6 +467,53 @@ export class TextsService {
     }
 
     return result;
+  }
+
+  async evaluateOpenAnswer(
+    userId: string,
+    idOrSlug: string,
+    answer: string,
+  ): Promise<TLevelEvaluation> {
+    const text = await this.prisma.text.findFirst({
+      where: isUuid(idOrSlug) ? { id: idOrSlug } : { slug: idOrSlug },
+      select: {
+        id: true,
+        level: true,
+        openQuestion: true,
+        words: {
+          select: { word: true },
+          take: 12,
+        },
+      },
+    });
+
+    if (!text) {
+      throw new NotFoundError('Text');
+    }
+
+    const userInfo = await this.prisma.userInfo.findUnique({
+      where: { userId },
+      select: {
+        nativeLanguage: { select: { name: true } },
+      },
+    });
+
+    const payload: TEvaluateLevelDto = {
+      userText: answer.trim(),
+      nativeLanguage: userInfo?.nativeLanguage?.name ?? 'Russian',
+      question: text.openQuestion ?? undefined,
+      targetWords: text.words.map((item) => item.word),
+      currentLevel: text.level,
+    };
+
+    return firstValueFrom(
+      this.aiClient
+        .send<TLevelEvaluation, TEvaluateLevelDto>(
+          AI_PATTERNS.EVALUATE_LEVEL,
+          payload,
+        )
+        .pipe(timeout(25_000)),
+    );
   }
 
   async submitQuiz(

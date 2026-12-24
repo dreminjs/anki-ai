@@ -6,6 +6,7 @@ export const AI_PATTERNS = {
   STORY_GENERATE: "story.generate",
   CHECK_WORD_CORRECTNESS: "card.word.check-correctness",
   GENERATE_AFFECTIONATE_NAME: "user.name.affectionate",
+  EVALUATE_LEVEL: "progress.level.evaluate",
   EVALUATE_LEVEL_BATCH: "progress.level.evaluate-batch",
 } as const;
 
@@ -36,6 +37,16 @@ export type TGenerateAffectionateNameResult = z.infer<
 >;
 
 export const BatchLevelCefrSchema = z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]);
+
+export const EvaluateLevelSchema = z.object({
+  userText: z.string().trim().min(1).max(2000),
+  nativeLanguage: z.string().trim().min(1).default("Russian"),
+  question: z.string().trim().min(1).max(500).optional(),
+  targetWords: z.array(z.string().trim().min(1)).max(15).optional(),
+  currentLevel: BatchLevelCefrSchema.optional(),
+});
+
+export type TEvaluateLevelDto = z.infer<typeof EvaluateLevelSchema>;
 
 export const EvaluateLevelBatchSchema = z.object({
   samples: z.array(z.string().trim().min(1)).min(1).max(10),

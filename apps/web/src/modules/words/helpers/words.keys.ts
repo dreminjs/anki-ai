@@ -2,10 +2,15 @@ import type { UserWordStatus } from '../models/words.interface';
 
 export const wordsKeys = {
   all: ['words'] as const,
-  myCards: (params?: { status?: UserWordStatus; search?: string }) =>
+  myCards: (params?: {
+    status?: UserWordStatus;
+    search?: string;
+    languageCode?: string | null;
+  }) =>
     [
       ...wordsKeys.all,
       'my-cards',
+      params?.languageCode ?? 'default',
       params?.status ?? 'ALL',
       params?.search?.trim().toLowerCase() ?? '',
     ] as const,

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { getVocabImageUrlByWord, SpeakButton } from '../../../words';
-import type { SelectedStoryWord } from '../../hooks/use-story-reader';
+import type { SelectedStoryWord } from '../../hooks/use-story-word-selection';
 import closeIcon from './close.svg';
 import styles from './StoryWordPopover.module.css';
 

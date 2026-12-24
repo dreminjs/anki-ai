@@ -21,6 +21,7 @@ model Text {
   readingMinutes Int            @default(3)
   coverUrl       String?
   isDaily        Boolean        @default(false)
+  viewsCount     Int            @default(0)
   paragraphs     String[]
   openQuestion   String?
   openTargetWords String[]      @default([])
@@ -31,6 +32,8 @@ model Text {
   words          TextWord[]
   quizQuestions  QuizQuestion[]
   progresses     TextProgress[]
+
+  @@index([languageCode, viewsCount])
 }
 
 model TextWord {
@@ -97,11 +100,13 @@ model TextProgress {
   failedAttempts Int                @default(0)
   cooldownUntil  DateTime?
   passedAt       DateTime?
+  lastViewedAt   DateTime?
   isFavorite     Boolean            @default(false)
   reaction       TextReactionType?
   updatedAt      DateTime           @updatedAt
 
   @@unique([userId, textId])
   @@index([userId, isFavorite])
+  @@index([userId, lastViewedAt])
   @@index([textId, reaction])
 }

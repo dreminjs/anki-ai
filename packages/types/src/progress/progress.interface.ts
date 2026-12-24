@@ -5,9 +5,11 @@ import type {
   LevelConfidenceSchema,
   ProgressChannelSchema,
   ProgressOverviewSchema,
+  ProgressQuerySchema,
   ProgressSkillItemSchema,
 } from "./progress.schema";
 
+export type TProgressQueryDto = z.infer<typeof ProgressQuerySchema>;
 export type TLevelConfidence = z.infer<typeof LevelConfidenceSchema>;
 export type TProgressChannel = z.infer<typeof ProgressChannelSchema>;
 export type TLevelAssessmentKind = z.infer<typeof LevelAssessmentKindSchema>;

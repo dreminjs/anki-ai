@@ -4,8 +4,8 @@ import { UserCardsRepository } from './user-cards.repository.js';
 import type {
   TAddUserCardsFromPackDto,
   TCreateUserCardDto,
+  TListUserCardsQueryDto,
   // TUpdateUserCardDto,
-  TUserCardStatus,
 } from 'types';
 import { NotFoundError } from '../../classes/app.error.js';
 import { Transactional } from '@nestjs-cls/transactional';
@@ -18,16 +18,7 @@ export class UserCardsService {
     private readonly cardsService: CardsService,
   ) {}
 
-  async findManyByUser(
-    userId: string,
-    filters?: {
-      userLanguageId?: string;
-      status?: TUserCardStatus;
-      search?: string;
-      cursor?: string;
-      limit?: number;
-    },
-  ) {
+  async findManyByUser(userId: string, filters: TListUserCardsQueryDto) {
     return this.userCardsRepository.findManyByUser(userId, filters);
   }
 

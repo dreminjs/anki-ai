@@ -8,12 +8,16 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import {
+  EvaluateStoryOpenAnswerBodySchema,
   FavoriteTextBodySchema,
   GenerateTextBodySchema,
+  ListTextsQuerySchema,
   ReactionTextBodySchema,
   SubmitTextQuizBodySchema,
+  type TEvaluateStoryOpenAnswerBodyDto,
   type TFavoriteTextBodyDto,
   type TGenerateTextBodyDto,
+  type TListTextsQueryDto,
   type TReactionTextBodyDto,
   type TSubmitTextQuizBodyDto,
 } from 'types';
@@ -25,27 +29,14 @@ import { TextsService } from './texts.service.js';
 @UseGuards(AccessTokenGuard)
 @Controller('texts')
 export class TextsController {
-  constructor(private readonly textsService: TextsService) {}
+  constructor(private readonly textsService: TextsService) { }
 
   @Get()
   async list(
     @CurrentUser('id') userId: string,
-    @Query('level') level?: CefrLevel,
-    @Query('languageCode') languageCode?: string,
-    @Query('favoriteOnly') favoriteOnly?: string,
-    @Query('cursor') cursor?: string,
-    @Query('limit') limit?: string,
+    @Query({ schema: ListTextsQuerySchema }) query: TListTextsQueryDto,
   ) {
-    const onlyFavorites =
-      favoriteOnly === 'true' || favoriteOnly === '1';
-    const parsedLimit = limit ? Number.parseInt(limit, 10) : undefined;
-    return this.textsService.listTexts(userId, {
-      level,
-      languageCode,
-      favoriteOnly: onlyFavorites,
-      cursor,
-      limit: Number.isFinite(parsedLimit) ? parsedLimit : undefined,
-    });
+    return this.textsService.listTexts(userId, query);
   }
 
   @Get('daily')
@@ -54,6 +45,19 @@ export class TextsController {
     @Query('languageCode') languageCode?: string,
   ) {
     return this.textsService.getDailyText(userId, languageCode);
+  }
+
+  @Get('history')
+  async history(
+    @CurrentUser('id',) userId: string,
+    @Query('languageCode') languageCode?: string,
+    @Query('limit') limit?: string,
+  ) {
+    const parsedLimit = limit ? Number.parseInt(limit, 10) : undefined;
+    return this.textsService.getViewHistory(userId, {
+      languageCode,
+      limit: Number.isFinite(parsedLimit) ? parsedLimit : undefined,
+    });
   }
 
   @Post('generate')
@@ -91,6 +95,16 @@ export class TextsController {
     @Body({ schema: SubmitTextQuizBodySchema }) body: TSubmitTextQuizBodyDto,
   ) {
     return this.textsService.submitQuiz(userId, id, body.answers);
+  }
+
+  @Post(':id/open-answer')
+  async evaluateOpenAnswer(
+    @CurrentUser('id') userId: string,
+    @Param('id') id: string,
+    @Body({ schema: EvaluateStoryOpenAnswerBodySchema })
+    body: TEvaluateStoryOpenAnswerBodyDto,
+  ) {
+    return this.textsService.evaluateOpenAnswer(userId, id, body.answer);
   }
 
   @Post(':id/favorite')

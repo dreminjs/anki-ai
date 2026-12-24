@@ -57,9 +57,6 @@ export interface CombinedLevelAssessment {
   verdictSummary: string;
 }
 
-/**
- * Multiplier for points relative to the user's current working level.
- */
 export function getDifficultyMultiplier(
   contentLevel: CefrLevel,
   workingLevel: CefrLevel,
@@ -71,10 +68,6 @@ export function getDifficultyMultiplier(
   return 1.5;
 }
 
-/**
- * Proportionally redistributes base weights across whichever channels the user
- * actually practices so unused features never stall or penalize progress.
- */
 export function computeDynamicChannelWeights(
   activeChannels: readonly TProgressChannel[],
 ): DynamicChannelWeights {
@@ -159,7 +152,6 @@ export function computeVocabEstimate(cards: VocabSignalCard[]): ChannelEstimate 
     return { level: highestStrongBand, bandStats };
   }
 
-  // User struggled across attempted bands: pick one step below the lowest attempted band
   const lowestAttempted = CEFR_ORDER.find((level) => bandStats[level]);
   if (!lowestAttempted) {
     return { level: null, bandStats };
@@ -168,9 +160,6 @@ export function computeVocabEstimate(cards: VocabSignalCard[]): ChannelEstimate 
   return { level: CEFR_ORDER[fallbackIndex], bandStats };
 }
 
-/**
- * Estimates working CEFR level from reading quizzes grouped by Text.level.
- */
 export function computeReadingEstimate(
   items: ReadingSignalItem[],
 ): ChannelEstimate {
@@ -230,10 +219,6 @@ export function computeReadingEstimate(
   return { level: CEFR_ORDER[fallbackIndex], bandStats, avgScore };
 }
 
-/**
- * Combines active channel estimates using dynamically normalized weights.
- * Writing is optional: if absent, reading + vocabulary drive the result with 0 LLM cost.
- */
 export function combineLevelSignals(params: {
   fallbackLevel: CefrLevel;
   previousLevel: CefrLevel;

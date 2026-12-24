@@ -146,6 +146,53 @@
   color: #1e4b3f;
 }
 
+.rewriteBlock,
+.correctionsBlock {
+  display: grid;
+  gap: 6px;
+}
+
+.correctionsList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.correctionItem {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.correctionDiff {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.correctionOriginal {
+  color: var(--color-on-surface-variant);
+  text-decoration: line-through;
+}
+
+.correctionImproved {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.correctionReason {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #1e4b3f;
+}
+
 .actions {
   width: 100%;
   display: grid;

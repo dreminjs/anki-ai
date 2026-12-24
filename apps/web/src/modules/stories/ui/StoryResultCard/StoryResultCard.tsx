@@ -81,18 +81,61 @@ export function StoryResultCard({
             {t('result.feedbackEyebrow')}
           </span>
           <p className={styles.feedbackHeadline}>
-            {feedback.tier === 'native'
-              ? t('result.feedbackNative')
-              : feedback.tier === 'strong'
-                ? t('result.feedbackStrong')
-                : t('result.feedbackGood')}
+            {feedback.aiEvaluation
+              ? feedback.aiEvaluation.praise
+              : feedback.tier === 'native'
+                ? t('result.feedbackNative')
+                : feedback.tier === 'strong'
+                  ? t('result.feedbackStrong')
+                  : t('result.feedbackGood')}
           </p>
 
-          {feedback.answerText && (
-            <blockquote className={styles.answerQuote}>
-              “{feedback.answerText}”
-            </blockquote>
+          {feedback.aiEvaluation?.nativeRewrite ? (
+            <div className={styles.rewriteBlock}>
+              <span className={styles.usedLabel}>
+                {t('result.feedbackRewriteLabel')}
+              </span>
+              <blockquote className={styles.answerQuote}>
+                “{feedback.aiEvaluation.nativeRewrite}”
+              </blockquote>
+            </div>
+          ) : (
+            feedback.answerText && (
+              <blockquote className={styles.answerQuote}>
+                “{feedback.answerText}”
+              </blockquote>
+            )
           )}
+
+          {feedback.aiEvaluation &&
+            feedback.aiEvaluation.corrections.length > 0 && (
+              <div className={styles.correctionsBlock}>
+                <span className={styles.usedLabel}>
+                  {t('result.feedbackCorrectionsLabel')}
+                </span>
+                <ul className={styles.correctionsList}>
+                  {feedback.aiEvaluation.corrections.map((item, idx) => (
+                    <li
+                      key={`${item.original}-${idx}`}
+                      className={styles.correctionItem}
+                    >
+                      <div className={styles.correctionDiff}>
+                        <span className={styles.correctionOriginal}>
+                          {item.original}
+                        </span>
+                        <span aria-hidden="true">→</span>
+                        <span className={styles.correctionImproved}>
+                          {item.improved}
+                        </span>
+                      </div>
+                      <span className={styles.correctionReason}>
+                        {item.reason}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
           {feedback.usedWords.length > 0 && (
             <div className={styles.usedRow}>
@@ -109,7 +152,7 @@ export function StoryResultCard({
             </div>
           )}
 
-          {feedbackTips.length > 0 && (
+          {!feedback.aiEvaluation && feedbackTips.length > 0 && (
             <ul className={styles.tipsList}>
               {feedbackTips.map((tip) => (
                 <li key={tip}>{tip}</li>

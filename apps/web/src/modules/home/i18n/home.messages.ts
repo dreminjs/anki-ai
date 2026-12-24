@@ -5,7 +5,7 @@ export const homeResources = {
       profileAriaLabel: 'Открыть профиль пользователя {{name}}',
     },
     sections: {
-      contextPractice: 'ПРАКТИКА В КОНТЕКСТЕ',
+      contextPractice: 'ПРАКТИКА',
     },
     progress: {
       analyticsLink: 'Аналитика',
@@ -13,6 +13,7 @@ export const homeResources = {
         'Перейти в аналитику прогресса {{from}} — {{to}}, {{percent}}%',
       calibratingAriaLabel: 'Перейти в аналитику — идёт фоновая калибровка уровня',
       calibratingTitle: 'Калибровка уровня',
+      calibratingProgressAriaLabel: 'Прогресс калибровки уровня',
       provisionalNote: 'ориентировочно',
       weeklyAdded: '+{{count}} за неделю',
       progressAriaLabel: 'Прогресс подтверждения уровня {{to}}',
@@ -75,6 +76,14 @@ export const homeResources = {
       addWordToast:
         'Форма добавления нового слова откроется в разделе «Слова».',
     },
+    settings: {
+      menuLink: 'Системные настройки',
+      title: 'Системные настройки',
+      backAriaLabel: 'Назад',
+      interfaceLanguageTitle: 'Язык интерфейса',
+      interfaceLanguageDescription:
+        'Язык кнопок, подсказок и разделов приложения. Изучаемый язык переключается в верхнем меню.',
+    },
   },
   en: {
     header: {
@@ -82,7 +91,7 @@ export const homeResources = {
       profileAriaLabel: 'Open profile for {{name}}',
     },
     sections: {
-      contextPractice: 'PRACTICE IN CONTEXT',
+      contextPractice: 'PRACTICE',
     },
     progress: {
       analyticsLink: 'Analytics',
@@ -90,6 +99,7 @@ export const homeResources = {
         'Open progress analytics {{from}} to {{to}}, {{percent}}%',
       calibratingAriaLabel: 'Open analytics — background level calibration is active',
       calibratingTitle: 'Level calibration',
+      calibratingProgressAriaLabel: 'Level calibration progress',
       provisionalNote: 'estimated',
       weeklyAdded: '+{{count}} this week',
       progressAriaLabel: 'Level {{to}} confirmation progress',
@@ -151,6 +161,14 @@ export const homeResources = {
       analyticsTitle: 'Progress analytics',
       addWordToast: 'New word creation opens in the Words section.',
     },
+    settings: {
+      menuLink: 'System settings',
+      title: 'System settings',
+      backAriaLabel: 'Back',
+      interfaceLanguageTitle: 'Interface language',
+      interfaceLanguageDescription:
+        'Language used for menus, labels, and hints. Your learning language is switched in the top menu.',
+    },
   },
   de: {
     header: {
@@ -158,7 +176,7 @@ export const homeResources = {
       profileAriaLabel: 'Profil von {{name}} öffnen',
     },
     sections: {
-      contextPractice: 'PRAXIS IM KONTEXT',
+      contextPractice: 'PRAXIS',
     },
     progress: {
       analyticsLink: 'Analytik',
@@ -166,6 +184,7 @@ export const homeResources = {
         'Fortschrittsanalyse {{from}} bis {{to}} öffnen, {{percent}}%',
       calibratingAriaLabel: 'Analytik öffnen — Hintergrund-Kalibrierung läuft',
       calibratingTitle: 'Niveau-Kalibrierung',
+      calibratingProgressAriaLabel: 'Fortschritt der Niveau-Kalibrierung',
       provisionalNote: 'geschätzt',
       weeklyAdded: '+{{count}} diese Woche',
       progressAriaLabel: 'Fortschritt zur Stufe {{to}}',
@@ -225,6 +244,14 @@ export const homeResources = {
       backToday: 'Zurück zu Heute →',
       analyticsTitle: 'Fortschrittsanalyse',
       addWordToast: 'Neue Wörter werden im Bereich Wörter hinzugefügt.',
+    },
+    settings: {
+      menuLink: 'Systemeinstellungen',
+      title: 'Systemeinstellungen',
+      backAriaLabel: 'Zurück',
+      interfaceLanguageTitle: 'Oberflächensprache',
+      interfaceLanguageDescription:
+        'Sprache für Menüs, Beschriftungen und Hinweise. Deine Lernsprache wechselst du im oberen Menü.',
     },
   },
 } as const;

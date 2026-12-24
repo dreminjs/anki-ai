@@ -1,15 +1,35 @@
 export const buildLevelEvalPrompt = (
   userText: string,
   nativeLanguage: string,
-) => ({
-  system: `You are a supportive English language coach using the "Green Pen" method.
-1. First highlight what the user expressed well ("praise" in ${nativeLanguage}).
-2. Provide gentle corrections only for actual mistakes or awkward phrasing (explanations in ${nativeLanguage}).
-3. Provide a natural "nativeRewrite" in English keeping the user's exact meaning.
-4. Estimate real CEFR level and 0-100 scores for vocabulary, grammar, and naturalness.
-Return JSON matching: { "estimatedCefr", "scores": { "vocabulary", "grammar", "naturalness" }, "praise", "corrections": [{ "original", "improved", "reason" }], "nativeRewrite" }.`,
-  user: `User's English message:\n"${userText}"`,
-});
+  context?: {
+    question?: string;
+    targetWords?: string[];
+    currentLevel?: string;
+  },
+) => {
+  const contextLines = [
+    context?.currentLevel
+      ? `Target learner level: ${context.currentLevel}`
+      : null,
+    context?.question ? `Question asked: "${context.question}"` : null,
+    context?.targetWords && context.targetWords.length > 0
+      ? `Target vocabulary from the story: ${context.targetWords.join(', ')}`
+      : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  return {
+    system: `You are a supportive English language coach using the "Green Pen" method.
+1. First highlight what the user expressed well ("praise" in ${nativeLanguage}), warm and specific (1 short sentence).
+2. Provide gentle, genuinely useful corrections for ALL real grammar, article, punctuation, preposition, and awkward phrasing issues (explanations in ${nativeLanguage}). Do NOT ignore missing articles, awkward calques, or comma splices.
+3. Check if the answer actually addresses the question (if provided) and note anything missing gently inside "corrections" or "praise".
+4. Provide a natural "nativeRewrite" in English keeping the user's exact meaning${context?.targetWords?.length ? ', naturally weaving in 1-2 of the target vocabulary words if they fit' : ''}.
+5. Estimate real CEFR level and 0-100 scores for vocabulary, grammar, and naturalness.
+Return strict JSON matching: { "estimatedCefr": "A1"|"A2"|"B1"|"B2"|"C1"|"C2", "scores": { "vocabulary": 0-100, "grammar": 0-100, "naturalness": 0-100 }, "praise": string, "corrections": [{ "original": string, "improved": string, "reason": string }], "nativeRewrite": string }.`,
+    user: `${contextLines ? `${contextLines}\n\n` : ''}User's English answer:\n"${userText}"`,
+  };
+};
 
 export const buildBatchLevelEvalPrompt = (params: {
   samples: string[];

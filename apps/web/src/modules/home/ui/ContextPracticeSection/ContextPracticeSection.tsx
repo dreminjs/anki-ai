@@ -1,24 +1,18 @@
 import { useTranslation } from 'react-i18next';
-import type {
-  DailyQuestionItem,
-  DailyStoryPreview,
-} from '../../models/home.interface';
+import { useHomeContextQuery } from '../../queries/use-home-context.query';
 import { DailyQuestionCard } from '../DailyQuestionCard';
 import { DailyStoryCard } from '../DailyStoryCard';
+import { ContextPracticeSkeleton } from './ContextPracticeSkeleton';
 import styles from './ContextPracticeSection.module.css';
 
-export interface ContextPracticeSectionProps {
-  questions: DailyQuestionItem[];
-  story: DailyStoryPreview | null;
-}
-
-export function ContextPracticeSection({
-  questions,
-  story,
-}: ContextPracticeSectionProps) {
+export function ContextPracticeSection() {
   const { t } = useTranslation('home');
+  const { data, isPending } = useHomeContextQuery();
 
-  if (questions.length === 0 && !story) {
+  const questions = data?.initialQuestions ?? [];
+  const story = data?.dailyStory ?? null;
+
+  if (!isPending && questions.length === 0 && !story) {
     return null;
   }
 
@@ -27,8 +21,14 @@ export function ContextPracticeSection({
       <h2 className={styles.heading}>{t('sections.contextPractice')}</h2>
 
       <div className={styles.cards}>
-        {questions.length > 0 && <DailyQuestionCard questions={questions} />}
-        {story && <DailyStoryCard story={story} />}
+        {isPending ? (
+          <ContextPracticeSkeleton />
+        ) : (
+          <>
+            {questions.length > 0 && <DailyQuestionCard questions={questions} />}
+            {story && <DailyStoryCard story={story} />}
+          </>
+        )}
       </div>
     </section>
   );

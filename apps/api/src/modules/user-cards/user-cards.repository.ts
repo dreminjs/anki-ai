@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type {
   TCreateUserCardDto,
+  TListUserCardsQueryDto,
   // TUpdateUserCardDto,
   TUserCardStatus,
 } from 'types';
@@ -28,24 +29,16 @@ const userCardInclude = {
 export class UserCardsRepository {
   constructor(private readonly prisma: PrismaService, ) {}
 
-  async findManyByUser(
-    userId: string,
-    filters?: {
-      userLanguageId?: string;
-      status?: TUserCardStatus;
-      search?: string;
-      cursor?: string;
-      limit?: number;
-    },
-  ) {
-    const limit = Math.min(Math.max(filters?.limit ?? 20, 1), 50);
-    const trimmedSearch = filters?.search?.trim();
+  async findManyByUser(userId: string, filters: TListUserCardsQueryDto) {
+    const limit = Math.min(Math.max(filters.limit ?? 20, 1), 50);
+    const trimmedSearch = filters.search?.trim();
+    const normalizedLanguageCode = filters.languageCode.trim().toLowerCase();
 
     const baseWhere = {
-      userLanguage: { userId },
-      ...(filters?.userLanguageId
-        ? { userLanguageId: filters.userLanguageId }
-        : {}),
+      userLanguage: {
+        userId,
+        language: { code: normalizedLanguageCode },
+      },
       ...(trimmedSearch
         ? {
             OR: [

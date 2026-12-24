@@ -5,7 +5,7 @@ import { useTodayWordsSession } from '../../hooks/use-today-words-session';
 import type { TodayWordsSession } from '../../models/home.interface';
 import { PreviewWordsList } from './PreviewWordsList';
 import { TodayWordsCompletedCard } from './TodayWordsCompletedCard';
-import cardsDeckIcon from './cards-deck.svg';
+import { TodayWordsEyebrowRow } from './TodayWordsEyebrowRow';
 import playIcon from './play.svg';
 import styles from './TodayWordsCard.module.css';
 
@@ -60,24 +60,9 @@ export function TodayWordsCard({
       className={clsx(styles.card, styles.cardHeroPending)}
       aria-label={t('words.eyebrow')}
     >
-      <div className={styles.eyebrowRow}>
-        <span className={styles.eyebrowLeft}>
-          <img
-            src={cardsDeckIcon}
-            alt=""
-            width={14}
-            height={14}
-            className={styles.eyebrowIcon}
-          />
-          <span className={styles.eyebrowText}>{t('words.eyebrow')}</span>
-        </span>
-
-        <span className={styles.durationMeta}>
-          {t('words.durationEstimate', {
-            minutes: effectiveSession.estimatedMinutes,
-          })}
-        </span>
-      </div>
+      <TodayWordsEyebrowRow
+        estimatedMinutes={effectiveSession.estimatedMinutes}
+      />
 
       <div className={styles.headingGroup}>
         <h2 className={styles.heroTitle}>

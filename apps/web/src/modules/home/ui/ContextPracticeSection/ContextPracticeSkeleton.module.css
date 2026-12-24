@@ -1,0 +1,101 @@
+.skeletonCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-card);
+}
+
+.rowBetween {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pill,
+.barSm,
+.barEyebrow,
+.barHeading,
+.barLine,
+.barLineShort,
+.inputBar,
+.cover {
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(31, 36, 33, 0.06) 25%,
+    rgba(31, 36, 33, 0.11) 50%,
+    rgba(31, 36, 33, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: contextShimmer 1.4s ease-in-out infinite;
+}
+
+.pill {
+  width: 88px;
+  height: 22px;
+}
+
+.barSm {
+  width: 60px;
+  height: 12px;
+}
+
+.barEyebrow {
+  width: 112px;
+  height: 11px;
+}
+
+.barHeading {
+  width: 68%;
+  height: 20px;
+}
+
+.barLine {
+  width: 92%;
+  height: 14px;
+}
+
+.barLineShort {
+  width: 64%;
+  height: 14px;
+}
+
+.inputBar {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+}
+
+@keyframes contextShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .barSm,
+  .barEyebrow,
+  .barHeading,
+  .barLine,
+  .barLineShort,
+  .inputBar,
+  .cover {
+    animation: none;
+  }
+}

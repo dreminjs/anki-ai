@@ -1,8 +1,12 @@
+import type {
+  TLevelEvaluation,
+  TListTextsQueryDto,
+  TSetTextReactionResponseDto,
+} from 'types';
 import { apiClient } from '../../infra/api';
 import { useActiveLanguageStore } from '../../user/store/active-language.store';
 import type {
   StoryItem,
-  StoryReactionCounts,
   StoryReactionType,
 } from '../models/stories.interface';
 
@@ -22,32 +26,32 @@ export interface ToggleFavoriteResponse {
   isFavorite: boolean;
 }
 
-export interface SetReactionResponse {
-  id: string;
-  reaction: StoryReactionType | null;
-  reactionCounts: StoryReactionCounts;
-}
-
 export interface StoriesPageResponse {
   items: StoryItem[];
   nextCursor: string | null;
   hasMore: boolean;
 }
 
-export async function getStories(params?: {
-  cursor?: string;
-  limit?: number;
-  favoriteOnly?: boolean;
-}): Promise<StoryItem[]> {
-  const languageCode = useActiveLanguageStore.getState().activeLanguageCode;
+export async function getStories(
+  params: Partial<TListTextsQueryDto> = {},
+): Promise<StoryItem[]> {
+  const languageCode =
+    params.languageCode ??
+    useActiveLanguageStore.getState().activeLanguageCode;
+
+  if (!languageCode) {
+    throw new Error('languageCode is required to fetch stories');
+  }
+
   const { data } = await apiClient.get<StoriesPageResponse | StoryItem[]>(
     '/texts',
     {
       params: {
-        ...(languageCode ? { languageCode } : {}),
-        ...(params?.cursor ? { cursor: params.cursor } : {}),
-        ...(params?.limit ? { limit: params.limit } : {}),
-        ...(params?.favoriteOnly ? { favoriteOnly: 'true' } : {}),
+        languageCode,
+        ...(params.level ? { level: params.level } : {}),
+        ...(params.cursor ? { cursor: params.cursor } : {}),
+        ...(params.limit ? { limit: params.limit } : {}),
+        ...(params.favoriteOnly ? { favoriteOnly: 'true' } : {}),
       },
     },
   );
@@ -70,6 +74,17 @@ export async function submitStoryQuiz(
   return data;
 }
 
+export async function evaluateStoryOpenAnswer(
+  storyId: string,
+  answer: string,
+): Promise<TLevelEvaluation> {
+  const { data } = await apiClient.post<TLevelEvaluation>(
+    `/texts/${storyId}/open-answer`,
+    { answer: answer.trim() },
+  );
+  return data;
+}
+
 export async function toggleStoryFavorite(
   storyId: string,
   isFavorite?: boolean,
@@ -84,8 +99,8 @@ export async function toggleStoryFavorite(
 export async function setStoryReaction(
   storyId: string,
   reaction: StoryReactionType | null,
-): Promise<SetReactionResponse> {
-  const { data } = await apiClient.post<SetReactionResponse>(
+): Promise<TSetTextReactionResponseDto> {
+  const { data } = await apiClient.post<TSetTextReactionResponseDto>(
     `/texts/${storyId}/reaction`,
     { reaction },
   );

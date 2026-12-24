@@ -15,12 +15,14 @@ import styles from './WordMeaningsList.module.css';
 export interface WordMeaningsListProps {
   resolvedWord: string;
   targetLanguageCode: string;
+  direction?: 'TARGET_TO_NATIVE' | 'NATIVE_TO_TARGET' | null;
   meanings: WordMeaningOption[];
 }
 
 export function WordMeaningsList({
   resolvedWord,
   targetLanguageCode,
+  direction = null,
   meanings,
 }: WordMeaningsListProps) {
   const selectedIndices = useSelectedIndices();
@@ -44,6 +46,7 @@ export function WordMeaningsList({
           key={option.id ?? `${option.word}-${option.translation}-${idx}`}
           word={option.word}
           targetLanguageCode={targetLanguageCode}
+          direction={direction}
           translation={option.translation}
           partOfSpeech={option.partOfSpeech}
           cefrLevel={option.cefrLevel}

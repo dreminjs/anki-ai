@@ -4,9 +4,11 @@ import { AiContentService } from './ai-content.service.js';
 import {
   AI_PATTERNS,
   EvaluateLevelBatchSchema,
+  EvaluateLevelSchema,
   GenerateAffectionateNameSchema,
   GenerateStorySchema,
   type TEvaluateLevelBatchDto,
+  type TEvaluateLevelDto,
   type TGenerateAffectionateNameDto,
   type TGenerateStoryDto,
 } from 'contracts';
@@ -38,6 +40,22 @@ export class AppController {
     dto: TGenerateAffectionateNameDto,
   ) {
     return await this.aiContentService.generateAffectionateName(dto);
+  }
+
+  @MessagePattern(AI_PATTERNS.EVALUATE_LEVEL)
+  async evaluateLevel(
+    @Body({ schema: EvaluateLevelSchema })
+    dto: TEvaluateLevelDto,
+  ) {
+    return await this.aiContentService.evaluateEnglishLevel(
+      dto.userText,
+      dto.nativeLanguage,
+      {
+        question: dto.question,
+        targetWords: dto.targetWords,
+        currentLevel: dto.currentLevel,
+      },
+    );
   }
 
   @MessagePattern(AI_PATTERNS.EVALUATE_LEVEL_BATCH)

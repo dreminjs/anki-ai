@@ -17,6 +17,46 @@ import { WordAliasKind } from '../../../generated/prisma/enums';
 import { normalizeWordInput } from './utils/normalize-word-input';
 import { toCheckWordResult } from './mappers/check-word-result.mapper';
 
+const CYRILLIC_RE = /[\u0400-\u04FF]/;
+const CYRILLIC_LANGS = new Set(['ru', 'uk', 'be', 'bg', 'sr', 'mk']);
+
+function normalizeTranslationDirection(
+  aiResult: TCheckCardCorrectnessResultDto,
+): TCheckCardCorrectnessResultDto {
+  const targetIsCyrillic = CYRILLIC_LANGS.has(
+    aiResult.targetLanguageCode.toLowerCase(),
+  );
+  const nativeIsCyrillic = CYRILLIC_LANGS.has(
+    aiResult.nativeLanguageCode.toLowerCase(),
+  );
+
+  if (targetIsCyrillic === nativeIsCyrillic) {
+    return aiResult;
+  }
+
+  return {
+    ...aiResult,
+    translations: aiResult.translations.map((item) => {
+      const wordHasCyrillic = CYRILLIC_RE.test(item.word);
+      const transHasCyrillic = CYRILLIC_RE.test(item.translation);
+
+      const shouldSwap = targetIsCyrillic
+        ? !wordHasCyrillic && transHasCyrillic
+        : wordHasCyrillic && !transHasCyrillic;
+
+      if (!shouldSwap) {
+        return item;
+      }
+
+      return {
+        ...item,
+        word: item.translation,
+        translation: item.word,
+      };
+    }),
+  };
+}
+
 @Injectable()
 export class LexemeService {
   private readonly logger = new Logger(LexemeService.name);
@@ -64,12 +104,16 @@ export class LexemeService {
 
   async saveFromAi(
     input: string,
-    aiResult: TCheckCardCorrectnessResultDto,
+    rawAiResult: TCheckCardCorrectnessResultDto,
   ): Promise<TCheckCardCorrectnessResultDto> {
-    if (aiResult.valid === 'INVALID' || aiResult.translations.length === 0) {
-      return aiResult;
+    if (
+      rawAiResult.valid === 'INVALID' ||
+      rawAiResult.translations.length === 0
+    ) {
+      return rawAiResult;
     }
 
+    const aiResult = normalizeTranslationDirection(rawAiResult);
     const rawInput = normalizeWordInput(input);
 
     try {

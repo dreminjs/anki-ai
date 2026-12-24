@@ -3,23 +3,42 @@ import styles from './CalibrationControlCard.module.css';
 
 export interface CalibrationControlCardProps {
   isCalibrating: boolean;
+  calibrationPercent: number;
   confidenceLabel: string;
 }
 
 export function CalibrationControlCard({
   isCalibrating,
+  calibrationPercent,
   confidenceLabel,
 }: CalibrationControlCardProps) {
   const recalibrateMutation = useRecalibrateLevelMutation();
+  const clampedPercent = Math.min(100, Math.max(0, calibrationPercent));
 
   return (
     <section className={styles.card}>
       <div className={styles.header}>
         <h2 className={styles.title}>Калибровка уровня</h2>
         <span className={styles.badge}>
-          {isCalibrating ? 'идёт в фоне' : confidenceLabel}
+          {isCalibrating ? `${clampedPercent}%` : confidenceLabel}
         </span>
       </div>
+
+      {isCalibrating && (
+        <div
+          className={styles.track}
+          role="progressbar"
+          aria-label="Прогресс калибровки уровня"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={clampedPercent}
+        >
+          <div
+            className={styles.fill}
+            style={{ width: `${clampedPercent}%` }}
+          />
+        </div>
+      )}
 
       <p className={styles.description}>
         {isCalibrating

@@ -57,6 +57,7 @@ export function AddWordPage() {
             <WordMeaningsList
               resolvedWord={flow.resolvedWord}
               targetLanguageCode={flow.targetLanguageCode}
+              direction={flow.lookupResult?.direction ?? null}
               meanings={flow.meanings}
             />
 

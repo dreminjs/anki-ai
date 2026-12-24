@@ -1,4 +1,1 @@
-export {
-  ContextPracticeSection,
-  type ContextPracticeSectionProps,
-} from './ContextPracticeSection';
+export { ContextPracticeSection } from './ContextPracticeSection';

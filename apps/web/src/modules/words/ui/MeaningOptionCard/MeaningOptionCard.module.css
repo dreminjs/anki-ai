@@ -62,6 +62,13 @@
   color: var(--color-on-surface);
 }
 
+.subtitle {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-on-surface-variant);
+}
+
 .metaRow {
   display: flex;
   flex-wrap: wrap;

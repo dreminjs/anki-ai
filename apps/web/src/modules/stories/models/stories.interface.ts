@@ -1,4 +1,4 @@
-import type { TPartOfSpeech } from 'types';
+import type { TLevelEvaluation, TPartOfSpeech } from 'types';
 import type { OnboardingCefrLevel } from '../../user/models/user.interface';
 
 export type StoryLevelFilter = 'ALL' | 'FAVORITES' | OnboardingCefrLevel;
@@ -79,6 +79,7 @@ export interface StoryAnswerFeedback {
   hasLowercaseI: boolean;
   needsCapitalStart: boolean;
   needsEndPunctuation: boolean;
+  aiEvaluation?: TLevelEvaluation;
 }
 
 export interface StorySkillResult {

@@ -48,4 +48,15 @@ export declare const AddUserCardsFromPackSchema: z.ZodObject<{
     cardPackId: z.ZodUUID;
     cardsIds: z.ZodArray<z.ZodUUID>;
 }, z.core.$strip>;
+export declare const ListUserCardsQuerySchema: z.ZodObject<{
+    languageCode: z.ZodString;
+    status: z.ZodOptional<z.ZodEnum<{
+        NEW: "NEW";
+        LEARNING: "LEARNING";
+        REVIEW: "REVIEW";
+    }>>;
+    search: z.ZodOptional<z.ZodString>;
+    cursor: z.ZodOptional<z.ZodUUID>;
+    limit: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
+}, z.core.$strip>;
 //# sourceMappingURL=user-card.schema.d.ts.map

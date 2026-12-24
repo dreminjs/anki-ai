@@ -26,6 +26,7 @@ export interface LevelProgressSummary {
   targetLevel: OnboardingCefrLevel;
   levelConfidence?: LevelConfidence;
   isCalibrating?: boolean;
+  calibrationPercent?: number;
   progressPercent: number;
   totalWords: number;
   weeklyAddedWords: number;

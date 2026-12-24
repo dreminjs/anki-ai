@@ -1,10 +1,18 @@
-import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useState,
+  type ComponentType,
+  type ReactNode,
+} from 'react';
 import { createBrowserRouter } from 'react-router';
 import { AppLoader } from '../../shared/ui/AppLoader';
 import { GuestOnlyGuard } from '../auth/guards/GuestOnlyGuard';
 import { RegistrationStepGuard } from '../auth/guards/RegistrationStepGuard';
 import { OnboardingLayout } from '../auth/ui/OnboardingLayout';
 import { HomeLayout } from '../home/ui/HomeLayout';
+import { HomeSkeleton } from '../home/ui/HomeSkeleton';
 
 function lazyNamed<TModule extends Record<string, unknown>, TKey extends keyof TModule>(
   loader: () => Promise<TModule>,
@@ -57,6 +65,10 @@ const AnalyticsPage = lazyNamed(
   () => import('../analytics/pages/AnalyticsPage'),
   'AnalyticsPage',
 );
+const SettingsPage = lazyNamed(
+  () => import('../settings/pages/SettingsPage'),
+  'SettingsPage',
+);
 const StudyPage = lazyNamed(() => import('../study/pages/StudyPage'), 'StudyPage');
 
 const LoginPage = lazyNamed(() => import('../auth/pages/LoginPage'), 'LoginPage');
@@ -90,12 +102,31 @@ const CardPackDetailPage = lazyNamed(
 );
 
 function AppFrame() {
+  const [mountLookup, setMountLookup] = useState(false);
+
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (win.requestIdleCallback) {
+      const id = win.requestIdleCallback(() => setMountLookup(true), {
+        timeout: 1500,
+      });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => setMountLookup(true), 800);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <>
       <HomeLayout />
-      <Suspense fallback={null}>
-        <GlobalWordLookup />
-      </Suspense>
+      {mountLookup && (
+        <Suspense fallback={null}>
+          <GlobalWordLookup />
+        </Suspense>
+      )}
     </>
   );
 }
@@ -106,7 +137,11 @@ export const router = createBrowserRouter([
     children: [
       {
         path: '/',
-        element: <HomePage />,
+        element: (
+          <Suspense fallback={<HomeSkeleton />}>
+            <HomePage />
+          </Suspense>
+        ),
       },
       {
         path: '/read',
@@ -135,6 +170,10 @@ export const router = createBrowserRouter([
       {
         path: '/analytics',
         element: <AnalyticsPage />,
+      },
+      {
+        path: '/settings',
+        element: <SettingsPage />,
       },
     ],
   },

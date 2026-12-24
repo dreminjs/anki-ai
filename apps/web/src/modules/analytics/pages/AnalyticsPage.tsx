@@ -3,6 +3,7 @@ import { chevronRightIcon, Grid, RetryBox } from '../../../shared/ui';
 import { CalibrationVerdictBanner, GhostMascot } from '../../home';
 import { useProgressOverviewQuery } from '../queries/use-progress-overview.query';
 import { CalibrationControlCard } from '../ui/CalibrationControlCard/CalibrationControlCard';
+import { CalibrationRulesCard } from '../ui/CalibrationRulesCard/CalibrationRulesCard';
 import styles from './AnalyticsPage.module.css';
 
 const CONFIDENCE_LABEL: Record<string, string> = {
@@ -88,6 +89,7 @@ export function AnalyticsPage() {
 
           <CalibrationControlCard
             isCalibrating={data.isCalibrating}
+            calibrationPercent={data.calibrationPercent}
             confidenceLabel={confidenceLabel}
           />
 
@@ -157,6 +159,8 @@ export function AnalyticsPage() {
               <p className={styles.verdictText}>{data.verdict}</p>
             </div>
           </section>
+
+          <CalibrationRulesCard />
         </>
       )}
     </Grid>

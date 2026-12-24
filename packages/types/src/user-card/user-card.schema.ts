@@ -30,3 +30,11 @@ export const AddUserCardsFromPackSchema = z.object({
   cardPackId: z.uuid(),
   cardsIds: z.array(z.uuid()).min(1),
 });
+
+export const ListUserCardsQuerySchema = z.object({
+  languageCode: z.string().trim().min(1).max(16),
+  status: UserCardStatusSchema.optional(),
+  search: z.string().trim().max(120).optional(),
+  cursor: z.uuid().optional(),
+  limit: z.coerce.number().int().min(1).max(50).optional(),
+});

@@ -27,6 +27,7 @@ import {
   GenerateAffectionateNameResultSchema,
   type TEvaluateLevelBatchDto,
   type TEvaluateLevelBatchResult,
+  type TEvaluateLevelDto,
   type TGenerateAffectionateNameDto,
   type TGenerateAffectionateNameResult,
   type TGenerateStoryDto,
@@ -86,12 +87,16 @@ export class AiContentService {
     });
   }
 
-  evaluateEnglishLevel(userText: string, nativeLanguage = 'Russian') {
-    const prompt = buildLevelEvalPrompt(userText, nativeLanguage);
+  evaluateEnglishLevel(
+    userText: string,
+    nativeLanguage = 'Russian',
+    context?: Pick<TEvaluateLevelDto, 'question' | 'targetWords' | 'currentLevel'>,
+  ) {
+    const prompt = buildLevelEvalPrompt(userText, nativeLanguage, context);
     return this.ai.generateJson({
       ...prompt,
       schema: LevelEvaluationSchema,
-      temperature: 0.15,
+      temperature: 0.2,
     });
   }
 

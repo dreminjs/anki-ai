@@ -1,4 +1,7 @@
 import z from "zod";
+export declare const ProgressQuerySchema: z.ZodObject<{
+    languageCode: z.ZodString;
+}, z.core.$strip>;
 export declare const LevelConfidenceSchema: z.ZodEnum<{
     UNVERIFIED: "UNVERIFIED";
     PROVISIONAL: "PROVISIONAL";
@@ -89,6 +92,7 @@ export declare const ProgressOverviewSchema: z.ZodObject<{
         CONFIRMED: "CONFIRMED";
     }>;
     isCalibrating: z.ZodBoolean;
+    calibrationPercent: z.ZodNumber;
     activeChannels: z.ZodArray<z.ZodEnum<{
         vocabulary: "vocabulary";
         writing: "writing";

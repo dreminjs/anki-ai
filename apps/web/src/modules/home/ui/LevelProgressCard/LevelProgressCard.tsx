@@ -21,6 +21,9 @@ export function LevelProgressCard({
   const locale = i18n.language || 'ru';
   const isCalibrating =
     summary.isCalibrating ?? summary.levelConfidence === 'UNVERIFIED';
+  const displayedPercent = isCalibrating
+    ? Math.min(100, Math.max(0, summary.calibrationPercent ?? 0))
+    : clampedPercent;
 
   return (
     <Link
@@ -93,26 +96,28 @@ export function LevelProgressCard({
         </span>
       </div>
 
-      {!isCalibrating && (
-        <div className={styles.progressRow}>
+      <div className={styles.progressRow}>
+        <div
+          className={styles.progressTrack}
+          role="progressbar"
+          aria-label={
+            isCalibrating
+              ? t('progress.calibratingProgressAriaLabel')
+              : t('progress.progressAriaLabel', {
+                  to: summary.targetLevel,
+                })
+          }
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={displayedPercent}
+        >
           <div
-            className={styles.progressTrack}
-            role="progressbar"
-            aria-label={t('progress.progressAriaLabel', {
-              to: summary.targetLevel,
-            })}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={clampedPercent}
-          >
-            <div
-              className={styles.progressFill}
-              style={{ width: `${clampedPercent}%` }}
-            />
-          </div>
-          <span className={styles.percentValue}>{clampedPercent}%</span>
+            className={styles.progressFill}
+            style={{ width: `${displayedPercent}%` }}
+          />
         </div>
-      )}
+        <span className={styles.percentValue}>{displayedPercent}%</span>
+      </div>
     </Link>
   );
 }

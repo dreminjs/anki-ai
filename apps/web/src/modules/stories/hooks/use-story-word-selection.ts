@@ -10,8 +10,7 @@ import {
   useGetMyCardsQuery,
   useSetPrefillQuery,
 } from '../../words';
-import type { StoryGlossaryEntry } from '../models/stories.interface';
-import { useStoryQuery } from '../queries/use-story.query';
+import type { StoryGlossaryEntry, StoryItem } from '../models/stories.interface';
 
 export interface SelectedStoryWord {
   normalizedWord: string;
@@ -21,10 +20,9 @@ export interface SelectedStoryWord {
   entry: StoryGlossaryEntry | null;
 }
 
-export function useStoryReader(storyId: string | undefined) {
+export function useStoryWordSelection(story: StoryItem) {
   const { t } = useTranslation('stories');
   const navigate = useNavigate();
-  const storyQuery = useStoryQuery(storyId);
   const addCardMutation = useAddCardMutation();
   const setPrefillQuery = useSetPrefillQuery();
   const hasToken = Boolean(getAccessToken());
@@ -37,15 +35,11 @@ export function useStoryReader(storyId: string | undefined) {
   );
   const [savedWords, setSavedWords] = useState<Set<string>>(() => new Set());
 
-  const story = storyQuery.data ?? null;
-
-  const shouldLookupLive = Boolean(
-    story && selectedWord && !selectedWord.entry,
-  );
+  const shouldLookupLive = Boolean(selectedWord && !selectedWord.entry);
 
   const liveLookupQuery = useCheckWordQuery({
     content: selectedWord?.displayWord ?? '',
-    targetLanguageCode: story?.languageCode ?? 'en',
+    targetLanguageCode: story.languageCode,
     nativeLanguageCode,
     enabled: shouldLookupLive,
   });
@@ -78,9 +72,9 @@ export function useStoryReader(storyId: string | undefined) {
   const unknownWordsSet = useMemo(
     () =>
       new Set(
-        (story?.unknownWords ?? []).map((word) => word.trim().toLowerCase()),
+        story.unknownWords.map((word) => word.trim().toLowerCase()),
       ),
-    [story],
+    [story.unknownWords],
   );
 
   const vocabWordsSet = useMemo(() => {
@@ -102,8 +96,6 @@ export function useStoryReader(storyId: string | undefined) {
   }, [hasToken, myCardsQuery.data, savedWords]);
 
   const selectWord = (normalizedWord: string, displayWord: string) => {
-    if (!story) return;
-
     const entry = story.glossary[normalizedWord] ?? null;
     setSelectedWord({
       normalizedWord,
@@ -117,7 +109,7 @@ export function useStoryReader(storyId: string | undefined) {
   };
 
   const saveSelectedWord = async () => {
-    if (!story || !resolvedSelectedWord?.entry) {
+    if (!resolvedSelectedWord?.entry) {
       return;
     }
 
@@ -149,10 +141,6 @@ export function useStoryReader(storyId: string | undefined) {
     }
   };
 
-  const navigateBack = () => {
-    void navigate('/read');
-  };
-
   const openAddWordPage = () => {
     const wordToLookup =
       resolvedSelectedWord?.entry?.lemma ??
@@ -165,8 +153,6 @@ export function useStoryReader(storyId: string | undefined) {
   };
 
   return {
-    story,
-    isLoading: storyQuery.isPending,
     unknownWordsSet,
     vocabWordsSet,
     selectedWord: resolvedSelectedWord,
@@ -178,7 +164,6 @@ export function useStoryReader(storyId: string | undefined) {
       : false,
     isSavingWord: addCardMutation.isPending,
     saveSelectedWord,
-    navigateBack,
     openAddWordPage,
   };
 }

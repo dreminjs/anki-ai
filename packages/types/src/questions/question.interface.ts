@@ -1,6 +1,8 @@
 import z from "zod";
 import {
+  CorrectionSchema,
   DailyQuestionSchema,
+  LevelEvaluationSchema,
   QuizQuestionSchema,
   QuizSchema,
   SubmitDailyAnswerBodySchema,
@@ -13,6 +15,8 @@ export type TQuizQuestion = z.infer<typeof QuizQuestionSchema>;
 export type TQuiz = z.infer<typeof QuizSchema>;
 export type TTextQuestion = z.infer<typeof TextQuestionSchema>;
 export type TTextQuestionResponse = z.infer<typeof TextQuestionResponseSchema>;
+export type TCorrection = z.infer<typeof CorrectionSchema>;
+export type TLevelEvaluation = z.infer<typeof LevelEvaluationSchema>;
 export type TSubmitDailyAnswerBodyDto = z.infer<
   typeof SubmitDailyAnswerBodySchema
 >;

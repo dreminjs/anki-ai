@@ -34,6 +34,24 @@ export class UserLanguageService {
     });
   }
 
+  async findByCodeAndUser(userId: string, languageCode: string) {
+    const normalizedCode = languageCode.trim().toLowerCase();
+    return this.prisma.userLanguage.findFirst({
+      where: {
+        userId,
+        language: { code: normalizedCode },
+      },
+      include: { language: { select: { code: true } } },
+    });
+  }
+
+  async findByIdAndUser(userId: string, userLanguageId: string) {
+    return this.prisma.userLanguage.findFirst({
+      where: { id: userLanguageId, userId },
+      include: { language: { select: { code: true } } },
+    });
+  }
+
   async findProfileByUser(userId: string, userLanguageId?: string) {
     return this.prisma.userLanguage.findFirst({
       where: userLanguageId ? { id: userLanguageId, userId } : { userId },

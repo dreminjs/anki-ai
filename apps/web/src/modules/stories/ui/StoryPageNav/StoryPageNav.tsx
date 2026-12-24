@@ -25,7 +25,8 @@ export function StoryPageNav({
   const progressPercent = ((pageIndex + 1) / totalPages) * 100;
 
   return (
-    <nav className={styles.nav}>
+    <div className={styles.navContainer}>
+      <nav className={styles.nav}>
       <div className={styles.progressTrack} aria-hidden="true">
         <div
           className={styles.progressFill}
@@ -64,5 +65,6 @@ export function StoryPageNav({
         </button>
       </div>
     </nav>
+    </div>
   );
 }

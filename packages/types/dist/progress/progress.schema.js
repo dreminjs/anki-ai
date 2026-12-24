@@ -3,9 +3,12 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ProgressOverviewSchema = exports.ProgressSkillItemSchema = exports.LevelAssessmentSummarySchema = exports.LevelAssessmentKindSchema = exports.ProgressChannelSchema = exports.LevelConfidenceSchema = void 0;
+exports.ProgressOverviewSchema = exports.ProgressSkillItemSchema = exports.LevelAssessmentSummarySchema = exports.LevelAssessmentKindSchema = exports.ProgressChannelSchema = exports.LevelConfidenceSchema = exports.ProgressQuerySchema = void 0;
 const zod_1 = __importDefault(require("zod"));
 const language_schema_1 = require("../language/language.schema");
+exports.ProgressQuerySchema = zod_1.default.object({
+    languageCode: zod_1.default.string().trim().min(1).max(16),
+});
 exports.LevelConfidenceSchema = zod_1.default.enum([
     "UNVERIFIED",
     "PROVISIONAL",
@@ -45,6 +48,7 @@ exports.ProgressOverviewSchema = zod_1.default.object({
     assessedLevel: language_schema_1.CefrLevelSchema.nullable(),
     levelConfidence: exports.LevelConfidenceSchema,
     isCalibrating: zod_1.default.boolean(),
+    calibrationPercent: zod_1.default.number(),
     activeChannels: zod_1.default.array(exports.ProgressChannelSchema),
     levelPoints: zod_1.default.number(),
     thresholdPoints: zod_1.default.number(),

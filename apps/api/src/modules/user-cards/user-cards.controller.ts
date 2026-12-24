@@ -17,9 +17,10 @@ import { CurrentUser } from '../user/decorators/user.decorator.js';
 import {
   AddUserCardsFromPackSchema,
   CreateUserCardSchema,
+  ListUserCardsQuerySchema,
   type TAddUserCardsFromPackDto,
   type TCreateUserCardDto,
-  type TUserCardStatus,
+  type TListUserCardsQueryDto,
 } from 'types';
 import { UserCardsService } from './user-cards.service.js';
 
@@ -31,20 +32,9 @@ export class UserCardsController {
   @Get()
   async findMyCards(
     @CurrentUser('id') userId: string,
-    @Query('userLanguageId') userLanguageId?: string,
-    @Query('status') status?: TUserCardStatus,
-    @Query('search') search?: string,
-    @Query('cursor') cursor?: string,
-    @Query('limit') limit?: string,
+    @Query({ schema: ListUserCardsQuerySchema }) query: TListUserCardsQueryDto,
   ) {
-    const parsedLimit = limit ? Number.parseInt(limit, 10) : undefined;
-    return this.userCardsService.findManyByUser(userId, {
-      userLanguageId,
-      status,
-      search,
-      cursor,
-      limit: Number.isFinite(parsedLimit) ? parsedLimit : undefined,
-    });
+    return this.userCardsService.findManyByUser(userId, query);
   }
 
   @Get('study-queue')

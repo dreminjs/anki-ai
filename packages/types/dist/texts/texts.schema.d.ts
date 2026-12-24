@@ -29,6 +29,9 @@ export declare const SubmitTextQuizBodySchema: z.ZodObject<{
         selectedIndex: z.ZodNumber;
     }, z.core.$strip>>;
 }, z.core.$strip>;
+export declare const EvaluateStoryOpenAnswerBodySchema: z.ZodObject<{
+    answer: z.ZodString;
+}, z.core.$strip>;
 export declare const GenerateTextBodySchema: z.ZodObject<{
     lexemeMeaningIds: z.ZodArray<z.ZodString>;
     topic: z.ZodOptional<z.ZodString>;
@@ -51,5 +54,40 @@ export declare const ReactionTextBodySchema: z.ZodObject<{
         TOO_EASY: "TOO_EASY";
         TOO_HARD: "TOO_HARD";
     }>>;
+}, z.core.$strip>;
+export declare const TextReactionCountsSchema: z.ZodObject<{
+    LOVE: z.ZodNumber;
+    USEFUL: z.ZodNumber;
+    TOO_EASY: z.ZodNumber;
+    TOO_HARD: z.ZodNumber;
+}, z.core.$strip>;
+export declare const SetTextReactionResponseSchema: z.ZodObject<{
+    id: z.ZodString;
+    reaction: z.ZodNullable<z.ZodEnum<{
+        LOVE: "LOVE";
+        USEFUL: "USEFUL";
+        TOO_EASY: "TOO_EASY";
+        TOO_HARD: "TOO_HARD";
+    }>>;
+    reactionCounts: z.ZodObject<{
+        LOVE: z.ZodNumber;
+        USEFUL: z.ZodNumber;
+        TOO_EASY: z.ZodNumber;
+        TOO_HARD: z.ZodNumber;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export declare const ListTextsQuerySchema: z.ZodObject<{
+    level: z.ZodOptional<z.ZodEnum<{
+        A1: "A1";
+        A2: "A2";
+        B1: "B1";
+        B2: "B2";
+        C1: "C1";
+        C2: "C2";
+    }>>;
+    languageCode: z.ZodString;
+    favoriteOnly: z.ZodOptional<z.ZodPreprocess<z.ZodBoolean, unknown>>;
+    cursor: z.ZodOptional<z.ZodUUID>;
+    limit: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
 }, z.core.$strip>;
 //# sourceMappingURL=texts.schema.d.ts.map

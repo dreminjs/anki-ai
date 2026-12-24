@@ -1,4 +1,5 @@
 import { Controller, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
+import { ProgressQuerySchema, type TProgressQueryDto } from 'types';
 import { AccessTokenGuard } from '../token/guards/accees-token.guard.js';
 import { CurrentUser } from '../user/decorators/user.decorator.js';
 import { ProgressService } from './progress.service.js';
@@ -11,17 +12,17 @@ export class ProgressController {
   @Get('overview')
   async getOverview(
     @CurrentUser('id') userId: string,
-    @Query('userLanguageId') userLanguageId?: string,
+    @Query({ schema: ProgressQuerySchema }) query: TProgressQueryDto,
   ) {
-    return this.progressService.getOverview(userId, userLanguageId);
+    return this.progressService.getOverview(userId, query.languageCode);
   }
 
   @Post('recalibrate')
   async recalibrate(
     @CurrentUser('id') userId: string,
-    @Query('userLanguageId') userLanguageId?: string,
+    @Query({ schema: ProgressQuerySchema }) query: TProgressQueryDto,
   ) {
-    return this.progressService.recalibrate(userId, userLanguageId);
+    return this.progressService.recalibrate(userId, query.languageCode);
   }
 
   @Post('assessments/:id/acknowledge')

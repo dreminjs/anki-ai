@@ -30,6 +30,10 @@ export const SubmitTextQuizBodySchema = z.object({
   answers: z.array(SubmitTextQuizAnswerSchema).min(1),
 });
 
+export const EvaluateStoryOpenAnswerBodySchema = z.object({
+  answer: z.string().trim().min(1).max(2000),
+});
+
 export const GenerateTextBodySchema = z.object({
   lexemeMeaningIds: z.array(z.string().uuid()).min(1).max(20),
   topic: z.string().trim().min(1).max(120).optional(),
@@ -42,4 +46,30 @@ export const FavoriteTextBodySchema = z.object({
 
 export const ReactionTextBodySchema = z.object({
   reaction: TextReactionTypeSchema.nullable(),
+});
+
+export const TextReactionCountsSchema = z.object({
+  LOVE: z.number().int().min(0),
+  USEFUL: z.number().int().min(0),
+  TOO_EASY: z.number().int().min(0),
+  TOO_HARD: z.number().int().min(0),
+});
+
+export const SetTextReactionResponseSchema = z.object({
+  id: z.string(),
+  reaction: TextReactionTypeSchema.nullable(),
+  reactionCounts: TextReactionCountsSchema,
+});
+
+export const ListTextsQuerySchema = z.object({
+  level: CefrLevelSchema.optional(),
+  languageCode: z.string().trim().min(1).max(16),
+  favoriteOnly: z
+    .preprocess(
+      (value) => value === true || value === "true" || value === "1",
+      z.boolean(),
+    )
+    .optional(),
+  cursor: z.uuid().optional(),
+  limit: z.coerce.number().int().min(1).max(50).optional(),
 });

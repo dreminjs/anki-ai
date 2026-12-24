@@ -22,6 +22,7 @@ export function CalibrationVerdictBanner({
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['home', 'overview'] });
       void queryClient.invalidateQueries({ queryKey: ['progress', 'overview'] });
+      void queryClient.invalidateQueries({ queryKey: ['user', 'languages'] });
     },
   });
 

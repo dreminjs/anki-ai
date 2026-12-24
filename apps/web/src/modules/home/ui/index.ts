@@ -4,10 +4,7 @@ export {
   CalibrationVerdictBanner,
   type CalibrationVerdictBannerProps,
 } from './CalibrationVerdictBanner';
-export {
-  ContextPracticeSection,
-  type ContextPracticeSectionProps,
-} from './ContextPracticeSection';
+export { ContextPracticeSection } from './ContextPracticeSection';
 export {
   DailyQuestionCard,
   QuestionComposerDialog,
@@ -18,6 +15,7 @@ export { DailyStoryCard, type DailyStoryCardProps } from './DailyStoryCard';
 export { GhostMascot, type GhostMascotProps } from './GhostMascot';
 export { HomeHeader, type HomeHeaderProps } from './HomeHeader';
 export { HomeLayout } from './HomeLayout';
+export { HomeSkeleton } from './HomeSkeleton';
 export {
   LevelProgressCard,
   type LevelProgressCardProps,

@@ -12,6 +12,7 @@ export interface StoryOpenAnswerProps {
   value: string;
   evaluation: OpenAnswerEvaluation | null;
   canSubmit: boolean;
+  isSubmitting?: boolean;
   onChange: (value: string) => void;
   onSubmit: () => void;
 }
@@ -22,6 +23,7 @@ export function StoryOpenAnswer({
   value,
   evaluation,
   canSubmit,
+  isSubmitting = false,
   onChange,
   onSubmit,
 }: StoryOpenAnswerProps) {
@@ -81,10 +83,10 @@ export function StoryOpenAnswer({
       <button
         type="button"
         className={styles.submitButton}
-        disabled={!canSubmit}
+        disabled={!canSubmit || isSubmitting}
         onClick={onSubmit}
       >
-        {t('write.submit')}
+        {isSubmitting ? t('write.submitting') : t('write.submit')}
       </button>
     </section>
   );

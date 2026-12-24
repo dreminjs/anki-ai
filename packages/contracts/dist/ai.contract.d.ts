@@ -4,6 +4,7 @@ export declare const AI_PATTERNS: {
     readonly STORY_GENERATE: "story.generate";
     readonly CHECK_WORD_CORRECTNESS: "card.word.check-correctness";
     readonly GENERATE_AFFECTIONATE_NAME: "user.name.affectionate";
+    readonly EVALUATE_LEVEL: "progress.level.evaluate";
     readonly EVALUATE_LEVEL_BATCH: "progress.level.evaluate-batch";
 };
 export declare const GenerateStorySchema: z.ZodObject<{
@@ -30,6 +31,21 @@ export declare const BatchLevelCefrSchema: z.ZodEnum<{
     C1: "C1";
     C2: "C2";
 }>;
+export declare const EvaluateLevelSchema: z.ZodObject<{
+    userText: z.ZodString;
+    nativeLanguage: z.ZodDefault<z.ZodString>;
+    question: z.ZodOptional<z.ZodString>;
+    targetWords: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    currentLevel: z.ZodOptional<z.ZodEnum<{
+        A1: "A1";
+        A2: "A2";
+        B1: "B1";
+        B2: "B2";
+        C1: "C1";
+        C2: "C2";
+    }>>;
+}, z.core.$strip>;
+export type TEvaluateLevelDto = z.infer<typeof EvaluateLevelSchema>;
 export declare const EvaluateLevelBatchSchema: z.ZodObject<{
     samples: z.ZodArray<z.ZodString>;
     nativeLanguage: z.ZodDefault<z.ZodString>;

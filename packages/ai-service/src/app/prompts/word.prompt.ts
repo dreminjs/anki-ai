@@ -44,6 +44,7 @@ Return valid JSON:
 Rules:
 - "valid": "VALID" if spelled right, "TYPO" if misspelled ("output"=corrected), "INVALID" if gibberish (null fields, "wordBreakdown":null, "translations":[]).
 - "lemma": dictionary base form of "output" in input language.
+- In every item of "translations", "word" MUST ALWAYS be written in ${targetLanguageCode} (the target language being learned) and "translation" MUST ALWAYS be written in ${nativeLanguageCode} (the native language). Never put the ${nativeLanguageCode} word into "word".
 - "wordBreakdown": compact mnemonic breakdown strictly in ${targetLanguageCode} (null if INVALID):
   - "coreIdea": 1-2 short sentences in ${targetLanguageCode} ONLY explaining the single underlying mental image/logic connecting the meanings (do NOT just list translations and do NOT use ${nativeLanguageCode}).
   - "collocations": 2-4 high-frequency real-life phrases/prepositions in ${targetLanguageCode} with short ${targetLanguageCode} glosses in "translation" (no ${nativeLanguageCode} words; e.g. "free of charge" -> "at no cost", "in charge of" -> "responsible for").

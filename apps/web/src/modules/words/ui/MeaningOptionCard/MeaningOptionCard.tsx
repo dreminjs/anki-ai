@@ -7,6 +7,7 @@ import styles from './MeaningOptionCard.module.css';
 export interface MeaningOptionCardProps {
   word: string;
   targetLanguageCode?: string;
+  direction?: 'TARGET_TO_NATIVE' | 'NATIVE_TO_TARGET' | null;
   translation: string;
   partOfSpeech?: string;
   cefrLevel?: string;
@@ -22,6 +23,7 @@ export interface MeaningOptionCardProps {
 export function MeaningOptionCard({
   word,
   targetLanguageCode = 'en',
+  direction = null,
   translation,
   partOfSpeech,
   cefrLevel,
@@ -41,6 +43,7 @@ export function MeaningOptionCard({
         <MeaningCardHeader
           word={word}
           targetLanguageCode={targetLanguageCode}
+          direction={direction}
           translation={translation}
           partOfSpeech={partOfSpeech}
           cefrLevel={cefrLevel}

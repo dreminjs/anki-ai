@@ -1,0 +1,197 @@
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.card,
+.cardSoft {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-card);
+}
+
+.cardSoft {
+  background: #f1f7f4;
+  border-color: rgba(46, 111, 94, 0.16);
+}
+
+.rowBetween {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pillsRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.barTitle,
+.barHeading,
+.barSubtitle,
+.barEyebrow,
+.barSm,
+.barMetric,
+.barPercent,
+.barLine,
+.barLineShort,
+.pill,
+.pillShort,
+.wordChip,
+.wordChipWide,
+.progressTrack,
+.ctaBar,
+.inputBar,
+.cover {
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(31, 36, 33, 0.06) 25%,
+    rgba(31, 36, 33, 0.11) 50%,
+    rgba(31, 36, 33, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: homeShimmer 1.4s ease-in-out infinite;
+}
+
+.barTitle {
+  width: 148px;
+  height: 22px;
+}
+
+.barHeading {
+  width: 68%;
+  height: 20px;
+}
+
+.barSubtitle {
+  width: 52%;
+  height: 14px;
+}
+
+.barEyebrow {
+  width: 112px;
+  height: 11px;
+}
+
+.barSm {
+  width: 60px;
+  height: 12px;
+}
+
+.barMetric {
+  width: 68px;
+  height: 16px;
+}
+
+.barPercent {
+  width: 30px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.barLine {
+  width: 92%;
+  height: 14px;
+}
+
+.barLineShort {
+  width: 64%;
+  height: 14px;
+}
+
+.pill {
+  width: 88px;
+  height: 22px;
+}
+
+.pillShort {
+  width: 62px;
+  height: 22px;
+}
+
+.wordChip {
+  width: 70px;
+  height: 26px;
+}
+
+.wordChipWide {
+  width: 94px;
+  height: 26px;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 8px;
+}
+
+.ctaBar {
+  width: 100%;
+  height: 44px;
+  border-radius: 14px;
+}
+
+.inputBar {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+}
+
+@keyframes homeShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barTitle,
+  .barHeading,
+  .barSubtitle,
+  .barEyebrow,
+  .barSm,
+  .barMetric,
+  .barPercent,
+  .barLine,
+  .barLineShort,
+  .pill,
+  .pillShort,
+  .wordChip,
+  .wordChipWide,
+  .progressTrack,
+  .ctaBar,
+  .inputBar,
+  .cover {
+    animation: none;
+  }
+}
