@@ -1,0 +1,401 @@
+[
+  {
+    "id": "story-sunday-laundry",
+    "title": "Sunday Morning Laundry",
+    "teaser": "A slow morning of warm towels, open windows, and one small kettle makes weekly chores feel quieter.",
+    "topic": "Everyday Life",
+    "languageCode": "en",
+    "level": "A2",
+    "readingMinutes": 2,
+    "coverUrl": "/stories/sunday-laundry.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "laundry",
+      "kettle",
+      "tidy",
+      "errand",
+      "towel",
+      "wipe"
+    ],
+    "paragraphs": [
+      "On Sunday morning, Anna wakes up without an alarm. The street outside is quiet, and pale light falls across the bedroom floor.",
+      "Before checking her phone, she starts the laundry and opens the window for fresh air. The washing machine makes a soft, steady sound.",
+      "In the kitchen, she puts the kettle on and takes two cups from the cupboard. While the water boils, she decides to wipe the counter.",
+      "It takes only five minutes to tidy the table. A few old letters go in the trash, and her keys return to the small bowl by the door.",
+      "Later, Anna folds a warm towel and places two clean pillow covers on the chair. Nothing in the flat looks perfect, yet everything feels calm.",
+      "After breakfast, she writes down one short errand for the afternoon: buy bread and fruit from the shop near the park.",
+      "By noon, the simple jobs are done. She pours a second cup of tea and sits near the window with the rest of the day open."
+    ],
+    "glossary": {
+      "laundry": {
+        "word": "laundry",
+        "lemma": "laundry",
+        "translation": "стирка, бельё для стирки",
+        "partOfSpeech": "noun",
+        "explanation": "Clothes, sheets, and towels that need to be washed or have just been washed.",
+        "example": "I usually do the laundry on Sunday morning."
+      },
+      "kettle": {
+        "word": "kettle",
+        "lemma": "kettle",
+        "translation": "чайник",
+        "partOfSpeech": "noun",
+        "explanation": "A container with a lid and spout used for boiling water.",
+        "example": "She put the kettle on for tea."
+      },
+      "tidy": {
+        "word": "tidy",
+        "lemma": "tidy",
+        "translation": "прибирать, наводить порядок",
+        "partOfSpeech": "verb",
+        "explanation": "To put things in their proper places so a room looks neat.",
+        "example": "It takes five minutes to tidy the kitchen table."
+      },
+      "errand": {
+        "word": "errand",
+        "lemma": "errand",
+        "translation": "бытовое поручение, мелкое дело",
+        "partOfSpeech": "noun",
+        "explanation": "A short trip outside the home to complete a simple task.",
+        "example": "She has one quick errand near the park."
+      },
+      "towel": {
+        "word": "towel",
+        "lemma": "towel",
+        "translation": "полотенце",
+        "partOfSpeech": "noun",
+        "explanation": "A thick, soft cloth used for drying hands, body, or dishes.",
+        "example": "She folded a warm towel from the dryer."
+      },
+      "wipe": {
+        "word": "wipe",
+        "lemma": "wipe",
+        "translation": "протирать",
+        "partOfSpeech": "verb",
+        "explanation": "To clean a surface gently with a cloth or sponge.",
+        "example": "He paused to wipe the counter after breakfast."
+      }
+    },
+    "quiz": [
+      {
+        "id": "sunday-laundry-q1",
+        "question": "What does Anna do before checking her phone?",
+        "options": [
+          "She cooks a full lunch",
+          "She starts the laundry and opens the window",
+          "She walks to the park",
+          "She calls her neighbor"
+        ],
+        "correctIndex": 1,
+        "explanation": "She starts the laundry and opens the window for fresh air before looking at her phone."
+      },
+      {
+        "id": "sunday-laundry-q2",
+        "question": "What does she do while the water in the kettle boils?",
+        "options": [
+          "She folds the towels",
+          "She goes out for groceries",
+          "She wipes the kitchen counter",
+          "She puts away the pillows"
+        ],
+        "correctIndex": 2,
+        "explanation": "While the water boils, she decides to wipe the counter."
+      },
+      {
+        "id": "sunday-laundry-q3",
+        "question": "What errand does Anna write down for the afternoon?",
+        "options": [
+          "Visit the post office",
+          "Buy bread and fruit near the park",
+          "Meet a friend for coffee",
+          "Clean the bathroom mirror"
+        ],
+        "correctIndex": 1,
+        "explanation": "Her one short errand is to buy bread and fruit from the shop near the park."
+      },
+      {
+        "id": "sunday-laundry-q4",
+        "question": "How does Anna feel once the morning chores are finished?",
+        "options": [
+          "Calm, with the rest of the day open",
+          "Tired and upset about the mess",
+          "Bored because the street is quiet",
+          "Worried about Monday morning"
+        ],
+        "correctIndex": 0,
+        "explanation": "By noon, the simple jobs are done, everything feels calm, and she has the rest of the day open."
+      }
+    ],
+    "openPrompt": {
+      "question": "What simple morning chore helps your home feel calm on a weekend?",
+      "targetWords": ["laundry", "tidy", "kettle", "wipe", "errand"],
+      "minWords": 20
+    }
+  },
+  {
+    "id": "story-small-leak-sink",
+    "title": "A Small Leak Under the Sink",
+    "teaser": "A damp cardboard box beneath the kitchen basin turns an ordinary evening into a calm lesson in upkeep.",
+    "topic": "Everyday Life",
+    "languageCode": "en",
+    "level": "B1",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/small-leak-sink.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "detergent",
+      "faucet",
+      "rinse",
+      "drawer",
+      "landlord",
+      "mend"
+    ],
+    "paragraphs": [
+      "On Tuesday evening, Dmitry opened the cupboard under the kitchen sink to reach a bottle of detergent. His fingers brushed a damp cardboard box.",
+      "He switched on his phone flashlight and found a slow drop of water forming below the faucet pipe. It was small, barely one drop every minute.",
+      "Instead of ignoring it until Friday, he pulled everything out and placed a shallow bowl underneath. Then he took a clean cloth to rinse and dry the shelf.",
+      "From the top drawer beside the stove, he found a roll of paper towels and a small notepad. He wrote down the date and took two clear photos.",
+      "After dinner, he sent a polite message to the landlord. Keeping the tone factual made the whole exchange easier and saved three unnecessary calls.",
+      "The next morning, a plumber arrived and replaced a worn rubber ring in fifteen minutes. There was no drama and no damaged wood.",
+      "Before leaving for work, Dmitry noticed how much lighter the kitchen felt. Taking ten minutes to mend a small fault early saves an entire weekend later."
+    ],
+    "glossary": {
+      "detergent": {
+        "word": "detergent",
+        "lemma": "detergent",
+        "translation": "моющее средство",
+        "partOfSpeech": "noun",
+        "explanation": "A liquid or powder soap used for washing dishes, clothes, or floors.",
+        "example": "The detergent bottle stood at the back of the shelf."
+      },
+      "faucet": {
+        "word": "faucet",
+        "lemma": "faucet",
+        "translation": "водопроводный кран",
+        "partOfSpeech": "noun",
+        "explanation": "A valve with a handle that controls the flow of water.",
+        "example": "Water was dripping slowly below the faucet pipe."
+      },
+      "rinse": {
+        "word": "rinse",
+        "lemma": "rinse",
+        "translation": "споласкивать, промывать",
+        "partOfSpeech": "verb",
+        "explanation": "To wash something briefly with clean water.",
+        "example": "He used a cloth to rinse the wooden shelf."
+      },
+      "drawer": {
+        "word": "drawer",
+        "lemma": "drawer",
+        "translation": "выдвижной ящик",
+        "partOfSpeech": "noun",
+        "explanation": "A sliding compartment inside a desk, table, or kitchen unit.",
+        "example": "He kept the notepad in the top drawer."
+      },
+      "landlord": {
+        "word": "landlord",
+        "lemma": "landlord",
+        "translation": "арендодатель, владелец жилья",
+        "partOfSpeech": "noun",
+        "explanation": "The person who owns an apartment and rents it to tenants.",
+        "example": "He sent two photos to the landlord."
+      },
+      "mend": {
+        "word": "mend",
+        "lemma": "mend",
+        "translation": "чинить, исправлять",
+        "partOfSpeech": "verb",
+        "explanation": "To repair something broken, torn, or worn out.",
+        "example": "It is easier to mend a small leak right away."
+      }
+    },
+    "quiz": [
+      {
+        "id": "leak-sink-q1",
+        "question": "How did Dmitry first discover the leak?",
+        "options": [
+          "He heard loud water running at night",
+          "He touched a damp box while reaching for detergent",
+          "The neighbor told him about water on the ceiling",
+          "The landlord asked him to check the pipes"
+        ],
+        "correctIndex": 1,
+        "explanation": "When reaching for detergent under the sink, his fingers brushed a damp cardboard box."
+      },
+      {
+        "id": "leak-sink-q2",
+        "question": "What did Dmitry put under the pipe first?",
+        "options": [
+          "A wooden tray",
+          "A laundry basket",
+          "A shallow bowl",
+          "A cardboard box"
+        ],
+        "correctIndex": 2,
+        "explanation": "He cleared the cupboard and placed a shallow bowl underneath the drip."
+      },
+      {
+        "id": "leak-sink-q3",
+        "question": "Why did his message to the landlord go smoothly?",
+        "options": [
+          "He offered to buy a new sink himself",
+          "He kept the tone polite and factual with clear photos",
+          "He called three times in the morning",
+          "He waited until the following Monday"
+        ],
+        "correctIndex": 1,
+        "explanation": "He sent a polite, factual message with photos, which saved unnecessary calls."
+      },
+      {
+        "id": "leak-sink-q4",
+        "question": "What caused the leak?",
+        "options": [
+          "A cracked ceramic basin",
+          "A loose kitchen drawer",
+          "A worn rubber ring",
+          "A blocked drain outside"
+        ],
+        "correctIndex": 2,
+        "explanation": "A plumber replaced a worn rubber ring in fifteen minutes."
+      }
+    ],
+    "openPrompt": {
+      "question": "Describe a small problem at home that was easier to fix because you handled it early.",
+      "targetWords": ["faucet", "detergent", "drawer", "landlord", "mend"],
+      "minWords": 25
+    }
+  },
+  {
+    "id": "story-clearing-hallway",
+    "title": "Clearing Out the Hallway",
+    "teaser": "Removing a few forgotten coats and boxes does more than open floor space — it changes how you arrive home.",
+    "topic": "Everyday Life",
+    "languageCode": "en",
+    "level": "B2",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/clearing-hallway.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "declutter",
+      "musty",
+      "upkeep",
+      "ventilate",
+      "scuff",
+      "immaculate"
+    ],
+    "paragraphs": [
+      "The entryway is usually the smallest room in a flat, yet umbrellas, parcels, and extra shoes gather until walking in feels crowded.",
+      "One grey Saturday, Elena decided to declutter the hallway cabinet — just one narrow shelf she had stepped past all winter.",
+      "Inside, the air smelled slightly musty from damp boots. She sorted everything into three groups: keep, repair, and pass along.",
+      "Forgotten scarves went into the wash, and an empty box was flattened for recycling. Good upkeep rarely means buying more storage; it means letting unused things go.",
+      "She propped the front door ajar to ventilate the corner, then lifted a dark scuff off the skirting board with a damp sponge.",
+      "The hallway did not look immaculate afterward. Two jackets still hung on the hooks, and keys sat in their tray, because people lived there.",
+      "On Monday evening, returning after a long commute, Elena felt the shift at once. The doorway felt calm, clear, and unmistakably hers."
+    ],
+    "glossary": {
+      "declutter": {
+        "word": "declutter",
+        "lemma": "declutter",
+        "translation": "расхламлять, убирать лишнее",
+        "partOfSpeech": "verb",
+        "explanation": "To remove unnecessary items so a space feels calmer and easier to use.",
+        "example": "She spent an hour trying to declutter the hallway cabinet."
+      },
+      "musty": {
+        "word": "musty",
+        "lemma": "musty",
+        "translation": "затхлый, с запахом сырости",
+        "partOfSpeech": "adjective",
+        "explanation": "Having a damp, stale smell from poor airflow.",
+        "example": "The closed shelf smelled slightly musty after winter."
+      },
+      "upkeep": {
+        "word": "upkeep",
+        "lemma": "upkeep",
+        "translation": "уход за жильём, содержание",
+        "partOfSpeech": "noun",
+        "explanation": "The regular care needed to keep a home in good condition.",
+        "example": "Steady upkeep matters more than rare deep cleans."
+      },
+      "ventilate": {
+        "word": "ventilate",
+        "lemma": "ventilate",
+        "translation": "проветривать",
+        "partOfSpeech": "verb",
+        "explanation": "To let fresh air circulate through a room or corner.",
+        "example": "Open the window briefly to ventilate the entryway."
+      },
+      "scuff": {
+        "word": "scuff",
+        "lemma": "scuff",
+        "translation": "потёртость, царапина",
+        "partOfSpeech": "noun",
+        "explanation": "A light scrape mark on a floor, wall, or shoe.",
+        "example": "A sponge lifted the dark scuff near the door."
+      },
+      "immaculate": {
+        "word": "immaculate",
+        "lemma": "immaculate",
+        "translation": "безупречно чистый",
+        "partOfSpeech": "adjective",
+        "explanation": "Extremely clean and completely free from marks or clutter.",
+        "example": "A lived-in home does not need to look immaculate every day."
+      }
+    },
+    "quiz": [
+      {
+        "id": "hallway-q1",
+        "question": "Why did Elena decide to work on the hallway cabinet?",
+        "options": [
+          "She was moving to a larger apartment",
+          "She had been stepping past the crowded shelf all winter",
+          "The landlord asked her to repaint the wall",
+          "She bought several new storage boxes"
+        ],
+        "correctIndex": 1,
+        "explanation": "It was a single shelf she had been stepping past all winter."
+      },
+      {
+        "id": "hallway-q2",
+        "question": "What does the story say good home upkeep rarely means?",
+        "options": [
+          "Opening windows after rain",
+          "Buying new storage",
+          "Washing winter scarves",
+          "Sorting items into groups"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text states that good home upkeep rarely means buying new storage; it means letting unused objects leave."
+      },
+      {
+        "id": "hallway-q3",
+        "question": "Why did she prop the front door ajar?",
+        "options": [
+          "To wait for a delivery",
+          "To greet her neighbor",
+          "To ventilate the corner",
+          "To dry the painted skirting board"
+        ],
+        "correctIndex": 2,
+        "explanation": "She propped the front door ajar to ventilate the musty corner."
+      },
+      {
+        "id": "hallway-q4",
+        "question": "When did Elena notice the clearest benefit of the change?",
+        "options": [
+          "When buying a new coat rack",
+          "When returning home on Monday evening after a long commute",
+          "While talking to friends on Sunday",
+          "When reading a magazine about interior design"
+        ],
+        "correctIndex": 1,
+        "explanation": "On Monday evening after a long commute, the doorway felt calm and clear."
+      }
+    ],
+    "openPrompt": {
+      "question": "Which small corner of your home would feel calmer if you cleared just one shelf? What would you keep or let go?",
+      "targetWords": ["declutter", "upkeep", "ventilate", "musty", "immaculate"],
+      "minWords": 30
+    }
+  }
+]

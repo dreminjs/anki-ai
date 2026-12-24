@@ -1,0 +1,79 @@
+[
+  {
+    "key": "pack_daily_a2",
+    "name": {
+      "ru": "Быт и дом: основа (A2)",
+      "en": "Daily Life & Home: Basics (A2)",
+      "de": "Alltag & Haushalt: Grundlagen (A2)"
+    },
+    "level": "A2",
+    "interestKey": "daily_life_household",
+    "meaningKeys": [
+      "dl_laundry_noun",
+      "dl_grocery_noun",
+      "dl_kettle_noun",
+      "dl_cupboard_noun",
+      "dl_sink_basin",
+      "dl_tidy_verb",
+      "dl_tidy_adj",
+      "dl_errand_noun",
+      "dl_neighbor_noun",
+      "dl_trash_noun",
+      "dl_pillow_noun",
+      "dl_towel_noun",
+      "dl_wipe_verb",
+      "dl_iron_verb"
+    ]
+  },
+  {
+    "key": "pack_daily_b1",
+    "name": {
+      "ru": "Домашние дела и порядок (B1)",
+      "en": "Household Routines & Order (B1)",
+      "de": "Haushalt & Ordnung (B1)"
+    },
+    "level": "B1",
+    "interestKey": "daily_life_household",
+    "meaningKeys": [
+      "dl_clutter_noun",
+      "dl_appliance_noun",
+      "dl_utensil_noun",
+      "dl_detergent_noun",
+      "dl_sweep_verb",
+      "dl_vacuum_verb",
+      "dl_rinse_verb",
+      "dl_mend_verb",
+      "dl_drawer_noun",
+      "dl_faucet_noun",
+      "dl_outlet_noun",
+      "dl_landlord_noun",
+      "dl_commute_verb",
+      "dl_iron_metal"
+    ]
+  },
+  {
+    "key": "pack_daily_b2",
+    "name": {
+      "ru": "Уход за жильём и детали быта (B2)",
+      "en": "Home Upkeep & Everyday Detail (B2)",
+      "de": "Wohnungspflege & Alltagsdetails (B2)"
+    },
+    "level": "B2",
+    "interestKey": "daily_life_household",
+    "meaningKeys": [
+      "dl_clutter_verb",
+      "dl_utility_bill",
+      "dl_declutter_verb",
+      "dl_upkeep_noun",
+      "dl_spacious_adj",
+      "dl_drafty_adj",
+      "dl_leaky_adj",
+      "dl_musty_adj",
+      "dl_stain_noun",
+      "dl_stain_verb",
+      "dl_scrub_verb",
+      "dl_ventilate_verb",
+      "dl_commute_noun"
+    ]
+  }
+]

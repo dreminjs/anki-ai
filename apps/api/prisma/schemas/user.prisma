@@ -7,13 +7,15 @@ model User {
 
   userInfo UserInfo?
 
-  token            Token?
-  verificationCode VerificationCode?
-  userInterestes   UserInterest[]
-  userLanguages    UserLanguage[]
-  cardReviews      CardReview[]
-  userCards        UserCard[]
-  textProgresses   TextProgress[]
+  token                Token?
+  verificationCode     VerificationCode?
+  userInterestes       UserInterest[]
+  userLanguages        UserLanguage[]
+  cardReviews          CardReview[]
+  userCards            UserCard[]
+  textProgresses       TextProgress[]
+  textGenerationJobs   TextGenerationJob[]
+  dailyQuestionAnswers DailyQuestionAnswer[]
 }
 
 model UserInfo {

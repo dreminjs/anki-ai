@@ -1,0 +1,921 @@
+[
+  {
+    "lemma": "chop",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "chopped", "correctedForm": "chopped", "kind": "FORM" },
+      { "rawInput": "chopping", "correctedForm": "chopping", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_chop_verb",
+        "word": "chop",
+        "translation": "нарезать (крупно), рубить",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To cut food such as vegetables, herbs, or meat into small or medium pieces using a knife.",
+        "explanationTranslation": "Нарезать овощи, зелень или мясо на небольшие или средние кусочки ножом.",
+        "synonyms": ["cut", "dice", "mince"],
+        "example": "Please chop the onions and carrots before we heat the pan.",
+        "exampleTranslation": "Пожалуйста, нарежь лук и морковь до того, как мы разогреем сковороду."
+      }
+    ]
+  },
+  {
+    "lemma": "stir",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "stirred", "correctedForm": "stirred", "kind": "FORM" },
+      { "rawInput": "stirring", "correctedForm": "stirring", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_stir_verb",
+        "word": "stir",
+        "translation": "помешивать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To move a spoon or spatula in circles through a liquid or mixture so ingredients combine evenly.",
+        "explanationTranslation": "Двигать ложкой или лопаткой по кругу в жидкости или смеси, чтобы ингредиенты равномерно соединились.",
+        "synonyms": ["mix", "blend"],
+        "example": "Stir the sauce gently so it does not stick to the bottom.",
+        "exampleTranslation": "Аккуратно помешивай соус, чтобы он не пригорел ко дну."
+      }
+    ]
+  },
+  {
+    "lemma": "boil",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "boiled", "correctedForm": "boiled", "kind": "FORM" },
+      { "rawInput": "boiling", "correctedForm": "boiling", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_boil_verb",
+        "word": "boil",
+        "translation": "варить, кипятить",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To heat a liquid until bubbles rise continuously to the surface, or to cook food in that liquid.",
+        "explanationTranslation": "Нагревать жидкость до появления постоянных пузырьков или готовить в ней продукты.",
+        "synonyms": ["cook in water", "bring to a boil"],
+        "example": "Boil the potatoes for fifteen minutes until they are soft.",
+        "exampleTranslation": "Вари картофель пятнадцать минут, пока он не станет мягким."
+      },
+      {
+        "key": "fc_boil_noun",
+        "word": "boil",
+        "translation": "кипение",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The state in which a liquid is actively bubbling from high heat, commonly used in 'bring to a boil'.",
+        "explanationTranslation": "Состояние активного кипения жидкости, часто используется в выражении 'довести до кипения'.",
+        "synonyms": ["boiling point"],
+        "example": "Bring the water to a gentle boil before adding the pasta.",
+        "exampleTranslation": "Доведи воду до лёгкого кипения перед тем, как добавлять пасту."
+      }
+    ]
+  },
+  {
+    "lemma": "bake",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "baked", "correctedForm": "baked", "kind": "FORM" },
+      { "rawInput": "baking", "correctedForm": "baking", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_bake_verb",
+        "word": "bake",
+        "translation": "выпекать, запекать в духовке",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To cook bread, cakes, pastries, or covered dishes using dry heat inside an oven.",
+        "explanationTranslation": "Готовить хлеб, выпечку или блюда с помощью сухого жара в духовке.",
+        "synonyms": ["cook in an oven"],
+        "example": "She likes to bake sourdough bread on Saturday mornings.",
+        "exampleTranslation": "Она любит печь хлеб на закваске по субботам утром."
+      }
+    ]
+  },
+  {
+    "lemma": "fry",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "fried", "correctedForm": "fried", "kind": "FORM" },
+      { "rawInput": "frying", "correctedForm": "frying", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_fry_verb",
+        "word": "fry",
+        "translation": "жарить",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To cook food in hot oil or butter in a pan.",
+        "explanationTranslation": "Готовить продукты на сковороде в горячем масле или сливочном масле.",
+        "synonyms": ["pan-fry", "sauté"],
+        "example": "Fry the mushrooms for five minutes until they turn golden.",
+        "exampleTranslation": "Обжаривай грибы пять минут, пока они не станут золотистыми."
+      }
+    ]
+  },
+  {
+    "lemma": "roast",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "roasted", "correctedForm": "roasted", "kind": "FORM" },
+      { "rawInput": "roasting", "correctedForm": "roasting", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_roast_verb",
+        "word": "roast",
+        "translation": "запекать, обжаривать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To cook meat, vegetables, or nuts in an oven or over an open heat until browned and aromatic.",
+        "explanationTranslation": "Готовить мясо, овощи или орехи в духовке или на открытом огне до румяной корочки и аромата.",
+        "synonyms": ["bake", "toast"],
+        "example": "We usually roast root vegetables with olive oil and thyme.",
+        "exampleTranslation": "Мы обычно запекаем корнеплоды с оливковым маслом и тимьяном."
+      },
+      {
+        "key": "fc_roast_noun",
+        "word": "roast",
+        "translation": "жаркое, запечённое мясо",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A large cut of meat cooked in the oven and sliced for serving.",
+        "explanationTranslation": "Большой кусок мяса, запечённый в духовке и нарезаемый ломтиками при подаче.",
+        "synonyms": ["joint", "baked dish"],
+        "example": "My parents always prepare a Sunday roast for family dinner.",
+        "exampleTranslation": "Мои родители всегда готовят воскресное жаркое к семейному ужину."
+      }
+    ]
+  },
+  {
+    "lemma": "peel",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "peeled", "correctedForm": "peeled", "kind": "FORM" },
+      { "rawInput": "peeling", "correctedForm": "peeling", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_peel_verb",
+        "word": "peel",
+        "translation": "чистить (от кожуры)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To remove the outer skin or rind of a fruit, vegetable, or garlic clove.",
+        "explanationTranslation": "Снимать внешнюю кожицу или кожуру с фруктов, овощей или зубчика чеснока.",
+        "synonyms": ["skin", "pare"],
+        "example": "Could you peel the garlic cloves while I wash the herbs?",
+        "exampleTranslation": "Можешь почистить зубчики чеснока, пока я мою зелень?"
+      },
+      {
+        "key": "fc_peel_noun",
+        "word": "peel",
+        "translation": "кожура, корка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The outer skin of a fruit or vegetable, especially citrus fruits.",
+        "explanationTranslation": "Внешняя кожица фрукта или овоща, особенно цитрусовых.",
+        "synonyms": ["rind", "skin"],
+        "example": "Save the orange peel to flavor the winter tea.",
+        "exampleTranslation": "Сохрани апельсиновую корку, чтобы ароматизировать зимний чай."
+      }
+    ]
+  },
+  {
+    "lemma": "slice",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "sliced", "correctedForm": "sliced", "kind": "FORM" },
+      { "rawInput": "slicing", "correctedForm": "slicing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_slice_verb",
+        "word": "slice",
+        "translation": "нарезать ломтиками",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To cut food into thin, flat pieces of roughly equal thickness.",
+        "explanationTranslation": "Резать продукты на тонкие плоские кусочки примерно одинаковой толщины.",
+        "synonyms": ["carve", "cut thinly"],
+        "example": "Slice the tomatoes thinly for the sandwich.",
+        "exampleTranslation": "Тонко нарежь помидоры для сэндвича."
+      },
+      {
+        "key": "fc_slice_noun",
+        "word": "slice",
+        "translation": "ломтик, кусочек",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A thin, flat piece cut from a larger food item such as bread, cheese, or cake.",
+        "explanationTranslation": "Тонкий плоский кусок, отрезанный от хлеба, сыра, торта или другого продукта.",
+        "synonyms": ["piece", "wedge"],
+        "example": "I added a slice of lemon to my sparkling water.",
+        "exampleTranslation": "Я добавил ломтик лимона в газированную воду."
+      }
+    ]
+  },
+  {
+    "lemma": "pour",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "poured", "correctedForm": "poured", "kind": "FORM" },
+      { "rawInput": "pouring", "correctedForm": "pouring", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_pour_verb",
+        "word": "pour",
+        "translation": "наливать, вливать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To make a liquid flow steadily from a container into a cup, bowl, or pan.",
+        "explanationTranslation": "Лить жидкость ровной струёй из одной ёмкости в чашку, миску или сковороду.",
+        "synonyms": ["splash", "drizzle"],
+        "example": "Pour a little olive oil over the warm bread.",
+        "exampleTranslation": "Полей тёплый хлеб небольшим количеством оливкового масла."
+      }
+    ]
+  },
+  {
+    "lemma": "recipe",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "recipes", "correctedForm": "recipes", "kind": "FORM" },
+      { "rawInput": "reciepe", "correctedForm": "recipe", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_recipe_noun",
+        "word": "recipe",
+        "translation": "рецепт",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A set of instructions listing the ingredients and steps needed to prepare a dish.",
+        "explanationTranslation": "Инструкция со списком ингредиентов и шагами для приготовления блюда.",
+        "synonyms": ["formula", "method"],
+        "example": "This soup recipe takes only thirty minutes from start to finish.",
+        "exampleTranslation": "Этот рецепт супа занимает всего тридцать минут от начала до конца."
+      }
+    ]
+  },
+  {
+    "lemma": "ingredient",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "ingredients", "correctedForm": "ingredients", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_ingredient_noun",
+        "word": "ingredient",
+        "translation": "ингредиент",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "One of the individual foods or spices used together to make a dish.",
+        "explanationTranslation": "Один из продуктов или специй, входящих в состав блюда.",
+        "synonyms": ["component", "element"],
+        "example": "Fresh basil is the key ingredient in a simple tomato sauce.",
+        "exampleTranslation": "Свежий базилик — ключевой ингредиент простого томатного соуса."
+      }
+    ]
+  },
+  {
+    "lemma": "spicy",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "spicier", "correctedForm": "spicier", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_spicy_adj",
+        "word": "spicy",
+        "translation": "острый, пряный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "A2",
+        "explanation": "Having a strong, hot flavor from chilies, pepper, or aromatic spices.",
+        "explanationTranslation": "Имеющий выраженный жгучий или пряный вкус из-за перца или специй.",
+        "synonyms": ["hot", "fiery", "peppery"],
+        "example": "The curry was slightly spicy, so we served it with cool yogurt.",
+        "exampleTranslation": "Карри было слегка острым, поэтому мы подали его с прохладным йогуртом."
+      }
+    ]
+  },
+  {
+    "lemma": "sour",
+    "frequency": "EVERYDAY",
+    "meanings": [
+      {
+        "key": "fc_sour_adj",
+        "word": "sour",
+        "translation": "кислый",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "A2",
+        "explanation": "Having a sharp, acidic taste like lemon juice or vinegar.",
+        "explanationTranslation": "Имеющий резкий кислый вкус, как у лимонного сока или уксуса.",
+        "synonyms": ["tart", "acidic", "tangy"],
+        "example": "Add a spoonful of honey if the dressing tastes too sour.",
+        "exampleTranslation": "Добавь ложку мёда, если заправка кажется слишком кислой."
+      }
+    ]
+  },
+  {
+    "lemma": "bitter",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "fc_bitter_adj",
+        "word": "bitter",
+        "translation": "горький",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "A2",
+        "explanation": "Having a sharp, slightly harsh taste that is not sweet, like dark chocolate or strong coffee.",
+        "explanationTranslation": "Имеющий терпкий, несладкий вкус, как у тёмного шоколада или крепкого кофе.",
+        "synonyms": ["sharp", "acrid"],
+        "example": "I prefer dark chocolate even though it tastes a bit bitter.",
+        "exampleTranslation": "Я предпочитаю тёмный шоколад, даже несмотря на лёгкую горчинку."
+      }
+    ]
+  },
+  {
+    "lemma": "simmer",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "simmered", "correctedForm": "simmered", "kind": "FORM" },
+      { "rawInput": "simmering", "correctedForm": "simmering", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_simmer_verb",
+        "word": "simmer",
+        "translation": "томить (на медленном огне)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To cook a liquid just below the boiling point so only tiny bubbles rise gently.",
+        "explanationTranslation": "Готовить жидкость чуть ниже температуры кипения, чтобы поднимались лишь мелкие пузырьки.",
+        "synonyms": ["stew gently", "poach"],
+        "example": "Let the vegetable soup simmer for twenty minutes with the lid on.",
+        "exampleTranslation": "Дай овощному супу потомиться двадцать минут под крышкой."
+      }
+    ]
+  },
+  {
+    "lemma": "marinate",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "marinated", "correctedForm": "marinated", "kind": "FORM" },
+      { "rawInput": "marinating", "correctedForm": "marinating", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_marinate_verb",
+        "word": "marinate",
+        "translation": "мариновать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To soak meat, fish, or vegetables in a seasoned liquid before cooking to add flavor and tenderness.",
+        "explanationTranslation": "Выдерживать мясо, рыбу или овощи в пряной жидкости перед готовкой для аромата и мягкости.",
+        "synonyms": ["soak", "steep"],
+        "example": "Marinate the tofu in soy sauce and ginger for at least an hour.",
+        "exampleTranslation": "Замаринуй тофу в соевом соусе и имбире хотя бы на час."
+      }
+    ]
+  },
+  {
+    "lemma": "whisk",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "whisked", "correctedForm": "whisked", "kind": "FORM" },
+      { "rawInput": "whisking", "correctedForm": "whisking", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_whisk_verb",
+        "word": "whisk",
+        "translation": "взбивать венчиком",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To beat eggs, cream, or dressing quickly with a wire tool to make the mixture light and smooth.",
+        "explanationTranslation": "Быстро взбивать яйца, сливки или заправку венчиком, чтобы масса стала лёгкой и однородной.",
+        "synonyms": ["beat", "whip"],
+        "example": "Whisk the eggs and milk together until the mixture is smooth.",
+        "exampleTranslation": "Взбей яйца с молоком до однородной массы."
+      },
+      {
+        "key": "fc_whisk_noun",
+        "word": "whisk",
+        "translation": "венчик",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A kitchen utensil made of looped metal or silicone wires used for mixing and beating.",
+        "explanationTranslation": "Кухонный инструмент с проволочными или силиконовыми дугами для смешивания и взбивания.",
+        "synonyms": ["beater"],
+        "example": "Use a small whisk to dissolve the mustard into the oil.",
+        "exampleTranslation": "Возьми небольшой венчик, чтобы размешать горчицу в масле."
+      }
+    ]
+  },
+  {
+    "lemma": "grate",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "grated", "correctedForm": "grated", "kind": "FORM" },
+      { "rawInput": "grating", "correctedForm": "grating", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_grate_verb",
+        "word": "grate",
+        "translation": "натирать на тёрке",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To rub cheese, vegetables, or citrus rind against a rough surface to shred them into fine pieces.",
+        "explanationTranslation": "Измельчать сыр, овощи или цедру о поверхность тёрки на мелкие кусочки.",
+        "synonyms": ["shred", "rasp"],
+        "example": "Grate a little parmesan over the hot pasta just before serving.",
+        "exampleTranslation": "Натри немного пармезана на горячую пасту прямо перед подачей."
+      }
+    ]
+  },
+  {
+    "lemma": "knead",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "kneaded", "correctedForm": "kneaded", "kind": "FORM" },
+      { "rawInput": "kneading", "correctedForm": "kneading", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_knead_verb",
+        "word": "knead",
+        "translation": "вымешивать (тесто)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To press, fold, and stretch dough with your hands until it becomes smooth and elastic.",
+        "explanationTranslation": "Разминать, складывать и растягивать тесто руками, пока оно не станет гладким и эластичным.",
+        "synonyms": ["work", "press"],
+        "example": "Knead the dough for eight minutes on a lightly floured counter.",
+        "exampleTranslation": "Вымешивай тесто восемь минут на слегка присыпанной мукой поверхности."
+      }
+    ]
+  },
+  {
+    "lemma": "garnish",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "garnished", "correctedForm": "garnished", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_garnish_verb",
+        "word": "garnish",
+        "translation": "украшать (блюдо)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To decorate a finished dish with herbs, lemon peel, nuts, or seeds before serving.",
+        "explanationTranslation": "Украшать готовое блюдо зеленью, цедрой, орехами или семечками перед подачей.",
+        "synonyms": ["top", "decorate"],
+        "example": "Garnish the soup with chopped dill and a swirl of cream.",
+        "exampleTranslation": "Укрась суп рубленым укропом и каплей сливок."
+      },
+      {
+        "key": "fc_garnish_noun",
+        "word": "garnish",
+        "translation": "украшение блюда, гарнир из зелени",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A small edible item placed on top of or beside a dish to improve its appearance and aroma.",
+        "explanationTranslation": "Небольшой съедобный элемент, который добавляют к блюду для красивой подачи и аромата.",
+        "synonyms": ["topping", "accent"],
+        "example": "A simple herb garnish makes the plate look thoughtful.",
+        "exampleTranslation": "Простое украшение из зелени придаёт подаче аккуратный вид."
+      }
+    ]
+  },
+  {
+    "lemma": "seasoning",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "fc_seasoning_noun",
+        "word": "seasoning",
+        "translation": "приправа, специи",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Salt, pepper, herbs, or spices added to food to bring out or balance its flavor.",
+        "explanationTranslation": "Соль, перец, травы или специи, которые добавляют в еду для раскрытия и баланса вкуса.",
+        "synonyms": ["spice", "condiment"],
+        "example": "Taste the broth and adjust the seasoning before you turn off the heat.",
+        "exampleTranslation": "Попробуй бульон и поправь приправы перед тем, как выключить плиту."
+      }
+    ]
+  },
+  {
+    "lemma": "crunchy",
+    "frequency": "EVERYDAY",
+    "meanings": [
+      {
+        "key": "fc_crunchy_adj",
+        "word": "crunchy",
+        "translation": "хрустящий",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Firm and crisp enough to make a sharp sound when you bite into it.",
+        "explanationTranslation": "Плотный и свежий, издающий звонкий хруст при укусе.",
+        "synonyms": ["crisp", "crispy"],
+        "example": "Toasted walnuts add a crunchy texture to a soft green salad.",
+        "exampleTranslation": "Обжаренные грецкие орехи добавляют мягкому зелёному салату хрустящую текстуру."
+      }
+    ]
+  },
+  {
+    "lemma": "tender",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "fc_tender_adj",
+        "word": "tender",
+        "translation": "нежный, мягкий (о еде)",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Easy to cut or chew because the food has been cooked gently or is naturally soft.",
+        "explanationTranslation": "Легко разрезается и жуётся благодаря бережной готовке или природной мягкости.",
+        "synonyms": ["soft", "delicate"],
+        "example": "Slow cooking made the beef tender enough to pull apart with a fork.",
+        "exampleTranslation": "Медленное тушение сделало говядину настолько мягкой, что она легко разделялась вилкой."
+      }
+    ]
+  },
+  {
+    "lemma": "savory",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "savoury", "correctedForm": "savory", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_savory_adj",
+        "word": "savory",
+        "translation": "пикантный, несладкий, сытный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Describing food that tastes salty, herbal, or rich rather than sweet.",
+        "explanationTranslation": "Описывает несладкие блюда с насыщенным, солоноватым или пряным вкусом.",
+        "synonyms": ["salty", "rich", "flavorful"],
+        "example": "I usually choose a savory breakfast like eggs and toast over sweet pastries.",
+        "exampleTranslation": "На завтрак я обычно выбираю что-то несладкое вроде яиц с тостом вместо сладкой выпечки."
+      }
+    ]
+  },
+  {
+    "lemma": "leftovers",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "leftover", "correctedForm": "leftover", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_leftovers_noun",
+        "word": "leftovers",
+        "translation": "остатки еды",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Food remaining after a meal that is stored and eaten later.",
+        "explanationTranslation": "Еда, оставшаяся после приёма пищи, которую сохраняют и едят позже.",
+        "synonyms": ["remains"],
+        "example": "We packed the leftovers from dinner for tomorrow's lunch.",
+        "exampleTranslation": "Мы сложили остатки ужина на завтрашний обед."
+      }
+    ]
+  },
+  {
+    "lemma": "apron",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "aprons", "correctedForm": "aprons", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_apron_noun",
+        "word": "apron",
+        "translation": "фартук",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A piece of cloth worn over the front of your clothes to protect them while cooking.",
+        "explanationTranslation": "Кусок ткани, который надевают поверх одежды, чтобы защитить её во время готовки.",
+        "synonyms": ["pinafore"],
+        "example": "She tied on a linen apron before dusting the table with flour.",
+        "exampleTranslation": "Она повязала льняной фартук перед тем, как присыпать стол мукой."
+      }
+    ]
+  },
+  {
+    "lemma": "skillet",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "skillets", "correctedForm": "skillets", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_skillet_noun",
+        "word": "skillet",
+        "translation": "сковорода (часто чугунная)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A heavy, shallow pan with a long handle, often made of cast iron for even heat.",
+        "explanationTranslation": "Тяжёлая неглубокая сковорода с длинной ручкой, часто чугунная для равномерного нагрева.",
+        "synonyms": ["frying pan", "pan"],
+        "example": "A well-seasoned cast-iron skillet holds heat for a long time.",
+        "exampleTranslation": "Хорошо промасленная чугунная сковорода долго держит тепло."
+      }
+    ]
+  },
+  {
+    "lemma": "caramelize",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "caramelized", "correctedForm": "caramelized", "kind": "FORM" },
+      { "rawInput": "caramelise", "correctedForm": "caramelize", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_caramelize_verb",
+        "word": "caramelize",
+        "translation": "карамелизировать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To cook sugar or natural sugars in food slowly until they turn brown, sweet, and glossy.",
+        "explanationTranslation": "Медленно прогревать сахар или природные сахара в продуктах до золотисто-коричневого оттенка и сладкого вкуса.",
+        "synonyms": ["brown", "glaze"],
+        "example": "It takes about thirty minutes to caramelize sliced onions properly.",
+        "exampleTranslation": "Чтобы правильно карамелизировать нарезанный лук, требуется около тридцати минут."
+      }
+    ]
+  },
+  {
+    "lemma": "ferment",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "fermented", "correctedForm": "fermented", "kind": "FORM" },
+      { "rawInput": "fermentation", "correctedForm": "fermentation", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_ferment_verb",
+        "word": "ferment",
+        "translation": "ферментировать, сбраживать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To transform food slowly using beneficial bacteria or yeast, creating tangy and complex flavors.",
+        "explanationTranslation": "Медленно изменять продукты с помощью полезных бактерий или дрожжей, создавая глубокий вкус.",
+        "synonyms": ["culture", "brew"],
+        "example": "Cabbage can ferment in a salt brine for several days on the kitchen counter.",
+        "exampleTranslation": "Капуста может ферментироваться в солевом рассоле несколько дней прямо на кухонном столе."
+      }
+    ]
+  },
+  {
+    "lemma": "blanch",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "blanched", "correctedForm": "blanched", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_blanch_verb",
+        "word": "blanch",
+        "translation": "бланшировать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To dip vegetables or nuts briefly in boiling water and then cool them in ice water.",
+        "explanationTranslation": "Кратко опустить овощи или орехи в кипяток, а затем сразу охладить в ледяной воде.",
+        "synonyms": ["parboil", "scald"],
+        "example": "Blanch the green beans for two minutes to keep their bright color.",
+        "exampleTranslation": "Бланшируй стручковую фасоль две минуты, чтобы сохранить её яркий цвет."
+      }
+    ]
+  },
+  {
+    "lemma": "braise",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "braised", "correctedForm": "braised", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_braise_verb",
+        "word": "braise",
+        "translation": "тушить в малом количестве жидкости",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To sear food lightly and then cook it slowly in a covered pot with a small amount of broth or wine.",
+        "explanationTranslation": "Сначала слегка обжарить продукт, а затем долго тушить его под крышкой с небольшим количеством бульона или вина.",
+        "synonyms": ["slow-cook", "stew"],
+        "example": "We braised fennel bulbs in vegetable broth until they melted on the tongue.",
+        "exampleTranslation": "Мы тушили фенхель в овощном бульоне, пока он не стал буквально таять во рту."
+      }
+    ]
+  },
+  {
+    "lemma": "deglaze",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "deglazed", "correctedForm": "deglazed", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_deglaze_verb",
+        "word": "deglaze",
+        "translation": "деглазировать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To pour liquid into a hot pan to loosen the flavorful browned bits stuck to the bottom.",
+        "explanationTranslation": "Влить жидкость в горячую сковороду, чтобы растворить ароматные поджаренные кусочки на дне.",
+        "synonyms": ["loosen", "scrape up"],
+        "example": "Deglaze the pan with a splash of white wine to build a quick sauce.",
+        "exampleTranslation": "Деглазируй сковороду небольшим количеством белого вина, чтобы сделать быстрый соус."
+      }
+    ]
+  },
+  {
+    "lemma": "broth",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "broths", "correctedForm": "broths", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_broth_noun",
+        "word": "broth",
+        "translation": "бульон",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A thin, savory liquid made by simmering meat, bones, or vegetables with herbs in water.",
+        "explanationTranslation": "Лёгкий ароматный отвар, полученный путём томления мяса, костей или овощей с травами в воде.",
+        "synonyms": ["stock", "bouillon"],
+        "example": "A cup of warm ginger broth feels comforting on a rainy evening.",
+        "exampleTranslation": "Чашка тёплого имбирного бульона согревает дождливым вечером."
+      }
+    ]
+  },
+  {
+    "lemma": "zest",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "fc_zest_noun",
+        "word": "zest",
+        "translation": "цедра",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The finely grated outer colored layer of a lemon, lime, or orange peel, rich in fragrant oils.",
+        "explanationTranslation": "Тонко натёртый верхний цветной слой кожуры лимона, лайма или апельсина, богатый эфирными маслами.",
+        "synonyms": ["citrus peel", "rind"],
+        "example": "Finish the baked fish with lemon zest and freshly cracked black pepper.",
+        "exampleTranslation": "Заверши запечённую рыбу лимонной цедрой и свежемолотым чёрным перцем."
+      }
+    ]
+  },
+  {
+    "lemma": "aroma",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "aromas", "correctedForm": "aromas", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_aroma_noun",
+        "word": "aroma",
+        "translation": "аромат",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A pleasant, distinctive smell, especially from freshly cooked food, spices, or coffee.",
+        "explanationTranslation": "Приятный, выраженный запах, особенно от свежеприготовленной еды, специй или кофе.",
+        "synonyms": ["fragrance", "scent"],
+        "example": "The aroma of toasted garlic and rosemary filled the entire apartment.",
+        "exampleTranslation": "Аромат обжаренного чеснока и розмарина наполнил всю квартиру."
+      }
+    ]
+  },
+  {
+    "lemma": "from scratch",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "fc_from_scratch_phrase",
+        "word": "from scratch",
+        "translation": "с нуля (из базовых продуктов)",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B2",
+        "explanation": "Making a dish entirely from basic raw ingredients rather than using pre-made mixes or sauces.",
+        "explanationTranslation": "Готовить блюдо полностью из базовых продуктов, не используя готовые смеси или соусы.",
+        "synonyms": ["homemade", "from the ground up"],
+        "example": "On Sundays she enjoys making pasta from scratch with just flour and eggs.",
+        "exampleTranslation": "По воскресеньям она любит делать пасту с нуля только из муки и яиц."
+      }
+    ]
+  },
+  {
+    "lemma": "umami",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "fc_umami_noun",
+        "word": "umami",
+        "translation": "умами (пятый вкус)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A deep, savory taste found in mushrooms, aged cheese, miso, and tomatoes, considered the fifth basic taste.",
+        "explanationTranslation": "Глубокий насыщенный вкус, который есть в грибах, выдержанном сыре, мисо и томатах; пятый базовый вкус.",
+        "synonyms": ["savory depth"],
+        "example": "Dried shiitake mushrooms bring a remarkable depth of umami to vegetarian broth.",
+        "exampleTranslation": "Сушёные грибы шиитаке придают вегетарианскому бульону удивительную глубину вкуса умами."
+      }
+    ]
+  },
+  {
+    "lemma": "palate",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "palates", "correctedForm": "palates", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_palate_noun",
+        "word": "palate",
+        "translation": "вкус, гастрономическое восприятие",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A person's ability to notice and appreciate subtle flavors and textures in food or drink.",
+        "explanationTranslation": "Способность человека различать и ценить тонкие оттенки вкуса и текстуры в еде и напитках.",
+        "synonyms": ["taste", "discernment"],
+        "example": "A bright splash of vinegar can wake up the palate at the end of a rich dish.",
+        "exampleTranslation": "Лёгкая нотка уксуса способна освежить вкусовое восприятие в конце насыщенного блюда."
+      }
+    ]
+  },
+  {
+    "lemma": "brine",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "brined", "correctedForm": "brined", "kind": "FORM" },
+      { "rawInput": "brining", "correctedForm": "brining", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_brine_verb",
+        "word": "brine",
+        "translation": "выдерживать в рассоле",
+        "partOfSpeech": "verb",
+        "cefrLevel": "C1",
+        "explanation": "To soak food in salted water before cooking or fermenting so it stays juicy and seasoned throughout.",
+        "explanationTranslation": "Выдерживать продукт в солёной воде перед готовкой или ферментацией, чтобы он оставался сочным и равномерно просоленным.",
+        "synonyms": ["salt-soak", "cure"],
+        "example": "Brining the chicken overnight keeps it remarkably juicy in the oven.",
+        "exampleTranslation": "Выдерживание курицы в рассоле всю ночь делает её удивительно сочной в духовке."
+      },
+      {
+        "key": "fc_brine_noun",
+        "word": "brine",
+        "translation": "рассол",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A solution of water and salt used for preserving, pickling, or fermenting vegetables and meats.",
+        "explanationTranslation": "Раствор воды и соли для засолки, маринования или ферментации овощей и мяса.",
+        "synonyms": ["saltwater"],
+        "example": "Keep the cucumbers fully submerged under the brine so they ferment evenly.",
+        "exampleTranslation": "Держи огурцы полностью погружёнными в рассол, чтобы они равномерно ферментировались."
+      }
+    ]
+  },
+  {
+    "lemma": "emulsify",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "emulsified", "correctedForm": "emulsified", "kind": "FORM" },
+      { "rawInput": "emulsion", "correctedForm": "emulsion", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "fc_emulsify_verb",
+        "word": "emulsify",
+        "translation": "эмульгировать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "C1",
+        "explanation": "To combine two liquids that usually separate, such as oil and vinegar, into a smooth, unified sauce.",
+        "explanationTranslation": "Соединить две обычно не смешивающиеся жидкости, например масло и уксус, в однородный соус.",
+        "synonyms": ["bind", "homogenize"],
+        "example": "A spoonful of mustard helps the olive oil and lemon juice emulsify smoothly.",
+        "exampleTranslation": "Ложка горчицы помогает оливковому маслу и лимонному соку легко соединиться в однородную эмульсию."
+      }
+    ]
+  }
+]

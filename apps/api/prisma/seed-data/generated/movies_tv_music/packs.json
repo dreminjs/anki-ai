@@ -1,0 +1,79 @@
+[
+  {
+    "key": "pack_movies_a2",
+    "name": {
+      "ru": "Кино и музыка: база для просмотра",
+      "en": "Movies & Music: Viewing Basics",
+      "de": "Filme & Musik: Grundlagen fürs Schauen"
+    },
+    "level": "A2",
+    "interestKey": "movies_tv_music",
+    "meaningKeys": [
+      "mm_soundtrack_noun",
+      "mm_subtitle_noun",
+      "mm_sequel_noun",
+      "mm_trailer_noun",
+      "mm_episode_noun",
+      "mm_genre_noun",
+      "mm_lyrics_noun",
+      "mm_chorus_noun",
+      "mm_stage_noun",
+      "mm_cast_noun",
+      "mm_replay_verb",
+      "mm_screen_noun"
+    ]
+  },
+  {
+    "key": "pack_movies_b1",
+    "name": {
+      "ru": "Сериалы, концерты и закулисье",
+      "en": "Series, Concerts & Backstage",
+      "de": "Serien, Konzerte & Backstage"
+    },
+    "level": "B1",
+    "interestKey": "movies_tv_music",
+    "meaningKeys": [
+      "mm_cast_verb",
+      "mm_replay_noun",
+      "mm_plot_twist_phrase",
+      "mm_release_verb",
+      "mm_release_noun",
+      "mm_rehearse_verb",
+      "mm_premiere_noun",
+      "mm_shoot_verb",
+      "mm_spoiler_noun",
+      "mm_catchy_adj",
+      "mm_acoustic_adj",
+      "mm_venue_noun",
+      "mm_rhythm_noun",
+      "mm_documentary_noun",
+      "mm_supporting_role_phrase"
+    ]
+  },
+  {
+    "key": "pack_movies_b2",
+    "name": {
+      "ru": "Язык кинорецензий и звучания",
+      "en": "Film Critique & Sound Design",
+      "de": "Filmkritik & Klanggestaltung"
+    },
+    "level": "B2",
+    "interestKey": "movies_tv_music",
+    "meaningKeys": [
+      "mm_stage_verb",
+      "mm_screen_verb",
+      "mm_premiere_verb",
+      "mm_cinematography_noun",
+      "mm_pacing_noun",
+      "mm_cameo_noun",
+      "mm_encore_noun",
+      "mm_score_noun",
+      "mm_overdub_verb",
+      "mm_understated_adj",
+      "mm_ensemble_noun",
+      "mm_box_office_phrase",
+      "mm_hook_noun",
+      "mm_hook_verb"
+    ]
+  }
+]

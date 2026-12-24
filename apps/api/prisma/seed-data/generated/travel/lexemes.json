@@ -1,0 +1,901 @@
+[
+  {
+    "lemma": "itinerary",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "itineraries", "correctedForm": "itineraries", "kind": "FORM" },
+      { "rawInput": "itinery", "correctedForm": "itinerary", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_itinerary",
+        "word": "itinerary",
+        "translation": "маршрут, план поездки",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A detailed plan of a journey, including the places you will visit and the times you will travel.",
+        "explanationTranslation": "Подробный план поездки со списком мест, дат и времени перемещений.",
+        "synonyms": ["schedule", "route", "travel plan"],
+        "example": "We kept our itinerary flexible so we could stay longer by the sea.",
+        "exampleTranslation": "Мы оставили маршрут гибким, чтобы можно было подольше побыть у моря."
+      }
+    ]
+  },
+  {
+    "lemma": "delay",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "delayed", "correctedForm": "delayed", "kind": "FORM" },
+      { "rawInput": "delays", "correctedForm": "delays", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_delay_noun",
+        "word": "delay",
+        "translation": "задержка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A period of time when a flight, train, or trip starts or arrives later than expected.",
+        "explanationTranslation": "Промежуток времени, на который рейс, поезд или поездка задерживаются.",
+        "synonyms": ["hold-up", "wait"],
+        "example": "Heavy fog caused a two-hour delay at the airport.",
+        "exampleTranslation": "Сильный туман вызвал двухчасовую задержку в аэропорту."
+      },
+      {
+        "key": "tr_delay_verb",
+        "word": "delay",
+        "translation": "задерживать, откладывать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To make a departure, plan, or arrival happen later than originally planned.",
+        "explanationTranslation": "Перенести отправление, план или прибытие на более позднее время.",
+        "synonyms": ["postpone", "hold up"],
+        "example": "The railway delayed the morning train because of track work.",
+        "exampleTranslation": "Железная дорога задержала утренний поезд из-за ремонта путей."
+      }
+    ]
+  },
+  {
+    "lemma": "platform",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "platforms", "correctedForm": "platforms", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_platform_station",
+        "word": "platform",
+        "translation": "платформа, перрон",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The raised area at a train station where passengers wait to get on or off a train.",
+        "explanationTranslation": "Приподнятая площадка на вокзале, где пассажиры ждут поезд.",
+        "synonyms": ["track"],
+        "example": "The train to Lisbon leaves from platform four.",
+        "exampleTranslation": "Поезд в Лиссабон отправляется с четвёртой платформы."
+      }
+    ]
+  },
+  {
+    "lemma": "terminal",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "terminals", "correctedForm": "terminals", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_terminal_airport",
+        "word": "terminal",
+        "translation": "терминал (в аэропорту или на вокзале)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A main building at an airport or port where passengers check in and board.",
+        "explanationTranslation": "Основное здание аэропорта или порта, где пассажиры проходят регистрацию и посадку.",
+        "synonyms": ["concourse", "gate building"],
+        "example": "International flights usually depart from terminal two.",
+        "exampleTranslation": "Международные рейсы обычно вылетают из второго терминала."
+      }
+    ]
+  },
+  {
+    "lemma": "customs",
+    "frequency": "EVERYDAY",
+    "meanings": [
+      {
+        "key": "tr_customs_border",
+        "word": "customs",
+        "translation": "таможня",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The official area at a border or airport where luggage and goods entering a country are checked.",
+        "explanationTranslation": "Зона пограничного контроля, где проверяют багаж и ввозимые товары.",
+        "synonyms": ["border control"],
+        "example": "Passing through customs took less than ten minutes.",
+        "exampleTranslation": "Прохождение таможни заняло меньше десяти минут."
+      }
+    ]
+  },
+  {
+    "lemma": "pack",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "packed", "correctedForm": "packed", "kind": "FORM" },
+      { "rawInput": "packing", "correctedForm": "packing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_pack_verb",
+        "word": "pack",
+        "translation": "собирать чемодан, упаковывать вещи",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To put clothes and personal items into a bag or suitcase before a trip.",
+        "explanationTranslation": "Складывать одежду и личные вещи в сумку или чемодан перед поездкой.",
+        "synonyms": ["stow", "prepare"],
+        "example": "Try to pack light if you are traveling only by train.",
+        "exampleTranslation": "Старайся брать минимум вещей, если едешь только на поезде."
+      },
+      {
+        "key": "tr_pack_noun",
+        "word": "pack",
+        "translation": "рюкзак, походная сумка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A bag carried on the back, often used for hiking or longer trips.",
+        "explanationTranslation": "Сумка с лямками для переноски на спине, часто используемая в походах и поездках.",
+        "synonyms": ["backpack", "rucksack"],
+        "example": "He adjusted his pack and began the walk up the hill.",
+        "exampleTranslation": "Он поправил рюкзак и начал подъём в гору."
+      }
+    ]
+  },
+  {
+    "lemma": "depart",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "departed", "correctedForm": "departed", "kind": "FORM" },
+      { "rawInput": "departure", "correctedForm": "departure", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_depart",
+        "word": "depart",
+        "translation": "отправляться, вылетать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To leave a station, airport, or harbor to begin a journey.",
+        "explanationTranslation": "Покидать вокзал, аэропорт или порт, начиная поездку.",
+        "synonyms": ["leave", "set off"],
+        "example": "The boat will depart at seven sharp in the morning.",
+        "exampleTranslation": "Судно отправится ровно в семь утра."
+      }
+    ]
+  },
+  {
+    "lemma": "arrive",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "arrived", "correctedForm": "arrived", "kind": "FORM" },
+      { "rawInput": "arrival", "correctedForm": "arrival", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_arrive",
+        "word": "arrive",
+        "translation": "прибывать, приезжать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To reach a destination at the end of a trip or journey.",
+        "explanationTranslation": "Достигать пункта назначения в конце пути или поездки.",
+        "synonyms": ["reach", "get in"],
+        "example": "We arrive in Prague just before sunset.",
+        "exampleTranslation": "Мы прибываем в Прагу прямо перед закатом."
+      }
+    ]
+  },
+  {
+    "lemma": "souvenir",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "souvenirs", "correctedForm": "souvenirs", "kind": "FORM" },
+      { "rawInput": "suvenir", "correctedForm": "souvenir", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_souvenir",
+        "word": "souvenir",
+        "translation": "сувенир, памятная вещь",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A small object you buy or keep to remember a place you visited.",
+        "explanationTranslation": "Небольшой предмет, который покупают или сохраняют на память о поездке.",
+        "synonyms": ["keepsake", "memento"],
+        "example": "She bought a ceramic mug as a souvenir from Porto.",
+        "exampleTranslation": "Она купила керамическую кружку как сувенир из Порту."
+      }
+    ]
+  },
+  {
+    "lemma": "ferry",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "ferries", "correctedForm": "ferries", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_ferry",
+        "word": "ferry",
+        "translation": "паром",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A boat or ship that carries passengers and sometimes cars across a river or short stretch of sea.",
+        "explanationTranslation": "Судно, перевозящее пассажиров и иногда автомобили через реку или пролив.",
+        "synonyms": ["boat", "crossing vessel"],
+        "example": "Taking the ferry is slower than flying, but far more peaceful.",
+        "exampleTranslation": "Плыть на пароме медленнее, чем лететь, но гораздо спокойнее."
+      }
+    ]
+  },
+  {
+    "lemma": "locker",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "lockers", "correctedForm": "lockers", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_locker_storage",
+        "word": "locker",
+        "translation": "камера хранения, запирающийся шкафчик",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A small lockable compartment at a station where travelers can leave bags safely.",
+        "explanationTranslation": "Небольшая ячейка на вокзале, где путешественники могут безопасно оставить багаж.",
+        "synonyms": ["storage box"],
+        "example": "We left our suitcases in a station locker for the afternoon.",
+        "exampleTranslation": "Мы оставили чемоданы в камере хранения на вокзале на весь день."
+      }
+    ]
+  },
+  {
+    "lemma": "timetable",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "timetables", "correctedForm": "timetables", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_timetable",
+        "word": "timetable",
+        "translation": "расписание движения",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A list showing the exact times when trains, buses, or ferries leave and arrive.",
+        "explanationTranslation": "Таблица с точным временем отправления и прибытия поездов, автобусов или паромов.",
+        "synonyms": ["schedule"],
+        "example": "Check the weekend timetable because buses run less often.",
+        "exampleTranslation": "Проверь расписание выходного дня, автобусы ходят реже."
+      }
+    ]
+  },
+  {
+    "lemma": "accommodation",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "accomodation", "correctedForm": "accommodation", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_accommodation",
+        "word": "accommodation",
+        "translation": "жильё, размещение",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A place to stay while traveling, such as a hotel, guesthouse, or rented apartment.",
+        "explanationTranslation": "Место для проживания во время поездки: отель, гостевой дом или квартира.",
+        "synonyms": ["lodging", "place to stay"],
+        "example": "Finding affordable accommodation near the old town is easier in autumn.",
+        "exampleTranslation": "Осенью проще найти недорогое жильё рядом со старым городом."
+      }
+    ]
+  },
+  {
+    "lemma": "jet lag",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "jetlag", "correctedForm": "jet lag", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_jet_lag",
+        "word": "jet lag",
+        "translation": "джетлаг, сбой биоритмов после перелёта",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Tiredness and confused sleep patterns caused by flying quickly across several time zones.",
+        "explanationTranslation": "Усталость и нарушение сна после быстрого перелёта через несколько часовых поясов.",
+        "synonyms": ["time-zone fatigue"],
+        "example": "Morning sunlight helped me recover from jet lag in two days.",
+        "exampleTranslation": "Утренний свет помог мне оправиться от джетлага за два дня."
+      }
+    ]
+  },
+  {
+    "lemma": "excursion",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "excursions", "correctedForm": "excursions", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_excursion",
+        "word": "excursion",
+        "translation": "экскурсия, короткая вылазка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A short organized trip or outing, usually for sightseeing or leisure.",
+        "explanationTranslation": "Короткая поездка или организованная прогулка, обычно для осмотра достопримечательностей.",
+        "synonyms": ["outing", "day trip"],
+        "example": "The boat excursion to the nearby islands takes half a day.",
+        "exampleTranslation": "Морская экскурсия на соседние острова занимает полдня."
+      }
+    ]
+  },
+  {
+    "lemma": "commute",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "commuted", "correctedForm": "commuted", "kind": "FORM" },
+      { "rawInput": "commuting", "correctedForm": "commuting", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_commute_verb",
+        "word": "commute",
+        "translation": "регулярно ездить на работу и обратно",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To travel regularly between home and a place of work or study.",
+        "explanationTranslation": "Регулярно добираться между домом и работой или учёбой.",
+        "synonyms": ["travel daily"],
+        "example": "Many locals commute into the city by regional train.",
+        "exampleTranslation": "Многие местные жители ездят на работу в город на пригородном поезде."
+      },
+      {
+        "key": "tr_commute_noun",
+        "word": "commute",
+        "translation": "регулярная дорога на работу",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The regular journey between your home and your workplace.",
+        "explanationTranslation": "Ежедневная поездка от дома до места работы и обратно.",
+        "synonyms": ["daily trip"],
+        "example": "Her morning commute along the river takes twenty minutes.",
+        "exampleTranslation": "Её утренняя дорога вдоль реки занимает двадцать минут."
+      }
+    ]
+  },
+  {
+    "lemma": "detour",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "detours", "correctedForm": "detours", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_detour",
+        "word": "detour",
+        "translation": "объезд, крюк в маршруте",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A longer or indirect route taken to avoid a problem or to visit an extra place.",
+        "explanationTranslation": "Более длинный или обходной путь, выбранный ради объезда или интересной остановки.",
+        "synonyms": ["bypass", "diversion"],
+        "example": "We made a short detour to see an old stone bridge.",
+        "exampleTranslation": "Мы сделали небольшой крюк, чтобы посмотреть на старый каменный мост."
+      }
+    ]
+  },
+  {
+    "lemma": "aisle",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "aisles", "correctedForm": "aisles", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_aisle_seat",
+        "word": "aisle",
+        "translation": "проход между рядами",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The narrow walking passage between rows of seats on a plane, train, or bus.",
+        "explanationTranslation": "Узкий проход между рядами сидений в самолёте, поезде или автобусе.",
+        "synonyms": ["passage", "walkway"],
+        "example": "I prefer an aisle seat on long flights so I can stand up easily.",
+        "exampleTranslation": "На длинных рейсах я предпочитаю место у прохода, чтобы легко вставать."
+      }
+    ]
+  },
+  {
+    "lemma": "check in",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "checked in", "correctedForm": "checked in", "kind": "FORM" },
+      { "rawInput": "check-in", "correctedForm": "check in", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_check_in",
+        "word": "check in",
+        "translation": "зарегистрироваться на рейс / заселиться в отель",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "To confirm your arrival at an airport counter, app, or hotel reception desk.",
+        "explanationTranslation": "Подтвердить своё прибытие на стойке аэропорта, в приложении или на ресепшене отеля.",
+        "synonyms": ["register", "sign in"],
+        "example": "You can check in online twenty-four hours before your flight.",
+        "exampleTranslation": "Можно зарегистрироваться онлайн за двадцать четыре часа до вылета."
+      }
+    ]
+  },
+  {
+    "lemma": "drop off",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "dropped off", "correctedForm": "dropped off", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_drop_off",
+        "word": "drop off",
+        "translation": "сдать багаж / высадить пассажира",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "To leave a passenger or piece of luggage at a specific place such as a terminal or desk.",
+        "explanationTranslation": "Оставить багаж или высадить пассажира в нужном месте, например у терминала.",
+        "synonyms": ["leave", "hand in"],
+        "example": "The taxi will drop us off right outside the north entrance.",
+        "exampleTranslation": "Такси высадит нас прямо у северного входа."
+      }
+    ]
+  },
+  {
+    "lemma": "wander",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "wandered", "correctedForm": "wandered", "kind": "FORM" },
+      { "rawInput": "wandering", "correctedForm": "wandering", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_wander",
+        "word": "wander",
+        "translation": "бродить без спешки",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To walk slowly around a place without a strict route or destination.",
+        "explanationTranslation": "Медленно гулять по месту без строгого маршрута и цели.",
+        "synonyms": ["roam", "drift"],
+        "example": "We spent the evening wandering through the quiet side streets.",
+        "exampleTranslation": "Мы провели вечер, без спешки бродя по тихим переулкам."
+      }
+    ]
+  },
+  {
+    "lemma": "stroll",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "strolled", "correctedForm": "strolled", "kind": "FORM" },
+      { "rawInput": "strolling", "correctedForm": "strolling", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_stroll_verb",
+        "word": "stroll",
+        "translation": "неспешно прогуливаться",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To walk in a relaxed, unhurried way for pleasure.",
+        "explanationTranslation": "Гулять расслабленно и неторопливо ради удовольствия.",
+        "synonyms": ["saunter", "amble"],
+        "example": "After dinner, we strolled along the harbor promenade.",
+        "exampleTranslation": "После ужина мы неспешно прогулялись по набережной."
+      },
+      {
+        "key": "tr_stroll_noun",
+        "word": "stroll",
+        "translation": "спокойная прогулка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A slow, easy walk taken to enjoy the surroundings.",
+        "explanationTranslation": "Неторопливая прогулка, чтобы насладиться атмосферой вокруг.",
+        "synonyms": ["walk"],
+        "example": "A brief stroll before bed helps clear your head after traveling.",
+        "exampleTranslation": "Короткая прогулка перед сном помогает прояснить голову после дороги."
+      }
+    ]
+  },
+  {
+    "lemma": "scenic",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "tr_scenic",
+        "word": "scenic",
+        "translation": "живописный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Offering attractive views of natural landscapes such as mountains, coast, or valleys.",
+        "explanationTranslation": "Открывающий красивые виды на природу: горы, побережье или долины.",
+        "synonyms": ["picturesque"],
+        "example": "We chose the scenic coastal train over the faster highway bus.",
+        "exampleTranslation": "Мы выбрали живописный прибрежный поезд вместо более быстрого автобуса."
+      }
+    ]
+  },
+  {
+    "lemma": "currency",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "currencies", "correctedForm": "currencies", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_currency",
+        "word": "currency",
+        "translation": "валюта",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The system of money officially used in a particular country.",
+        "explanationTranslation": "Денежная система, официально используемая в конкретной стране.",
+        "synonyms": ["money"],
+        "example": "Always keep a small amount of local currency for markets and small cafés.",
+        "exampleTranslation": "Всегда держи немного местной валюты для рынков и маленьких кафе."
+      }
+    ]
+  },
+  {
+    "lemma": "transfer",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "transferred", "correctedForm": "transferred", "kind": "FORM" },
+      { "rawInput": "transfers", "correctedForm": "transfers", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_transfer_noun",
+        "word": "transfer",
+        "translation": "пересадка, трансфер",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A change from one flight, train, or bus to another, or pre-arranged transport from an airport.",
+        "explanationTranslation": "Переход с одного рейса, поезда или автобуса на другой либо заказанная поездка из аэропорта.",
+        "synonyms": ["connection", "shuttle"],
+        "example": "Our ticket includes a quick transfer in Vienna.",
+        "exampleTranslation": "Наш билет включает быструю пересадку в Вене."
+      },
+      {
+        "key": "tr_transfer_verb",
+        "word": "transfer",
+        "translation": "пересаживаться",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To move from one vehicle or line to another during a journey.",
+        "explanationTranslation": "Перейти с одного транспорта или маршрута на другой во время поездки.",
+        "synonyms": ["switch", "change"],
+        "example": "You need to transfer to the green line at the next station.",
+        "exampleTranslation": "На следующей станции нужно пересесть на зелёную линию."
+      }
+    ]
+  },
+  {
+    "lemma": "navigate",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "navigated", "correctedForm": "navigated", "kind": "FORM" },
+      { "rawInput": "navigation", "correctedForm": "navigation", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_navigate",
+        "word": "navigate",
+        "translation": "ориентироваться, прокладывать маршрут",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To find your way carefully through an unfamiliar city, station, or route.",
+        "explanationTranslation": "Находить дорогу в незнакомом городе, на вокзале или на маршруте.",
+        "synonyms": ["find your way", "steer"],
+        "example": "Offline maps make it easy to navigate narrow mountain towns.",
+        "exampleTranslation": "Офлайн-карты помогают легко ориентироваться в узких горных городках."
+      }
+    ]
+  },
+  {
+    "lemma": "disembark",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "disembarked", "correctedForm": "disembarked", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_disembark",
+        "word": "disembark",
+        "translation": "высаживаться (с судна или самолёта)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To leave a ship, ferry, or aircraft after arriving at a destination.",
+        "explanationTranslation": "Выйти с борта корабля, парома или самолёта по прибытии.",
+        "synonyms": ["alight", "get off"],
+        "example": "Passengers began to disembark once the ferry touched the pier.",
+        "exampleTranslation": "Пассажиры начали высаживаться, как только паром причалил к пирсу."
+      }
+    ]
+  },
+  {
+    "lemma": "stopover",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "stopovers", "correctedForm": "stopovers", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_stopover",
+        "word": "stopover",
+        "translation": "остановка в пути с ночёвкой",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A planned break in a long journey, usually lasting a day or more to explore a transit city.",
+        "explanationTranslation": "Запланированная остановка в длинной поездке, обычно на сутки или больше.",
+        "synonyms": ["break in journey"],
+        "example": "We booked a two-day stopover in Reykjavik on the way west.",
+        "exampleTranslation": "По пути на запад мы забронировали двухдневную остановку в Рейкьявике."
+      }
+    ]
+  },
+  {
+    "lemma": "off the beaten track",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "tr_off_beaten_track",
+        "word": "off the beaten track",
+        "translation": "вдали от туристических троп",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B2",
+        "explanation": "In a quiet or less familiar place that few regular tourists visit.",
+        "explanationTranslation": "В тихом и малоизвестном месте, куда редко добираются обычные туристы.",
+        "synonyms": ["remote", "unspoiled"],
+        "example": "The best family bakeries are usually slightly off the beaten track.",
+        "exampleTranslation": "Лучшие семейные пекарни обычно находятся чуть в стороне от туристических троп."
+      }
+    ]
+  },
+  {
+    "lemma": "hinterland",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "tr_hinterland",
+        "word": "hinterland",
+        "translation": "внутренние районы, глубинка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The quieter rural or inland region lying behind a coast or major city.",
+        "explanationTranslation": "Тихие сельские или внутренние районы вдали от побережья или крупного города.",
+        "synonyms": ["inland", "backcountry"],
+        "example": "Just an hour from the shore, the hinterland turns into quiet olive hills.",
+        "exampleTranslation": "Всего в часе от берега глубинка переходит в тихие оливковые холмы."
+      }
+    ]
+  },
+  {
+    "lemma": "hospitality",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "tr_hospitality",
+        "word": "hospitality",
+        "translation": "гостеприимство",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "Warm, generous treatment of guests and travelers, or the industry of hotels and restaurants.",
+        "explanationTranslation": "Тёплый и щедрый приём гостей, а также сфера отелей и ресторанов.",
+        "synonyms": ["warmth", "welcome"],
+        "example": "We still remember the quiet hospitality of that small mountain inn.",
+        "exampleTranslation": "Мы до сих пор помним спокойное гостеприимство той маленькой горной гостиницы."
+      }
+    ]
+  },
+  {
+    "lemma": "itinerant",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "tr_itinerant",
+        "word": "itinerant",
+        "translation": "разъездной, кочующий",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Moving from place to place regularly rather than staying permanently in one location.",
+        "explanationTranslation": "Регулярно переезжающий с места на место вместо постоянной жизни в одной точке.",
+        "synonyms": ["nomadic", "wandering"],
+        "example": "As a travel photographer, she enjoys a slow, itinerant lifestyle.",
+        "exampleTranslation": "Как тревел-фотограф она ценит неспешный разъездной образ жизни."
+      }
+    ]
+  },
+  {
+    "lemma": "reimburse",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "reimbursed", "correctedForm": "reimbursed", "kind": "FORM" },
+      { "rawInput": "reimbursement", "correctedForm": "reimbursement", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_reimburse",
+        "word": "reimburse",
+        "translation": "возмещать расходы",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To pay someone back for money they spent on travel tickets, hotels, or canceled services.",
+        "explanationTranslation": "Вернуть человеку деньги, потраченные на билеты, отель или отменённые услуги.",
+        "synonyms": ["refund", "compensate"],
+        "example": "The airline promised to reimburse our hotel night after the cancellation.",
+        "exampleTranslation": "Авиакомпания пообещала возместить стоимость ночи в отеле после отмены рейса."
+      }
+    ]
+  },
+  {
+    "lemma": "overbooked",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "tr_overbooked",
+        "word": "overbooked",
+        "translation": "переполненный из-за лишних броней",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Having accepted more reservations for a flight or hotel than there are seats or rooms available.",
+        "explanationTranslation": "Состояние рейса или отеля, когда продано больше билетов или номеров, чем есть мест.",
+        "synonyms": ["oversold"],
+        "example": "Because the flight was overbooked, they asked for two volunteers to wait.",
+        "exampleTranslation": "Поскольку рейс был перебронирован, они попросили двух добровольцев подождать."
+      }
+    ]
+  },
+  {
+    "lemma": "settle in",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "settled in", "correctedForm": "settled in", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_settle_in",
+        "word": "settle in",
+        "translation": "освоиться, обжиться на новом месте",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B2",
+        "explanation": "To become comfortable and familiar with a new room, hotel, or city after arriving.",
+        "explanationTranslation": "Устроиться с комфортом и привыкнуть к новому номеру, отелю или городу после приезда.",
+        "synonyms": ["get comfortable", "unpack"],
+        "example": "It took one quiet evening to settle in and learn where the nearest bakery was.",
+        "exampleTranslation": "Хватило одного тихого вечера, чтобы освоиться и узнать, где ближайшая пекарня."
+      }
+    ]
+  },
+  {
+    "lemma": "embark",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "embarked", "correctedForm": "embarked", "kind": "FORM" },
+      { "rawInput": "embarking", "correctedForm": "embarking", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_embark_vessel",
+        "word": "embark",
+        "translation": "садиться на корабль или борт",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To go on board a ship, ferry, or aircraft before departure.",
+        "explanationTranslation": "Подниматься на борт судна, парома или самолёта перед отправлением.",
+        "synonyms": ["board"],
+        "example": "Travelers began to embark shortly before dawn.",
+        "exampleTranslation": "Путешественники начали посадку на борт незадолго до рассвета."
+      },
+      {
+        "key": "tr_embark_journey",
+        "word": "embark",
+        "translation": "отправляться в путь, начинать новое дело",
+        "partOfSpeech": "verb",
+        "cefrLevel": "C1",
+        "explanation": "To begin a significant journey, project, or new chapter with intention.",
+        "explanationTranslation": "Осознанно начинать значимое путешествие, проект или новый этап.",
+        "synonyms": ["set out", "begin"],
+        "example": "They decided to embark on a month-long rail trip across the region.",
+        "exampleTranslation": "Они решили отправиться в месячное путешествие на поездах по всему региону."
+      }
+    ]
+  },
+  {
+    "lemma": "wanderlust",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "tr_wanderlust",
+        "word": "wanderlust",
+        "translation": "жажда странствий",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A strong, quiet longing to travel and experience unfamiliar places.",
+        "explanationTranslation": "Сильное стремление путешествовать и открывать незнакомые места.",
+        "synonyms": ["travel bug"],
+        "example": "Reading old atlases always awakens a mild sense of wanderlust.",
+        "exampleTranslation": "Чтение старых атласов всегда будит лёгкую жажду странствий."
+      }
+    ]
+  },
+  {
+    "lemma": "wayfarer",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "wayfarers", "correctedForm": "wayfarers", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_wayfarer",
+        "word": "wayfarer",
+        "translation": "путник, странник",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A literary word for a person who travels long distances, especially on foot.",
+        "explanationTranslation": "Книжное слово для человека, который путешествует на большие расстояния, особенно пешком.",
+        "synonyms": ["traveler", "nomad"],
+        "example": "The mountain refuge still offers tea and dry shelter to passing wayfarers.",
+        "exampleTranslation": "Горный приют до сих пор предлагает чай и сухой кров проходящим путникам."
+      }
+    ]
+  },
+  {
+    "lemma": "sojourn",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "sojourns", "correctedForm": "sojourns", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "tr_sojourn",
+        "word": "sojourn",
+        "translation": "временное пребывание",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A temporary stay in a place away from home, often long enough to fall into a local rhythm.",
+        "explanationTranslation": "Временное проживание вдали от дома, достаточно долгое, чтобы почувствовать местный ритм.",
+        "synonyms": ["stay", "visit"],
+        "example": "His autumn sojourn in Kyoto changed how he wrote about architecture.",
+        "exampleTranslation": "Его осеннее пребывание в Киото изменило то, как он писал об архитектуре."
+      }
+    ]
+  },
+  {
+    "lemma": "panoramic",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "tr_panoramic",
+        "word": "panoramic",
+        "translation": "панорамный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "C1",
+        "explanation": "Offering a wide, unbroken view over a broad landscape or skyline.",
+        "explanationTranslation": "Открывающий широкий, ничем не перекрытый вид на местность или город.",
+        "synonyms": ["sweeping", "expansive"],
+        "example": "The upper deck offered a panoramic view of the misty valley.",
+        "exampleTranslation": "С верхней палубы открывался панорамный вид на туманную долину."
+      }
+    ]
+  }
+]

@@ -1,0 +1,1064 @@
+[
+  {
+    "lemma": "soundtrack",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "soundtracks",
+        "correctedForm": "soundtracks",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_soundtrack_noun",
+        "word": "soundtrack",
+        "translation": "саундтрек, музыка к фильму",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The collection of music and songs recorded for a movie, TV series, or video game.",
+        "explanationTranslation": "Музыка и песни, записанные специально для фильма, сериала или видеоигры.",
+        "synonyms": ["film music", "theme music"],
+        "example": "I saved the whole soundtrack from that drama on my playlist.",
+        "exampleTranslation": "Я сохранил весь саундтрек из этой драмы в свой плейлист."
+      }
+    ]
+  },
+  {
+    "lemma": "subtitle",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "subtitles",
+        "correctedForm": "subtitles",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_subtitle_noun",
+        "word": "subtitle",
+        "translation": "субтитр",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A line of text shown at the bottom of a screen translating or transcribing spoken dialogue.",
+        "explanationTranslation": "Строка текста внизу экрана, переводящая или дублирующая речь персонажей.",
+        "synonyms": ["caption"],
+        "example": "I prefer watching foreign films with original audio and subtitles.",
+        "exampleTranslation": "Я предпочитаю смотреть зарубежные фильмы в оригинале с субтитрами."
+      }
+    ]
+  },
+  {
+    "lemma": "sequel",
+    "frequency": "COMMON",
+    "aliases": [
+      {
+        "rawInput": "sequels",
+        "correctedForm": "sequels",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_sequel_noun",
+        "word": "sequel",
+        "translation": "продолжение (фильма, сериала)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A movie, book, or show that continues the story of an earlier one.",
+        "explanationTranslation": "Фильм, книга или сериал, который продолжает историю предыдущей части.",
+        "synonyms": ["follow-up", "continuation"],
+        "example": "Rarely is a sequel better than the first film, but this one comes close.",
+        "exampleTranslation": "Продолжение редко бывает лучше первого фильма, но это почти дотягивает."
+      }
+    ]
+  },
+  {
+    "lemma": "trailer",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "trailers",
+        "correctedForm": "trailers",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_trailer_noun",
+        "word": "trailer",
+        "translation": "трейлер, анонс фильма",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A short preview clip created to advertise an upcoming film or series.",
+        "explanationTranslation": "Короткий рекламный ролик, который знакомит зрителей с грядущим фильмом или сериалом.",
+        "synonyms": ["preview", "teaser"],
+        "example": "The trailer looked great, so we bought tickets for Friday.",
+        "exampleTranslation": "Трейлер выглядел отлично, поэтому мы купили билеты на пятницу."
+      }
+    ]
+  },
+  {
+    "lemma": "episode",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "episodes",
+        "correctedForm": "episodes",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_episode_noun",
+        "word": "episode",
+        "translation": "серия, эпизод",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "One single installment of a television series or podcast.",
+        "explanationTranslation": "Одна отдельная серия телесериала или выпуск подкаста.",
+        "synonyms": ["installment", "chapter"],
+        "example": "We only have time for one episode before dinner.",
+        "exampleTranslation": "До ужина у нас есть время только на одну серию."
+      }
+    ]
+  },
+  {
+    "lemma": "genre",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "genres",
+        "correctedForm": "genres",
+        "kind": "FORM"
+      },
+      {
+        "rawInput": "genere",
+        "correctedForm": "genre",
+        "kind": "TYPO"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_genre_noun",
+        "word": "genre",
+        "translation": "жанр",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A specific style or category of film, music, or literature.",
+        "explanationTranslation": "Определённый стиль или категория фильма, музыки или литературы.",
+        "synonyms": ["category", "style"],
+        "example": "My favorite genre is quiet sci-fi with a slow story.",
+        "exampleTranslation": "Мой любимый жанр — спокойная научная фантастика с неспешным сюжетом."
+      }
+    ]
+  },
+  {
+    "lemma": "lyrics",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "lyric",
+        "correctedForm": "lyric",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_lyrics_noun",
+        "word": "lyrics",
+        "translation": "текст песни",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The written words that are sung in a song.",
+        "explanationTranslation": "Слова, которые поются в песне.",
+        "synonyms": ["words", "verses"],
+        "example": "I listened three times before I understood the lyrics.",
+        "exampleTranslation": "Я послушал песню три раза, прежде чем разобрал текст."
+      }
+    ]
+  },
+  {
+    "lemma": "chorus",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "choruses",
+        "correctedForm": "choruses",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_chorus_noun",
+        "word": "chorus",
+        "translation": "припев",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The part of a song that is repeated after each verse, usually with the main melody.",
+        "explanationTranslation": "Повторяющаяся часть песни после каждого куплета, обычно с главной мелодией.",
+        "synonyms": ["refrain"],
+        "example": "Everyone in the room sang along during the chorus.",
+        "exampleTranslation": "Все в зале подпевали во время припева."
+      }
+    ]
+  },
+  {
+    "lemma": "stage",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "staged",
+        "correctedForm": "staged",
+        "kind": "FORM"
+      },
+      {
+        "rawInput": "staging",
+        "correctedForm": "staging",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_stage_noun",
+        "word": "stage",
+        "translation": "сцена",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The raised platform in a theater or concert hall where performers appear.",
+        "explanationTranslation": "Возвышенная площадка в театре или концертном зале, на которой выступают артисты.",
+        "synonyms": ["platform"],
+        "example": "The band walked onto the stage just after nine.",
+        "exampleTranslation": "Группа вышла на сцену сразу после девяти."
+      },
+      {
+        "key": "mm_stage_verb",
+        "word": "stage",
+        "translation": "ставить (спектакль, выступление)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To organize and present a play, concert, or live performance for an audience.",
+        "explanationTranslation": "Организовать и представить спектакль, концерт или живое выступление для публики.",
+        "synonyms": ["produce", "mount"],
+        "example": "They plan to stage a modern version of the classic play.",
+        "exampleTranslation": "Они планируют поставить современную версию классической пьесы."
+      }
+    ]
+  },
+  {
+    "lemma": "cast",
+    "frequency": "COMMON",
+    "aliases": [
+      {
+        "rawInput": "casting",
+        "correctedForm": "casting",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_cast_noun",
+        "word": "cast",
+        "translation": "актёрский состав",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "All the actors who perform in a film, series, or stage play.",
+        "explanationTranslation": "Все актёры, занятые в фильме, сериале или спектакле.",
+        "synonyms": ["actors", "company"],
+        "example": "The show has a small cast, which makes every character memorable.",
+        "exampleTranslation": "В сериале небольшой актёрский состав, поэтому каждый персонаж запоминается."
+      },
+      {
+        "key": "mm_cast_verb",
+        "word": "cast",
+        "translation": "утвердить на роль, подобрать актёров",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To choose an actor to play a particular character in a film or play.",
+        "explanationTranslation": "Выбрать актёра для исполнения конкретной роли в фильме или пьесе.",
+        "synonyms": ["select", "assign"],
+        "example": "The director cast an unknown violinist as the lead.",
+        "exampleTranslation": "Режиссёр утвердил на главную роль неизвестного скрипача."
+      }
+    ]
+  },
+  {
+    "lemma": "replay",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "replayed",
+        "correctedForm": "replayed",
+        "kind": "FORM"
+      },
+      {
+        "rawInput": "replaying",
+        "correctedForm": "replaying",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_replay_verb",
+        "word": "replay",
+        "translation": "перематывать и включать заново",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To play a song, video, or scene again from the start.",
+        "explanationTranslation": "Включить песню, видео или сцену ещё раз с самого начала.",
+        "synonyms": ["play again", "repeat"],
+        "example": "I kept replaying that guitar solo on the bus home.",
+        "exampleTranslation": "Я всё переслушивал это гитарное соло в автобусе по дороге домой."
+      },
+      {
+        "key": "mm_replay_noun",
+        "word": "replay",
+        "translation": "повторный показ, повтор",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A second showing or playback of a recorded clip or broadcast.",
+        "explanationTranslation": "Повторное воспроизведение записанного фрагмента или трансляции.",
+        "synonyms": ["rerun", "playback"],
+        "example": "Catching the replay helped me notice a tiny detail in the background.",
+        "exampleTranslation": "При повторном просмотре я заметил крошечную деталь на заднем плане."
+      }
+    ]
+  },
+  {
+    "lemma": "screen",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "screened",
+        "correctedForm": "screened",
+        "kind": "FORM"
+      },
+      {
+        "rawInput": "screening",
+        "correctedForm": "screening",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_screen_noun",
+        "word": "screen",
+        "translation": "экран",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The flat surface in a cinema or on a device where films and shows are displayed.",
+        "explanationTranslation": "Плоская поверхность в кинотеатре или на устройстве, на которой показывают фильмы и сериалы.",
+        "synonyms": ["display", "monitor"],
+        "example": "Old black-and-white movies look wonderful on a big screen.",
+        "exampleTranslation": "Старые чёрно-белые фильмы прекрасно смотрятся на большом экране."
+      },
+      {
+        "key": "mm_screen_verb",
+        "word": "screen",
+        "translation": "показывать фильм, устраивать показ",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To show a film or documentary publicly in a cinema or at a festival.",
+        "explanationTranslation": "Публично показать фильм или документальную ленту в кинотеатре или на фестивале.",
+        "synonyms": ["exhibit", "show"],
+        "example": "The local theater will screen the director's debut on Sunday.",
+        "exampleTranslation": "Местный кинотеатр покажет дебютную работу режиссёра в воскресенье."
+      }
+    ]
+  },
+  {
+    "lemma": "plot twist",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "mm_plot_twist_phrase",
+        "word": "plot twist",
+        "translation": "неожиданный поворот сюжета",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "A sudden, surprising change in the direction or outcome of a story.",
+        "explanationTranslation": "Внезапное неожиданное изменение направления или развязки сюжета.",
+        "synonyms": ["surprise turn", "reversal"],
+        "example": "Nobody saw the final plot twist coming until the last ten minutes.",
+        "exampleTranslation": "Никто не ожидал финального поворота сюжета до последних десяти минут."
+      }
+    ]
+  },
+  {
+    "lemma": "release",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "released",
+        "correctedForm": "released",
+        "kind": "FORM"
+      },
+      {
+        "rawInput": "releasing",
+        "correctedForm": "releasing",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_release_verb",
+        "word": "release",
+        "translation": "выпускать (фильм, альбом)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To make a new film, album, or single available to the public for the first time.",
+        "explanationTranslation": "Впервые представить новый фильм, альбом или сингл широкой публике.",
+        "synonyms": ["launch", "put out"],
+        "example": "They decided to release the album quietly on a Friday morning.",
+        "exampleTranslation": "Они решили тихо выпустить альбом в пятницу утром."
+      },
+      {
+        "key": "mm_release_noun",
+        "word": "release",
+        "translation": "релиз, выход (фильма или трека)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The official launch or newly issued edition of a film, show, or recording.",
+        "explanationTranslation": "Официальный выход нового фильма, сериала или музыкальной записи.",
+        "synonyms": ["premiere", "issue"],
+        "example": "Fans waited three years for the band's latest release.",
+        "exampleTranslation": "Поклонники ждали три года последнего релиза группы."
+      }
+    ]
+  },
+  {
+    "lemma": "rehearse",
+    "frequency": "COMMON",
+    "aliases": [
+      {
+        "rawInput": "rehearsed",
+        "correctedForm": "rehearsed",
+        "kind": "FORM"
+      },
+      {
+        "rawInput": "rehearsing",
+        "correctedForm": "rehearsing",
+        "kind": "FORM"
+      },
+      {
+        "rawInput": "reherse",
+        "correctedForm": "rehearse",
+        "kind": "TYPO"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_rehearse_verb",
+        "word": "rehearse",
+        "translation": "репетировать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To practice a song, scene, or live show before performing it for an audience.",
+        "explanationTranslation": "Отрабатывать песню, сцену или выступление перед показом публике.",
+        "synonyms": ["practice", "run through"],
+        "example": "The quartet stayed late to rehearse the opening track.",
+        "exampleTranslation": "Квартет задержался допоздна, чтобы отрепетировать первую песню."
+      }
+    ]
+  },
+  {
+    "lemma": "premiere",
+    "frequency": "COMMON",
+    "aliases": [
+      {
+        "rawInput": "premiered",
+        "correctedForm": "premiered",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_premiere_noun",
+        "word": "premiere",
+        "translation": "премьера",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The very first public showing of a film, play, or new season.",
+        "explanationTranslation": "Самый первый публичный показ фильма, спектакля или нового сезона.",
+        "synonyms": ["opening night", "debut"],
+        "example": "Tickets for the premiere sold out in less than an hour.",
+        "exampleTranslation": "Билеты на премьеру раскупили меньше чем за час."
+      },
+      {
+        "key": "mm_premiere_verb",
+        "word": "premiere",
+        "translation": "впервые показать, выпустить в эфир",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To be shown or broadcast for the first time.",
+        "explanationTranslation": "Впервые выйти на экран или в эфир.",
+        "synonyms": ["debut", "open"],
+        "example": "The documentary will premiere at the autumn festival.",
+        "exampleTranslation": "Документальный фильм впервые покажут на осеннем фестивале."
+      }
+    ]
+  },
+  {
+    "lemma": "shoot",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "shot",
+        "correctedForm": "shot",
+        "kind": "FORM"
+      },
+      {
+        "rawInput": "shooting",
+        "correctedForm": "shooting",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_shoot_verb",
+        "word": "shoot",
+        "translation": "снимать (фильм, сцену)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To record scenes for a movie, series, or music video using a camera.",
+        "explanationTranslation": "Записывать сцены для фильма, сериала или клипа на камеру.",
+        "synonyms": ["film", "record"],
+        "example": "They spent two rainy weeks trying to shoot the harbor scene.",
+        "exampleTranslation": "Они две дождливые недели пытались снять сцену в гавани."
+      }
+    ]
+  },
+  {
+    "lemma": "spoiler",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "spoilers",
+        "correctedForm": "spoilers",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_spoiler_noun",
+        "word": "spoiler",
+        "translation": "спойлер",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Information that reveals an important plot detail or ending before someone watches it.",
+        "explanationTranslation": "Информация, раскрывающая важный сюжетный поворот или концовку до просмотра.",
+        "synonyms": ["plot reveal"],
+        "example": "Please give me no spoilers — I still have two episodes left.",
+        "exampleTranslation": "Пожалуйста, без спойлеров — у меня осталось ещё две серии."
+      }
+    ]
+  },
+  {
+    "lemma": "catchy",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "mm_catchy_adj",
+        "word": "catchy",
+        "translation": "запоминающийся, прилипчивый (о мелодии)",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Easy to remember and pleasant to hum after hearing a tune only once or twice.",
+        "explanationTranslation": "Мелодия или строка, которая легко запоминается и надолго остаётся в голове.",
+        "synonyms": ["memorable", "infectious"],
+        "example": "The song has a catchy piano riff that stays with you all day.",
+        "exampleTranslation": "У песни запоминающийся фортепианный рифф, который держится в голове весь день."
+      }
+    ]
+  },
+  {
+    "lemma": "acoustic",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "mm_acoustic_adj",
+        "word": "acoustic",
+        "translation": "акустический",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Relating to natural, non-electronic instruments or sound without heavy amplification.",
+        "explanationTranslation": "Связанный с живыми неэлектрическими инструментами или естественным звучанием.",
+        "synonyms": ["unplugged"],
+        "example": "We went to a quiet acoustic set in a tiny neighborhood bar.",
+        "exampleTranslation": "Мы сходили на тихий акустический сет в крошечном районном баре."
+      }
+    ]
+  },
+  {
+    "lemma": "venue",
+    "frequency": "COMMON",
+    "aliases": [
+      {
+        "rawInput": "venues",
+        "correctedForm": "venues",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_venue_noun",
+        "word": "venue",
+        "translation": "площадка (для концерта, события)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A hall, club, theater, or open space where concerts or screenings take place.",
+        "explanationTranslation": "Зал, клуб, театр или открытое пространство, где проходят концерты или показы.",
+        "synonyms": ["hall", "location"],
+        "example": "The venue only holds two hundred people, so the sound feels very close.",
+        "exampleTranslation": "Площадка вмещает всего двести человек, поэтому звук ощущается очень близким."
+      }
+    ]
+  },
+  {
+    "lemma": "rhythm",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "rhytm",
+        "correctedForm": "rhythm",
+        "kind": "TYPO"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_rhythm_noun",
+        "word": "rhythm",
+        "translation": "ритм",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A regular, repeated pattern of beats or sounds in music or speech.",
+        "explanationTranslation": "Регулярное чередование ударов и пауз в музыке или речи.",
+        "synonyms": ["beat", "tempo"],
+        "example": "The soft rhythm of the drums carried the whole song forward.",
+        "exampleTranslation": "Мягкий ритм ударных вёл за собой всю песню."
+      }
+    ]
+  },
+  {
+    "lemma": "documentary",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      {
+        "rawInput": "documentaries",
+        "correctedForm": "documentaries",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_documentary_noun",
+        "word": "documentary",
+        "translation": "документальный фильм",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A non-fiction film or TV program presenting real events, people, or history.",
+        "explanationTranslation": "Неигровой фильм или передача, рассказывающая о реальных событиях, людях или истории.",
+        "synonyms": ["non-fiction film", "doc"],
+        "example": "I watched a thoughtful documentary about how vinyl records are made.",
+        "exampleTranslation": "Я посмотрел вдумчивый документальный фильм о том, как делают виниловые пластинки."
+      }
+    ]
+  },
+  {
+    "lemma": "supporting role",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "mm_supporting_role_phrase",
+        "word": "supporting role",
+        "translation": "роль второго плана",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "An important character part that is not the main lead in a film or play.",
+        "explanationTranslation": "Значимая роль персонажа, который не является главным героем фильма или пьесы.",
+        "synonyms": ["secondary role"],
+        "example": "She won her first award for a quiet supporting role.",
+        "exampleTranslation": "Она получила свою первую награду за сдержанную роль второго плана."
+      }
+    ]
+  },
+  {
+    "lemma": "cinematography",
+    "frequency": "COMMON",
+    "aliases": [
+      {
+        "rawInput": "cinematografy",
+        "correctedForm": "cinematography",
+        "kind": "TYPO"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_cinematography_noun",
+        "word": "cinematography",
+        "translation": "операторская работа, кинематография",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The art of lighting, framing, and camera movement used to film a movie.",
+        "explanationTranslation": "Искусство работы со светом, кадром и движением камеры при съёмке фильма.",
+        "synonyms": ["camera work", "visuals"],
+        "example": "Even when the plot slowed down, the cinematography kept me watching.",
+        "exampleTranslation": "Даже когда сюжет замедлялся, операторская работа не давала оторваться."
+      }
+    ]
+  },
+  {
+    "lemma": "pacing",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "mm_pacing_noun",
+        "word": "pacing",
+        "translation": "темп повествования",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The speed and rhythm at which a story or film unfolds.",
+        "explanationTranslation": "Скорость и ритм, с которыми развивается история в фильме или сериале.",
+        "synonyms": ["tempo", "rhythm"],
+        "example": "Careful pacing lets a tense scene breathe before anything happens.",
+        "exampleTranslation": "Выверенный темп повествования позволяет напряжённой сцене «дышать» ещё до развязки."
+      }
+    ]
+  },
+  {
+    "lemma": "cameo",
+    "frequency": "COMMON",
+    "aliases": [
+      {
+        "rawInput": "cameos",
+        "correctedForm": "cameos",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_cameo_noun",
+        "word": "cameo",
+        "translation": "камео, короткое появление знаменитости",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A brief, often surprising appearance by a well-known actor, musician, or director.",
+        "explanationTranslation": "Короткое, часто неожиданное появление известного актёра, музыканта или режиссёра.",
+        "synonyms": ["guest appearance"],
+        "example": "The composer makes a brief cameo as a café pianist.",
+        "exampleTranslation": "Композитор появляется в коротком камео в роли пианиста в кафе."
+      }
+    ]
+  },
+  {
+    "lemma": "encore",
+    "frequency": "COMMON",
+    "aliases": [
+      {
+        "rawInput": "encores",
+        "correctedForm": "encores",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_encore_noun",
+        "word": "encore",
+        "translation": "выход на бис",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "An extra song or short performance played at the end because the audience asks for more.",
+        "explanationTranslation": "Дополнительная песня или номер в конце концерта по просьбе зрителей.",
+        "synonyms": ["extra number"],
+        "example": "They returned for a single acoustic encore with the house lights dimmed.",
+        "exampleTranslation": "Они вернулись ради одного акустического выхода на бис при приглушённом свете."
+      }
+    ]
+  },
+  {
+    "lemma": "score",
+    "frequency": "COMMON",
+    "aliases": [
+      {
+        "rawInput": "scored",
+        "correctedForm": "scored",
+        "kind": "FORM"
+      },
+      {
+        "rawInput": "scoring",
+        "correctedForm": "scoring",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_score_noun",
+        "word": "score",
+        "translation": "оригинальная музыка к фильму, партитура",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "Original instrumental music composed specifically to accompany a film.",
+        "explanationTranslation": "Оригинальная инструментальная музыка, написанная специально для сопровождения фильма.",
+        "synonyms": ["soundtrack", "composition"],
+        "example": "A sparse cello score gave the quiet winter scenes real weight.",
+        "exampleTranslation": "Минималистичная виолончельная партитура придала тихим зимним сценам особую глубину."
+      },
+      {
+        "key": "mm_score_verb",
+        "word": "score",
+        "translation": "писать музыку к фильму",
+        "partOfSpeech": "verb",
+        "cefrLevel": "C1",
+        "explanation": "To compose and arrange the original musical accompaniment for a movie or show.",
+        "explanationTranslation": "Сочинять и аранжировать оригинальное музыкальное сопровождение для фильма или сериала.",
+        "synonyms": ["compose for"],
+        "example": "She was invited to score the director's next feature film.",
+        "exampleTranslation": "Её пригласили написать музыку к следующему полнометражному фильму режиссёра."
+      }
+    ]
+  },
+  {
+    "lemma": "overdub",
+    "frequency": "RARE",
+    "aliases": [
+      {
+        "rawInput": "overdubbed",
+        "correctedForm": "overdubbed",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_overdub_verb",
+        "word": "overdub",
+        "translation": "накладывать дополнительную звуковую дорожку",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To record an extra vocal or instrument track on top of an existing recording.",
+        "explanationTranslation": "Записать дополнительную вокальную или инструментальную партию поверх уже существующей.",
+        "synonyms": ["layer", "dub over"],
+        "example": "They decided to overdub soft harmonies instead of adding drums.",
+        "exampleTranslation": "Они решили наложить мягкие вокальные гармонии вместо добавления ударных."
+      }
+    ]
+  },
+  {
+    "lemma": "understated",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "mm_understated_adj",
+        "word": "understated",
+        "translation": "сдержанный, без излишнего пафоса",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Restrained and subtle in style, avoiding loud or exaggerated emotion.",
+        "explanationTranslation": "Сдержанный и тонкий по подаче, без лишней громкости и преувеличенных эмоций.",
+        "synonyms": ["restrained", "low-key"],
+        "example": "His understated performance made the final goodbye far more moving.",
+        "exampleTranslation": "Его сдержанная игра сделала финальное прощание гораздо более трогательным."
+      }
+    ]
+  },
+  {
+    "lemma": "ensemble",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "mm_ensemble_noun",
+        "word": "ensemble",
+        "translation": "ансамбль, слаженный состав",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A group of actors or musicians working closely together rather than relying on one star.",
+        "explanationTranslation": "Группа актёров или музыкантов, работающих как единое целое, а не вокруг одной звезды.",
+        "synonyms": ["group", "troupe"],
+        "example": "It is a true ensemble piece where every character gets room to shine.",
+        "exampleTranslation": "Это настоящий ансамблевый фильм, где у каждого персонажа есть пространство раскрыться."
+      }
+    ]
+  },
+  {
+    "lemma": "box office",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "mm_box_office_phrase",
+        "word": "box office",
+        "translation": "кассовые сборы",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B2",
+        "explanation": "The total amount of money earned from ticket sales for a movie.",
+        "explanationTranslation": "Общая сумма денег, заработанная фильмом на продаже билетов.",
+        "synonyms": ["ticket sales"],
+        "example": "Despite modest box office numbers, the film found a loyal audience.",
+        "exampleTranslation": "Несмотря на скромные кассовые сборы, фильм нашёл преданную аудиторию."
+      }
+    ]
+  },
+  {
+    "lemma": "hook",
+    "frequency": "COMMON",
+    "aliases": [
+      {
+        "rawInput": "hooked",
+        "correctedForm": "hooked",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_hook_noun",
+        "word": "hook",
+        "translation": "музыкальный хук, цепляющий фрагмент",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A short melodic phrase or riff in a song designed to grab the listener's attention.",
+        "explanationTranslation": "Короткая мелодическая фраза или рифф в песне, мгновенно привлекающий внимание слушателя.",
+        "synonyms": ["riff", "earworm"],
+        "example": "The bass hook arrives ten seconds in and sets the whole mood.",
+        "exampleTranslation": "Басовый хук вступает на десятой секунде и задаёт всё настроение."
+      },
+      {
+        "key": "mm_hook_verb",
+        "word": "hook",
+        "translation": "зацепить, увлечь с первых минут",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To capture a viewer's or listener's interest immediately.",
+        "explanationTranslation": "Сразу же захватить интерес зрителя или слушателя.",
+        "synonyms": ["captivate", "draw in"],
+        "example": "The opening dialogue hooked me before the title even appeared.",
+        "exampleTranslation": "Первый диалог зацепил меня ещё до появления названия на экране."
+      }
+    ]
+  },
+  {
+    "lemma": "nuanced",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "mm_nuanced_adj",
+        "word": "nuanced",
+        "translation": "тонкий, многослойный, с нюансами",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "C1",
+        "explanation": "Showing fine shades of meaning, emotion, or complexity rather than simple extremes.",
+        "explanationTranslation": "Передающий тонкие оттенки смысла, чувств или сложности вместо простых крайностей.",
+        "synonyms": ["layered", "refined"],
+        "example": "Good drama offers nuanced characters instead of clear heroes and villains.",
+        "exampleTranslation": "Хорошая драма показывает многослойных героев вместо однозначных добряков и злодеев."
+      }
+    ]
+  },
+  {
+    "lemma": "unsettling",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "mm_unsettling_adj",
+        "word": "unsettling",
+        "translation": "тревожный, выбивающий из колеи",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "C1",
+        "explanation": "Causing quiet discomfort, unease, or a feeling that something is slightly wrong.",
+        "explanationTranslation": "Вызывающий тихую тревогу, дискомфорт или ощущение, что что-то не так.",
+        "synonyms": ["disquieting", "eerie"],
+        "example": "The sudden silence after the phone call felt deeply unsettling.",
+        "exampleTranslation": "Внезапная тишина после звонка показалась по-настоящему тревожной."
+      }
+    ]
+  },
+  {
+    "lemma": "auteur",
+    "frequency": "RARE",
+    "aliases": [
+      {
+        "rawInput": "auteurs",
+        "correctedForm": "auteurs",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_auteur_noun",
+        "word": "auteur",
+        "translation": "авторский режиссёр",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A filmmaker with such a distinct personal style that they are considered the true author of their movies.",
+        "explanationTranslation": "Режиссёр с настолько узнаваемым личным почерком, что его считают полноправным автором фильма.",
+        "synonyms": ["visionary director"],
+        "example": "Even in a studio film, an auteur leaves an unmistakable mark on every frame.",
+        "exampleTranslation": "Даже в студийном кино авторский режиссёр оставляет узнаваемый след в каждом кадре."
+      }
+    ]
+  },
+  {
+    "lemma": "dissonance",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "mm_dissonance_noun",
+        "word": "dissonance",
+        "translation": "диссонанс",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A tense clash of musical notes or moods that creates unease or suspense.",
+        "explanationTranslation": "Напряжённое столкновение музыкальных нот или настроений, создающее ощущение тревоги.",
+        "synonyms": ["discord", "clash"],
+        "example": "A touch of dissonance in the strings hints at trouble ahead.",
+        "exampleTranslation": "Лёгкий диссонанс в струнных намекает на надвигающуюся беду."
+      }
+    ]
+  },
+  {
+    "lemma": "resonate",
+    "frequency": "COMMON",
+    "aliases": [
+      {
+        "rawInput": "resonated",
+        "correctedForm": "resonated",
+        "kind": "FORM"
+      },
+      {
+        "rawInput": "resonates",
+        "correctedForm": "resonates",
+        "kind": "FORM"
+      }
+    ],
+    "meanings": [
+      {
+        "key": "mm_resonate_verb",
+        "word": "resonate",
+        "translation": "откликаться, находить эмоциональный отклик",
+        "partOfSpeech": "verb",
+        "cefrLevel": "C1",
+        "explanation": "To evoke a deep, personal feeling or memory in an audience.",
+        "explanationTranslation": "Вызывать у зрителей или слушателей глубокий личный отклик и узнавание.",
+        "synonyms": ["strike a chord", "connect"],
+        "example": "Her quiet monologue resonated with everyone who had moved to a new city.",
+        "exampleTranslation": "Её тихий монолог откликнулся у каждого, кто когда-либо переезжал в новый город."
+      }
+    ]
+  },
+  {
+    "lemma": "melancholic",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "mm_melancholic_adj",
+        "word": "melancholic",
+        "translation": "меланхоличный, тихо-грустный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "C1",
+        "explanation": "Expressing a gentle, reflective sadness often mixed with beauty or nostalgia.",
+        "explanationTranslation": "Передающий тихую, задумчивую грусть, нередко смешанную с ностальгией.",
+        "synonyms": ["wistful", "pensive"],
+        "example": "The album ends with a melancholic trumpet line recorded at dusk.",
+        "exampleTranslation": "Альбом завершается меланхоличной партией трубы, записанной в сумерках."
+      }
+    ]
+  }
+]

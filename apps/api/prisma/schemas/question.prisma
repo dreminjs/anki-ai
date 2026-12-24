@@ -19,6 +19,7 @@ enum AnswerReviewStatus {
 model DailyQuestionAnswer {
   id         String             @id @default(uuid()) @db.Uuid
   userId     String             @db.Uuid
+  user       User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   questionId String             @db.Uuid
   question   DailyQuestion      @relation(fields: [questionId], references: [id], onDelete: Cascade)
   answer     String

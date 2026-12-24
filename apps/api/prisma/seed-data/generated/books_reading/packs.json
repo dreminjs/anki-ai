@@ -1,0 +1,79 @@
+[
+  {
+    "key": "pack_books_a2",
+    "name": {
+      "ru": "Книги и чтение: база (A2)",
+      "en": "Books & Reading Essentials (A2)",
+      "de": "Bücher & Lesen: Grundlagen (A2)"
+    },
+    "level": "A2",
+    "interestKey": "books_reading",
+    "meaningKeys": [
+      "br_chapter_section",
+      "br_library_place",
+      "br_bookmark_marker",
+      "br_author_writer",
+      "br_cover_book",
+      "br_shelf_book",
+      "br_novel_fiction",
+      "br_title_name",
+      "br_poem_verse",
+      "br_reader_person",
+      "br_flip_pages",
+      "br_paperback_book",
+      "br_hardcover_book"
+    ]
+  },
+  {
+    "key": "pack_books_b1",
+    "name": {
+      "ru": "Сюжет и книжный мир (B1)",
+      "en": "Plot & Reading Habits (B1)",
+      "de": "Handlung & Lesegewohnheiten (B1)"
+    },
+    "level": "B1",
+    "interestKey": "books_reading",
+    "meaningKeys": [
+      "br_edition_version",
+      "br_plot_story",
+      "br_setting_story",
+      "br_narrator_voice",
+      "br_fiction_genre",
+      "br_nonfiction_genre",
+      "br_browse_shelves",
+      "br_skim_read",
+      "br_reread_book",
+      "br_genre_type",
+      "br_prologue_intro",
+      "br_epilogue_end",
+      "br_spine_book",
+      "br_margin_page",
+      "br_page_turner_exciting"
+    ]
+  },
+  {
+    "key": "pack_books_b2",
+    "name": {
+      "ru": "Глубокое чтение и проза (B2)",
+      "en": "Close Reading & Prose (B2)",
+      "de": "Genaues Lesen & Prosa (B2)"
+    },
+    "level": "B2",
+    "interestKey": "books_reading",
+    "meaningKeys": [
+      "br_annotate_text",
+      "br_anthology_collection",
+      "br_memoir_life",
+      "br_manuscript_draft",
+      "br_excerpt_passage",
+      "br_compelling_story",
+      "br_gripping_plot",
+      "br_dog_eared_page",
+      "br_immerse_reading",
+      "br_plot_plan",
+      "br_margin_error",
+      "br_prose_style",
+      "br_bibliophile_lover"
+    ]
+  }
+]

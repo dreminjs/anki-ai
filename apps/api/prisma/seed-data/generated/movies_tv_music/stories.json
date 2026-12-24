@@ -1,0 +1,418 @@
+[
+  {
+    "id": "story-sunday-cinema",
+    "title": "A Quiet Sunday Film",
+    "teaser": "A rainy afternoon, an old neighborhood screen, and the simple pleasure of watching a story without rushing.",
+    "topic": "Movies & Music",
+    "languageCode": "en",
+    "level": "A2",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/sunday-cinema.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "trailer",
+      "genre",
+      "subtitle",
+      "soundtrack",
+      "chorus",
+      "episode"
+    ],
+    "paragraphs": [
+      "On rainy Sundays, I often walk to the small cinema near the park. It has only two rooms and warm wooden seats.",
+      "This week I saw a short trailer online and liked the calm mood. Drama is not my usual genre, but I wanted something quiet.",
+      "Before the lights went down, I turned off my phone. Watching on a big screen feels different from watching an episode on a laptop.",
+      "The film was in French, so I read the English subtitles at the bottom. After ten minutes, my eyes stopped noticing the text.",
+      "What stayed with me most was the soundtrack. A soft piano played during the long walks through the city.",
+      "At the end, a singer performed a gentle song, and the chorus repeated three times while the credits rolled.",
+      "Outside, the rain had stopped. I walked home slowly, still humming that simple melody under my breath."
+    ],
+    "glossary": {
+      "trailer": {
+        "word": "trailer",
+        "lemma": "trailer",
+        "translation": "трейлер, анонс фильма",
+        "partOfSpeech": "noun",
+        "explanation": "A short preview clip made to introduce an upcoming film.",
+        "example": "The trailer looked calm and inviting, so I bought a ticket."
+      },
+      "genre": {
+        "word": "genre",
+        "lemma": "genre",
+        "translation": "жанр",
+        "partOfSpeech": "noun",
+        "explanation": "A category or style of film, series, or music.",
+        "example": "Drama is not my usual genre, but I enjoyed this movie."
+      },
+      "episode": {
+        "word": "episode",
+        "lemma": "episode",
+        "translation": "серия, эпизод",
+        "partOfSpeech": "noun",
+        "explanation": "One single installment of a TV series or podcast.",
+        "example": "I watched an episode on my laptop before going to bed."
+      },
+      "subtitle": {
+        "word": "subtitle",
+        "lemma": "subtitle",
+        "translation": "субтитр",
+        "partOfSpeech": "noun",
+        "explanation": "Text shown at the bottom of the screen translating spoken dialogue.",
+        "example": "Reading English subtitles helped me follow the French film."
+      },
+      "soundtrack": {
+        "word": "soundtrack",
+        "lemma": "soundtrack",
+        "translation": "саундтрек, музыка к фильму",
+        "partOfSpeech": "noun",
+        "explanation": "The music and songs recorded for a movie or TV series.",
+        "example": "The soft piano soundtrack stayed with me after the movie."
+      },
+      "chorus": {
+        "word": "chorus",
+        "lemma": "chorus",
+        "translation": "припев",
+        "partOfSpeech": "noun",
+        "explanation": "The repeated section of a song with the main melody.",
+        "example": "The chorus repeated gently while the credits rolled."
+      }
+    },
+    "quiz": [
+      {
+        "id": "sunday-cinema-q1",
+        "question": "Why did the narrator choose this film?",
+        "options": [
+          "It had lots of loud action scenes",
+          "A short trailer online had a calm mood",
+          "It was free for park visitors",
+          "A friend acted in the leading role"
+        ],
+        "correctIndex": 1,
+        "explanation": "The narrator saw a short trailer online and liked its calm mood."
+      },
+      {
+        "id": "sunday-cinema-q2",
+        "question": "How did the narrator follow the dialogue in French?",
+        "options": [
+          "By asking a neighbor to translate",
+          "By listening to a dubbed version",
+          "By reading the English subtitles",
+          "By reading the book beforehand"
+        ],
+        "correctIndex": 2,
+        "explanation": "The narrator read the English subtitles at the bottom of the screen."
+      },
+      {
+        "id": "sunday-cinema-q3",
+        "question": "What stayed with the narrator most after the movie?",
+        "options": [
+          "The soundtrack with soft piano music",
+          "The wooden seats in the hall",
+          "The trailers before the film",
+          "The bright lights outside"
+        ],
+        "correctIndex": 0,
+        "explanation": "The narrator says what stayed most was the soundtrack, with a soft piano."
+      },
+      {
+        "id": "sunday-cinema-q4",
+        "question": "What happened while the credits rolled?",
+        "options": [
+          "People started running to the exit",
+          "The screen turned completely blank",
+          "The chorus of a gentle song repeated three times",
+          "Another episode began automatically"
+        ],
+        "correctIndex": 2,
+        "explanation": "A gentle song played at the end and the chorus repeated three times."
+      }
+    ],
+    "openPrompt": {
+      "question": "Do you prefer watching films in a quiet cinema or at home? Mention what matters most to you.",
+      "targetWords": [
+        "genre",
+        "subtitle",
+        "soundtrack",
+        "chorus"
+      ],
+      "minWords": 25
+    }
+  },
+  {
+    "id": "story-backstage-soundcheck",
+    "title": "Before the Doors Open",
+    "teaser": "An early evening inside a small brick venue, watching four musicians shape the sound for an unhurried crowd.",
+    "topic": "Live Music",
+    "languageCode": "en",
+    "level": "B1",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/backstage-soundcheck.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "venue",
+      "rehearse",
+      "acoustic",
+      "rhythm",
+      "catchy",
+      "release"
+    ],
+    "paragraphs": [
+      "At six o'clock, the venue is still empty. Chairs sit in neat rows, and the bartender wipes glasses in silence.",
+      "On stage, four musicians are already beginning to rehearse their final song. Without an audience, every small mistake sounds twice as clear.",
+      "Tonight is an acoustic show, so there are no heavy amplifiers. Just two guitars, a wooden bass, and a quiet set of brushed drums.",
+      "The drummer taps a steady rhythm and waits for the others to join in. Slowly, the room stops feeling hollow and begins to breathe.",
+      "Halfway through the track, they stop and change the ending. The singer tries a softer line, then switches back to the catchy melody everyone remembers.",
+      "They plan to release this song next month, long before summer ends. For now, it exists only between these brick walls.",
+      "An hour later, the doors open and coats brush past the entrance. By the first note, the quiet work of the afternoon is invisible."
+    ],
+    "glossary": {
+      "venue": {
+        "word": "venue",
+        "lemma": "venue",
+        "translation": "площадка (для концерта, события)",
+        "partOfSpeech": "noun",
+        "explanation": "A hall, club, or space where a concert or public event takes place.",
+        "example": "The small brick venue was still quiet before the show."
+      },
+      "rehearse": {
+        "word": "rehearse",
+        "lemma": "rehearse",
+        "translation": "репетировать",
+        "partOfSpeech": "verb",
+        "explanation": "To practice music or a performance before showing it to an audience.",
+        "example": "The band arrived early to rehearse their last song."
+      },
+      "acoustic": {
+        "word": "acoustic",
+        "lemma": "acoustic",
+        "translation": "акустический",
+        "partOfSpeech": "adjective",
+        "explanation": "Performed with natural, non-electronic instruments and minimal amplification.",
+        "example": "They played an intimate acoustic set without heavy amplifiers."
+      },
+      "rhythm": {
+        "word": "rhythm",
+        "lemma": "rhythm",
+        "translation": "ритм",
+        "partOfSpeech": "noun",
+        "explanation": "A steady, repeated pattern of beats in music.",
+        "example": "The soft rhythm of the brushed drums held the song together."
+      },
+      "catchy": {
+        "word": "catchy",
+        "lemma": "catchy",
+        "translation": "запоминающийся, прилипчивый",
+        "partOfSpeech": "adjective",
+        "explanation": "Pleasant and easy to remember after hearing a melody once or twice.",
+        "example": "They kept the catchy melody for the ending."
+      },
+      "release": {
+        "word": "release",
+        "lemma": "release",
+        "translation": "выпускать (песню, альбом)",
+        "partOfSpeech": "verb",
+        "explanation": "To make a new song, album, or film available to the public.",
+        "example": "The band plans to release the single next month."
+      }
+    },
+    "quiz": [
+      {
+        "id": "soundcheck-q1",
+        "question": "Why does the narrator say mistakes sound twice as clear at six o'clock?",
+        "options": [
+          "The microphones are broken",
+          "The venue is still empty with no audience",
+          "The musicians are playing too fast",
+          "The bartender is playing loud music"
+        ],
+        "correctIndex": 1,
+        "explanation": "At six o'clock the venue is empty, so without an audience every small mistake stands out."
+      },
+      {
+        "id": "soundcheck-q2",
+        "question": "What kind of instruments are used for tonight's acoustic show?",
+        "options": [
+          "Electric guitars and heavy amplifiers",
+          "A grand piano and a full orchestra",
+          "Two guitars, a wooden bass, and brushed drums",
+          "Synthesizers and a drum machine"
+        ],
+        "correctIndex": 2,
+        "explanation": "There are no heavy amplifiers — just two guitars, a wooden bass, and brushed drums."
+      },
+      {
+        "id": "soundcheck-q3",
+        "question": "What do the musicians decide about the ending of the song?",
+        "options": [
+          "They cut it out completely",
+          "They switch back to the catchy melody",
+          "They ask the bartender to choose",
+          "They replace it with a drum solo"
+        ],
+        "correctIndex": 1,
+        "explanation": "After trying a softer line, the singer switches back to the catchy melody."
+      },
+      {
+        "id": "soundcheck-q4",
+        "question": "When do they plan to release the song?",
+        "options": [
+          "Tonight after the show",
+          "Next winter",
+          "Next month, before summer ends",
+          "They have no plans to release it"
+        ],
+        "correctIndex": 2,
+        "explanation": "The text states they plan to release the song next month, long before summer ends."
+      }
+    ],
+    "openPrompt": {
+      "question": "Have you ever been to a small live concert or acoustic set? Describe the room and the sound.",
+      "targetWords": [
+        "venue",
+        "acoustic",
+        "rhythm",
+        "catchy",
+        "rehearse"
+      ],
+      "minWords": 30
+    }
+  },
+  {
+    "id": "story-slow-cinema-pacing",
+    "title": "The Art of Leaving Silence in a Scene",
+    "teaser": "Why the moments between lines of dialogue often stay with us longer than any dramatic twist.",
+    "topic": "Film Craft",
+    "languageCode": "en",
+    "level": "B2",
+    "readingMinutes": 4,
+    "coverUrl": "/stories/slow-cinema-pacing.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "pacing",
+      "understated",
+      "cinematography",
+      "score",
+      "nuanced",
+      "resonate"
+    ],
+    "paragraphs": [
+      "Many modern films hurry from one surprise to the next, afraid that a quiet minute might lose the audience. Yet the scenes we remember years later rarely rush.",
+      "Deliberate pacing gives a story room to settle. When the camera lingers on a half-empty kitchen table, viewers begin to fill the silence with their own thoughts.",
+      "That restraint only works when the acting is understated. A slight hesitation before answering a question often carries far more weight than a shouting match.",
+      "Quiet cinematography supports that mood. Soft daylight through a curtain and an unhurried wide frame let us notice small details without being told where to look.",
+      "Even the score steps back. Instead of swelling to announce how we should feel, a few sparse notes on a cello simply underline the tension already in the room.",
+      "Together, these choices create nuanced portraits of ordinary people — characters who are rarely entirely right or entirely wrong.",
+      "That may be why slower films continue to resonate long after the screen goes dark. They trust the viewer to listen closely."
+    ],
+    "glossary": {
+      "pacing": {
+        "word": "pacing",
+        "lemma": "pacing",
+        "translation": "темп повествования",
+        "partOfSpeech": "noun",
+        "explanation": "The speed and rhythm at which a film or story unfolds.",
+        "example": "Deliberate pacing gives a quiet scene room to breathe."
+      },
+      "understated": {
+        "word": "understated",
+        "lemma": "understated",
+        "translation": "сдержанный, без излишнего пафоса",
+        "partOfSpeech": "adjective",
+        "explanation": "Restrained in style, avoiding exaggerated emotion or display.",
+        "example": "Her understated performance carried far more emotional weight."
+      },
+      "cinematography": {
+        "word": "cinematography",
+        "lemma": "cinematography",
+        "translation": "операторская работа, кинематография",
+        "partOfSpeech": "noun",
+        "explanation": "The art of framing, lighting, and camera movement in film.",
+        "example": "Soft natural light defined the film's quiet cinematography."
+      },
+      "score": {
+        "word": "score",
+        "lemma": "score",
+        "translation": "оригинальная музыка к фильму, партитура",
+        "partOfSpeech": "noun",
+        "explanation": "Original instrumental music written specifically for a movie.",
+        "example": "A sparse cello score underlined the tension without forcing emotion."
+      },
+      "nuanced": {
+        "word": "nuanced",
+        "lemma": "nuanced",
+        "translation": "тонкий, многослойный, с нюансами",
+        "partOfSpeech": "adjective",
+        "explanation": "Showing fine shades of character and meaning instead of simple extremes.",
+        "example": "The script gave us nuanced people instead of flat heroes."
+      },
+      "resonate": {
+        "word": "resonate",
+        "lemma": "resonate",
+        "translation": "откликаться, находить эмоциональный отклик",
+        "partOfSpeech": "verb",
+        "explanation": "To evoke a deep, lasting personal feeling in the audience.",
+        "example": "Quiet, honest endings tend to resonate long after the credits."
+      }
+    },
+    "quiz": [
+      {
+        "id": "slow-cinema-q1",
+        "question": "According to the essay, why do many modern films hurry?",
+        "options": [
+          "To keep ticket prices low",
+          "They are afraid a quiet minute might lose the audience",
+          "Actors prefer shorter scripts",
+          "Cinemas require shorter runtimes"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text notes they hurry because they are afraid a quiet minute might lose the audience."
+      },
+      {
+        "id": "slow-cinema-q2",
+        "question": "How does deliberate pacing affect the viewer?",
+        "options": [
+          "It confuses the timeline",
+          "It forces viewers to look at captions",
+          "It gives viewers room to fill the silence with their own thoughts",
+          "It removes the need for music"
+        ],
+        "correctIndex": 2,
+        "explanation": "When the camera lingers, viewers begin to fill the silence with their own thoughts."
+      },
+      {
+        "id": "slow-cinema-q3",
+        "question": "How is the score used in the slower films described here?",
+        "options": [
+          "It swells loudly to tell viewers what to feel",
+          "It is replaced with popular radio songs",
+          "A few sparse notes underline tension already in the room",
+          "It plays nonstop from start to finish"
+        ],
+        "correctIndex": 2,
+        "explanation": "Instead of swelling, a few sparse notes on a cello simply underline existing tension."
+      },
+      {
+        "id": "slow-cinema-q4",
+        "question": "What kind of characters result from these quiet filmmaking choices?",
+        "options": [
+          "Nuanced portraits of ordinary people",
+          "Unrealistic superheroes",
+          "Simple heroes and clear villains",
+          "Silent characters with no backstory"
+        ],
+        "correctIndex": 0,
+        "explanation": "Together, these choices create nuanced portraits of ordinary people."
+      }
+    ],
+    "openPrompt": {
+      "question": "Think of a film or scene that stayed with you. How did its pacing, acting, or score shape your memory of it?",
+      "targetWords": [
+        "pacing",
+        "understated",
+        "cinematography",
+        "score",
+        "resonate"
+      ],
+      "minWords": 35
+    }
+  }
+]

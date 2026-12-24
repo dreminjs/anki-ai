@@ -1,0 +1,897 @@
+[
+  {
+    "lemma": "relative",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "relatives", "correctedForm": "relatives", "kind": "FORM" },
+      { "rawInput": "relativ", "correctedForm": "relative", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_relative_noun",
+        "word": "relative",
+        "translation": "родственник",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A person who belongs to the same family, such as an aunt, uncle, cousin, or grandparent.",
+        "explanationTranslation": "Человек, принадлежащий к той же семье: тётя, дядя, двоюродный брат, бабушка или дедушка.",
+        "synonyms": ["family member", "relation"],
+        "example": "Most of our relatives live in another city, so we gather only in summer.",
+        "exampleTranslation": "Большинство наших родственников живут в другом городе, поэтому мы собираемся только летом."
+      }
+    ]
+  },
+  {
+    "lemma": "sibling",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "siblings", "correctedForm": "siblings", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_sibling_noun",
+        "word": "sibling",
+        "translation": "брат или сестра",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A neutral word for a brother or sister sharing at least one parent.",
+        "explanationTranslation": "Нейтральное слово для обозначения брата или сестры, у которых есть хотя бы один общий родитель.",
+        "synonyms": ["brother or sister"],
+        "example": "She is the oldest of three siblings and still keeps the family chat alive.",
+        "exampleTranslation": "Она старшая из троих детей и до сих пор поддерживает жизнь в семейном чате."
+      }
+    ]
+  },
+  {
+    "lemma": "partner",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "partners", "correctedForm": "partners", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_partner_romantic",
+        "word": "partner",
+        "translation": "партнёр, спутник жизни",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "Someone you are in a serious romantic relationship or marriage with.",
+        "explanationTranslation": "Человек, с которым вы состоите в серьёзных романтических отношениях или в браке.",
+        "synonyms": ["spouse", "significant other"],
+        "example": "My partner and I take turns cooking dinner on weeknights.",
+        "exampleTranslation": "Мы с партнёром по очереди готовим ужин по будням."
+      },
+      {
+        "key": "rf_partner_business",
+        "word": "partner",
+        "translation": "деловой партнёр, напарник",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A person you share a business, project, or responsibility with.",
+        "explanationTranslation": "Человек, с которым вы ведёте общий бизнес, проект или делите ответственность.",
+        "synonyms": ["associate", "collaborator"],
+        "example": "She founded the small bakery with her longtime business partner.",
+        "exampleTranslation": "Она открыла небольшую пекарню вместе со своим давним деловым партнёром."
+      }
+    ]
+  },
+  {
+    "lemma": "trust",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "trusted", "correctedForm": "trusted", "kind": "FORM" },
+      { "rawInput": "trusting", "correctedForm": "trusting", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_trust_verb",
+        "word": "trust",
+        "translation": "доверять",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To believe that someone is honest, reliable, and will not hurt you.",
+        "explanationTranslation": "Верить, что человек честен, надёжен и не причинит вам вреда.",
+        "synonyms": ["believe in", "rely on"],
+        "example": "I trust my sister with my spare house key.",
+        "exampleTranslation": "Я доверяю сестре запасной ключ от квартиры."
+      },
+      {
+        "key": "rf_trust_noun",
+        "word": "trust",
+        "translation": "доверие",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The firm belief that someone is reliable, truthful, and safe to depend on.",
+        "explanationTranslation": "Твёрдая уверенность в том, что на человека можно положиться и он говорит правду.",
+        "synonyms": ["confidence", "faith"],
+        "example": "Building trust takes time, especially after a difficult argument.",
+        "exampleTranslation": "На выстраивание доверия уходит время, особенно после тяжёлой ссоры."
+      }
+    ]
+  },
+  {
+    "lemma": "care",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "cared", "correctedForm": "cared", "kind": "FORM" },
+      { "rawInput": "caring", "correctedForm": "caring", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_care_verb",
+        "word": "care",
+        "translation": "заботиться, переживать за кого-то",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To feel concern or affection for someone and want them to be well.",
+        "explanationTranslation": "Испытывать тёплое участие к человеку и желать ему добра.",
+        "synonyms": ["look after", "mind"],
+        "example": "Even when we disagree, I know he genuinely cares about our family.",
+        "exampleTranslation": "Даже когда мы не согласны, я знаю, что он искренне заботится о нашей семье."
+      },
+      {
+        "key": "rf_care_noun",
+        "word": "care",
+        "translation": "забота, уход",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Thoughtful attention and practical help given to someone who needs it.",
+        "explanationTranslation": "Внимательное отношение и практическая помощь человеку, который в них нуждается.",
+        "synonyms": ["attention", "concern"],
+        "example": "Her parents are grateful for the calm care she gives her grandmother.",
+        "exampleTranslation": "Её родители благодарны за спокойную заботу, которой она окружает бабушку."
+      }
+    ]
+  },
+  {
+    "lemma": "argue",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "argued", "correctedForm": "argued", "kind": "FORM" },
+      { "rawInput": "arguing", "correctedForm": "arguing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_argue_verb",
+        "word": "argue",
+        "translation": "спорить, ссориться",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To speak angrily with someone because you disagree about something.",
+        "explanationTranslation": "Говорить на повышенных тонах или раздражённо из-за несогласия с кем-то.",
+        "synonyms": ["quarrel", "dispute"],
+        "example": "They rarely argue about money, mostly about who forgets to lock the door.",
+        "exampleTranslation": "Они редко ссорятся из-за денег — в основном из-за того, кто забыл закрыть дверь."
+      }
+    ]
+  },
+  {
+    "lemma": "forgive",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "forgave", "correctedForm": "forgave", "kind": "FORM" },
+      { "rawInput": "forgiven", "correctedForm": "forgiven", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_forgive_verb",
+        "word": "forgive",
+        "translation": "прощать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To stop feeling angry toward someone who made a mistake or hurt you.",
+        "explanationTranslation": "Перестать злиться на человека, который ошибся или обидел вас.",
+        "synonyms": ["pardon", "excuse"],
+        "example": "It took a quiet weekend, but she was ready to forgive him.",
+        "exampleTranslation": "Понадобились спокойные выходные, но она была готова его простить."
+      }
+    ]
+  },
+  {
+    "lemma": "miss",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "missed", "correctedForm": "missed", "kind": "FORM" },
+      { "rawInput": "missing", "correctedForm": "missing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_miss_someone",
+        "word": "miss",
+        "translation": "скучать по кому-то",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To feel sad because someone you love or know well is not with you.",
+        "explanationTranslation": "Чувствовать грусть из-за того, что близкий человек сейчас не рядом.",
+        "synonyms": ["long for", "pine for"],
+        "example": "I still miss Sunday breakfasts at my grandparents' apartment.",
+        "exampleTranslation": "Я до сих пор скучаю по воскресным завтракам в квартире бабушки и дедушки."
+      }
+    ]
+  },
+  {
+    "lemma": "invite",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "invited", "correctedForm": "invited", "kind": "FORM" },
+      { "rawInput": "inviting", "correctedForm": "inviting", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_invite_verb",
+        "word": "invite",
+        "translation": "приглашать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To ask someone warmly to come to your home, a meal, or an event.",
+        "explanationTranslation": "Тепло позвать кого-то к себе домой, на ужин или на встречу.",
+        "synonyms": ["ask over", "welcome"],
+        "example": "We invited our neighbors over for tea after we moved in.",
+        "exampleTranslation": "После переезда мы пригласили соседей на чай."
+      }
+    ]
+  },
+  {
+    "lemma": "visit",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "visited", "correctedForm": "visited", "kind": "FORM" },
+      { "rawInput": "visiting", "correctedForm": "visiting", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_visit_verb",
+        "word": "visit",
+        "translation": "навещать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To go and spend time with friends or family at their home.",
+        "explanationTranslation": "Приехать или зайти к друзьям или родным, чтобы провести с ними время.",
+        "synonyms": ["drop by", "see"],
+        "example": "I try to visit my parents at least once a month.",
+        "exampleTranslation": "Я стараюсь навещать родителей хотя бы раз в месяц."
+      }
+    ]
+  },
+  {
+    "lemma": "celebrate",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "celebrated", "correctedForm": "celebrated", "kind": "FORM" },
+      { "rawInput": "celebrating", "correctedForm": "celebrating", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_celebrate_verb",
+        "word": "celebrate",
+        "translation": "праздновать, отмечать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To mark a happy event or milestone together with others.",
+        "explanationTranslation": "Отмечать радостное событие или важную дату вместе с близкими.",
+        "synonyms": ["mark", "toast"],
+        "example": "They kept it simple and celebrated their anniversary at a quiet bistro.",
+        "exampleTranslation": "Они не стали устраивать шумный праздник и отметили годовщину в тихом бистро."
+      }
+    ]
+  },
+  {
+    "lemma": "introduce",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "introduced", "correctedForm": "introduced", "kind": "FORM" },
+      { "rawInput": "introducing", "correctedForm": "introducing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_introduce_verb",
+        "word": "introduce",
+        "translation": "знакомить, представлять",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To tell two people each other's names so they can meet and talk.",
+        "explanationTranslation": "Назвать двоим людям имена друг друга, чтобы они познакомились и пообщались.",
+        "synonyms": ["present", "acquaint"],
+        "example": "Let me introduce you to my cousin who just moved back from Lisbon.",
+        "exampleTranslation": "Позволь познакомить тебя с моим двоюродным братом, который только что вернулся из Лиссабона."
+      }
+    ]
+  },
+  {
+    "lemma": "get along",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "got along", "correctedForm": "got along", "kind": "FORM" },
+      { "rawInput": "get along with", "correctedForm": "get along", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_get_along_phrase",
+        "word": "get along",
+        "translation": "ладить друг с другом",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "A2",
+        "explanation": "To have a friendly, easy relationship without constant tension.",
+        "explanationTranslation": "Поддерживать дружеские, спокойные отношения без постоянных конфликтов.",
+        "synonyms": ["get on", "hit it off"],
+        "example": "My brother and my partner get along surprisingly well.",
+        "exampleTranslation": "Мой брат и мой партнёр на удивление хорошо ладят."
+      }
+    ]
+  },
+  {
+    "lemma": "household",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "households", "correctedForm": "households", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_household_noun",
+        "word": "household",
+        "translation": "семья (живущая вместе), домохозяйство",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "All the people who live together under one roof and share daily life.",
+        "explanationTranslation": "Все люди, которые живут под одной крышей и ведут общий быт.",
+        "synonyms": ["family", "home"],
+        "example": "In our household, whoever cooks never has to wash the dishes.",
+        "exampleTranslation": "У нас дома тот, кто готовит, никогда не моет посуду."
+      }
+    ]
+  },
+  {
+    "lemma": "upbringing",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "rf_upbringing_noun",
+        "word": "upbringing",
+        "translation": "воспитание",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The way parents or guardians raise and teach a child while growing up.",
+        "explanationTranslation": "То, как родители или опекуны растят и воспитывают ребёнка.",
+        "synonyms": ["childhood", "raising"],
+        "example": "A calm upbringing taught her to talk through problems instead of shouting.",
+        "exampleTranslation": "Спокойное воспитание научило её проговаривать проблемы вместо того, чтобы кричать."
+      }
+    ]
+  },
+  {
+    "lemma": "support",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "supported", "correctedForm": "supported", "kind": "FORM" },
+      { "rawInput": "supporting", "correctedForm": "supporting", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_support_verb",
+        "word": "support",
+        "translation": "поддерживать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To encourage someone emotionally or help them practically through a decision.",
+        "explanationTranslation": "Эмоционально подбадривать человека или помогать ему делом в важном решении.",
+        "synonyms": ["back", "stand by"],
+        "example": "Her friends supported her decision to change careers at thirty-five.",
+        "exampleTranslation": "Друзья поддержали её решение сменить профессию в тридцать пять."
+      },
+      {
+        "key": "rf_support_noun",
+        "word": "support",
+        "translation": "поддержка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Emotional comfort or practical help offered by family and friends.",
+        "explanationTranslation": "Эмоциональное тепло или практическая помощь со стороны семьи и друзей.",
+        "synonyms": ["backing", "encouragement"],
+        "example": "Having steady support at home makes difficult weeks easier to handle.",
+        "exampleTranslation": "Стабильная поддержка дома помогает легче переносить тяжёлые недели."
+      }
+    ]
+  },
+  {
+    "lemma": "apologize",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "apologised", "correctedForm": "apologized", "kind": "FORM" },
+      { "rawInput": "apologized", "correctedForm": "apologized", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_apologize_verb",
+        "word": "apologize",
+        "translation": "извиняться",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To say you are sorry sincerely for something wrong or hurtful you did.",
+        "explanationTranslation": "Искренне попросить прощения за ошибку или обидные слова.",
+        "synonyms": ["say sorry", "make amends"],
+        "example": "He called the next morning to apologize for his tone.",
+        "exampleTranslation": "На следующее утро он позвонил, чтобы извиниться за свой тон."
+      }
+    ]
+  },
+  {
+    "lemma": "compromise",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "compromised", "correctedForm": "compromised", "kind": "FORM" },
+      { "rawInput": "compromises", "correctedForm": "compromises", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_compromise_noun",
+        "word": "compromise",
+        "translation": "компромисс",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "An agreement where both people give up a little to meet in the middle.",
+        "explanationTranslation": "Договорённость, при которой обе стороны немного уступают друг другу.",
+        "synonyms": ["middle ground", "settlement"],
+        "example": "Living together works best when both people are open to compromise.",
+        "exampleTranslation": "Совместная жизнь складывается лучше, когда оба готовы к компромиссу."
+      },
+      {
+        "key": "rf_compromise_verb",
+        "word": "compromise",
+        "translation": "идти на компромисс",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To adjust your preferences so both sides feel respected in a decision.",
+        "explanationTranslation": "Немного скорректировать свои желания, чтобы решение устраивало обе стороны.",
+        "synonyms": ["meet halfway", "concede"],
+        "example": "We compromised and spent one day at the coast and one in the mountains.",
+        "exampleTranslation": "Мы пошли на компромисс и провели один день на море, а другой в горах."
+      }
+    ]
+  },
+  {
+    "lemma": "rely on",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "relied on", "correctedForm": "relied on", "kind": "FORM" },
+      { "rawInput": "relying on", "correctedForm": "relying on", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_rely_on_phrase",
+        "word": "rely on",
+        "translation": "полагаться на кого-то",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "To count on someone to help or keep their word when it matters.",
+        "explanationTranslation": "Рассчитывать, что человек поможет или сдержит слово, когда это важно.",
+        "synonyms": ["count on", "depend on"],
+        "example": "You can always rely on Anna to remember the small details.",
+        "exampleTranslation": "На Анну всегда можно положиться — она помнит все важные мелочи."
+      }
+    ]
+  },
+  {
+    "lemma": "keep in touch",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "kept in touch", "correctedForm": "kept in touch", "kind": "FORM" },
+      { "rawInput": "stay in touch", "correctedForm": "keep in touch", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_keep_in_touch_phrase",
+        "word": "keep in touch",
+        "translation": "поддерживать связь",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "To continue talking or messaging someone regularly over time.",
+        "explanationTranslation": "Продолжать регулярно общаться, созваниваться или переписываться со временем.",
+        "synonyms": ["stay in touch", "stay connected"],
+        "example": "Even across different time zones, we still keep in touch every week.",
+        "exampleTranslation": "Даже в разных часовых поясах мы всё равно поддерживаем связь каждую неделю."
+      }
+    ]
+  },
+  {
+    "lemma": "catch up",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "caught up", "correctedForm": "caught up", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_catch_up_phrase",
+        "word": "catch up",
+        "translation": "наверстать новости, поболтать после паузы",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "To talk with someone you haven't seen recently and share what has happened.",
+        "explanationTranslation": "Встретиться или созвониться после долгой паузы, чтобы обсудить все новости.",
+        "synonyms": ["reconnect", "chat"],
+        "example": "Let's grab coffee on Friday and properly catch up.",
+        "exampleTranslation": "Давай выпьем кофе в пятницу и нормально обсудим новости."
+      }
+    ]
+  },
+  {
+    "lemma": "make up",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "made up", "correctedForm": "made up", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_make_up_phrase",
+        "word": "make up",
+        "translation": "помириться",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "To become friendly again after an argument or misunderstanding.",
+        "explanationTranslation": "Снова наладить добрые отношения после ссоры или недопонимания.",
+        "synonyms": ["reconcile", "patch things up"],
+        "example": "They argued on Tuesday evening and made up over breakfast the next day.",
+        "exampleTranslation": "Они поссорились во вторник вечером и помирились за завтраком на следующий день."
+      }
+    ]
+  },
+  {
+    "lemma": "fall out",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "fell out", "correctedForm": "fell out", "kind": "FORM" },
+      { "rawInput": "fallen out", "correctedForm": "fallen out", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_fall_out_phrase",
+        "word": "fall out",
+        "translation": "поссориться, рассориться",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "To have a disagreement that damages a friendship or stops you from talking.",
+        "explanationTranslation": "Пережить ссору, которая портит отношения или прерывает общение.",
+        "synonyms": ["have a falling-out", "quarrel"],
+        "example": "The two brothers fell out over how to sell their father's workshop.",
+        "exampleTranslation": "Два брата поссорились из-за того, как продавать мастерскую отца."
+      }
+    ]
+  },
+  {
+    "lemma": "reliable",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "reliably", "correctedForm": "reliably", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_reliable_adj",
+        "word": "reliable",
+        "translation": "надёжный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Consistently doing what you promise and showing up when people need you.",
+        "explanationTranslation": "Такой, кто постоянно держит слово и приходит на помощь, когда это нужно.",
+        "synonyms": ["dependable", "trustworthy"],
+        "example": "He is quiet, but he is the most reliable friend I have.",
+        "exampleTranslation": "Он немногословный, но это самый надёжный друг из всех, кого я знаю."
+      }
+    ]
+  },
+  {
+    "lemma": "supportive",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "rf_supportive_adj",
+        "word": "supportive",
+        "translation": "поддерживающий, чуткий",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Giving encouragement and understanding instead of quick criticism.",
+        "explanationTranslation": "Умеющий поддержать и понять вместо того, чтобы сразу критиковать.",
+        "synonyms": ["encouraging", "caring"],
+        "example": "She was quietly supportive while he looked for a new job.",
+        "exampleTranslation": "Она спокойно и бережно поддерживала его, пока он искал новую работу."
+      }
+    ]
+  },
+  {
+    "lemma": "jealous",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "jealously", "correctedForm": "jealously", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_jealous_adj",
+        "word": "jealous",
+        "translation": "ревнивый",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Feeling uneasy or angry because you fear losing someone's affection to another person.",
+        "explanationTranslation": "Испытывающий тревогу или обиду из-за страха потерять внимание близкого человека.",
+        "synonyms": ["envious", "possessive"],
+        "example": "Talking openly helped them deal with jealous feelings before they grew.",
+        "exampleTranslation": "Открытый разговор помог им справиться с ревностью, пока она не разрослась."
+      }
+    ]
+  },
+  {
+    "lemma": "generation",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "generations", "correctedForm": "generations", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_generation_noun",
+        "word": "generation",
+        "translation": "поколение",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "All the people born and living around the same time, often within a family level.",
+        "explanationTranslation": "Люди примерно одного возраста и эпохи, например родители или бабушки с дедушками.",
+        "synonyms": ["age group", "cohort"],
+        "example": "Each generation in our family writes down recipes a little differently.",
+        "exampleTranslation": "Каждое поколение в нашей семье записывает рецепты немного по-своему."
+      }
+    ]
+  },
+  {
+    "lemma": "boundary",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "boundaries", "correctedForm": "boundaries", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_boundary_noun",
+        "word": "boundary",
+        "translation": "личная граница",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A clear limit you set in relationships to protect your time, energy, and respect.",
+        "explanationTranslation": "Чёткий предел в общении, который помогает беречь время, силы и самоуважение.",
+        "synonyms": ["limit", "line"],
+        "example": "Setting a kind boundary about unannounced visits saved their relationship.",
+        "exampleTranslation": "Бережно обозначенная граница насчёт визитов без предупреждения спасла их отношения."
+      }
+    ]
+  },
+  {
+    "lemma": "resentment",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "rf_resentment_noun",
+        "word": "resentment",
+        "translation": "затаённая обида, недовольство",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "Quiet bitterness that builds up when something feels unfair and stays unspoken.",
+        "explanationTranslation": "Скрытое раздражение и горечь, которые копятся из-за невысказанной несправедливости.",
+        "synonyms": ["bitterness", "grudge"],
+        "example": "Small unspoken favors can slowly turn into resentment.",
+        "exampleTranslation": "Мелкие невысказанные просьбы и уступки могут постепенно превратиться в обиду."
+      }
+    ]
+  },
+  {
+    "lemma": "affection",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "rf_affection_noun",
+        "word": "affection",
+        "translation": "привязанность, нежность",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A gentle, steady feeling of fondness and warmth toward someone close.",
+        "explanationTranslation": "Мягкое и устойчивое чувство тепла и привязанности к близкому человеку.",
+        "synonyms": ["fondness", "warmth"],
+        "example": "He showed affection through practical gestures rather than long speeches.",
+        "exampleTranslation": "Он проявлял нежность через заботливые поступки, а не длинные речи."
+      }
+    ]
+  },
+  {
+    "lemma": "reconcile",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "reconciled", "correctedForm": "reconciled", "kind": "FORM" },
+      { "rawInput": "reconciling", "correctedForm": "reconciling", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_reconcile_verb",
+        "word": "reconcile",
+        "translation": "примиряться, мирить",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To restore a friendly, respectful relationship after a long or painful conflict.",
+        "explanationTranslation": "Восстановить добрые и уважительные отношения после долгого или болезненного конфликта.",
+        "synonyms": ["make peace", "make up"],
+        "example": "After two quiet years, the sisters finally decided to reconcile.",
+        "exampleTranslation": "После двух лет тишины сёстры наконец решили помириться."
+      }
+    ]
+  },
+  {
+    "lemma": "confide",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "confided", "correctedForm": "confided", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_confide_verb",
+        "word": "confide",
+        "translation": "доверять секрет, поверять душу",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To share something private or personal with someone you deeply trust.",
+        "explanationTranslation": "Поделиться личным или сокровенным с человеком, которому глубоко доверяешь.",
+        "synonyms": ["open up", "share privately"],
+        "example": "She felt safe enough to confide her doubts to her older brother.",
+        "exampleTranslation": "Она чувствовала себя в безопасности, чтобы доверить свои сомнения старшему брату."
+      }
+    ]
+  },
+  {
+    "lemma": "drift apart",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "drifted apart", "correctedForm": "drifted apart", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_drift_apart_phrase",
+        "word": "drift apart",
+        "translation": "отдалиться друг от друга",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B2",
+        "explanation": "To gradually become less close to someone over time, often without a big fight.",
+        "explanationTranslation": "Постепенно потерять прежнюю близость со временем, часто без громкой ссоры.",
+        "synonyms": ["grow apart", "distance"],
+        "example": "After university, they slowly drifted apart as their schedules filled up.",
+        "exampleTranslation": "После университета они постепенно отдалились друг от друга из-за плотных графиков."
+      }
+    ]
+  },
+  {
+    "lemma": "take for granted",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "taken for granted", "correctedForm": "taken for granted", "kind": "FORM" },
+      { "rawInput": "took for granted", "correctedForm": "took for granted", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_take_for_granted_phrase",
+        "word": "take for granted",
+        "translation": "принимать как должное",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B2",
+        "explanation": "To stop noticing or appreciating someone's effort because it is always there.",
+        "explanationTranslation": "Перестать замечать и ценить чью-то заботу, потому что она всегда рядом.",
+        "synonyms": ["undervalue", "expect"],
+        "example": "It is easy to take a partner's quiet patience for granted.",
+        "exampleTranslation": "Очень легко начать принимать спокойное терпение партнёра как должное."
+      }
+    ]
+  },
+  {
+    "lemma": "upfront",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "rf_upfront_adj",
+        "word": "upfront",
+        "translation": "открытый, прямолинейный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Direct and honest about your feelings or expectations from the start.",
+        "explanationTranslation": "Честный и прямой в своих чувствах или ожиданиях с самого начала.",
+        "synonyms": ["candid", "forthright"],
+        "example": "Being upfront about needing quiet evenings prevented a lot of guesswork.",
+        "exampleTranslation": "Прямолинейность насчёт потребности в тихих вечерах избавила от лишних догадок."
+      }
+    ]
+  },
+  {
+    "lemma": "estranged",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "rf_estranged_adj",
+        "word": "estranged",
+        "translation": "отчуждённый, прекративший общение",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "No longer close or in contact with a family member or spouse.",
+        "explanationTranslation": "Переставший поддерживать близость или общение с родственником или супругом.",
+        "synonyms": ["distant", "alienated"],
+        "example": "A brief postcard arrived from his estranged uncle after ten years.",
+        "exampleTranslation": "Спустя десять лет пришла короткая открытка от его дяди, с которым они не общались."
+      }
+    ]
+  },
+  {
+    "lemma": "kinship",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "rf_kinship_noun",
+        "word": "kinship",
+        "translation": "родство, духовная близость",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A deep sense of family connection or shared understanding with someone.",
+        "explanationTranslation": "Глубокое чувство родственной связи или общности взглядов с человеком.",
+        "synonyms": ["affinity", "bond"],
+        "example": "Despite their age gap, they felt an immediate kinship over old photographs.",
+        "exampleTranslation": "Несмотря на разницу в возрасте, за старыми фотографиями они сразу почувствовали родство душ."
+      }
+    ]
+  },
+  {
+    "lemma": "reciprocate",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "reciprocated", "correctedForm": "reciprocated", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_reciprocate_verb",
+        "word": "reciprocate",
+        "translation": "отвечать взаимностью",
+        "partOfSpeech": "verb",
+        "cefrLevel": "C1",
+        "explanation": "To return a feeling, kindness, or effort in the same thoughtful way.",
+        "explanationTranslation": "Ответить на чувство, доброту или внимание таким же тёплым отношением.",
+        "synonyms": ["return", "respond in kind"],
+        "example": "Healthy friendships last when both sides reciprocate effort over time.",
+        "exampleTranslation": "Здоровая дружба живёт долго, когда обе стороны отвечают вниманием на внимание."
+      }
+    ]
+  },
+  {
+    "lemma": "unconditional",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "unconditionally", "correctedForm": "unconditionally", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "rf_unconditional_adj",
+        "word": "unconditional",
+        "translation": "безусловный (о любви, поддержке)",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "C1",
+        "explanation": "Given freely without expecting anything in return or setting strict rules.",
+        "explanationTranslation": "Отдаваемый свободно, без жёстких условий и ожидания чего-то взамен.",
+        "synonyms": ["absolute", "unreserved"],
+        "example": "Her grandmother offered unconditional warmth whenever life felt unsteady.",
+        "exampleTranslation": "Её бабушка дарила безусловное тепло всякий раз, когда жизнь казалась шаткой."
+      }
+    ]
+  },
+  {
+    "lemma": "rapport",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "rf_rapport_noun",
+        "word": "rapport",
+        "translation": "взаимопонимание, тёплый контакт",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A natural, easy understanding and trust between people who talk well together.",
+        "explanationTranslation": "Естественное взаимопонимание и лёгкий, доверительный контакт между людьми.",
+        "synonyms": ["harmony", "connection"],
+        "example": "She built a genuine rapport with her father-in-law during their Sunday walks.",
+        "exampleTranslation": "За воскресными прогулками у неё сложился тёплый контакт со свёкром."
+      }
+    ]
+  }
+]

@@ -1,0 +1,396 @@
+[
+  {
+    "id": "story-early-ferry-harbor",
+    "title": "The Early Ferry from the Harbor",
+    "teaser": "A quiet morning crossing shows how leaving early turns a simple trip into the calmest hour of the day.",
+    "topic": "Travel & Sea",
+    "languageCode": "en",
+    "level": "A2",
+    "readingMinutes": 2,
+    "coverUrl": "/stories/early-ferry-harbor.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "ferry",
+      "timetable",
+      "locker",
+      "depart",
+      "souvenir"
+    ],
+    "paragraphs": [
+      "I woke up before six to catch the first ferry across the bay. The streets near the harbor were still cool, quiet, and almost empty.",
+      "At the station, I checked the printed timetable on the wall. The boat would depart in twenty minutes, so I had enough time for warm tea.",
+      "My backpack felt heavy on my shoulders, so I put my extra sweater inside a small locker near the ticket desk and kept only the brass key.",
+      "When the gate finally opened, about twelve passengers walked slowly onto the wooden deck. Nobody pushed, shouted, or checked their watches.",
+      "Halfway across the water, the city lights faded behind us and low mist rested quietly on the green hills ahead.",
+      "On the island pier, a tiny corner shop was already open. I bought a wooden bookmark as a souvenir and walked up the calm morning lane."
+    ],
+    "glossary": {
+      "ferry": {
+        "word": "ferry",
+        "lemma": "ferry",
+        "translation": "паром",
+        "partOfSpeech": "noun",
+        "explanation": "A boat that carries passengers across a river or bay.",
+        "example": "The morning ferry takes thirty minutes to reach the island."
+      },
+      "timetable": {
+        "word": "timetable",
+        "lemma": "timetable",
+        "translation": "расписание движения",
+        "partOfSpeech": "noun",
+        "explanation": "A list showing the times when boats, trains, or buses leave and arrive.",
+        "example": "Check the timetable before heading to the station."
+      },
+      "locker": {
+        "word": "locker",
+        "lemma": "locker",
+        "translation": "камера хранения, шкафчик",
+        "partOfSpeech": "noun",
+        "explanation": "A small lockable box where travelers leave bags safely.",
+        "example": "We stored our coats in a station locker for two hours."
+      },
+      "depart": {
+        "word": "depart",
+        "lemma": "depart",
+        "translation": "отправляться",
+        "partOfSpeech": "verb",
+        "explanation": "To leave a port, station, or airport to begin a journey.",
+        "example": "The bus will depart at half past eight."
+      },
+      "souvenir": {
+        "word": "souvenir",
+        "lemma": "souvenir",
+        "translation": "сувенир",
+        "partOfSpeech": "noun",
+        "explanation": "A small item you buy to remember a place you visited.",
+        "example": "She kept a postcard as a souvenir from the coast."
+      }
+    },
+    "quiz": [
+      {
+        "id": "ferry-q1",
+        "question": "Why did the narrator wake up before six?",
+        "options": [
+          "To meet a friend at a café",
+          "To catch the first ferry across the bay",
+          "To buy fruit at the harbor market",
+          "To walk across a stone bridge"
+        ],
+        "correctIndex": 1,
+        "explanation": "The narrator woke up before six to catch the first ferry across the bay."
+      },
+      {
+        "id": "ferry-q2",
+        "question": "What did the narrator leave inside the locker?",
+        "options": [
+          "A wooden bookmark",
+          "A cup of tea",
+          "An extra sweater",
+          "The ferry ticket"
+        ],
+        "correctIndex": 2,
+        "explanation": "The text says the narrator put an extra sweater inside a small locker."
+      },
+      {
+        "id": "ferry-q3",
+        "question": "What was the mood among the passengers on the deck?",
+        "options": [
+          "Calm and unhurried",
+          "Loud and excited",
+          "Nervous about the rain",
+          "Angry about a delay"
+        ],
+        "correctIndex": 0,
+        "explanation": "Passengers walked slowly onto the deck, and nobody pushed or checked their watches."
+      },
+      {
+        "id": "ferry-q4",
+        "question": "What did the narrator buy as a souvenir?",
+        "options": [
+          "A ceramic mug",
+          "A woolen scarf",
+          "A printed map",
+          "A wooden bookmark"
+        ],
+        "correctIndex": 3,
+        "explanation": "At the tiny pier shop, the narrator bought a wooden bookmark."
+      }
+    ],
+    "openPrompt": {
+      "question": "Describe an early morning trip you enjoyed. What made it peaceful?",
+      "targetWords": [
+        "ferry",
+        "timetable",
+        "depart",
+        "souvenir"
+      ],
+      "minWords": 25
+    }
+  },
+  {
+    "id": "story-slow-train-coast",
+    "title": "A Slow Train Along the Coast",
+    "teaser": "Choosing the regional line instead of an express flight changes what you notice between two cities.",
+    "topic": "Slow Travel",
+    "languageCode": "en",
+    "level": "B1",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/slow-train-coast.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "itinerary",
+      "scenic",
+      "detour",
+      "wander",
+      "aisle"
+    ],
+    "paragraphs": [
+      "When planning my autumn itinerary, I replaced a short morning flight with a five-hour regional train along the coast.",
+      "The carriage was half empty. I chose a seat near the aisle so I could step over to the open window whenever the sea came close.",
+      "Unlike highways, the scenic railway follows the curves of the cliffs. One minute there are olive trees; the next, dark water sits right below the tracks.",
+      "At a small hillside stop, the conductor announced a twenty-minute wait for a passing freight train. A few travelers treated it as an unplanned detour.",
+      "I stepped onto the platform, bought a warm fig tart from a paper stall, and watched fishermen fold their nets below.",
+      "By the time we reached the city at dusk, I felt rested instead of rushed. I dropped my bag at the hotel and went out to wander through the narrow side streets."
+    ],
+    "glossary": {
+      "itinerary": {
+        "word": "itinerary",
+        "lemma": "itinerary",
+        "translation": "маршрут, план поездки",
+        "partOfSpeech": "noun",
+        "explanation": "A planned list of stops, transport, and times for a trip.",
+        "example": "We left two empty days on the itinerary for rest."
+      },
+      "scenic": {
+        "word": "scenic",
+        "lemma": "scenic",
+        "translation": "живописный",
+        "partOfSpeech": "adjective",
+        "explanation": "Having attractive natural views along the way.",
+        "example": "The scenic route over the pass takes an extra hour."
+      },
+      "detour": {
+        "word": "detour",
+        "lemma": "detour",
+        "translation": "объезд, крюк в маршруте",
+        "partOfSpeech": "noun",
+        "explanation": "A short side path or pause away from the direct route.",
+        "example": "A quick detour led us to a quiet bakery."
+      },
+      "wander": {
+        "word": "wander",
+        "lemma": "wander",
+        "translation": "бродить без спешки",
+        "partOfSpeech": "verb",
+        "explanation": "To walk slowly around without a fixed plan.",
+        "example": "We like to wander along the river after dinner."
+      },
+      "aisle": {
+        "word": "aisle",
+        "lemma": "aisle",
+        "translation": "проход между рядами",
+        "partOfSpeech": "noun",
+        "explanation": "The narrow walking space between rows of seats.",
+        "example": "She kept her small bag under the seat by the aisle."
+      }
+    },
+    "quiz": [
+      {
+        "id": "coast-q1",
+        "question": "What did the narrator replace with a five-hour regional train?",
+        "options": [
+          "A night bus",
+          "A short morning flight",
+          "A rented car drive",
+          "A ferry crossing"
+        ],
+        "correctIndex": 1,
+        "explanation": "In the first paragraph, the narrator replaced a short morning flight with the regional train."
+      },
+      {
+        "id": "coast-q2",
+        "question": "Why did the train wait at the hillside stop?",
+        "options": [
+          "Because of heavy fog",
+          "To load fruit boxes",
+          "For a passing freight train",
+          "To fix a broken door"
+        ],
+        "correctIndex": 2,
+        "explanation": "The conductor announced a twenty-minute wait for a passing freight train."
+      },
+      {
+        "id": "coast-q3",
+        "question": "What did the narrator buy on the platform?",
+        "options": [
+          "A warm fig tart",
+          "A newspaper",
+          "A cold coffee",
+          "A train map"
+        ],
+        "correctIndex": 0,
+        "explanation": "The narrator bought a warm fig tart from a paper stall."
+      },
+      {
+        "id": "coast-q4",
+        "question": "How did the narrator feel upon arriving at dusk?",
+        "options": [
+          "Exhausted and late",
+          "Rested instead of rushed",
+          "Confused by the station",
+          "Eager to fly home"
+        ],
+        "correctIndex": 1,
+        "explanation": "The story says the narrator arrived feeling rested instead of rushed."
+      }
+    ],
+    "openPrompt": {
+      "question": "Do you prefer fast direct transport or slower scenic routes? Give a reason from your own experience.",
+      "targetWords": [
+        "itinerary",
+        "scenic",
+        "detour",
+        "wander"
+      ],
+      "minWords": 30
+    }
+  },
+  {
+    "id": "story-two-days-off-route",
+    "title": "Two Days Off the Usual Route",
+    "teaser": "A planned stopover between longer flights opens a quiet window into an inland town rarely mentioned in guides.",
+    "topic": "Travel Reflections",
+    "languageCode": "en",
+    "level": "B2",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/two-days-off-route.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "stopover",
+      "embark",
+      "settle in",
+      "hospitality",
+      "hinterland",
+      "panoramic"
+    ],
+    "paragraphs": [
+      "Instead of enduring a cramped overnight connection, I booked a forty-eight-hour stopover in a small coastal city before continuing north.",
+      "After leaving my suitcase at a brick guesthouse, it took only an hour to settle in. The owner drew three quiet cafés on a paper napkin.",
+      "Such understated hospitality softens the edge of unfamiliar places. By afternoon, I no longer felt like someone passing through.",
+      "The next morning I took a local bus into the hinterland, where pine ridges replace glass towers and road signs narrow to wooden arrows.",
+      "From a stone terrace above the orchard, the panoramic view stretched all the way back to the pale line of the harbor.",
+      "The following dawn, ready to embark on the final leg of the trip, I realized the pause had become the part I remembered most clearly."
+    ],
+    "glossary": {
+      "stopover": {
+        "word": "stopover",
+        "lemma": "stopover",
+        "translation": "остановка в пути с ночёвкой",
+        "partOfSpeech": "noun",
+        "explanation": "A planned break in a long journey, lasting a day or more.",
+        "example": "A brief stopover breaks up a twelve-hour flight."
+      },
+      "settle in": {
+        "word": "settle in",
+        "lemma": "settle in",
+        "translation": "освоиться, обжиться",
+        "partOfSpeech": "phrase",
+        "explanation": "To become comfortable in a new place after arriving.",
+        "example": "Give yourself one quiet evening to settle in."
+      },
+      "hospitality": {
+        "word": "hospitality",
+        "lemma": "hospitality",
+        "translation": "гостеприимство",
+        "partOfSpeech": "noun",
+        "explanation": "Warm, thoughtful treatment of guests and travelers.",
+        "example": "Their quiet hospitality made the inn feel like home."
+      },
+      "hinterland": {
+        "word": "hinterland",
+        "lemma": "hinterland",
+        "translation": "внутренние районы, глубинка",
+        "partOfSpeech": "noun",
+        "explanation": "The quieter rural or inland region behind a coast or city.",
+        "example": "The hinterland stays cool even in late summer."
+      },
+      "panoramic": {
+        "word": "panoramic",
+        "lemma": "panoramic",
+        "translation": "панорамный",
+        "partOfSpeech": "adjective",
+        "explanation": "Providing a wide, unbroken view of a landscape.",
+        "example": "The cabin has a panoramic window facing the lake."
+      },
+      "embark": {
+        "word": "embark",
+        "lemma": "embark",
+        "translation": "отправляться в путь, садиться на борт",
+        "partOfSpeech": "verb",
+        "explanation": "To begin a journey or step onto a vessel.",
+        "example": "They prepared to embark on a week-long ferry route."
+      }
+    },
+    "quiz": [
+      {
+        "id": "stopover-q1",
+        "question": "Why did the narrator book a forty-eight-hour stopover?",
+        "options": [
+          "To avoid a cramped overnight connection",
+          "Because the flight was canceled",
+          "To attend a business meeting",
+          "To visit a relative"
+        ],
+        "correctIndex": 0,
+        "explanation": "The text states the narrator booked the stopover instead of enduring a cramped overnight connection."
+      },
+      {
+        "id": "stopover-q2",
+        "question": "What did the guesthouse owner do for the narrator?",
+        "options": [
+          "Offered a free bus ticket",
+          "Drew three quiet cafés on a paper napkin",
+          "Packed a lunch box for the hike",
+          "Reserved a seat on the evening ferry"
+        ],
+        "correctIndex": 1,
+        "explanation": "The owner drew three quiet cafés on a paper napkin."
+      },
+      {
+        "id": "stopover-q3",
+        "question": "What did the landscape look like in the hinterland?",
+        "options": [
+          "Wide sandy beaches",
+          "Busy shopping streets",
+          "Pine ridges and wooden road signs",
+          "Modern train depots"
+        ],
+        "correctIndex": 2,
+        "explanation": "In the hinterland, pine ridges replace glass towers and road signs narrow to wooden arrows."
+      },
+      {
+        "id": "stopover-q4",
+        "question": "What did the narrator realize on the following dawn?",
+        "options": [
+          "The pause had become the most memorable part of the trip",
+          "Two days were far too long for a small city",
+          "The bus schedule was unreliable",
+          "Flying direct would have been better"
+        ],
+        "correctIndex": 0,
+        "explanation": "The narrator realized the pause had become the part remembered most clearly."
+      }
+    ],
+    "openPrompt": {
+      "question": "If you could add a quiet two-day stopover anywhere in the world, what kind of place would you choose and why?",
+      "targetWords": [
+        "stopover",
+        "settle in",
+        "hospitality",
+        "hinterland",
+        "panoramic"
+      ],
+      "minWords": 35
+    }
+  }
+]

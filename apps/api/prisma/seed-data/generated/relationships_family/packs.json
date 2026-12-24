@@ -1,0 +1,80 @@
+[
+  {
+    "key": "pack_relationships_a2",
+    "name": {
+      "ru": "Семья и близкие: база",
+      "en": "Family & Close Ones: Essentials",
+      "de": "Familie & Nahestehende: Grundlagen"
+    },
+    "level": "A2",
+    "interestKey": "relationships_family",
+    "meaningKeys": [
+      "rf_relative_noun",
+      "rf_sibling_noun",
+      "rf_partner_romantic",
+      "rf_trust_verb",
+      "rf_trust_noun",
+      "rf_care_verb",
+      "rf_argue_verb",
+      "rf_forgive_verb",
+      "rf_miss_someone",
+      "rf_invite_verb",
+      "rf_visit_verb",
+      "rf_celebrate_verb",
+      "rf_introduce_verb",
+      "rf_get_along_phrase"
+    ]
+  },
+  {
+    "key": "pack_relationships_b1",
+    "name": {
+      "ru": "Общение, поддержка и быт",
+      "en": "Support, Habits & Connection",
+      "de": "Unterstützung, Alltag & Verbindung"
+    },
+    "level": "B1",
+    "interestKey": "relationships_family",
+    "meaningKeys": [
+      "rf_partner_business",
+      "rf_care_noun",
+      "rf_household_noun",
+      "rf_upbringing_noun",
+      "rf_support_verb",
+      "rf_support_noun",
+      "rf_apologize_verb",
+      "rf_compromise_noun",
+      "rf_compromise_verb",
+      "rf_rely_on_phrase",
+      "rf_keep_in_touch_phrase",
+      "rf_catch_up_phrase",
+      "rf_make_up_phrase",
+      "rf_reliable_adj",
+      "rf_supportive_adj"
+    ]
+  },
+  {
+    "key": "pack_relationships_b2",
+    "name": {
+      "ru": "Границы и глубокие отношения",
+      "en": "Boundaries & Deeper Bonds",
+      "de": "Grenzen & tiefe Bindungen"
+    },
+    "level": "B2",
+    "interestKey": "relationships_family",
+    "meaningKeys": [
+      "rf_boundary_noun",
+      "rf_resentment_noun",
+      "rf_affection_noun",
+      "rf_reconcile_verb",
+      "rf_confide_verb",
+      "rf_drift_apart_phrase",
+      "rf_take_for_granted_phrase",
+      "rf_upfront_adj",
+      "rf_estranged_adj",
+      "rf_kinship_noun",
+      "rf_reciprocate_verb",
+      "rf_unconditional_adj",
+      "rf_rapport_noun"
+    ]
+  }
+]

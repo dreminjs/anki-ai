@@ -1,0 +1,419 @@
+[
+  {
+    "id": "story-lantern-evening",
+    "title": "The Evening of Paper Lanterns",
+    "teaser": "Once a year, a quiet river town puts away its bright street lamps and walks slowly beside warm paper light.",
+    "topic": "Culture & Traditions",
+    "languageCode": "en",
+    "level": "A2",
+    "readingMinutes": 2,
+    "coverUrl": "/stories/lantern-evening.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "custom",
+      "festival",
+      "lantern",
+      "candle",
+      "gather",
+      "host"
+    ],
+    "paragraphs": [
+      "Every October, the town celebrates a small autumn festival near the river. It is an old custom, and nobody remembers who started it.",
+      "In the afternoon, neighbors carry wooden tables into the square. People bring warm soup, bread, and cups of spiced tea to share.",
+      "When the sky turns dark, each family opens a thin paper lantern. Inside every lantern sits a single white candle.",
+      "There is no loud music or fast parade. Instead, people gather on the stone bridge and talk in low voices.",
+      "An older host at the corner café hands out extra matches and smiles. He has watched this evening for forty years.",
+      "One by one, the small lights are placed along the river wall. Their soft reflections stay on the water until midnight.",
+      "Around ten o'clock, families walk home slowly. The square is quiet again, smelling faintly of rain, tea, and warm wax."
+    ],
+    "glossary": {
+      "custom": {
+        "word": "custom",
+        "lemma": "custom",
+        "translation": "обычай, принятая традиция",
+        "partOfSpeech": "noun",
+        "explanation": "A way of doing something that a community has followed for a long time.",
+        "example": "It is a local custom to leave shoes near the door."
+      },
+      "festival": {
+        "word": "festival",
+        "lemma": "festival",
+        "translation": "фестиваль, народный праздник",
+        "partOfSpeech": "noun",
+        "explanation": "A special day of celebration shared by a town or community.",
+        "example": "The autumn festival brings the whole town together."
+      },
+      "lantern": {
+        "word": "lantern",
+        "lemma": "lantern",
+        "translation": "фонарь, бумажный фонарик",
+        "partOfSpeech": "noun",
+        "explanation": "A lamp inside a paper or glass case used during evening events.",
+        "example": "Soft paper lanterns lined the bridge after sunset."
+      },
+      "candle": {
+        "word": "candle",
+        "lemma": "candle",
+        "translation": "свеча",
+        "partOfSpeech": "noun",
+        "explanation": "A stick of wax with a string inside that burns for soft light.",
+        "example": "She placed a lit candle on the window ledge."
+      },
+      "gather": {
+        "word": "gather",
+        "lemma": "gather",
+        "translation": "собираться вместе",
+        "partOfSpeech": "verb",
+        "explanation": "To come together in one place as a group or neighborhood.",
+        "example": "Families gather on the bridge every October."
+      },
+      "host": {
+        "word": "host",
+        "lemma": "host",
+        "translation": "хозяин (принимающий гостей)",
+        "partOfSpeech": "noun",
+        "explanation": "A person who welcomes visitors and helps them feel comfortable.",
+        "example": "The host poured warm tea as we sat down."
+      }
+    },
+    "quiz": [
+      {
+        "id": "lantern-q1",
+        "question": "When does the town hold its lantern festival?",
+        "options": [
+          "Every April",
+          "Every July",
+          "Every October",
+          "Every December"
+        ],
+        "correctIndex": 2,
+        "explanation": "The story begins by saying the town celebrates the festival every October."
+      },
+      {
+        "id": "lantern-q2",
+        "question": "What sits inside each paper lantern?",
+        "options": [
+          "A small battery bulb",
+          "A single white candle",
+          "A folded letter",
+          "Dried autumn leaves"
+        ],
+        "correctIndex": 1,
+        "explanation": "Inside every lantern sits a single white candle."
+      },
+      {
+        "id": "lantern-q3",
+        "question": "What is the atmosphere on the stone bridge?",
+        "options": [
+          "Loud music and fast dancing",
+          "Quiet voices and calm conversation",
+          "A busy street market",
+          "A formal speech from the mayor"
+        ],
+        "correctIndex": 1,
+        "explanation": "There is no loud music; people gather and talk in low voices."
+      },
+      {
+        "id": "lantern-q4",
+        "question": "What does the café host hand out?",
+        "options": [
+          "Paper maps",
+          "Warm blankets",
+          "Extra matches",
+          "Free lanterns"
+        ],
+        "correctIndex": 2,
+        "explanation": "The older host at the corner café hands out extra matches."
+      }
+    ],
+    "openPrompt": {
+      "question": "Describe a calm evening custom or small holiday tradition in your town or family.",
+      "targetWords": [
+        "custom",
+        "festival",
+        "lantern",
+        "candle",
+        "gather"
+      ],
+      "minWords": 25
+    }
+  },
+  {
+    "id": "story-sunday-tea-table",
+    "title": "The Quiet Rules of the Tea Table",
+    "teaser": "A chipped ceramic teapot teaches a guest that hospitality rarely announces itself out loud.",
+    "topic": "Culture & Traditions",
+    "languageCode": "en",
+    "level": "B1",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/sunday-tea-table.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "hospitality",
+      "greeting",
+      "generation",
+      "heirloom",
+      "toast",
+      "blessing"
+    ],
+    "paragraphs": [
+      "When Daniel visited his partner's parents for the first time, he prepared carefully. He practiced a polite greeting and brought a box of biscuits.",
+      "Nobody tested him on formal rules. Instead, the family's hospitality showed itself in small, steady gestures around the kitchen table.",
+      "His host always filled the oldest cups first before pouring her own. It was a habit kept across more than one generation, done without comment.",
+      "In the center sat a heavy ceramic teapot with a faint chip on the lid. Later, Daniel learned it was a family heirloom saved from a move fifty years ago.",
+      "Before anyone lifted a cup, her grandfather offered a short toast to a calm season and good health. Nobody called it a speech; it sounded like a quiet blessing.",
+      "By the time rain began tapping against the glass, Daniel stopped worrying about saying the wrong thing. Warm water refilled the pot, and the afternoon stretched easily.",
+      "He left understanding that real customs do not demand perfection. They simply ask you to sit down, pay attention, and leave the table a little warmer than you found it."
+    ],
+    "glossary": {
+      "hospitality": {
+        "word": "hospitality",
+        "lemma": "hospitality",
+        "translation": "гостеприимство, радушие",
+        "partOfSpeech": "noun",
+        "explanation": "Warm, generous care shown to guests and visitors.",
+        "example": "Their quiet hospitality made the evening feel effortless."
+      },
+      "greeting": {
+        "word": "greeting",
+        "lemma": "greeting",
+        "translation": "приветствие, поздравление",
+        "partOfSpeech": "noun",
+        "explanation": "A polite word or gesture used when meeting someone.",
+        "example": "He practiced a short greeting before knocking on the door."
+      },
+      "generation": {
+        "word": "generation",
+        "lemma": "generation",
+        "translation": "поколение",
+        "partOfSpeech": "noun",
+        "explanation": "People of roughly the same age within a family or society.",
+        "example": "Each generation keeps a slightly different version of the recipe."
+      },
+      "heirloom": {
+        "word": "heirloom",
+        "lemma": "heirloom",
+        "translation": "семейная реликвия",
+        "partOfSpeech": "noun",
+        "explanation": "A cherished object passed through a family over many years.",
+        "example": "The teapot was an heirloom kept for fifty years."
+      },
+      "toast": {
+        "word": "toast",
+        "lemma": "toast",
+        "translation": "тост (застольная речь)",
+        "partOfSpeech": "noun",
+        "explanation": "A brief good wish offered before raising cups or glasses together.",
+        "example": "Her grandfather offered a short toast to good health."
+      },
+      "blessing": {
+        "word": "blessing",
+        "lemma": "blessing",
+        "translation": "благословение, доброе пожелание",
+        "partOfSpeech": "noun",
+        "explanation": "A sincere wish for well-being and calm fortune.",
+        "example": "His words sounded less like a speech and more like a blessing."
+      }
+    },
+    "quiz": [
+      {
+        "id": "tea-q1",
+        "question": "What did Daniel bring to the house?",
+        "options": [
+          "A new ceramic teapot",
+          "A box of biscuits",
+          "A bottle of fruit juice",
+          "Fresh flowers from the garden"
+        ],
+        "correctIndex": 1,
+        "explanation": "Daniel practiced a polite greeting and brought a box of biscuits."
+      },
+      {
+        "id": "tea-q2",
+        "question": "Who got tea poured into their cups first?",
+        "options": [
+          "The youngest children",
+          "The guest from out of town",
+          "The people with the oldest cups",
+          "The host herself"
+        ],
+        "correctIndex": 2,
+        "explanation": "His host always filled the oldest cups first before pouring her own."
+      },
+      {
+        "id": "tea-q3",
+        "question": "Why was the ceramic teapot special?",
+        "options": [
+          "It was bought abroad last summer",
+          "It was a family heirloom from fifty years ago",
+          "It was painted by Daniel's partner",
+          "It was only used once a decade"
+        ],
+        "correctIndex": 1,
+        "explanation": "It was a family heirloom saved from a move fifty years ago."
+      },
+      {
+        "id": "tea-q4",
+        "question": "What did Daniel realize by the end of the visit?",
+        "options": [
+          "Guests must memorize every rule",
+          "Tea should never be refilled",
+          "Real customs value presence over perfection",
+          "Speeches should last ten minutes"
+        ],
+        "correctIndex": 2,
+        "explanation": "He left understanding that real customs do not demand perfection."
+      }
+    ],
+    "openPrompt": {
+      "question": "What small gesture at the table makes you feel genuinely welcome in someone's home?",
+      "targetWords": [
+        "hospitality",
+        "greeting",
+        "generation",
+        "heirloom",
+        "toast"
+      ],
+      "minWords": 30
+    }
+  },
+  {
+    "id": "story-winter-solstice-craft",
+    "title": "Mending a Bowl Before the Solstice",
+    "teaser": "In a small northern workshop, fixing cracked pottery becomes a slow winter ritual rather than a chore.",
+    "topic": "Culture & Traditions",
+    "languageCode": "en",
+    "level": "B2",
+    "readingMinutes": 4,
+    "coverUrl": "/stories/winter-solstice-craft.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "solstice",
+      "artisan",
+      "craft",
+      "ritual",
+      "unspoken",
+      "reverence"
+    ],
+    "paragraphs": [
+      "During the week before the winter solstice, Marta opens the shutters of her studio at noon to catch the pale northern light.",
+      "She is not a famous artist, only a careful artisan who spends December repairing chipped stoneware brought in by neighbors.",
+      "There is a quiet etiquette inside the room. Visitors unwrap their broken bowls on a wool cloth and describe where the piece came from.",
+      "Her craft moves slowly. Mixing natural lacquer and pressing fine gold dust along a hairline crack cannot be rushed on a cold afternoon.",
+      "Over the years, mending has turned into an annual ritual for people who refuse to replace everything the moment it fractures.",
+      "An unspoken agreement runs through the workshop: a mended scar belongs to the object's story instead of ruining its value.",
+      "When Marta hands a finished bowl back, she holds it with both hands — not out of ceremony, but out of plain reverence for patient work."
+    ],
+    "glossary": {
+      "solstice": {
+        "word": "solstice",
+        "lemma": "solstice",
+        "translation": "солнцестояние",
+        "partOfSpeech": "noun",
+        "explanation": "The shortest day of winter or longest day of summer, often marked by quiet customs.",
+        "example": "She repairs her favorite bowls during the week before the winter solstice."
+      },
+      "artisan": {
+        "word": "artisan",
+        "lemma": "artisan",
+        "translation": "ремесленник, мастер",
+        "partOfSpeech": "noun",
+        "explanation": "A skilled craftsperson who makes or restores traditional objects by hand.",
+        "example": "The artisan worked beside the window to catch the winter light."
+      },
+      "craft": {
+        "word": "craft",
+        "lemma": "craft",
+        "translation": "ремесло, традиционное мастерство",
+        "partOfSpeech": "noun",
+        "explanation": "Skillful handwork developed through patience and practice.",
+        "example": "Her craft requires steady hands and calm attention."
+      },
+      "ritual": {
+        "word": "ritual",
+        "lemma": "ritual",
+        "translation": "ритуал, устойчивый обряд",
+        "partOfSpeech": "noun",
+        "explanation": "A repeated, meaningful practice followed in a thoughtful way.",
+        "example": "Bringing broken dishes in December became a neighborhood ritual."
+      },
+      "unspoken": {
+        "word": "unspoken",
+        "lemma": "unspoken",
+        "translation": "негласный, невысказанный",
+        "partOfSpeech": "adjective",
+        "explanation": "Shared and understood without being explicitly stated.",
+        "example": "An unspoken rule kept voices low inside the workshop."
+      },
+      "reverence": {
+        "word": "reverence",
+        "lemma": "reverence",
+        "translation": "глубокое почтение, благоговение",
+        "partOfSpeech": "noun",
+        "explanation": "Calm, deep respect for an object, place, or tradition.",
+        "example": "She held the restored bowl with quiet reverence."
+      }
+    },
+    "quiz": [
+      {
+        "id": "solstice-q1",
+        "question": "Why does Marta open her shutters at noon?",
+        "options": [
+          "To greet the street parade",
+          "To catch the pale northern light",
+          "To cool down the kiln",
+          "To signal that repairs are free"
+        ],
+        "correctIndex": 1,
+        "explanation": "She opens the shutters at noon to catch the pale northern light."
+      },
+      {
+        "id": "solstice-q2",
+        "question": "What do neighbors bring into Marta's studio in December?",
+        "options": [
+          "Woven wool tapestries",
+          "Chipped stoneware bowls",
+          "Antique wooden chairs",
+          "Brass candlesticks"
+        ],
+        "correctIndex": 1,
+        "explanation": "She spends December repairing chipped stoneware brought in by neighbors."
+      },
+      {
+        "id": "solstice-q3",
+        "question": "What is the unspoken agreement in the workshop?",
+        "options": [
+          "Every bowl must look brand new",
+          "Repairs should be finished in one hour",
+          "A mended scar belongs to the object's story",
+          "Only antique dishes are accepted"
+        ],
+        "correctIndex": 2,
+        "explanation": "A mended scar belongs to the object's story instead of ruining its value."
+      },
+      {
+        "id": "solstice-q4",
+        "question": "Why does Marta return finished bowls with both hands?",
+        "options": [
+          "Because the lacquer is still wet",
+          "Out of plain reverence for patient work",
+          "Because visitors expect a formal bow",
+          "Because the bowls are too heavy"
+        ],
+        "correctIndex": 1,
+        "explanation": "She holds it with both hands out of plain reverence for patient work."
+      }
+    ],
+    "openPrompt": {
+      "question": "Is there an object you prefer to repair rather than replace? Explain what tradition or ritual it represents to you.",
+      "targetWords": [
+        "solstice",
+        "artisan",
+        "craft",
+        "ritual",
+        "reverence"
+      ],
+      "minWords": 35
+    }
+  }
+]

@@ -1,0 +1,847 @@
+[
+  {
+    "lemma": "backup",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "backups", "correctedForm": "backups", "kind": "FORM" },
+      { "rawInput": "back up", "correctedForm": "backup", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "it_backup_copy",
+        "word": "backup",
+        "translation": "резервная копия",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "An extra copy of files or data stored safely in case the original is lost or damaged.",
+        "explanationTranslation": "Дополнительная копия файлов или данных, сохранённая на случай потери или повреждения оригинала.",
+        "synonyms": ["copy", "archive"],
+        "example": "I keep a weekly backup of my work folders on an external drive.",
+        "exampleTranslation": "Я храню еженедельную резервную копию рабочих папок на внешнем диске."
+      }
+    ]
+  },
+  {
+    "lemma": "folder",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "folders", "correctedForm": "folders", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_folder_dir",
+        "word": "folder",
+        "translation": "папка (на компьютере)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A digital container on a computer or cloud drive used to organize files.",
+        "explanationTranslation": "Цифровой контейнер на компьютере или в облачном хранилище для организации файлов.",
+        "synonyms": ["directory"],
+        "example": "Move the screenshots into the project folder so they are easy to find.",
+        "exampleTranslation": "Перенесите скриншоты в папку проекта, чтобы их было легко найти."
+      }
+    ]
+  },
+  {
+    "lemma": "shortcut",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "shortcuts", "correctedForm": "shortcuts", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_shortcut_key",
+        "word": "shortcut",
+        "translation": "ярлык, горячая клавиша",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A quick key combination or desktop icon that opens a program or performs an action immediately.",
+        "explanationTranslation": "Быстрое сочетание клавиш или значок на рабочем столе для мгновенного запуска программы или действия.",
+        "synonyms": ["hotkey", "keybinding"],
+        "example": "Learning one new keyboard shortcut a week saves surprising amounts of time.",
+        "exampleTranslation": "Изучение одной новой горячей клавиши в неделю экономит неожиданно много времени."
+      }
+    ]
+  },
+  {
+    "lemma": "browser",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "browsers", "correctedForm": "browsers", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_browser_app",
+        "word": "browser",
+        "translation": "браузер",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "An application used to open and read websites on the internet.",
+        "explanationTranslation": "Приложение, которое используется для открытия и просмотра сайтов в интернете.",
+        "synonyms": ["web browser"],
+        "example": "She closed twenty browser tabs before starting the video call.",
+        "exampleTranslation": "Она закрыла двадцать вкладок браузера перед началом видеозвонка."
+      }
+    ]
+  },
+  {
+    "lemma": "download",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "downloaded", "correctedForm": "downloaded", "kind": "FORM" },
+      { "rawInput": "downloading", "correctedForm": "downloading", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_download_file",
+        "word": "download",
+        "translation": "скачивать, загружать (на устройство)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To copy a file, app, or document from the internet onto your own device.",
+        "explanationTranslation": "Скопировать файл, приложение или документ из интернета на своё устройство.",
+        "synonyms": ["save", "fetch"],
+        "example": "Download the PDF guide before you get on the train.",
+        "exampleTranslation": "Скачайте PDF-руководство перед тем, как сесть в поезд."
+      }
+    ]
+  },
+  {
+    "lemma": "upload",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "uploaded", "correctedForm": "uploaded", "kind": "FORM" },
+      { "rawInput": "uploading", "correctedForm": "uploading", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_upload_file",
+        "word": "upload",
+        "translation": "загружать (в интернет / на сервер)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To send a file from your device to a website, cloud drive, or remote server.",
+        "explanationTranslation": "Отправить файл со своего устройства на сайт, в облачное хранилище или на удалённый сервер.",
+        "synonyms": ["send up", "publish"],
+        "example": "Please upload the final design files before Friday afternoon.",
+        "exampleTranslation": "Пожалуйста, загрузите финальные файлы макета до вечера пятницы."
+      }
+    ]
+  },
+  {
+    "lemma": "password",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "passwords", "correctedForm": "passwords", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_password_secret",
+        "word": "password",
+        "translation": "пароль",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A secret word or combination of characters used to confirm your identity and unlock an account.",
+        "explanationTranslation": "Секретное слово или комбинация символов для подтверждения личности и входа в аккаунт.",
+        "synonyms": ["passcode", "passphrase"],
+        "example": "Use a different password for your email and your bank account.",
+        "exampleTranslation": "Используйте разные пароли для электронной почты и банковского аккаунта."
+      }
+    ]
+  },
+  {
+    "lemma": "update",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "updated", "correctedForm": "updated", "kind": "FORM" },
+      { "rawInput": "updating", "correctedForm": "updating", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_update_software",
+        "word": "update",
+        "translation": "обновлять (программу / систему)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To install the newest version of an app or operating system to get fixes and improvements.",
+        "explanationTranslation": "Установить последнюю версию приложения или операционной системы ради исправлений и улучшений.",
+        "synonyms": ["upgrade", "refresh"],
+        "example": "I always update my laptop in the evening so it never interrupts my work.",
+        "exampleTranslation": "Я всегда обновляю ноутбук вечером, чтобы это не мешало работе."
+      },
+      {
+        "key": "it_update_release",
+        "word": "update",
+        "translation": "обновление",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A newer release of software that fixes bugs or adds small improvements.",
+        "explanationTranslation": "Более новая версия программы, исправляющая ошибки или добавляющая небольшие улучшения.",
+        "synonyms": ["release", "version"],
+        "example": "The latest update made the app open twice as fast.",
+        "exampleTranslation": "Последнее обновление заставило приложение открываться вдвое быстрее."
+      }
+    ]
+  },
+  {
+    "lemma": "search",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "searched", "correctedForm": "searched", "kind": "FORM" },
+      { "rawInput": "searching", "correctedForm": "searching", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_search_query",
+        "word": "search",
+        "translation": "искать (в системе / интернете)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To look for specific files, messages, or information by typing keywords.",
+        "explanationTranslation": "Находить нужные файлы, сообщения или информацию с помощью ключевых слов.",
+        "synonyms": ["look up", "find"],
+        "example": "You can search old notes by date or by tag.",
+        "exampleTranslation": "Вы можете искать старые заметки по дате или по тегу."
+      }
+    ]
+  },
+  {
+    "lemma": "click",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "clicked", "correctedForm": "clicked", "kind": "FORM" },
+      { "rawInput": "clicking", "correctedForm": "clicking", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_click_button",
+        "word": "click",
+        "translation": "нажимать (кнопкой мыши)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To press a mouse button or trackpad once on a link, icon, or button.",
+        "explanationTranslation": "Нажать кнопку мыши или трекпад по ссылке, значку или кнопке.",
+        "synonyms": ["press", "select"],
+        "example": "Click the small icon in the top corner to save your changes.",
+        "exampleTranslation": "Нажмите на небольшой значок в верхнем углу, чтобы сохранить изменения."
+      }
+    ]
+  },
+  {
+    "lemma": "screen",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "screens", "correctedForm": "screens", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_screen_display",
+        "word": "screen",
+        "translation": "экран",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The flat surface of a phone, tablet, or monitor that displays text and images.",
+        "explanationTranslation": "Плоская поверхность телефона, планшета или монитора, отображающая текст и изображения.",
+        "synonyms": ["display", "monitor"],
+        "example": "I lower the brightness of my screen after nine in the evening.",
+        "exampleTranslation": "Я уменьшаю яркость экрана после девяти вечера."
+      }
+    ]
+  },
+  {
+    "lemma": "keyboard",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "keyboards", "correctedForm": "keyboards", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_keyboard_input",
+        "word": "keyboard",
+        "translation": "клавиатура",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The set of keys used to type letters, numbers, and commands into a computer.",
+        "explanationTranslation": "Набор клавиш для ввода букв, цифр и команд в компьютер.",
+        "synonyms": ["keypad"],
+        "example": "A quiet mechanical keyboard makes long writing sessions more comfortable.",
+        "exampleTranslation": "Тихая механическая клавиатура делает долгую работу с текстом комфортнее."
+      }
+    ]
+  },
+  {
+    "lemma": "settings",
+    "frequency": "EVERYDAY",
+    "meanings": [
+      {
+        "key": "it_settings_menu",
+        "word": "settings",
+        "translation": "настройки",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The menu in an app or device where you change preferences like language, sound, or privacy.",
+        "explanationTranslation": "Меню в приложении или устройстве, где меняются параметры: язык, звук, конфиденциальность.",
+        "synonyms": ["preferences", "options"],
+        "example": "Open settings to turn off sounds you do not need.",
+        "exampleTranslation": "Откройте настройки, чтобы отключить ненужные звуки."
+      }
+    ]
+  },
+  {
+    "lemma": "bug",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "bugs", "correctedForm": "bugs", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_bug_defect",
+        "word": "bug",
+        "translation": "ошибка (в программе), баг",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "An unexpected flaw in software that causes it to behave incorrectly or crash.",
+        "explanationTranslation": "Неожиданная ошибка в программе, из-за которой она работает неправильно или завершается сбоем.",
+        "synonyms": ["defect", "glitch"],
+        "example": "A tiny bug in the date filter hid messages from last month.",
+        "exampleTranslation": "Небольшой баг в фильтре дат скрывал сообщения за прошлый месяц."
+      }
+    ]
+  },
+  {
+    "lemma": "feature",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "features", "correctedForm": "features", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_feature_capability",
+        "word": "feature",
+        "translation": "функция, возможность (продукта)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A specific capability or function built into an app or service for users.",
+        "explanationTranslation": "Конкретная функция или возможность, встроенная в приложение или сервис.",
+        "synonyms": ["capability", "function"],
+        "example": "The offline reading feature is useful on long flights.",
+        "exampleTranslation": "Функция чтения офлайн полезна во время долгих перелётов."
+      }
+    ]
+  },
+  {
+    "lemma": "database",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "databases", "correctedForm": "databases", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_database_storage",
+        "word": "database",
+        "translation": "база данных",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "An organized collection of structured data that software can quickly read, update, and search.",
+        "explanationTranslation": "Организованное хранилище структурированных данных, с которым программа быстро работает.",
+        "synonyms": ["data store", "repository"],
+        "example": "Every new order is saved to the database within a second.",
+        "exampleTranslation": "Каждый новый заказ сохраняется в базу данных меньше чем за секунду."
+      }
+    ]
+  },
+  {
+    "lemma": "interface",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "interfaces", "correctedForm": "interfaces", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_interface_ui",
+        "word": "interface",
+        "translation": "интерфейс",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The visual layout and controls through which a person interacts with software.",
+        "explanationTranslation": "Визуальная структура и элементы управления, через которые человек взаимодействует с программой.",
+        "synonyms": ["UI", "layout"],
+        "example": "A clean interface helps new users understand the tool without reading a manual.",
+        "exampleTranslation": "Чистый интерфейс помогает новым пользователям разобраться в инструменте без инструкции."
+      }
+    ]
+  },
+  {
+    "lemma": "network",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "networks", "correctedForm": "networks", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_network_connection",
+        "word": "network",
+        "translation": "сеть (компьютерная)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A group of connected computers and devices that share data with each other.",
+        "explanationTranslation": "Группа соединённых компьютеров и устройств, которые обмениваются данными.",
+        "synonyms": ["connection", "mesh"],
+        "example": "The office network slowed down briefly while everyone joined the call.",
+        "exampleTranslation": "Офисная сеть ненадолго замедлилась, когда все подключились к звонку."
+      }
+    ]
+  },
+  {
+    "lemma": "server",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "servers", "correctedForm": "servers", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_server_host",
+        "word": "server",
+        "translation": "сервер",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A computer or program that stores data and responds to requests from other devices.",
+        "explanationTranslation": "Компьютер или программа, которые хранят данные и отвечают на запросы других устройств.",
+        "synonyms": ["host", "node"],
+        "example": "The server responded normally once we restarted the background worker.",
+        "exampleTranslation": "Сервер начал отвечать нормально, как только мы перезапустили фоновый процесс."
+      }
+    ]
+  },
+  {
+    "lemma": "cloud",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "it_cloud_computing",
+        "word": "cloud",
+        "translation": "облако (облачное хранилище)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Remote servers accessed over the internet where files and applications are stored and run.",
+        "explanationTranslation": "Удалённые серверы в интернете, на которых хранятся файлы и работают приложения.",
+        "synonyms": ["cloud storage"],
+        "example": "Because the notes live in the cloud, I can edit them from any device.",
+        "exampleTranslation": "Поскольку заметки хранятся в облаке, я могу редактировать их с любого устройства."
+      }
+    ]
+  },
+  {
+    "lemma": "notification",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "notifications", "correctedForm": "notifications", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_notification_alert",
+        "word": "notification",
+        "translation": "уведомление",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A short message or alert from an app letting you know about an event or update.",
+        "explanationTranslation": "Короткое сообщение или сигнал от приложения о новом событии или обновлении.",
+        "synonyms": ["alert", "ping"],
+        "example": "Turning off non-urgent notifications helped her concentrate in the morning.",
+        "exampleTranslation": "Отключение несрочных уведомлений помогло ей сосредоточиться по утрам."
+      }
+    ]
+  },
+  {
+    "lemma": "debug",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "debugged", "correctedForm": "debugged", "kind": "FORM" },
+      { "rawInput": "debugging", "correctedForm": "debugging", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_debug_issue",
+        "word": "debug",
+        "translation": "отлаживать, искать ошибку",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To trace and fix the cause of an error in code or a system.",
+        "explanationTranslation": "Находить и устранять причину ошибки в коде или системе.",
+        "synonyms": ["troubleshoot", "diagnose"],
+        "example": "He spent twenty quiet minutes debugging the login form before lunch.",
+        "exampleTranslation": "Он провёл двадцать спокойных минут, отлаживая форму входа перед обедом."
+      }
+    ]
+  },
+  {
+    "lemma": "patch",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "patches", "correctedForm": "patches", "kind": "FORM" },
+      { "rawInput": "patched", "correctedForm": "patched", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_patch_fix",
+        "word": "patch",
+        "translation": "патч, исправление",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A small code update released to fix a specific bug or security issue.",
+        "explanationTranslation": "Небольшое обновление кода для исправления конкретной ошибки или уязвимости.",
+        "synonyms": ["hotfix", "fix"],
+        "example": "The team released a small patch to resolve the audio delay.",
+        "exampleTranslation": "Команда выпустила небольшой патч, чтобы устранить задержку звука."
+      },
+      {
+        "key": "it_patch_apply",
+        "word": "patch",
+        "translation": "устанавливать исправление",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To apply a targeted fix to software without rebuilding the whole release.",
+        "explanationTranslation": "Применить точечное исправление к программе без полного перевыпуска.",
+        "synonyms": ["fix", "remediate"],
+        "example": "We patched the server immediately after the report arrived.",
+        "exampleTranslation": "Мы сразу обновили сервер исправлением, как только пришёл отчёт."
+      }
+    ]
+  },
+  {
+    "lemma": "sync",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "synced", "correctedForm": "synced", "kind": "FORM" },
+      { "rawInput": "syncing", "correctedForm": "syncing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_sync_data",
+        "word": "sync",
+        "translation": "синхронизировать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To keep files or data identical across two or more devices automatically.",
+        "explanationTranslation": "Автоматически поддерживать одинаковые файлы или данные на двух и более устройствах.",
+        "synonyms": ["synchronize", "mirror"],
+        "example": "My reading progress failed to sync because the subway lost signal.",
+        "exampleTranslation": "Прогресс чтения не синхронизировался, потому что в метро пропала связь."
+      }
+    ]
+  },
+  {
+    "lemma": "credential",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "credentials", "correctedForm": "credentials", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_credential_auth",
+        "word": "credential",
+        "translation": "учётные данные",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Information such as a username, password, or access key used to verify identity.",
+        "explanationTranslation": "Данные вроде логина, пароля или ключа доступа для проверки личности.",
+        "synonyms": ["login", "token"],
+        "example": "Store API credentials in environment variables, never in source code.",
+        "exampleTranslation": "Храните учётные данные API в переменных окружения, а не в исходном коде."
+      }
+    ]
+  },
+  {
+    "lemma": "queue",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "queues", "correctedForm": "queues", "kind": "FORM" },
+      { "rawInput": "queued", "correctedForm": "queued", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_queue_tasks",
+        "word": "queue",
+        "translation": "очередь (задач)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "An ordered line of background tasks waiting to be processed one by one.",
+        "explanationTranslation": "Упорядоченный список фоновых задач, ожидающих последовательной обработки.",
+        "synonyms": ["backlog", "line"],
+        "example": "Email notifications sit in a queue until a worker picks them up.",
+        "exampleTranslation": "Письма с уведомлениями ждут в очереди, пока обработчик их не заберёт."
+      }
+    ]
+  },
+  {
+    "lemma": "prompt",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "prompts", "correctedForm": "prompts", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_prompt_instruction",
+        "word": "prompt",
+        "translation": "запрос, подсказка (для ИИ или консоли)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "An input text or instruction given to a command line or an AI model to produce a response.",
+        "explanationTranslation": "Входной текст или инструкция для командной строки или ИИ-модели, чтобы получить ответ.",
+        "synonyms": ["instruction", "query"],
+        "example": "A clear, specific prompt usually gives much better results than a vague one.",
+        "exampleTranslation": "Чёткий и конкретный запрос обычно даёт гораздо лучший результат, чем размытый."
+      }
+    ]
+  },
+  {
+    "lemma": "latency",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "it_latency_delay",
+        "word": "latency",
+        "translation": "задержка (отклика сети)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The time delay between sending a request and receiving the first response.",
+        "explanationTranslation": "Время ожидания между отправкой запроса и получением первого ответа.",
+        "synonyms": ["delay", "lag"],
+        "example": "Moving the server closer to users cut latency in half.",
+        "exampleTranslation": "Перенос сервера ближе к пользователям сократил задержку вдвое."
+      }
+    ]
+  },
+  {
+    "lemma": "bandwidth",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "it_bandwidth_capacity",
+        "word": "bandwidth",
+        "translation": "пропускная способность",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The maximum amount of data a network connection can transfer in a given time.",
+        "explanationTranslation": "Максимальный объём данных, который сеть может передать за единицу времени.",
+        "synonyms": ["capacity", "bit rate"],
+        "example": "Compressing images reduces bandwidth use on mobile connections.",
+        "exampleTranslation": "Сжатие изображений снижает расход пропускной способности на мобильной связи."
+      }
+    ]
+  },
+  {
+    "lemma": "encryption",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "it_encryption_security",
+        "word": "encryption",
+        "translation": "шифрование",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The process of turning readable data into a coded form so only authorized parties can read it.",
+        "explanationTranslation": "Преобразование читаемых данных в закодированный вид, доступный только авторизованным получателям.",
+        "synonyms": ["ciphering", "encoding"],
+        "example": "End-to-end encryption protects private messages while they travel across the web.",
+        "exampleTranslation": "Сквозное шифрование защищает личные сообщения во время передачи по сети."
+      }
+    ]
+  },
+  {
+    "lemma": "scalable",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "it_scalable_system",
+        "word": "scalable",
+        "translation": "масштабируемый",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Able to handle a growing number of users or tasks without slowing down or failing.",
+        "explanationTranslation": "Способный выдерживать рост числа пользователей или задач без замедления и сбоев.",
+        "synonyms": ["expandable", "flexible"],
+        "example": "We chose a scalable design so the service stays steady during peak hours.",
+        "exampleTranslation": "Мы выбрали масштабируемую архитектуру, чтобы сервис оставался стабильным в часы пик."
+      }
+    ]
+  },
+  {
+    "lemma": "outage",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "outages", "correctedForm": "outages", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_outage_downtime",
+        "word": "outage",
+        "translation": "сбой, простой (сервиса)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A period when a service, website, or network stops working unexpectedly.",
+        "explanationTranslation": "Период, когда сервис, сайт или сеть неожиданно перестают работать.",
+        "synonyms": ["downtime", "disruption"],
+        "example": "The brief outage lasted eleven minutes and affected only new sign-ins.",
+        "exampleTranslation": "Короткий сбой длился одиннадцать минут и затронул только новые входы."
+      }
+    ]
+  },
+  {
+    "lemma": "rollback",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "roll back", "correctedForm": "rollback", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "it_rollback_revert",
+        "word": "rollback",
+        "translation": "откат (к предыдущей версии)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "Returning a system or database to an earlier stable version after a failed change.",
+        "explanationTranslation": "Возврат системы или базы данных к более ранней стабильной версии после неудачного изменения.",
+        "synonyms": ["revert", "restore"],
+        "example": "A clean rollback gave the engineers room to inspect the problem calmly.",
+        "exampleTranslation": "Аккуратный откат дал инженерам время спокойно изучить проблему."
+      }
+    ]
+  },
+  {
+    "lemma": "refactor",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "refactored", "correctedForm": "refactored", "kind": "FORM" },
+      { "rawInput": "refactoring", "correctedForm": "refactoring", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_refactor_code",
+        "word": "refactor",
+        "translation": "рефакторить (улучшать структуру кода)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To reorganize existing code to make it clearer and easier to maintain without changing its behavior.",
+        "explanationTranslation": "Переработать существующий код, сделав его чище и проще в поддержке, не меняя его поведения.",
+        "synonyms": ["restructure", "clean up"],
+        "example": "We decided to refactor the payment module before adding new currencies.",
+        "exampleTranslation": "Мы решили отрефакторить модуль оплаты до добавления новых валют."
+      }
+    ]
+  },
+  {
+    "lemma": "endpoint",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "endpoints", "correctedForm": "endpoints", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_endpoint_api",
+        "word": "endpoint",
+        "translation": "конечная точка (API)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A specific URL where an API receives requests and sends back data.",
+        "explanationTranslation": "Конкретный URL-адрес, по которому API принимает запросы и возвращает данные.",
+        "synonyms": ["route", "API URL"],
+        "example": "The profile endpoint now returns the user's preferred language.",
+        "exampleTranslation": "Эндпоинт профиля теперь возвращает выбранный пользователем язык."
+      }
+    ]
+  },
+  {
+    "lemma": "webhook",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "webhooks", "correctedForm": "webhooks", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "it_webhook_event",
+        "word": "webhook",
+        "translation": "вебхук (автоматическое уведомление между сервисами)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "An automated HTTP message sent from one service to another as soon as an event happens.",
+        "explanationTranslation": "Автоматический HTTP-запрос от одного сервиса к другому, отправляемый сразу при наступлении события.",
+        "synonyms": ["callback", "event hook"],
+        "example": "A webhook informs our server the moment a subscription is renewed.",
+        "exampleTranslation": "Вебхук сообщает нашему серверу в момент продления подписки."
+      }
+    ]
+  },
+  {
+    "lemma": "throughput",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "it_throughput_rate",
+        "word": "throughput",
+        "translation": "производительность (объём обработки в единицу времени)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "The total amount of work or data a system successfully processes in a fixed period.",
+        "explanationTranslation": "Общий объём работы или данных, который система успешно обрабатывает за заданный период.",
+        "synonyms": ["output", "processing rate"],
+        "example": "Batching database writes tripled the pipeline's throughput.",
+        "exampleTranslation": "Пакетная запись в базу данных утроила пропускную способность конвейера."
+      }
+    ]
+  },
+  {
+    "lemma": "deprecated",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "it_deprecated_feature",
+        "word": "deprecated",
+        "translation": "устаревший (не рекомендуемый к использованию)",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "C1",
+        "explanation": "Marked as outdated and scheduled for removal in a future software version.",
+        "explanationTranslation": "Помеченный как устаревший и планируемый к удалению в будущей версии программы.",
+        "synonyms": ["obsolete", "phased out"],
+        "example": "Please migrate away from the deprecated API method before June.",
+        "exampleTranslation": "Пожалуйста, откажитесь от устаревшего метода API до июня."
+      }
+    ]
+  },
+  {
+    "lemma": "idempotent",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "it_idempotent_operation",
+        "word": "idempotent",
+        "translation": "идемпотентный (повтор безопасен)",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "C1",
+        "explanation": "Producing the exact same result whether executed once or repeated several times.",
+        "explanationTranslation": "Дающий точно такой же результат при однократном и при многократном выполнении.",
+        "synonyms": ["repeatable", "retry-safe"],
+        "example": "Making the payment request idempotent prevents accidental double charges.",
+        "exampleTranslation": "Сделав запрос оплаты идемпотентным, мы избегаем случайных двойных списаний."
+      }
+    ]
+  },
+  {
+    "lemma": "observability",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "it_observability_monitoring",
+        "word": "observability",
+        "translation": "наблюдаемость (системы)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "The ability to understand a system's internal state from its logs, metrics, and traces.",
+        "explanationTranslation": "Способность понимать внутреннее состояние системы по её логам, метрикам и трассировкам.",
+        "synonyms": ["visibility", "telemetry"],
+        "example": "Good observability turns mysterious failures into straightforward investigations.",
+        "exampleTranslation": "Хорошая наблюдаемость превращает загадочные сбои в понятные расследования."
+      }
+    ]
+  }
+]

@@ -1,0 +1,857 @@
+[
+  {
+    "lemma": "stretch",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "stretched", "correctedForm": "stretched", "kind": "FORM" },
+      { "rawInput": "stretching", "correctedForm": "stretching", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_stretch_verb",
+        "word": "stretch",
+        "translation": "растягиваться, делать растяжку",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To gently lengthen your muscles before or after exercise or after sitting for a long time.",
+        "explanationTranslation": "Мягко вытягивать мышцы до или после тренировки, либо после долгого сидения.",
+        "synonyms": ["lengthen", "extend"],
+        "example": "I always stretch my legs for five minutes after a run.",
+        "exampleTranslation": "Я всегда делаю растяжку ног пять минут после пробежки."
+      },
+      {
+        "key": "hf_stretch_noun",
+        "word": "stretch",
+        "translation": "растяжка (упражнение)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A single movement or short routine aimed at easing tension and improving muscle flexibility.",
+        "explanationTranslation": "Отдельное движение или короткий комплекс для снятия напряжения и развития гибкости.",
+        "synonyms": ["flex"],
+        "example": "A slow shoulder stretch relieves tension from working at a laptop.",
+        "exampleTranslation": "Медленная растяжка плеч снимает напряжение после работы за ноутбуком."
+      }
+    ]
+  },
+  {
+    "lemma": "symptom",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "symptoms", "correctedForm": "symptoms", "kind": "FORM" },
+      { "rawInput": "simptom", "correctedForm": "symptom", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_symptom_noun",
+        "word": "symptom",
+        "translation": "симптом",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A physical or mental sign that shows you may have a specific illness or condition.",
+        "explanationTranslation": "Физический или психологический признак, указывающий на возможное заболевание или состояние.",
+        "synonyms": ["sign", "indication"],
+        "example": "A mild headache can be a symptom of not drinking enough water.",
+        "exampleTranslation": "Лёгкая головная боль может быть симптомом нехватки воды."
+      }
+    ]
+  },
+  {
+    "lemma": "ache",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "ached", "correctedForm": "ached", "kind": "FORM" },
+      { "rawInput": "aching", "correctedForm": "aching", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_ache_verb",
+        "word": "ache",
+        "translation": "ныть, болеть",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To feel a continuous, dull pain in a muscle, joint, or part of the body.",
+        "explanationTranslation": "Испытывать постоянную тупую или ноющую боль в мышцах, суставах или части тела.",
+        "synonyms": ["hurt", "throb"],
+        "example": "My lower back aches when I sit in that chair all day.",
+        "exampleTranslation": "У меня ноет поясница, когда я весь день сижу в этом кресле."
+      },
+      {
+        "key": "hf_ache_noun",
+        "word": "ache",
+        "translation": "ноющая боль",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A steady, usually mild pain that lasts for some time rather than coming sharply.",
+        "explanationTranslation": "Продолжительная, обычно несильная боль в отличие от резкой.",
+        "synonyms": ["pain", "soreness"],
+        "example": "She woke up with a dull ache in her neck.",
+        "exampleTranslation": "Она проснулась с тупой ноющей болью в шее."
+      }
+    ]
+  },
+  {
+    "lemma": "bruise",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "bruises", "correctedForm": "bruises", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_bruise_noun",
+        "word": "bruise",
+        "translation": "синяк",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A dark mark on the skin caused by a bump or fall without breaking the skin.",
+        "explanationTranslation": "Тёмный след на коже от удара или падения без повреждения самой кожи.",
+        "synonyms": ["contusion", "mark"],
+        "example": "He got a small bruise on his knee during the basketball game.",
+        "exampleTranslation": "Он получил небольшой синяк на колене во время игры в баскетбол."
+      }
+    ]
+  },
+  {
+    "lemma": "warm up",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "warmed up", "correctedForm": "warmed up", "kind": "FORM" },
+      { "rawInput": "warming up", "correctedForm": "warming up", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_warm_up_phrase",
+        "word": "warm up",
+        "translation": "разминаться",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "A2",
+        "explanation": "To do light movements before a workout so your muscles and heart rate are ready.",
+        "explanationTranslation": "Выполнять лёгкие движения перед тренировкой, чтобы подготовить мышцы и пульс.",
+        "synonyms": ["loosen up", "prepare"],
+        "example": "Never skip the chance to warm up before lifting weights.",
+        "exampleTranslation": "Никогда не пропускай разминку перед работой с весами."
+      }
+    ]
+  },
+  {
+    "lemma": "sweat",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "sweating", "correctedForm": "sweating", "kind": "FORM" },
+      { "rawInput": "sweaty", "correctedForm": "sweaty", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_sweat_verb",
+        "word": "sweat",
+        "translation": "потеть",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To produce liquid through the skin when you are hot, nervous, or exercising.",
+        "explanationTranslation": "Выделять влагу через кожу от жары, волнения или физической нагрузки.",
+        "synonyms": ["perspire"],
+        "example": "I start to sweat after just ten minutes on the rowing machine.",
+        "exampleTranslation": "Я начинаю потеть уже через десять минут на гребном тренажёре."
+      },
+      {
+        "key": "hf_sweat_noun",
+        "word": "sweat",
+        "translation": "пот",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The salty liquid your body releases to cool itself down.",
+        "explanationTranslation": "Солоноватая жидкость, которую тело выделяет для охлаждения.",
+        "synonyms": ["perspiration"],
+        "example": "She wiped the sweat from her forehead with a towel.",
+        "exampleTranslation": "Она вытерла пот со лба полотенцем."
+      }
+    ]
+  },
+  {
+    "lemma": "fit",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "fitter", "correctedForm": "fitter", "kind": "FORM" },
+      { "rawInput": "fitness", "correctedForm": "fitness", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_fit_adj",
+        "word": "fit",
+        "translation": "в хорошей физической форме",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "A2",
+        "explanation": "Healthy and strong because you exercise regularly and look after your body.",
+        "explanationTranslation": "Здоровый и крепкий благодаря регулярному движению и заботе о теле.",
+        "synonyms": ["healthy", "in shape"],
+        "example": "He walks to work every day to stay fit.",
+        "exampleTranslation": "Он каждый день ходит на работу пешком, чтобы оставаться в форме."
+      }
+    ]
+  },
+  {
+    "lemma": "diet",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "diets", "correctedForm": "diets", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_diet_noun",
+        "word": "diet",
+        "translation": "рацион, питание",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The kinds of food you normally eat day to day, not necessarily for weight loss.",
+        "explanationTranslation": "Привычный набор продуктов, которые вы едите каждый день (не обязательно для похудения).",
+        "synonyms": ["eating habits", "regimen"],
+        "example": "A simple diet with vegetables and protein keeps energy steady.",
+        "exampleTranslation": "Простой рацион с овощами и белком поддерживает ровный уровень энергии."
+      }
+    ]
+  },
+  {
+    "lemma": "rest",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "rested", "correctedForm": "rested", "kind": "FORM" },
+      { "rawInput": "resting", "correctedForm": "resting", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_rest_verb",
+        "word": "rest",
+        "translation": "отдыхать, восстанавливаться",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To stop working or exercising so your body and mind can recharge.",
+        "explanationTranslation": "Сделать паузу в работе или тренировках, чтобы тело и мозг восстановили силы.",
+        "synonyms": ["relax", "take a break"],
+        "example": "Your muscles actually grow when you rest between sessions.",
+        "exampleTranslation": "Мышцы на самом деле растут, когда ты отдыхаешь между тренировками."
+      }
+    ]
+  },
+  {
+    "lemma": "injury",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "injuries", "correctedForm": "injuries", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_injury_noun",
+        "word": "injury",
+        "translation": "травма",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "Physical damage to the body caused by an accident, fall, or training overload.",
+        "explanationTranslation": "Физическое повреждение тела из-за несчастного случая, падения или перегрузки.",
+        "synonyms": ["wound", "damage"],
+        "example": "A shoulder injury kept him out of the swimming pool for a month.",
+        "exampleTranslation": "Травма плеча на месяц лишила его походов в бассейн."
+      }
+    ]
+  },
+  {
+    "lemma": "pill",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "pills", "correctedForm": "pills", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_pill_noun",
+        "word": "pill",
+        "translation": "таблетка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A small solid piece of medicine or vitamin that you swallow with water.",
+        "explanationTranslation": "Небольшая твёрдая форма лекарства или витамина, которую запивают водой.",
+        "synonyms": ["tablet", "capsule"],
+        "example": "The doctor told her to take one pill after breakfast.",
+        "exampleTranslation": "Врач посоветовал ей принимать по одной таблетке после завтрака."
+      }
+    ]
+  },
+  {
+    "lemma": "checkup",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "check-up", "correctedForm": "checkup", "kind": "TYPO" },
+      { "rawInput": "checkups", "correctedForm": "checkups", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_checkup_noun",
+        "word": "checkup",
+        "translation": "профилактический осмотр",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A routine visit to a doctor or dentist to confirm that everything is healthy.",
+        "explanationTranslation": "Плановый визит к врачу или стоматологу, чтобы убедиться, что всё в порядке.",
+        "synonyms": ["medical exam", "screening"],
+        "example": "I book an annual checkup every autumn just to stay informed.",
+        "exampleTranslation": "Я записываюсь на ежегодный осмотр каждую осень, просто чтобы держать всё под контролем."
+      }
+    ]
+  },
+  {
+    "lemma": "workout",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "workouts", "correctedForm": "workouts", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_workout_noun",
+        "word": "workout",
+        "translation": "тренировка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A planned session of physical exercise at home, outdoors, or in a gym.",
+        "explanationTranslation": "Запланированное занятие спортом дома, на улице или в зале.",
+        "synonyms": ["session", "training"],
+        "example": "Even a twenty-minute workout clears my head after work.",
+        "exampleTranslation": "Даже двадцатиминутная тренировка проясняет голову после работы."
+      }
+    ]
+  },
+  {
+    "lemma": "posture",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "hf_posture_noun",
+        "word": "posture",
+        "translation": "осанка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The natural position in which you hold your spine and shoulders when sitting or standing.",
+        "explanationTranslation": "Положение спины и плеч, которое вы удерживаете, когда сидите или стоите.",
+        "synonyms": ["stance", "carriage"],
+        "example": "Adjusting the monitor height immediately improved my posture.",
+        "exampleTranslation": "Регулировка высоты монитора сразу улучшила мою осанку."
+      }
+    ]
+  },
+  {
+    "lemma": "muscle",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "muscles", "correctedForm": "muscles", "kind": "FORM" },
+      { "rawInput": "muscular", "correctedForm": "muscular", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_muscle_noun",
+        "word": "muscle",
+        "translation": "мышца",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Body tissue that tightens and relaxes so you can move, lift, and stay balanced.",
+        "explanationTranslation": "Ткань организма, которая сокращается и расслабляется, обеспечивая движение и равновесие.",
+        "synonyms": ["tissue"],
+        "example": "Slow strength training protects every major muscle group.",
+        "exampleTranslation": "Медленные силовые тренировки укрепляют все основные группы мышц."
+      }
+    ]
+  },
+  {
+    "lemma": "recovery",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "hf_recovery_noun",
+        "word": "recovery",
+        "translation": "восстановление",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The process of returning to full strength after hard training, stress, or illness.",
+        "explanationTranslation": "Процесс возвращения сил после тяжёлой тренировки, стресса или болезни.",
+        "synonyms": ["healing", "restoration"],
+        "example": "Good sleep is the most reliable tool for muscle recovery.",
+        "exampleTranslation": "Качественный сон — самый надёжный инструмент для восстановления мышц."
+      }
+    ]
+  },
+  {
+    "lemma": "hydration",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "hydrate", "correctedForm": "hydrate", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_hydration_noun",
+        "word": "hydration",
+        "translation": "поддержание водного баланса",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Giving your body enough water so energy, focus, and temperature stay normal.",
+        "explanationTranslation": "Поступление достаточного количества воды для нормальной энергии, концентрации и терморегуляции.",
+        "synonyms": ["fluid intake"],
+        "example": "Proper hydration matters even more on long summer walks.",
+        "exampleTranslation": "Водный баланс особенно важен на долгих летних прогулках."
+      }
+    ]
+  },
+  {
+    "lemma": "sore",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "soreness", "correctedForm": "soreness", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_sore_adj",
+        "word": "sore",
+        "translation": "болезненный, ноющий (после нагрузки)",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Tender or mildly painful, often describing muscles the day after exercise or a throat with a cold.",
+        "explanationTranslation": "Чувствительный и слегка болезненный — часто о мышцах на следующий день после тренировки или о горле при простуде.",
+        "synonyms": ["tender", "aching"],
+        "example": "My calves were quite sore after the hike yesterday.",
+        "exampleTranslation": "После вчерашнего похода у меня сильно болели икры."
+      }
+    ]
+  },
+  {
+    "lemma": "balanced",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "hf_balanced_adj",
+        "word": "balanced",
+        "translation": "сбалансированный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Containing the right mix of different parts, such as nutrients, rest, and movement.",
+        "explanationTranslation": "Содержащий правильное сочетание частей — например, нутриентов, отдыха и движения.",
+        "synonyms": ["well-rounded", "steady"],
+        "example": "A balanced routine combines cardio, strength, and rest days.",
+        "exampleTranslation": "Сбалансированный режим сочетает кардио, силовые и дни отдыха."
+      }
+    ]
+  },
+  {
+    "lemma": "pulse",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "hf_pulse_noun",
+        "word": "pulse",
+        "translation": "пульс",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The steady beat of your blood moving through your wrists or neck, showing heart rate.",
+        "explanationTranslation": "Ритмичное биение крови в сосудах на запястье или шее, показывающее частоту сердцебиения.",
+        "synonyms": ["heart rate", "heartbeat"],
+        "example": "She checked her pulse after climbing the four flights of stairs.",
+        "exampleTranslation": "Она проверила пульс после подъёма на четвёртый этаж."
+      }
+    ]
+  },
+  {
+    "lemma": "breath",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "breathe", "correctedForm": "breathe", "kind": "FORM" },
+      { "rawInput": "breathing", "correctedForm": "breathing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_breath_noun",
+        "word": "breath",
+        "translation": "дыхание, вдох",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The air you take into and let out of your lungs as part of breathing.",
+        "explanationTranslation": "Воздух, который вы вдыхаете и выдыхаете лёгкими.",
+        "synonyms": ["inhalation", "air"],
+        "example": "Take a slow, deep breath before starting the next set.",
+        "exampleTranslation": "Сделай медленный глубокий вдох перед следующим подходом."
+      }
+    ]
+  },
+  {
+    "lemma": "nutrition",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "nutritious", "correctedForm": "nutritious", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_nutrition_noun",
+        "word": "nutrition",
+        "translation": "питание, нутрициология",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The science and daily practice of eating food that supports health and recovery.",
+        "explanationTranslation": "Наука и ежедневная практика питания, поддерживающего здоровье и восстановление.",
+        "synonyms": ["nourishment"],
+        "example": "He pays more attention to nutrition since starting marathon training.",
+        "exampleTranslation": "С тех пор как он начал готовиться к марафону, он внимательнее относится к питанию."
+      }
+    ]
+  },
+  {
+    "lemma": "consistent",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "consistency", "correctedForm": "consistency", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_consistent_adj",
+        "word": "consistent",
+        "translation": "регулярный, последовательный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Doing something in the same steady way over time without long gaps.",
+        "explanationTranslation": "Выполняющий что-либо в одном ровном ритме без длительных перерывов.",
+        "synonyms": ["steady", "regular"],
+        "example": "Short, consistent walks do more for health than rare hard workouts.",
+        "exampleTranslation": "Короткие регулярные прогулки полезнее для здоровья, чем редкие тяжёлые тренировки."
+      }
+    ]
+  },
+  {
+    "lemma": "allergy",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "allergies", "correctedForm": "allergies", "kind": "FORM" },
+      { "rawInput": "allergic", "correctedForm": "allergic", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_allergy_noun",
+        "word": "allergy",
+        "translation": "аллергия",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A sensitivity where the body reacts negatively to things like pollen, dust, or certain foods.",
+        "explanationTranslation": "Повышенная чувствительность, при которой организм резко реагирует на пыльцу, пыль или продукты.",
+        "synonyms": ["sensitivity", "intolerance"],
+        "example": "A seasonal allergy usually makes his mornings difficult in May.",
+        "exampleTranslation": "Сезонная аллергия обычно осложняет ему майские утра."
+      }
+    ]
+  },
+  {
+    "lemma": "prescribe",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "prescribed", "correctedForm": "prescribed", "kind": "FORM" },
+      { "rawInput": "prescription", "correctedForm": "prescription", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_prescribe_verb",
+        "word": "prescribe",
+        "translation": "выписывать (лекарство), назначать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "When a doctor officially recommends a medicine, therapy, or specific treatment.",
+        "explanationTranslation": "Когда врач официально назначает лекарство, терапию или определённое лечение.",
+        "synonyms": ["recommend", "order"],
+        "example": "The physician decided to prescribe light physical therapy first.",
+        "exampleTranslation": "Врач решил сначала назначить лёгкую физиотерапию."
+      }
+    ]
+  },
+  {
+    "lemma": "stamina",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "hf_stamina_noun",
+        "word": "stamina",
+        "translation": "выносливость",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The physical or mental ability to keep going during a long or demanding effort.",
+        "explanationTranslation": "Физическая или ментальная способность продолжать работу при длительной нагрузке.",
+        "synonyms": ["endurance", "staying power"],
+        "example": "Cycling twice a week steadily built her stamina over the spring.",
+        "exampleTranslation": "Велопрогулки дважды в неделю постепенно развили её выносливость за весну."
+      }
+    ]
+  },
+  {
+    "lemma": "flexibility",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "flexible", "correctedForm": "flexible", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_flexibility_noun",
+        "word": "flexibility",
+        "translation": "гибкость",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The ability of muscles and joints to move comfortably through a wide range.",
+        "explanationTranslation": "Способность мышц и суставов комфортно двигаться в широкой амплитуде.",
+        "synonyms": ["suppleness", "range"],
+        "example": "Yoga is a calm way to maintain flexibility as you get older.",
+        "exampleTranslation": "Йога — спокойный способ поддерживать гибкость с возрастом."
+      }
+    ]
+  },
+  {
+    "lemma": "fatigue",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "hf_fatigue_noun",
+        "word": "fatigue",
+        "translation": "усталость, переутомление",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "Deep physical or mental tiredness that does not go away with a quick nap.",
+        "explanationTranslation": "Глубокая физическая или умственная усталость, которая не проходит после короткого отдыха.",
+        "synonyms": ["exhaustion", "weariness"],
+        "example": "Persistent fatigue is often a signal to slow down your schedule.",
+        "exampleTranslation": "Постоянное переутомление часто сигнализирует, что пора сбавить темп."
+      }
+    ]
+  },
+  {
+    "lemma": "sprain",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "sprained", "correctedForm": "sprained", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_sprain_noun",
+        "word": "sprain",
+        "translation": "растяжение связок",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "An injury caused by twisting a joint such as an ankle or wrist too far.",
+        "explanationTranslation": "Травма, вызванная резким подворачиванием сустава, например голеностопа или запястья.",
+        "synonyms": ["strain", "twist"],
+        "example": "A mild ankle sprain usually heals in two weeks with rest.",
+        "exampleTranslation": "Лёгкое растяжение голеностопа обычно проходит за две недели в покое."
+      }
+    ]
+  },
+  {
+    "lemma": "burnout",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "hf_burnout_noun",
+        "word": "burnout",
+        "translation": "выгорание",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A state of emotional and physical exhaustion caused by prolonged stress without enough rest.",
+        "explanationTranslation": "Состояние эмоционального и физического истощения из-за длительного стресса без отдыха.",
+        "synonyms": ["overwork", "depletion"],
+        "example": "Setting clear evening boundaries helped him recover from burnout.",
+        "exampleTranslation": "Чёткие границы по вечерам помогли ему восстановиться после выгорания."
+      }
+    ]
+  },
+  {
+    "lemma": "metabolism",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "metabolic", "correctedForm": "metabolic", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_metabolism_noun",
+        "word": "metabolism",
+        "translation": "обмен веществ, метаболизм",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The chemical processes in your body that convert food into usable energy.",
+        "explanationTranslation": "Химические процессы в организме, превращающие пищу в энергию.",
+        "synonyms": ["energy processing"],
+        "example": "Regular sleep and daily movement quietly support a healthy metabolism.",
+        "exampleTranslation": "Регулярный сон и ежедневное движение мягко поддерживают здоровый метаболизм."
+      }
+    ]
+  },
+  {
+    "lemma": "sedentary",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "hf_sedentary_adj",
+        "word": "sedentary",
+        "translation": "сидячий, малоподвижный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Describing a job or lifestyle where you spend most hours sitting with little movement.",
+        "explanationTranslation": "Описывает работу или образ жизни, при котором человек почти всё время сидит.",
+        "synonyms": ["inactive", "desk-bound"],
+        "example": "Standing calls help break up an otherwise sedentary workday.",
+        "exampleTranslation": "Созвоны стоя помогают разбавить малоподвижный рабочий день."
+      }
+    ]
+  },
+  {
+    "lemma": "mobility",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "hf_mobility_noun",
+        "word": "mobility",
+        "translation": "подвижность суставов, мобильность",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "Active control and freedom of movement in your joints during everyday motions.",
+        "explanationTranslation": "Активный контроль и свобода движения в суставах при повседневных действиях.",
+        "synonyms": ["agility", "fluidity"],
+        "example": "Five minutes of hip mobility in the morning makes sitting easier.",
+        "exampleTranslation": "Пять минут мобильности тазобедренных суставов утром облегчают работу сидя."
+      }
+    ]
+  },
+  {
+    "lemma": "dehydrated",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "dehydration", "correctedForm": "dehydration", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_dehydrated_adj",
+        "word": "dehydrated",
+        "translation": "обезвоженный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Lacking enough water in the body, often causing headaches, dryness, or sluggishness.",
+        "explanationTranslation": "Испытывающий нехватку воды в организме, что часто вызывает головную боль или вялость.",
+        "synonyms": ["parched", "dry"],
+        "example": "Long flights make it very easy to arrive slightly dehydrated.",
+        "exampleTranslation": "После долгих перелётов очень легко прилететь слегка обезвоженным."
+      }
+    ]
+  },
+  {
+    "lemma": "chronic",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "hf_chronic_adj",
+        "word": "chronic",
+        "translation": "хронический",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Describing a health problem or pain that continues for months or keeps returning.",
+        "explanationTranslation": "О проблеме со здоровьем или боли, которая длится месяцами или постоянно возвращается.",
+        "synonyms": ["persistent", "long-term"],
+        "example": "Chronic lack of sleep slowly affects memory and mood.",
+        "exampleTranslation": "Хронический недосып постепенно влияет на память и настроение."
+      }
+    ]
+  },
+  {
+    "lemma": "supplement",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "supplements", "correctedForm": "supplements", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_supplement_noun",
+        "word": "supplement",
+        "translation": "пищевая добавка, БАД",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A vitamin, mineral, or nutrient taken in addition to regular meals to fill a specific gap.",
+        "explanationTranslation": "Витамин, минерал или нутриент, принимаемый в дополнение к обычной еде при дефиците.",
+        "synonyms": ["additive", "booster"],
+        "example": "Vitamin D is a common supplement during dark winter months.",
+        "exampleTranslation": "Витамин D — популярная добавка в тёмные зимние месяцы."
+      }
+    ]
+  },
+  {
+    "lemma": "longevity",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "hf_longevity_noun",
+        "word": "longevity",
+        "translation": "долголетие",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "Living a long life, especially while staying active, clear-headed, and independent.",
+        "explanationTranslation": "Долгая жизнь, особенно с сохранением активности, ясного ума и самостоятельности.",
+        "synonyms": ["long life", "lifespan"],
+        "example": "Daily walking and social connection are both linked to longevity.",
+        "exampleTranslation": "Ежедневная ходьба и социальные связи одинаково связаны с долголетием."
+      }
+    ]
+  },
+  {
+    "lemma": "rehabilitation",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "rehab", "correctedForm": "rehab", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_rehabilitation_noun",
+        "word": "rehabilitation",
+        "translation": "реабилитация",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "Guided therapy and gentle exercises that help someone regain strength after an injury or surgery.",
+        "explanationTranslation": "Постепенная терапия и упражнения под наблюдением для возвращения сил после травмы или операции.",
+        "synonyms": ["rehab", "convalescence"],
+        "example": "Knee rehabilitation requires patience and slow, careful progress.",
+        "exampleTranslation": "Реабилитация колена требует терпения и медленного, бережного прогресса."
+      }
+    ]
+  },
+  {
+    "lemma": "exertion",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "exert", "correctedForm": "exert", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_exertion_noun",
+        "word": "exertion",
+        "translation": "физическое напряжение, усилие",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "Strong physical or mental effort required by intense activity.",
+        "explanationTranslation": "Значительное физическое или умственное усилие при интенсивной нагрузке.",
+        "synonyms": ["effort", "strain"],
+        "example": "Light dizziness after heavy exertion means it is time to slow down.",
+        "exampleTranslation": "Лёгкое головокружение после сильного напряжения означает, что пора сбавить нагрузку."
+      }
+    ]
+  },
+  {
+    "lemma": "recuperate",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "recuperating", "correctedForm": "recuperating", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "hf_recuperate_verb",
+        "word": "recuperate",
+        "translation": "восстанавливать силы, поправляться",
+        "partOfSpeech": "verb",
+        "cefrLevel": "C1",
+        "explanation": "To gradually regain your normal health and energy after illness, surgery, or deep exhaustion.",
+        "explanationTranslation": "Постепенно возвращать здоровье и энергию после болезни, операции или сильного истощения.",
+        "synonyms": ["convalesce", "recover"],
+        "example": "She took a quiet week by the coast to recuperate after the flu.",
+        "exampleTranslation": "Она провела спокойную неделю у моря, чтобы восстановить силы после гриппа."
+      }
+    ]
+  }
+]

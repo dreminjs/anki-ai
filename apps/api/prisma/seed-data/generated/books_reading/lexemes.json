@@ -1,0 +1,944 @@
+[
+  {
+    "lemma": "chapter",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "chapters", "correctedForm": "chapters", "kind": "FORM" },
+      { "rawInput": "chaper", "correctedForm": "chapter", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "br_chapter_section",
+        "word": "chapter",
+        "translation": "глава",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "One of the main numbered or titled sections inside a book.",
+        "explanationTranslation": "Один из основных пронумерованных или озаглавленных разделов книги.",
+        "synonyms": ["section", "part"],
+        "example": "I usually read one chapter before turning off the lamp.",
+        "exampleTranslation": "Я обычно читаю одну главу перед тем, как выключить лампу."
+      }
+    ]
+  },
+  {
+    "lemma": "library",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "libraries", "correctedForm": "libraries", "kind": "FORM" },
+      { "rawInput": "libary", "correctedForm": "library", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "br_library_place",
+        "word": "library",
+        "translation": "библиотека",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A public or private building where people can read or take home books.",
+        "explanationTranslation": "Общественное или частное здание, где можно читать книги или брать их домой.",
+        "synonyms": ["reading room", "archive"],
+        "example": "The city library stays quiet even on rainy Saturdays.",
+        "exampleTranslation": "Городская библиотека остаётся тихой даже в дождливые субботы."
+      }
+    ]
+  },
+  {
+    "lemma": "bookmark",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "bookmarks", "correctedForm": "bookmarks", "kind": "FORM" },
+      { "rawInput": "bookmarked", "correctedForm": "bookmarked", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_bookmark_marker",
+        "word": "bookmark",
+        "translation": "закладка (для книги)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A thin strip of paper, card, or ribbon used to mark your place in a printed book.",
+        "explanationTranslation": "Тонкая полоска бумаги, картона или лента, чтобы отмечать место в печатной книге.",
+        "synonyms": ["placeholder", "marker"],
+        "example": "She slipped a wooden bookmark between pages forty and forty-one.",
+        "exampleTranslation": "Она положила деревянную закладку между сороковой и сорок первой страницами."
+      },
+      {
+        "key": "br_bookmark_save",
+        "word": "bookmark",
+        "translation": "добавить в закладки",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To save a web page, article, or digital book location so you can return to it later.",
+        "explanationTranslation": "Сохранить веб-страницу, статью или место в электронной книге, чтобы вернуться к ним позже.",
+        "synonyms": ["save", "pin"],
+        "example": "I bookmarked the reading list to check it over the weekend.",
+        "exampleTranslation": "Я добавил список книг в закладки, чтобы посмотреть его на выходных."
+      }
+    ]
+  },
+  {
+    "lemma": "author",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "authors", "correctedForm": "authors", "kind": "FORM" },
+      { "rawInput": "auther", "correctedForm": "author", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "br_author_writer",
+        "word": "author",
+        "translation": "автор",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The person who wrote a book, essay, or article.",
+        "explanationTranslation": "Человек, написавший книгу, эссе или статью.",
+        "synonyms": ["writer", "novelist"],
+        "example": "The author signed ten copies at the corner table.",
+        "exampleTranslation": "Автор подписал десять экземпляров за угловым столиком."
+      }
+    ]
+  },
+  {
+    "lemma": "cover",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "covers", "correctedForm": "covers", "kind": "FORM" },
+      { "rawInput": "covered", "correctedForm": "covered", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_cover_book",
+        "word": "cover",
+        "translation": "обложка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The outer front or back layer that protects the pages of a book.",
+        "explanationTranslation": "Внешняя передняя или задняя часть, защищающая страницы книги.",
+        "synonyms": ["jacket", "binding"],
+        "example": "The dark green cover had no picture, only gold lettering.",
+        "exampleTranslation": "На тёмно-зелёной обложке не было рисунка — только золотые буквы."
+      },
+      {
+        "key": "br_cover_topic",
+        "word": "cover",
+        "translation": "охватывать (тему)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To include or deal with a particular subject inside a book or chapter.",
+        "explanationTranslation": "Включать или рассматривать определённую тему в книге или главе.",
+        "synonyms": ["address", "explore"],
+        "example": "The final section covers modern printing techniques.",
+        "exampleTranslation": "Последний раздел охватывает современные способы печати."
+      }
+    ]
+  },
+  {
+    "lemma": "shelf",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "shelves", "correctedForm": "shelves", "kind": "FORM" },
+      { "rawInput": "shelfs", "correctedForm": "shelves", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "br_shelf_book",
+        "word": "shelf",
+        "translation": "полка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A flat horizontal board mounted on a wall or inside a bookcase to hold books.",
+        "explanationTranslation": "Плоская горизонтальная доска на стене или в шкафу для хранения книг.",
+        "synonyms": ["rack", "ledge"],
+        "example": "His favorite essays sit on the top shelf by the window.",
+        "exampleTranslation": "Его любимые эссе стоят на верхней полке у окна."
+      }
+    ]
+  },
+  {
+    "lemma": "novel",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "novels", "correctedForm": "novels", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_novel_fiction",
+        "word": "novel",
+        "translation": "роман",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A long printed story about imaginary characters and events.",
+        "explanationTranslation": "Длинное художественное произведение о вымышленных героях и событиях.",
+        "synonyms": ["story", "work of fiction"],
+        "example": "She finished her first historical novel on the train home.",
+        "exampleTranslation": "Она дочитала свой первый исторический роман в поезде по дороге домой."
+      }
+    ]
+  },
+  {
+    "lemma": "title",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "titles", "correctedForm": "titles", "kind": "FORM" },
+      { "rawInput": "titled", "correctedForm": "titled", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_title_name",
+        "word": "title",
+        "translation": "название (книги)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The official name given to a book, chapter, poem, or essay.",
+        "explanationTranslation": "Официальное название, данное книге, главе, стихотворению или эссе.",
+        "synonyms": ["heading", "name"],
+        "example": "I forgot the title, though I still remember the ending.",
+        "exampleTranslation": "Я забыл название, хотя всё ещё помню концовку."
+      },
+      {
+        "key": "br_title_chapter",
+        "word": "title",
+        "translation": "озаглавить",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To give a specific name to a book, chapter, or written piece.",
+        "explanationTranslation": "Дать определённое название книге, главе или тексту.",
+        "synonyms": ["name", "label"],
+        "example": "He titled the second essay after his childhood street.",
+        "exampleTranslation": "Он озаглавил второе эссе в честь улицы своего детства."
+      }
+    ]
+  },
+  {
+    "lemma": "poem",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "poems", "correctedForm": "poems", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_poem_verse",
+        "word": "poem",
+        "translation": "стихотворение",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A piece of writing arranged in lines, often with rhythm and vivid imagery.",
+        "explanationTranslation": "Литературное произведение в строках, часто с ритмом и яркими образами.",
+        "synonyms": ["verse", "lyric"],
+        "example": "She copied a short poem into the back of her notebook.",
+        "exampleTranslation": "Она переписала короткое стихотворение на последнюю страницу блокнота."
+      }
+    ]
+  },
+  {
+    "lemma": "reader",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "readers", "correctedForm": "readers", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_reader_person",
+        "word": "reader",
+        "translation": "читатель",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A person who reads books, articles, or magazines, especially regularly.",
+        "explanationTranslation": "Человек, который читает книги, статьи или журналы, особенно регулярно.",
+        "synonyms": ["book lover", "audience"],
+        "example": "As a slow reader, I prefer shorter books with wide margins.",
+        "exampleTranslation": "Как медленный читатель, я предпочитаю книги покороче с широкими полями."
+      }
+    ]
+  },
+  {
+    "lemma": "flip",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "flipped", "correctedForm": "flipped", "kind": "FORM" },
+      { "rawInput": "flipping", "correctedForm": "flipping", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_flip_pages",
+        "word": "flip",
+        "translation": "перелистывать (страницы)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To turn pages quickly, often with 'through', to get a quick sense of a book.",
+        "explanationTranslation": "Быстро переворачивать страницы (часто с 'through'), чтобы бегло ознакомиться с книгой.",
+        "synonyms": ["leaf through", "turn"],
+        "example": "He flipped through the first few pages before deciding to buy it.",
+        "exampleTranslation": "Он пролистал первые несколько страниц, прежде чем решить купить её."
+      },
+      {
+        "key": "br_flip_switch",
+        "word": "flip",
+        "translation": "щёлкнуть (переключателем)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To press or move a small switch quickly to turn something on or off.",
+        "explanationTranslation": "Быстро нажать или перевести небольшой выключатель.",
+        "synonyms": ["flick", "toggle"],
+        "example": "She flipped the desk lamp on as the room grew dark.",
+        "exampleTranslation": "Она щёлкнула настольной лампой, когда в комнате стемнело."
+      }
+    ]
+  },
+  {
+    "lemma": "paperback",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "paperbacks", "correctedForm": "paperbacks", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_paperback_book",
+        "word": "paperback",
+        "translation": "книга в мягкой обложке",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A light, usually less expensive book bound with a flexible paper cover.",
+        "explanationTranslation": "Лёгкая и обычно более доступная книга в гибкой бумажной обложке.",
+        "synonyms": ["softcover"],
+        "example": "I pack a small paperback in my coat pocket for the metro.",
+        "exampleTranslation": "Я кладу небольшую книгу в мягкой обложке в карман пальто для метро."
+      }
+    ]
+  },
+  {
+    "lemma": "hardcover",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "hardcovers", "correctedForm": "hardcovers", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_hardcover_book",
+        "word": "hardcover",
+        "translation": "книга в твёрдом переплёте",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A sturdy book bound with rigid cardboard covers, often covered in cloth or paper.",
+        "explanationTranslation": "Прочная книга в жёсткой обложке, часто обтянутой тканью или плотной бумагой.",
+        "synonyms": ["hardback"],
+        "example": "We bought the hardcover edition to keep on the living room shelf.",
+        "exampleTranslation": "Мы купили издание в твёрдом переплёте для полки в гостиной."
+      }
+    ]
+  },
+  {
+    "lemma": "edition",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "editions", "correctedForm": "editions", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_edition_version",
+        "word": "edition",
+        "translation": "издание",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A particular published version of a book issued at a specific time.",
+        "explanationTranslation": "Конкретный выпущенный вариант книги, напечатанный в определённое время.",
+        "synonyms": ["version", "printing"],
+        "example": "The illustrated edition includes maps at the beginning.",
+        "exampleTranslation": "Иллюстрированное издание включает карты в самом начале."
+      }
+    ]
+  },
+  {
+    "lemma": "plot",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "plots", "correctedForm": "plots", "kind": "FORM" },
+      { "rawInput": "plotted", "correctedForm": "plotted", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_plot_story",
+        "word": "plot",
+        "translation": "сюжет",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The main sequence of connected events that make up a story or novel.",
+        "explanationTranslation": "Основная последовательность связанных событий, составляющих историю или роман.",
+        "synonyms": ["storyline", "narrative"],
+        "example": "The plot stays calm at first, then shifts in the middle.",
+        "exampleTranslation": "Сюжет поначалу развивается спокойно, а в середине меняет направление."
+      },
+      {
+        "key": "br_plot_plan",
+        "word": "plot",
+        "translation": "замышлять, тайно планировать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To secretly plan an action, often something tricky or illegal.",
+        "explanationTranslation": "Тайно планировать действие, часто хитрое или противозаконное.",
+        "synonyms": ["scheme", "conspire"],
+        "example": "In the third act, two rivals plot to leave the city unnoticed.",
+        "exampleTranslation": "В третьем акте двое соперников замышляют незаметно покинуть город."
+      }
+    ]
+  },
+  {
+    "lemma": "setting",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "settings", "correctedForm": "settings", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_setting_story",
+        "word": "setting",
+        "translation": "место и время действия",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The place, historical period, and atmosphere where a story takes place.",
+        "explanationTranslation": "Место, исторический период и атмосфера, в которых разворачивается история.",
+        "synonyms": ["backdrop", "environment"],
+        "example": "A coastal town in winter makes a memorable setting for the novel.",
+        "exampleTranslation": "Прибрежный городок зимой становится запоминающимся местом действия романа."
+      }
+    ]
+  },
+  {
+    "lemma": "narrator",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "narrators", "correctedForm": "narrators", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_narrator_voice",
+        "word": "narrator",
+        "translation": "рассказчик",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The voice or character who tells the story to the reader.",
+        "explanationTranslation": "Голос или персонаж, от лица которого ведётся повествование.",
+        "synonyms": ["storyteller"],
+        "example": "The narrator notices small details that everyone else misses.",
+        "exampleTranslation": "Рассказчик замечает мелкие детали, которые все остальные упускают."
+      }
+    ]
+  },
+  {
+    "lemma": "fiction",
+    "frequency": "COMMON",
+    "aliases": [],
+    "meanings": [
+      {
+        "key": "br_fiction_genre",
+        "word": "fiction",
+        "translation": "художественная литература",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Books and stories describing invented characters and events rather than real facts.",
+        "explanationTranslation": "Книги и рассказы с вымышленными героями и событиями, а не документальные факты.",
+        "synonyms": ["imaginative literature", "stories"],
+        "example": "I read nonfiction during the week and fiction on Sundays.",
+        "exampleTranslation": "По будням я читаю нон-фикшн, а по воскресеньям — художественную литературу."
+      }
+    ]
+  },
+  {
+    "lemma": "nonfiction",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "non-fiction", "correctedForm": "nonfiction", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "br_nonfiction_genre",
+        "word": "nonfiction",
+        "translation": "документальная литература, нон-фикшн",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Writing based on real facts, history, biography, or practical knowledge.",
+        "explanationTranslation": "Книги, основанные на реальных фактах, истории, биографиях или практических знаниях.",
+        "synonyms": ["factual writing"],
+        "example": "The nonfiction aisle takes up half of the second floor.",
+        "exampleTranslation": "Стеллажи с нон-фикшн занимают половину второго этажа."
+      }
+    ]
+  },
+  {
+    "lemma": "browse",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "browsed", "correctedForm": "browsed", "kind": "FORM" },
+      { "rawInput": "browsing", "correctedForm": "browsing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_browse_shelves",
+        "word": "browse",
+        "translation": "неспешно просматривать (книги на полках)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To look casually through books in a shop or library without a fixed plan.",
+        "explanationTranslation": "Неспешно разглядывать книги в магазине или библиотеке без конкретной цели.",
+        "synonyms": ["look around", "peruse"],
+        "example": "He likes to browse the secondhand shelves after work.",
+        "exampleTranslation": "Ему нравится просматривать полки с букинистическими книгами после работы."
+      },
+      {
+        "key": "br_browse_online",
+        "word": "browse",
+        "translation": "просматривать сайты",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To look through pages or catalogs on the internet.",
+        "explanationTranslation": "Листать веб-страницы или онлайн-каталоги в интернете.",
+        "synonyms": ["surf", "scan"],
+        "example": "She spent ten minutes browsing book reviews online.",
+        "exampleTranslation": "Она провела десять минут, просматривая книжные отзывы в сети."
+      }
+    ]
+  },
+  {
+    "lemma": "skim",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "skimmed", "correctedForm": "skimmed", "kind": "FORM" },
+      { "rawInput": "skimming", "correctedForm": "skimming", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_skim_read",
+        "word": "skim",
+        "translation": "читать бегло, проглядывать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To read quickly only to catch the main ideas without reading every word.",
+        "explanationTranslation": "Быстро пробегать текст глазами, чтобы уловить главную мысль, не вчитываясь в каждое слово.",
+        "synonyms": ["glance over", "scan"],
+        "example": "I skimmed the preface to see how the book is organized.",
+        "exampleTranslation": "Я бегло просмотрел предисловие, чтобы понять структуру книги."
+      }
+    ]
+  },
+  {
+    "lemma": "reread",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "rereading", "correctedForm": "rereading", "kind": "FORM" },
+      { "rawInput": "re-read", "correctedForm": "reread", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "br_reread_book",
+        "word": "reread",
+        "translation": "перечитывать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To read a book, page, or sentence again after having read it before.",
+        "explanationTranslation": "Прочитать книгу, страницу или предложение ещё раз.",
+        "synonyms": ["read again", "revisit"],
+        "example": "Some quiet novels become even warmer when you reread them.",
+        "exampleTranslation": "Некоторые спокойные романы кажутся ещё теплее, когда их перечитываешь."
+      }
+    ]
+  },
+  {
+    "lemma": "genre",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "genres", "correctedForm": "genres", "kind": "FORM" },
+      { "rawInput": "genere", "correctedForm": "genre", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "br_genre_type",
+        "word": "genre",
+        "translation": "жанр",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A category of books defined by style, content, or mood, such as mystery or essays.",
+        "explanationTranslation": "Категория книг, определяемая стилем, содержанием или настроением — например, детектив или эссе.",
+        "synonyms": ["category", "style"],
+        "example": "Biography is the one genre I rarely pick up.",
+        "exampleTranslation": "Биография — единственный жанр, который я редко беру в руки."
+      }
+    ]
+  },
+  {
+    "lemma": "prologue",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "prologues", "correctedForm": "prologues", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_prologue_intro",
+        "word": "prologue",
+        "translation": "пролог",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A short introductory section placed before the first chapter of a book.",
+        "explanationTranslation": "Короткий вводный раздел, помещённый перед первой главой книги.",
+        "synonyms": ["introduction", "opening"],
+        "example": "The prologue takes place ten years before the main story begins.",
+        "exampleTranslation": "Действие пролога происходит за десять лет до начала основной истории."
+      }
+    ]
+  },
+  {
+    "lemma": "epilogue",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "epilogues", "correctedForm": "epilogues", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_epilogue_end",
+        "word": "epilogue",
+        "translation": "эпилог",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A brief concluding section after the last chapter that wraps up the story.",
+        "explanationTranslation": "Краткий заключительный раздел после последней главы, подводящий итог истории.",
+        "synonyms": ["afterword", "coda"],
+        "example": "A calm epilogue shows where the characters ended up.",
+        "exampleTranslation": "Спокойный эпилог показывает, как сложилась судьба героев."
+      }
+    ]
+  },
+  {
+    "lemma": "spine",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "spines", "correctedForm": "spines", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_spine_book",
+        "word": "spine",
+        "translation": "корешок книги",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The narrow outer edge of a book where the pages are joined and the title is printed.",
+        "explanationTranslation": "Узкий край книги, где скреплены страницы и обычно напечатано название.",
+        "synonyms": ["back edge", "binding edge"],
+        "example": "You can tell it is well loved from the creases on the spine.",
+        "exampleTranslation": "По сгибам на корешке видно, что книгу часто читали."
+      },
+      {
+        "key": "br_spine_body",
+        "word": "spine",
+        "translation": "позвоночник",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The column of bones running down the middle of the back.",
+        "explanationTranslation": "Костный столб, проходящий вдоль середины спины.",
+        "synonyms": ["backbone"],
+        "example": "Good posture supports your spine during long reading sessions.",
+        "exampleTranslation": "Правильная осанка поддерживает позвоночник во время долгого чтения."
+      }
+    ]
+  },
+  {
+    "lemma": "margin",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "margins", "correctedForm": "margins", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_margin_page",
+        "word": "margin",
+        "translation": "поле (страницы)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The blank space around the printed text on a page, often used for pencil notes.",
+        "explanationTranslation": "Пустое пространство вокруг печатного текста на странице, где часто делают заметки карандашом.",
+        "synonyms": ["border", "edge"],
+        "example": "Someone had written a quiet date in the left margin.",
+        "exampleTranslation": "Кто-то написал дату на левом поле страницы."
+      },
+      {
+        "key": "br_margin_error",
+        "word": "margin",
+        "translation": "запас, допуск",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "An extra amount of time, space, or safety allowed beyond the minimum needed.",
+        "explanationTranslation": "Дополнительный запас времени, места или надёжности сверх необходимого минимума.",
+        "synonyms": ["buffer", "allowance"],
+        "example": "Leave a small margin for proofreading before sending the book to print.",
+        "exampleTranslation": "Оставьте небольшой запас времени на вычитку перед отправкой книги в печать."
+      }
+    ]
+  },
+  {
+    "lemma": "page-turner",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "page turner", "correctedForm": "page-turner", "kind": "TYPO" },
+      { "rawInput": "page-turners", "correctedForm": "page-turners", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_page_turner_exciting",
+        "word": "page-turner",
+        "translation": "захватывающая книга",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A book so engaging that you keep wanting to turn to the next page.",
+        "explanationTranslation": "Книга, настолько увлекательная, что хочется без остановки переворачивать страницы.",
+        "synonyms": ["thriller", "engrossing read"],
+        "example": "The quiet mystery turned out to be a real page-turner.",
+        "exampleTranslation": "Тихий детектив оказался по-настоящему захватывающей книгой."
+      }
+    ]
+  },
+  {
+    "lemma": "annotate",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "annotated", "correctedForm": "annotated", "kind": "FORM" },
+      { "rawInput": "annotating", "correctedForm": "annotating", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_annotate_text",
+        "word": "annotate",
+        "translation": "аннотировать, делать пометки",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To add brief notes, comments, or explanations to a text while reading.",
+        "explanationTranslation": "Добавлять краткие заметки, комментарии или пояснения к тексту во время чтения.",
+        "synonyms": ["gloss", "mark up"],
+        "example": "I annotate essays lightly with a pencil instead of a highlighter.",
+        "exampleTranslation": "Я аккуратно делаю пометки в эссе карандашом вместо маркера."
+      }
+    ]
+  },
+  {
+    "lemma": "anthology",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "anthologies", "correctedForm": "anthologies", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_anthology_collection",
+        "word": "anthology",
+        "translation": "антология, сборник",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A published collection of poems, short stories, or essays by different writers.",
+        "explanationTranslation": "Опубликованный сборник стихов, рассказов или эссе разных авторов.",
+        "synonyms": ["collection", "compendium"],
+        "example": "He keeps a slim anthology of travel essays on his nightstand.",
+        "exampleTranslation": "Он держит на тумбочке тонкую антологию путевых очерков."
+      }
+    ]
+  },
+  {
+    "lemma": "memoir",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "memoirs", "correctedForm": "memoirs", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_memoir_life",
+        "word": "memoir",
+        "translation": "мемуары, воспоминания",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A nonfiction book written by a person about a meaningful period of their own life.",
+        "explanationTranslation": "Документальная книга, написанная автором о важном периоде собственной жизни.",
+        "synonyms": ["recollection", "personal account"],
+        "example": "Her memoir focuses on five years spent running a village bakery.",
+        "exampleTranslation": "Её мемуары посвящены пяти годам работы в деревенской пекарне."
+      }
+    ]
+  },
+  {
+    "lemma": "manuscript",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "manuscripts", "correctedForm": "manuscripts", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_manuscript_draft",
+        "word": "manuscript",
+        "translation": "рукопись",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "An author's unpublished draft of a book, typed or written by hand.",
+        "explanationTranslation": "Неопубликованный черновик книги, напечатанный или написанный автором от руки.",
+        "synonyms": ["draft", "typescript"],
+        "example": "She sent the revised manuscript to her editor in October.",
+        "exampleTranslation": "Она отправила доработанную рукопись редактору в октябре."
+      }
+    ]
+  },
+  {
+    "lemma": "excerpt",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "excerpts", "correctedForm": "excerpts", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_excerpt_passage",
+        "word": "excerpt",
+        "translation": "отрывок, фрагмент",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A short passage taken from a longer book, essay, or speech.",
+        "explanationTranslation": "Короткий фрагмент, взятый из более длинной книги, эссе или выступления.",
+        "synonyms": ["extract", "passage"],
+        "example": "The magazine printed a three-page excerpt from the upcoming book.",
+        "exampleTranslation": "Журнал напечатал трёхстраничный отрывок из выходящей книги."
+      }
+    ]
+  },
+  {
+    "lemma": "compelling",
+    "frequency": "COMMON",
+    "aliases": [],
+    "meanings": [
+      {
+        "key": "br_compelling_story",
+        "word": "compelling",
+        "translation": "убедительный, захватывающий",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Holding your attention strongly because it feels vivid, honest, or well argued.",
+        "explanationTranslation": "Удерживающий внимание благодаря живости, честности или сильной аргументации.",
+        "synonyms": ["absorbing", "convincing"],
+        "example": "Even without much action, the book offers a compelling portrait of family life.",
+        "exampleTranslation": "Даже без бурного сюжета книга даёт убедительный портрет семейной жизни."
+      }
+    ]
+  },
+  {
+    "lemma": "gripping",
+    "frequency": "COMMON",
+    "aliases": [],
+    "meanings": [
+      {
+        "key": "br_gripping_plot",
+        "word": "gripping",
+        "translation": "держащий в напряжении",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "So exciting or tense that it holds your full concentration from start to finish.",
+        "explanationTranslation": "Настолько напряжённый и увлекательный, что держит всё внимание от начала до конца.",
+        "synonyms": ["riveting", "thrilling"],
+        "example": "The final three chapters are genuinely gripping.",
+        "exampleTranslation": "Последние три главы по-настоящему держат в напряжении."
+      }
+    ]
+  },
+  {
+    "lemma": "dog-eared",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "dog eared", "correctedForm": "dog-eared", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "br_dog_eared_page",
+        "word": "dog-eared",
+        "translation": "с загнутыми уголками (о книге)",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Describing a well-used book whose page corners have been folded down over time.",
+        "explanationTranslation": "О часто используемой книге, уголки страниц которой со временем загнулись.",
+        "synonyms": ["well-worn", "creased"],
+        "example": "He handed me a dog-eared copy of a Russian classic.",
+        "exampleTranslation": "Он протянул мне экземпляр русской классики с загнутыми уголками."
+      }
+    ]
+  },
+  {
+    "lemma": "immerse",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "immersed", "correctedForm": "immersed", "kind": "FORM" },
+      { "rawInput": "immersing", "correctedForm": "immersing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_immerse_reading",
+        "word": "immerse",
+        "translation": "погружаться (в чтение)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To become completely absorbed in a book or activity, forgetting the time.",
+        "explanationTranslation": "Полностью увлечься книгой или занятием, забыв о времени.",
+        "synonyms": ["absorb", "engross"],
+        "example": "It took only ten minutes to immerse myself in the story.",
+        "exampleTranslation": "Мне понадобилось всего десять минут, чтобы полностью погрузиться в историю."
+      }
+    ]
+  },
+  {
+    "lemma": "prose",
+    "frequency": "COMMON",
+    "aliases": [],
+    "meanings": [
+      {
+        "key": "br_prose_style",
+        "word": "prose",
+        "translation": "проза",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "Written language in ordinary sentence form, as opposed to poetry, often judged by its rhythm and clarity.",
+        "explanationTranslation": "Письменная речь в обычной форме предложений (в отличие от стихов), часто оцениваемая по ритму и ясности.",
+        "synonyms": ["narrative writing", "text"],
+        "example": "Her prose is spare, calm, and quietly observant.",
+        "exampleTranslation": "Её проза сдержанна, спокойна и ненавязчиво наблюдательна."
+      }
+    ]
+  },
+  {
+    "lemma": "unputdownable",
+    "frequency": "RARE",
+    "aliases": [],
+    "meanings": [
+      {
+        "key": "br_unputdownable_book",
+        "word": "unputdownable",
+        "translation": "от которой невозможно оторваться",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "C1",
+        "explanation": "Informal, expressive word for a book so captivating that you cannot stop reading it.",
+        "explanationTranslation": "Разговорное выразительное слово для книги, от которой буквально невозможно оторваться.",
+        "synonyms": ["addictive", "irresistible"],
+        "example": "I rarely call a book unputdownable, yet I stayed up past midnight for this one.",
+        "exampleTranslation": "Я редко говорю, что от книги не оторваться, но ради этой не спал за полночь."
+      }
+    ]
+  },
+  {
+    "lemma": "bibliophile",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "bibliophiles", "correctedForm": "bibliophiles", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "br_bibliophile_lover",
+        "word": "bibliophile",
+        "translation": "библиофил, ценитель книг",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A person who deeply loves reading, collecting, and caring for books.",
+        "explanationTranslation": "Человек, который искренне любит читать, собирать и беречь книги.",
+        "synonyms": ["book collector", "book lover"],
+        "example": "Every bibliophile knows the quiet joy of smelling fresh ink and paper.",
+        "exampleTranslation": "Каждый библиофил знает тихую радость от запаха свежей типографской краски и бумаги."
+      }
+    ]
+  }
+]

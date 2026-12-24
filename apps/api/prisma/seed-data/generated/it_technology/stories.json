@@ -1,0 +1,410 @@
+[
+  {
+    "id": "story-morning-backup",
+    "title": "A Calm Morning Backup",
+    "teaser": "Ten quiet minutes on Sunday morning keep a whole week of work safe without any stress.",
+    "topic": "IT & Everyday Tech",
+    "languageCode": "en",
+    "level": "A2",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/morning-backup.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "backup",
+      "folder",
+      "shortcut",
+      "password",
+      "update"
+    ],
+    "paragraphs": [
+      "Every Sunday morning, Pavel makes a cup of tea and opens his laptop for ten minutes. He does not read work emails or answer messages. He has one small routine before the week begins.",
+      "First, he moves all new files from his desktop into the right folder. Photos go into one place, receipts into another, and project notes into a third.",
+      "Then he runs a simple backup to a small drive beside his lamp. It takes less than four minutes, and the green light stops blinking when the copy is complete.",
+      "Pavel learned this habit after losing a report two years ago. Nothing dramatic happened — his screen just went dark, and the file was gone.",
+      "Now he also checks his browser settings once a week. He deletes old downloads and uses a quick shortcut to close the tabs he no longer needs.",
+      "If there is a new update for his system, he installs it right then, while the tea is still warm. That way it never interrupts him on a busy Tuesday.",
+      "Before closing the laptop, he updates one weak password in his manager. When he stands up, the desk is tidy and the week feels lighter."
+    ],
+    "glossary": {
+      "backup": {
+        "word": "backup",
+        "lemma": "backup",
+        "translation": "резервная копия",
+        "partOfSpeech": "noun",
+        "explanation": "An extra copy of files kept safely in case the original is lost.",
+        "example": "A weekly backup protects your photos and documents."
+      },
+      "folder": {
+        "word": "folder",
+        "lemma": "folder",
+        "translation": "папка",
+        "partOfSpeech": "noun",
+        "explanation": "A digital container used to organize files on a computer.",
+        "example": "Put all invoices into the October folder."
+      },
+      "shortcut": {
+        "word": "shortcut",
+        "lemma": "shortcut",
+        "translation": "горячая клавиша, ярлык",
+        "partOfSpeech": "noun",
+        "explanation": "A quick key combination that performs an action immediately.",
+        "example": "This shortcut closes the current browser tab."
+      },
+      "password": {
+        "word": "password",
+        "lemma": "password",
+        "translation": "пароль",
+        "partOfSpeech": "noun",
+        "explanation": "A secret string of characters that unlocks an account.",
+        "example": "Change any old or weak password right away."
+      },
+      "update": {
+        "word": "update",
+        "lemma": "update",
+        "translation": "обновление",
+        "partOfSpeech": "noun",
+        "explanation": "A newer software version that fixes problems or improves speed.",
+        "example": "Installing the update takes only a few minutes."
+      }
+    },
+    "quiz": [
+      {
+        "id": "backup-q1",
+        "question": "When does Pavel do his laptop routine?",
+        "options": [
+          "On Sunday morning",
+          "On Friday night",
+          "Every Tuesday afternoon",
+          "Only when the computer breaks"
+        ],
+        "correctIndex": 0,
+        "explanation": "The story begins with Pavel opening his laptop every Sunday morning."
+      },
+      {
+        "id": "backup-q2",
+        "question": "Why did he start making regular backups?",
+        "options": [
+          "His friend bought him a new drive",
+          "He lost a report two years ago",
+          "His office required daily copies",
+          "His screen was too bright"
+        ],
+        "correctIndex": 1,
+        "explanation": "Two years ago his screen went dark and he lost a report."
+      },
+      {
+        "id": "backup-q3",
+        "question": "When does he install a system update?",
+        "options": [
+          "During important meetings",
+          "Right after work on Tuesday",
+          "During his Sunday tea routine",
+          "Once a year in winter"
+        ],
+        "correctIndex": 2,
+        "explanation": "He installs updates while his Sunday tea is still warm so they do not interrupt Tuesday."
+      },
+      {
+        "id": "backup-q4",
+        "question": "What is the last thing Pavel does before closing the laptop?",
+        "options": [
+          "Writes three emails",
+          "Changes one weak password",
+          "Downloads a movie",
+          "Prints his receipts"
+        ],
+        "correctIndex": 1,
+        "explanation": "Before closing the laptop, he updates one weak password in his manager."
+      }
+    ],
+    "openPrompt": {
+      "question": "How do you keep your files and passwords organized on your phone or laptop?",
+      "targetWords": [
+        "backup",
+        "folder",
+        "shortcut",
+        "password",
+        "update"
+      ],
+      "minWords": 20
+    }
+  },
+  {
+    "id": "story-quiet-debug",
+    "title": "Finding the Quiet Bug Before Noon",
+    "teaser": "When a small issue hides in plain sight, slowing down beats guessing every time.",
+    "topic": "Software & Work",
+    "languageCode": "en",
+    "level": "B1",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/quiet-debug.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "bug",
+      "feature",
+      "database",
+      "notification",
+      "debug",
+      "sync"
+    ],
+    "paragraphs": [
+      "On Wednesday morning, a customer wrote that her saved articles did not sync between her phone and laptop. It sounded like a minor bug, yet three more messages arrived before coffee.",
+      "Elena muted every notification for an hour. When people try to debug while answering chat messages, they usually jump straight to the wrong guess.",
+      "She opened the new bookmark feature first and read the logs line by line. Nothing looked broken on the screen, and the requests arrived on time.",
+      "Next, she checked the database directly. The saved articles were actually there, sitting neatly in the right table with the correct timestamps.",
+      "That single observation narrowed the search. The problem was not saving data — it was reading it back after a short break in the network.",
+      "Once she reproduced the issue on her test phone, the fix took ten lines of code. She added a small test so the same mistake would not quietly return next month.",
+      "By noon, Elena sent a calm note to the team and turned her messages back on. The afternoon felt unexpectedly open."
+    ],
+    "glossary": {
+      "bug": {
+        "word": "bug",
+        "lemma": "bug",
+        "translation": "ошибка в программе, баг",
+        "partOfSpeech": "noun",
+        "explanation": "A flaw in software that causes unexpected behavior.",
+        "example": "A small bug prevented the list from refreshing."
+      },
+      "feature": {
+        "word": "feature",
+        "lemma": "feature",
+        "translation": "функция продукта",
+        "partOfSpeech": "noun",
+        "explanation": "A specific capability built into an application.",
+        "example": "Users praised the new offline reading feature."
+      },
+      "database": {
+        "word": "database",
+        "lemma": "database",
+        "translation": "база данных",
+        "partOfSpeech": "noun",
+        "explanation": "An organized system that stores structured data.",
+        "example": "The articles were already saved in the database."
+      },
+      "notification": {
+        "word": "notification",
+        "lemma": "notification",
+        "translation": "уведомление",
+        "partOfSpeech": "noun",
+        "explanation": "A short alert from an app about a new event.",
+        "example": "She muted every notification to focus on the logs."
+      },
+      "debug": {
+        "word": "debug",
+        "lemma": "debug",
+        "translation": "отлаживать, искать причину сбоя",
+        "partOfSpeech": "verb",
+        "explanation": "To trace and fix the cause of an error in software.",
+        "example": "It is easier to debug when you silence distractions."
+      },
+      "sync": {
+        "word": "sync",
+        "lemma": "sync",
+        "translation": "синхронизировать",
+        "partOfSpeech": "verb",
+        "explanation": "To keep data identical across multiple devices.",
+        "example": "Her notes failed to sync on the subway."
+      }
+    },
+    "quiz": [
+      {
+        "id": "debug-q1",
+        "question": "What problem did the customers report?",
+        "options": [
+          "They could not log in at all",
+          "Saved articles did not sync between devices",
+          "The app stopped sending emails",
+          "The font looked too small"
+        ],
+        "correctIndex": 1,
+        "explanation": "A customer wrote that her saved articles did not sync between her phone and laptop."
+      },
+      {
+        "id": "debug-q2",
+        "question": "Why did Elena mute notifications for an hour?",
+        "options": [
+          "Her laptop battery was low",
+          "Chat messages lead to rushed guesses while debugging",
+          "The team had a silent day every Wednesday",
+          "She wanted to take a nap"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text notes that debugging while answering chat often makes people jump to the wrong guess."
+      },
+      {
+        "id": "debug-q3",
+        "question": "What did checking the database reveal?",
+        "options": [
+          "The table was completely empty",
+          "The timestamps were missing",
+          "The articles were actually saved properly",
+          "Someone had deleted the project"
+        ],
+        "correctIndex": 2,
+        "explanation": "The saved articles were already sitting neatly in the right table."
+      },
+      {
+        "id": "debug-q4",
+        "question": "What did Elena add after fixing the code?",
+        "options": [
+          "A new bookmark icon",
+          "A small test to prevent the bug from returning",
+          "A second database server",
+          "A longer error message"
+        ],
+        "correctIndex": 1,
+        "explanation": "She added a small test so the same mistake would not return next month."
+      }
+    ],
+    "openPrompt": {
+      "question": "When a technical problem comes up at work or study, how do you stay calm and narrow down the cause?",
+      "targetWords": [
+        "bug",
+        "database",
+        "notification",
+        "debug",
+        "sync"
+      ],
+      "minWords": 25
+    }
+  },
+  {
+    "id": "story-after-the-outage",
+    "title": "What a Short Outage Actually Teaches",
+    "teaser": "Reliable systems are rarely built by avoiding every mistake — they come from calm recovery and honest notes.",
+    "topic": "Systems & Reliability",
+    "languageCode": "en",
+    "level": "B2",
+    "readingMinutes": 4,
+    "coverUrl": "/stories/after-the-outage.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "outage",
+      "latency",
+      "rollback",
+      "refactor",
+      "endpoint",
+      "scalable"
+    ],
+    "paragraphs": [
+      "The outage lasted nine minutes on a rainy Thursday, yet it reshaped how the team approached releases. Nobody panicked; the checklist worked as planned.",
+      "Minutes after latency spiked on the checkout endpoint, the on-call engineer ran a rollback to the prior version. Traffic recovered before most users noticed.",
+      "The next afternoon, the team met over tea to review the timeline. Instead of looking for blame, they asked which assumptions had quietly aged.",
+      "A caching shortcut worked well for small bursts of traffic, but it was not scalable when evening orders arrived all at once.",
+      "Rather than adding a hasty patch, they booked a week to refactor the caching layer and add clearer alerts before latency climbed too high.",
+      "A short summary went out to the company in plain language — no excuses or jargon, just what happened and what would change.",
+      "By Monday, the team felt steadier than before. Calm recovery taught them more than a month of lucky deploys ever could."
+    ],
+    "glossary": {
+      "outage": {
+        "word": "outage",
+        "lemma": "outage",
+        "translation": "сбой, простой сервиса",
+        "partOfSpeech": "noun",
+        "explanation": "A period when a service unexpectedly stops working.",
+        "example": "The outage lasted nine minutes before recovery."
+      },
+      "latency": {
+        "word": "latency",
+        "lemma": "latency",
+        "translation": "задержка отклика",
+        "partOfSpeech": "noun",
+        "explanation": "The time delay between sending a request and receiving a response.",
+        "example": "Latency spiked sharply on the checkout route."
+      },
+      "rollback": {
+        "word": "rollback",
+        "lemma": "rollback",
+        "translation": "откат к предыдущей версии",
+        "partOfSpeech": "noun",
+        "explanation": "Returning a system to an earlier stable version after a failed change.",
+        "example": "A quick rollback restored normal traffic."
+      },
+      "refactor": {
+        "word": "refactor",
+        "lemma": "refactor",
+        "translation": "рефакторить код",
+        "partOfSpeech": "verb",
+        "explanation": "To improve code structure without changing its external behavior.",
+        "example": "They set aside a week to refactor the caching layer."
+      },
+      "endpoint": {
+        "word": "endpoint",
+        "lemma": "endpoint",
+        "translation": "конечная точка API",
+        "partOfSpeech": "noun",
+        "explanation": "A specific URL where an API accepts requests and returns data.",
+        "example": "The checkout endpoint slowed down during peak load."
+      },
+      "scalable": {
+        "word": "scalable",
+        "lemma": "scalable",
+        "translation": "масштабируемый",
+        "partOfSpeech": "adjective",
+        "explanation": "Able to handle growing load without failing or slowing down.",
+        "example": "The caching shortcut was not scalable for evening peaks."
+      }
+    },
+    "quiz": [
+      {
+        "id": "outage-q1",
+        "question": "How did the on-call engineer restore normal traffic?",
+        "options": [
+          "By shutting down the entire site",
+          "By triggering a rollback to the previous version",
+          "By writing a new caching layer on the spot",
+          "By emailing every user manually"
+        ],
+        "correctIndex": 1,
+        "explanation": "The engineer triggered a rollback to the previous version shortly after latency spiked."
+      },
+      {
+        "id": "outage-q2",
+        "question": "What was the team's tone during the review the next day?",
+        "options": [
+          "Looking for someone to blame",
+          "Ignoring the event completely",
+          "Calmly examining which assumptions had aged",
+          "Planning to stop all future releases"
+        ],
+        "correctIndex": 2,
+        "explanation": "They did not look for blame; instead they asked which assumptions had quietly aged."
+      },
+      {
+        "id": "outage-q3",
+        "question": "What caused the problem during evening orders?",
+        "options": [
+          "A caching shortcut that was not scalable",
+          "A broken keyboard in the office",
+          "An expired domain name",
+          "Too many browser tabs"
+        ],
+        "correctIndex": 0,
+        "explanation": "The caching shortcut worked for small bursts but was not scalable when evening orders arrived together."
+      },
+      {
+        "id": "outage-q4",
+        "question": "How did the team share the summary with the company?",
+        "options": [
+          "In long technical jargon",
+          "In plain language with no excuses",
+          "Only verbally in private",
+          "They waited until next quarter"
+        ],
+        "correctIndex": 1,
+        "explanation": "A short written summary went out in plain language — no excuses, no jargon."
+      }
+    ],
+    "openPrompt": {
+      "question": "Describe a small mistake or setback that taught your team or you something useful about preparation.",
+      "targetWords": [
+        "outage",
+        "latency",
+        "rollback",
+        "refactor",
+        "scalable"
+      ],
+      "minWords": 30
+    }
+  }
+]

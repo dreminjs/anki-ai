@@ -1,0 +1,77 @@
+[
+  {
+    "key": "pack_travel_a2",
+    "name": {
+      "ru": "Путешествия: базовые слова и дорога",
+      "en": "Travel Basics & Getting Around",
+      "de": "Reisen Grundlagen & Unterwegs"
+    },
+    "level": "A2",
+    "interestKey": "travel",
+    "meaningKeys": [
+      "tr_itinerary",
+      "tr_delay_noun",
+      "tr_platform_station",
+      "tr_terminal_airport",
+      "tr_customs_border",
+      "tr_pack_verb",
+      "tr_depart",
+      "tr_arrive",
+      "tr_souvenir",
+      "tr_ferry",
+      "tr_locker_storage",
+      "tr_timetable"
+    ]
+  },
+  {
+    "key": "pack_travel_b1",
+    "name": {
+      "ru": "Путешествия: уверенные маршруты",
+      "en": "Travel Comfort & Independent Routes",
+      "de": "Reisen Komfort & Eigene Routen"
+    },
+    "level": "B1",
+    "interestKey": "travel",
+    "meaningKeys": [
+      "tr_accommodation",
+      "tr_jet_lag",
+      "tr_excursion",
+      "tr_commute_verb",
+      "tr_detour",
+      "tr_aisle_seat",
+      "tr_check_in",
+      "tr_drop_off",
+      "tr_wander",
+      "tr_stroll_verb",
+      "tr_scenic",
+      "tr_currency",
+      "tr_transfer_noun",
+      "tr_navigate"
+    ]
+  },
+  {
+    "key": "pack_travel_b2",
+    "name": {
+      "ru": "Путешествия: глубокий контекст и нюансы",
+      "en": "Travel Nuance & Off-Route Journeys",
+      "de": "Reisen Nuancen & Abseits der Wege"
+    },
+    "level": "B2",
+    "interestKey": "travel",
+    "meaningKeys": [
+      "tr_disembark",
+      "tr_stopover",
+      "tr_off_beaten_track",
+      "tr_hinterland",
+      "tr_hospitality",
+      "tr_itinerant",
+      "tr_reimburse",
+      "tr_overbooked",
+      "tr_settle_in",
+      "tr_embark_vessel",
+      "tr_embark_journey",
+      "tr_panoramic",
+      "tr_sojourn"
+    ]
+  }
+]

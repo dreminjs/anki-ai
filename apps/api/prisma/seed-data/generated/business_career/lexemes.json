@@ -1,0 +1,955 @@
+[
+  {
+    "lemma": "meeting",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "meetings", "correctedForm": "meetings", "kind": "FORM" },
+      { "rawInput": "meting", "correctedForm": "meeting", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_meeting",
+        "word": "meeting",
+        "translation": "встреча, совещание",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A planned gathering of people at work, in person or online, to discuss a topic or make a decision.",
+        "explanationTranslation": "Запланированная рабочая встреча или созвон, чтобы обсудить задачу или принять решение.",
+        "synonyms": ["call", "session", "sync"],
+        "example": "We have a short team meeting every Monday at ten.",
+        "exampleTranslation": "У нас короткое командное совещание каждый понедельник в десять."
+      }
+    ]
+  },
+  {
+    "lemma": "colleague",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "colleagues", "correctedForm": "colleagues", "kind": "FORM" },
+      { "rawInput": "collegue", "correctedForm": "colleague", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_colleague",
+        "word": "colleague",
+        "translation": "коллега",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A person you work with in the same company, department, or profession.",
+        "explanationTranslation": "Человек, с которым вы работаете в одной компании, отделе или профессии.",
+        "synonyms": ["coworker", "teammate"],
+        "example": "My colleague showed me how the new calendar tool works.",
+        "exampleTranslation": "Мой коллега показал мне, как работает новый календарь."
+      }
+    ]
+  },
+  {
+    "lemma": "salary",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "salaries", "correctedForm": "salaries", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_salary",
+        "word": "salary",
+        "translation": "зарплата, оклад",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A fixed amount of money paid regularly to an employee, usually monthly or yearly.",
+        "explanationTranslation": "Фиксированная сумма денег, которую регулярно выплачивают сотруднику, обычно раз в месяц или год.",
+        "synonyms": ["pay", "wage", "compensation"],
+        "example": "The job offers a fair salary and four weeks of paid leave.",
+        "exampleTranslation": "Работа предлагает достойную зарплату и четыре недели оплачиваемого отпуска."
+      }
+    ]
+  },
+  {
+    "lemma": "resume",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "résumé", "correctedForm": "resume", "kind": "FORM" },
+      { "rawInput": "resumes", "correctedForm": "resumes", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_resume",
+        "word": "resume",
+        "translation": "резюме",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A short document summarizing your work experience, skills, and education when applying for a job.",
+        "explanationTranslation": "Краткий документ с опытом работы, навыками и образованием для отклика на вакансию.",
+        "synonyms": ["CV"],
+        "example": "Please attach your updated resume in PDF format.",
+        "exampleTranslation": "Пожалуйста, прикрепите обновлённое резюме в формате PDF."
+      }
+    ]
+  },
+  {
+    "lemma": "client",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "clients", "correctedForm": "clients", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_client",
+        "word": "client",
+        "translation": "клиент, заказчик",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A person or company that pays for professional services such as design, consulting, or software.",
+        "explanationTranslation": "Человек или компания, оплачивающие профессиональные услуги: дизайн, консалтинг или разработку.",
+        "synonyms": ["customer", "account"],
+        "example": "The client approved our draft on Friday afternoon.",
+        "exampleTranslation": "Заказчик утвердил наш черновик в пятницу днём."
+      }
+    ]
+  },
+  {
+    "lemma": "task",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "tasks", "correctedForm": "tasks", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_task",
+        "word": "task",
+        "translation": "задача",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A specific piece of work that needs to be completed, often as part of a larger project.",
+        "explanationTranslation": "Конкретное поручение или часть работы, которую нужно выполнить в рамках проекта.",
+        "synonyms": ["assignment", "item"],
+        "example": "I finish my hardest task before checking email.",
+        "exampleTranslation": "Я выполняю самую сложную задачу до того, как проверяю почту."
+      }
+    ]
+  },
+  {
+    "lemma": "hire",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "hired", "correctedForm": "hired", "kind": "FORM" },
+      { "rawInput": "hiring", "correctedForm": "hiring", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_hire",
+        "word": "hire",
+        "translation": "нанимать на работу",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To employ someone to work for a company or join a team.",
+        "explanationTranslation": "Брать человека на работу в компанию или команду.",
+        "synonyms": ["employ", "recruit"],
+        "example": "They plan to hire two more engineers this autumn.",
+        "exampleTranslation": "Они планируют нанять ещё двух инженеров этой осенью."
+      }
+    ]
+  },
+  {
+    "lemma": "offer",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "offered", "correctedForm": "offered", "kind": "FORM" },
+      { "rawInput": "offers", "correctedForm": "offers", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_offer_job",
+        "word": "offer",
+        "translation": "предложение о работе (оффер)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A formal invitation from an employer to take a job, usually stating pay and start date.",
+        "explanationTranslation": "Официальное предложение работодателя занять должность с указанием зарплаты и даты выхода.",
+        "synonyms": ["proposal"],
+        "example": "She received a written offer three days after the final call.",
+        "exampleTranslation": "Она получила письменный оффер через три дня после финального созвона."
+      },
+      {
+        "key": "bc_offer_propose",
+        "word": "offer",
+        "translation": "предлагать (услугу, помощь, идею)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To present something for someone else to accept, such as help, advice, or a service.",
+        "explanationTranslation": "Предложить другому человеку помощь, совет, вариант или услугу.",
+        "synonyms": ["provide", "suggest"],
+        "example": "Our agency offers practical workshops for small teams.",
+        "exampleTranslation": "Наше агентство предлагает практические воркшопы для небольших команд."
+      }
+    ]
+  },
+  {
+    "lemma": "schedule",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "scheduled", "correctedForm": "scheduled", "kind": "FORM" },
+      { "rawInput": "schedual", "correctedForm": "schedule", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_schedule_plan",
+        "word": "schedule",
+        "translation": "расписание, график",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A plan showing when meetings, tasks, or events are supposed to happen.",
+        "explanationTranslation": "План, в котором указано, когда должны пройти встречи, задачи или события.",
+        "synonyms": ["timetable", "calendar"],
+        "example": "My schedule is full on Tuesday, so let us talk Wednesday.",
+        "exampleTranslation": "Во вторник мой график полностью занят, давай поговорим в среду."
+      },
+      {
+        "key": "bc_schedule_verb",
+        "word": "schedule",
+        "translation": "запланировать на конкретное время",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To arrange for a meeting, call, or task to happen at a set date and time.",
+        "explanationTranslation": "Назначить встречу, созвон или задачу на определённую дату и время.",
+        "synonyms": ["arrange", "set up"],
+        "example": "I will schedule a thirty-minute review for tomorrow morning.",
+        "exampleTranslation": "Я запланирую тридцатиминутный разбор на завтрашнее утро."
+      }
+    ]
+  },
+  {
+    "lemma": "interview",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "interviewed", "correctedForm": "interviewed", "kind": "FORM" },
+      { "rawInput": "interviews", "correctedForm": "interviews", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_interview_job",
+        "word": "interview",
+        "translation": "собеседование",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A formal conversation where an employer asks questions to see if a candidate fits a role.",
+        "explanationTranslation": "Официальная беседа, на которой работодатель оценивает, подходит ли кандидат на роль.",
+        "synonyms": ["meeting", "screening"],
+        "example": "He prepared three quiet examples before his video interview.",
+        "exampleTranslation": "Он подготовил три спокойных примера перед видеособеседованием."
+      },
+      {
+        "key": "bc_interview_ask",
+        "word": "interview",
+        "translation": "проводить собеседование",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To ask a candidate or specialist structured questions about their experience and goals.",
+        "explanationTranslation": "Задавать кандидату или специалисту вопросы об опыте, навыках и целях.",
+        "synonyms": ["question", "screen"],
+        "example": "We will interview four designers next week.",
+        "exampleTranslation": "На следующей неделе мы проведём собеседования с четырьмя дизайнерами."
+      }
+    ]
+  },
+  {
+    "lemma": "remote",
+    "frequency": "EVERYDAY",
+    "meanings": [
+      {
+        "key": "bc_remote_work",
+        "word": "remote",
+        "translation": "удалённый (о работе)",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "A2",
+        "explanation": "Describes work done from home or another place outside the main office using the internet.",
+        "explanationTranslation": "Описывает работу из дома или любого места вне офиса через интернет.",
+        "synonyms": ["distributed", "off-site"],
+        "example": "The team switched to a remote setup two years ago.",
+        "exampleTranslation": "Команда перешла на удалённый формат работы два года назад."
+      }
+    ]
+  },
+  {
+    "lemma": "shift",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "shifts", "correctedForm": "shifts", "kind": "FORM" },
+      { "rawInput": "shifted", "correctedForm": "shifted", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_shift_work",
+        "word": "shift",
+        "translation": "рабочая смена",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A set period of time during which a group of employees works, such as morning or night hours.",
+        "explanationTranslation": "Установленный отрезок рабочего времени, например утренняя или ночная смена.",
+        "synonyms": ["turn", "slot"],
+        "example": "Her morning shift starts at seven and ends at three.",
+        "exampleTranslation": "Её утренняя смена начинается в семь и заканчивается в три."
+      },
+      {
+        "key": "bc_shift_change",
+        "word": "shift",
+        "translation": "сдвигать, менять (фокус, приоритет)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To move attention, strategy, or resources from one direction to another.",
+        "explanationTranslation": "Перенаправить внимание, стратегию или ресурсы с одного направления на другое.",
+        "synonyms": ["move", "redirect"],
+        "example": "We decided to shift our focus to existing customers.",
+        "exampleTranslation": "Мы решили сместить фокус на текущих клиентов."
+      }
+    ]
+  },
+  {
+    "lemma": "manager",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "managers", "correctedForm": "managers", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_manager",
+        "word": "manager",
+        "translation": "руководитель, менеджер",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "The person responsible for guiding a team, organizing work, or overseeing a department.",
+        "explanationTranslation": "Человек, отвечающий за команду, организацию работы или отдельное направление.",
+        "synonyms": ["lead", "supervisor"],
+        "example": "My manager checks in briefly every Thursday afternoon.",
+        "exampleTranslation": "Мой руководитель коротко уточняет статус каждый четверг днём."
+      }
+    ]
+  },
+  {
+    "lemma": "agenda",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "agendas", "correctedForm": "agendas", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_agenda",
+        "word": "agenda",
+        "translation": "повестка дня",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A written list of topics to be discussed during a meeting, usually shared beforehand.",
+        "explanationTranslation": "Список тем для обсуждения на встрече, который обычно рассылают заранее.",
+        "synonyms": ["outline", "plan"],
+        "example": "Sending a clear agenda cuts most meetings in half.",
+        "exampleTranslation": "Чёткая повестка дня сокращает большинство совещаний вдвое."
+      }
+    ]
+  },
+  {
+    "lemma": "feedback",
+    "frequency": "EVERYDAY",
+    "meanings": [
+      {
+        "key": "bc_feedback",
+        "word": "feedback",
+        "translation": "обратная связь",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Uncountable noun for helpful comments or reactions about someone's work or idea.",
+        "explanationTranslation": "Неисчисляемое существительное: полезные комментарии и оценка проделанной работы или идеи.",
+        "synonyms": ["input", "review", "comments"],
+        "example": "Thank you for the honest feedback on my first draft.",
+        "exampleTranslation": "Спасибо за честную обратную связь по моему первому черновику."
+      }
+    ]
+  },
+  {
+    "lemma": "promotion",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "promotions", "correctedForm": "promotions", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_promotion",
+        "word": "promotion",
+        "translation": "повышение в должности",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A move to a higher, more responsible position inside the same company.",
+        "explanationTranslation": "Переход на более высокую и ответственную должность внутри той же компании.",
+        "synonyms": ["advancement", "upgrade"],
+        "example": "After two steady years on the team, he earned a promotion.",
+        "exampleTranslation": "После двух стабильных лет в команде он получил повышение."
+      }
+    ]
+  },
+  {
+    "lemma": "resign",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "resigned", "correctedForm": "resigned", "kind": "FORM" },
+      { "rawInput": "resigning", "correctedForm": "resigning", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_resign",
+        "word": "resign",
+        "translation": "уволиться по собственному желанию",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To formally tell your employer that you are choosing to leave your job.",
+        "explanationTranslation": "Официально сообщить работодателю о решении покинуть должность.",
+        "synonyms": ["step down", "leave"],
+        "example": "She decided to resign calmly after accepting a new role.",
+        "exampleTranslation": "Она спокойно решила уволиться после того, как приняла новое предложение."
+      }
+    ]
+  },
+  {
+    "lemma": "workload",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "bc_workload",
+        "word": "workload",
+        "translation": "рабочая нагрузка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The total amount of work a person or team is expected to finish in a given period.",
+        "explanationTranslation": "Общий объём задач, который человек или команда должны выполнить за определённый срок.",
+        "synonyms": ["burden", "capacity"],
+        "example": "Our workload feels lighter when priorities are written down.",
+        "exampleTranslation": "Рабочая нагрузка ощущается легче, когда приоритеты записаны."
+      }
+    ]
+  },
+  {
+    "lemma": "pitch",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "pitched", "correctedForm": "pitched", "kind": "FORM" },
+      { "rawInput": "pitches", "correctedForm": "pitches", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_pitch_noun",
+        "word": "pitch",
+        "translation": "короткая презентация идеи (питч)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A concise, persuasive presentation aimed at winning approval, clients, or funding.",
+        "explanationTranslation": "Короткая убедительная презентация идеи для получения одобрения, клиентов или финансирования.",
+        "synonyms": ["presentation", "proposal"],
+        "example": "Her five-minute pitch made the budget request easy to approve.",
+        "exampleTranslation": "Её пятиминутный питч сделал запрос на бюджет простым для согласования."
+      },
+      {
+        "key": "bc_pitch_verb",
+        "word": "pitch",
+        "translation": "представлять идею, предлагать проект",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To present a business idea or plan to someone in order to get their support.",
+        "explanationTranslation": "Презентовать бизнес-идею или план, чтобы заручиться поддержкой.",
+        "synonyms": ["propose", "present"],
+        "example": "Tomorrow we will pitch the redesign to the product director.",
+        "exampleTranslation": "Завтра мы представим редизайн директору по продукту."
+      }
+    ]
+  },
+  {
+    "lemma": "contract",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "contracts", "correctedForm": "contracts", "kind": "FORM" },
+      { "rawInput": "contracted", "correctedForm": "contracted", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_contract_noun",
+        "word": "contract",
+        "translation": "договор, контракт",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A written legal agreement between two sides describing work, pay, and responsibilities.",
+        "explanationTranslation": "Письменное юридическое соглашение сторон об объёме работ, оплате и обязательствах.",
+        "synonyms": ["agreement", "deal"],
+        "example": "Always read the payment terms before signing a contract.",
+        "exampleTranslation": "Всегда читайте условия оплаты перед подписанием договора."
+      },
+      {
+        "key": "bc_contract_verb",
+        "word": "contract",
+        "translation": "сокращаться, сжиматься (о рынке, бюджете)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "C1",
+        "explanation": "In economics and business reports, to become smaller in size, value, or volume.",
+        "explanationTranslation": "В деловых и экономических отчётах: уменьшаться в размере, объёме или стоимости.",
+        "synonyms": ["shrink", "decline"],
+        "example": "Demand for office space continued to contract last year.",
+        "exampleTranslation": "Спрос на офисные площади продолжал сокращаться в прошлом году."
+      }
+    ]
+  },
+  {
+    "lemma": "brief",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "briefed", "correctedForm": "briefed", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_brief_adj",
+        "word": "brief",
+        "translation": "короткий, лаконичный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Lasting a short time or using only a few clear words.",
+        "explanationTranslation": "Длительный лишь недолго или выраженный в нескольких точных словах.",
+        "synonyms": ["short", "concise"],
+        "example": "We had a brief conversation in the hallway before lunch.",
+        "exampleTranslation": "Мы коротко поговорили в коридоре перед обедом."
+      },
+      {
+        "key": "bc_brief_verb",
+        "word": "brief",
+        "translation": "вводить в курс дела, инструктировать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To give someone the essential facts and context they need before a task or meeting.",
+        "explanationTranslation": "Дать человеку ключевые факты и контекст перед задачей или встречей.",
+        "synonyms": ["inform", "update"],
+        "example": "Let me brief you on the client's concerns before the call.",
+        "exampleTranslation": "Позволь ввести тебя в курс опасений клиента перед созвоном."
+      }
+    ]
+  },
+  {
+    "lemma": "branch",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "branches", "correctedForm": "branches", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_branch",
+        "word": "branch",
+        "translation": "филиал, отделение",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A local office, shop, or division belonging to a larger company or bank.",
+        "explanationTranslation": "Местный офис, магазин или подразделение более крупной компании или банка.",
+        "synonyms": ["office", "division"],
+        "example": "The company opened a small branch in Lisbon this spring.",
+        "exampleTranslation": "Этой весной компания открыла небольшой филиал в Лиссабоне."
+      }
+    ]
+  },
+  {
+    "lemma": "mentor",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "mentors", "correctedForm": "mentors", "kind": "FORM" },
+      { "rawInput": "mentored", "correctedForm": "mentored", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_mentor_noun",
+        "word": "mentor",
+        "translation": "наставник, ментор",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "An experienced person who advises and supports a less experienced colleague.",
+        "explanationTranslation": "Опытный специалист, который даёт советы и поддерживает менее опытного коллегу.",
+        "synonyms": ["advisor", "coach"],
+        "example": "Having a calm mentor made my first year much easier.",
+        "exampleTranslation": "Наличие спокойного наставника сделало мой первый год намного проще."
+      },
+      {
+        "key": "bc_mentor_verb",
+        "word": "mentor",
+        "translation": "быть наставником, обучать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To guide someone regularly in their professional growth and daily decisions.",
+        "explanationTranslation": "Регулярно помогать другому специалисту расти в профессии и принимать решения.",
+        "synonyms": ["guide", "coach"],
+        "example": "Senior staff are encouraged to mentor newcomers.",
+        "exampleTranslation": "Опытных сотрудников поощряют быть наставниками для новичков."
+      }
+    ]
+  },
+  {
+    "lemma": "quarterly",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "bc_quarterly",
+        "word": "quarterly",
+        "translation": "ежеквартальный (раз в три месяца)",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B1",
+        "explanation": "Happening, published, or reviewed once every three months.",
+        "explanationTranslation": "Происходящий, публикуемый или пересматриваемый раз в три месяца.",
+        "synonyms": ["every three months"],
+        "example": "We review our main goals during a quarterly planning session.",
+        "exampleTranslation": "Мы пересматриваем главные цели на ежеквартальной сессии планирования."
+      }
+    ]
+  },
+  {
+    "lemma": "in charge of",
+    "frequency": "EVERYDAY",
+    "meanings": [
+      {
+        "key": "bc_in_charge_of",
+        "word": "in charge of",
+        "translation": "ответственный за",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "Having control over or responsibility for a team, project, or specific area of work.",
+        "explanationTranslation": "Нести ответственность за команду, проект или конкретное направление работы.",
+        "synonyms": ["responsible for", "leading"],
+        "example": "Elena is in charge of customer support across Europe.",
+        "exampleTranslation": "Елена отвечает за поддержку клиентов по всей Европе."
+      }
+    ]
+  },
+  {
+    "lemma": "take over",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "took over", "correctedForm": "took over", "kind": "FORM" },
+      { "rawInput": "taking over", "correctedForm": "taking over", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_take_over",
+        "word": "take over",
+        "translation": "принять на себя (проект, обязанности)",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "To begin doing a job or leading a project that someone else previously handled.",
+        "explanationTranslation": "Взять на себя руководство проектом или обязанности, которые раньше выполнял другой человек.",
+        "synonyms": ["assume", "step in"],
+        "example": "I will take over the weekly report while Anna is on leave.",
+        "exampleTranslation": "Я возьму на себя еженедельный отчёт, пока Анна в отпуске."
+      }
+    ]
+  },
+  {
+    "lemma": "negotiate",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "negotiated", "correctedForm": "negotiated", "kind": "FORM" },
+      { "rawInput": "negotiating", "correctedForm": "negotiating", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_negotiate",
+        "word": "negotiate",
+        "translation": "вести переговоры, обсуждать условия",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To discuss terms such as salary, timeline, or price until both sides reach an agreement.",
+        "explanationTranslation": "Обсуждать условия — зарплату, сроки или цену — пока обе стороны не придут к согласию.",
+        "synonyms": ["bargain", "discuss terms"],
+        "example": "It is completely normal to negotiate the start date and salary.",
+        "exampleTranslation": "Совершенно нормально обсуждать дату выхода и размер зарплаты."
+      }
+    ]
+  },
+  {
+    "lemma": "stakeholder",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "stakeholders", "correctedForm": "stakeholders", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_stakeholder",
+        "word": "stakeholder",
+        "translation": "заинтересованная сторона (стейкхолдер)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "Anyone who has an interest in a project's outcome, such as leaders, clients, or partner teams.",
+        "explanationTranslation": "Любой участник, заинтересованный в результате проекта: руководство, клиенты или смежные команды.",
+        "synonyms": ["partner", "decision-maker"],
+        "example": "We shared the timeline with every stakeholder before kickoff.",
+        "exampleTranslation": "Мы отправили график всем заинтересованным сторонам до старта работ."
+      }
+    ]
+  },
+  {
+    "lemma": "delegate",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "delegated", "correctedForm": "delegated", "kind": "FORM" },
+      { "rawInput": "delegating", "correctedForm": "delegating", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_delegate_verb",
+        "word": "delegate",
+        "translation": "делегировать (передавать задачи)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To assign a task or responsibility to a colleague or junior team member.",
+        "explanationTranslation": "Передать задачу или часть ответственности коллеге или более младшему сотруднику.",
+        "synonyms": ["assign", "hand off"],
+        "example": "Learning to delegate routine work helps managers think clearly.",
+        "exampleTranslation": "Умение делегировать рутинные задачи помогает руководителям мыслить яснее."
+      },
+      {
+        "key": "bc_delegate_noun",
+        "word": "delegate",
+        "translation": "делегат, представитель",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A person chosen to attend a conference or represent a group in discussions.",
+        "explanationTranslation": "Человек, выбранный представлять компанию или группу на конференции или переговорах.",
+        "synonyms": ["representative", "envoy"],
+        "example": "Each regional office sent one delegate to the summit.",
+        "exampleTranslation": "Каждый региональный офис отправил по одному представителю на саммит."
+      }
+    ]
+  },
+  {
+    "lemma": "burnout",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "bc_burnout",
+        "word": "burnout",
+        "translation": "эмоциональное и профессиональное выгорание",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "Deep physical and mental exhaustion caused by prolonged work stress without enough rest.",
+        "explanationTranslation": "Глубокое физическое и умственное истощение из-за долгого рабочего стресса и нехватки отдыха.",
+        "synonyms": ["exhaustion", "fatigue"],
+        "example": "Constant overtime quietly leads to burnout across the whole team.",
+        "exampleTranslation": "Постоянные переработки незаметно ведут к выгоранию всей команды."
+      }
+    ]
+  },
+  {
+    "lemma": "layoff",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "layoffs", "correctedForm": "layoffs", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_layoff",
+        "word": "layoff",
+        "translation": "сокращение штата (увольнение по экономическим причинам)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "An act of ending employees' contracts because the company needs to reduce costs, not because of performance.",
+        "explanationTranslation": "Увольнение сотрудников из-за экономии или реструктуризации компании, а не из-за плохой работы.",
+        "synonyms": ["redundancy", "cutback"],
+        "example": "The company avoided a layoff by pausing new hires for six months.",
+        "exampleTranslation": "Компания избежала сокращений, приостановив наём на полгода."
+      }
+    ]
+  },
+  {
+    "lemma": "onboarding",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "bc_onboarding",
+        "word": "onboarding",
+        "translation": "адаптация нового сотрудника (онбординг)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The process of welcoming a new hire and helping them learn tools, habits, and expectations.",
+        "explanationTranslation": "Процесс введения нового сотрудника в команду, инструменты и рабочие процессы.",
+        "synonyms": ["orientation", "induction"],
+        "example": "A thoughtful onboarding guide saves weeks of confusion.",
+        "exampleTranslation": "Продуманный гайд по адаптации экономит недели неразберихи."
+      }
+    ]
+  },
+  {
+    "lemma": "scope",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "bc_scope",
+        "word": "scope",
+        "translation": "объём и границы проекта (скоуп)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The defined range of features, tasks, and goals included in a project.",
+        "explanationTranslation": "Чётко очерченный перечень функций, задач и целей, входящих в проект.",
+        "synonyms": ["range", "bounds"],
+        "example": "Let us keep the scope realistic so we can ship on time.",
+        "exampleTranslation": "Давайте оставим объём проекта реалистичным, чтобы успеть в срок."
+      }
+    ]
+  },
+  {
+    "lemma": "deliverable",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "deliverables", "correctedForm": "deliverables", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_deliverable",
+        "word": "deliverable",
+        "translation": "осязаемый результат работы",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A concrete output such as a report, prototype, or design file promised at the end of a phase.",
+        "explanationTranslation": "Конкретный результат этапа: отчёт, прототип или дизайн-файл, который сдаётся заказчику.",
+        "synonyms": ["output", "result"],
+        "example": "Each weekly deliverable is listed clearly in the project note.",
+        "exampleTranslation": "Каждый еженедельный результат чётко перечислен в заметке проекта."
+      }
+    ]
+  },
+  {
+    "lemma": "outsource",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "outsourced", "correctedForm": "outsourced", "kind": "FORM" },
+      { "rawInput": "outsourcing", "correctedForm": "outsourcing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_outsource",
+        "word": "outsource",
+        "translation": "передавать на аутсорс (внешнему подрядчику)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To hire an external company or freelancer to handle a task instead of doing it internally.",
+        "explanationTranslation": "Передать часть работы внешней компании или фрилансеру вместо штатной команды.",
+        "synonyms": ["subcontract", "contract out"],
+        "example": "They decided to outsource accounting to a local firm.",
+        "exampleTranslation": "Они решили передать бухгалтерию на аутсорс местной фирме."
+      }
+    ]
+  },
+  {
+    "lemma": "trade-off",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "trade-offs", "correctedForm": "trade-offs", "kind": "FORM" },
+      { "rawInput": "tradeoff", "correctedForm": "trade-off", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_trade_off",
+        "word": "trade-off",
+        "translation": "компромисс (выбор между двумя плюсами)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A situation where you accept losing one benefit in order to gain another.",
+        "explanationTranslation": "Ситуация, когда приходится пожертвовать одним преимуществом ради другого.",
+        "synonyms": ["compromise", "balance"],
+        "example": "Faster delivery often comes with a trade-off in polish.",
+        "exampleTranslation": "Более быстрый запуск часто требует компромисса в деталях."
+      }
+    ]
+  },
+  {
+    "lemma": "streamline",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "streamlined", "correctedForm": "streamlined", "kind": "FORM" },
+      { "rawInput": "streamlining", "correctedForm": "streamlining", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_streamline",
+        "word": "streamline",
+        "translation": "упрощать и ускорять (процесс)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "C1",
+        "explanation": "To make a workflow simpler and more efficient by removing unnecessary steps.",
+        "explanationTranslation": "Сделать рабочий процесс проще и эффективнее, убрав лишние шаги.",
+        "synonyms": ["simplify", "optimize"],
+        "example": "We streamlined the approval process from five emails to one click.",
+        "exampleTranslation": "Мы упростили согласование с пяти писем до одного клика."
+      }
+    ]
+  },
+  {
+    "lemma": "consensus",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "bc_consensus",
+        "word": "consensus",
+        "translation": "общее согласие, консенсус",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "General agreement reached by a group after discussion, even if small preferences differ.",
+        "explanationTranslation": "Общее согласие группы после обсуждения, даже при небольших расхождениях в деталях.",
+        "synonyms": ["agreement", "alignment"],
+        "example": "After a calm hour of debate, the board reached a consensus.",
+        "exampleTranslation": "После спокойного часа обсуждений совет директоров пришёл к консенсусу."
+      }
+    ]
+  },
+  {
+    "lemma": "leverage",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "leveraged", "correctedForm": "leveraged", "kind": "FORM" },
+      { "rawInput": "leveraging", "correctedForm": "leveraging", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_leverage_verb",
+        "word": "leverage",
+        "translation": "эффективно использовать (ресурс, преимущество)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "C1",
+        "explanation": "To use an existing skill, network, or asset to achieve a stronger result.",
+        "explanationTranslation": "Использовать имеющийся навык, связи или ресурс для достижения более сильного результата.",
+        "synonyms": ["utilize", "capitalize on"],
+        "example": "We can leverage our research data to win the new contract.",
+        "exampleTranslation": "Мы можем эффективно использовать наши данные исследований, чтобы выиграть новый контракт."
+      },
+      {
+        "key": "bc_leverage_noun",
+        "word": "leverage",
+        "translation": "рычаг влияния, переговорное преимущество",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "The power or advantage that helps you influence a decision or negotiation.",
+        "explanationTranslation": "Преимущество или ресурс, помогающие повлиять на решение или исход переговоров.",
+        "synonyms": ["influence", "advantage"],
+        "example": "Having a second offer gave him real leverage during talks.",
+        "exampleTranslation": "Наличие второго оффера дало ему реальный рычаг на переговорах."
+      }
+    ]
+  },
+  {
+    "lemma": "mitigate",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "mitigated", "correctedForm": "mitigated", "kind": "FORM" },
+      { "rawInput": "mitigating", "correctedForm": "mitigating", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "bc_mitigate",
+        "word": "mitigate",
+        "translation": "смягчать, снижать (риск, ущерб)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "C1",
+        "explanation": "To make a risk, loss, or negative effect less severe before or after it happens.",
+        "explanationTranslation": "Сделать риск, потери или негативные последствия менее серьёзными.",
+        "synonyms": ["reduce", "lessen", "ease"],
+        "example": "Keeping backup suppliers helps mitigate delays during peak season.",
+        "exampleTranslation": "Наличие резервных поставщиков помогает снизить задержки в высокий сезон."
+      }
+    ]
+  }
+]

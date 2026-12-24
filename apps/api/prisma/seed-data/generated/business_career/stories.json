@@ -1,0 +1,417 @@
+[
+  {
+    "id": "story-first-week-remote",
+    "title": "A Quiet First Week at Home",
+    "teaser": "Starting a remote job feels strange at first, until a simple routine turns a kitchen table into a calm workspace.",
+    "topic": "Work & Career",
+    "languageCode": "en",
+    "level": "A2",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/first-week-remote.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "remote",
+      "schedule",
+      "colleague",
+      "manager",
+      "task",
+      "salary"
+    ],
+    "paragraphs": [
+      "On Monday morning, Anton opened his new laptop on the kitchen table. It was his first day in a remote job, and the apartment felt very quiet.",
+      "Before nine o'clock, he made tea and checked his schedule. There was only one short meeting in the morning and a welcome call after lunch.",
+      "His new manager, Clara, smiled on the screen and spoke slowly. She did not give him ten projects at once. Instead, she sent one clear task for the first day.",
+      "After the call, a colleague from Warsaw sent him a friendly message. They talked about shared files, coffee habits, and the best time for online questions.",
+      "Working from home was different from an office. There was no long bus ride, and he could wear warm socks while reading the company notes.",
+      "Even better, the salary was fair, and nobody counted how many minutes he took for lunch. Clara cared about finished work, not busy screens.",
+      "At six o'clock, Anton closed his laptop and put his notebook in a drawer. The kitchen was just a kitchen again, and he felt ready for Tuesday."
+    ],
+    "glossary": {
+      "remote": {
+        "word": "remote",
+        "lemma": "remote",
+        "translation": "удалённый (о работе)",
+        "partOfSpeech": "adjective",
+        "explanation": "Work done from home or outside the office using the internet.",
+        "example": "She prefers a remote job because it saves travel time."
+      },
+      "schedule": {
+        "word": "schedule",
+        "lemma": "schedule",
+        "translation": "расписание, график",
+        "partOfSpeech": "noun",
+        "explanation": "A plan of when meetings and tasks happen.",
+        "example": "I check my schedule right after morning coffee."
+      },
+      "manager": {
+        "word": "manager",
+        "lemma": "manager",
+        "translation": "руководитель, менеджер",
+        "partOfSpeech": "noun",
+        "explanation": "The person who guides a team and organizes its work.",
+        "example": "His manager sends clear priorities every Monday."
+      },
+      "task": {
+        "word": "task",
+        "lemma": "task",
+        "translation": "задача",
+        "partOfSpeech": "noun",
+        "explanation": "One specific piece of work you need to finish.",
+        "example": "Finishing one small task early makes the day calm."
+      },
+      "colleague": {
+        "word": "colleague",
+        "lemma": "colleague",
+        "translation": "коллега",
+        "partOfSpeech": "noun",
+        "explanation": "Someone who works with you in the same company or team.",
+        "example": "A colleague helped me find the right document."
+      },
+      "salary": {
+        "word": "salary",
+        "lemma": "salary",
+        "translation": "зарплата, оклад",
+        "partOfSpeech": "noun",
+        "explanation": "Fixed money paid regularly to an employee.",
+        "example": "The role offers a fair salary and flexible hours."
+      }
+    },
+    "quiz": [
+      {
+        "id": "first-week-remote-q1",
+        "question": "What did Clara send Anton on his first day?",
+        "options": [
+          "Ten urgent projects",
+          "One clear task",
+          "A ticket to Warsaw",
+          "A long printed book"
+        ],
+        "correctIndex": 1,
+        "explanation": "She did not give him ten projects at once; she sent one clear task for the first day."
+      },
+      {
+        "id": "first-week-remote-q2",
+        "question": "Who sent Anton a friendly message after the call?",
+        "options": [
+          "A colleague from Warsaw",
+          "His landlord",
+          "A client from Berlin",
+          "His old teacher"
+        ],
+        "correctIndex": 0,
+        "explanation": "A colleague from Warsaw messaged him to talk about shared files and habits."
+      },
+      {
+        "id": "first-week-remote-q3",
+        "question": "What did Clara care about most?",
+        "options": [
+          "Wearing a suit at home",
+          "Short lunch breaks",
+          "Finished work",
+          "Joining every meeting"
+        ],
+        "correctIndex": 2,
+        "explanation": "Clara cared about finished work, not busy screens."
+      },
+      {
+        "id": "first-week-remote-q4",
+        "question": "How did Anton finish his workday at six o'clock?",
+        "options": [
+          "He started a new project",
+          "He closed his laptop and put his notebook away",
+          "He drove to the office",
+          "He waited for another call"
+        ],
+        "correctIndex": 1,
+        "explanation": "He closed his laptop and put his notebook in a drawer so the kitchen felt like a kitchen again."
+      }
+    ],
+    "openPrompt": {
+      "question": "Would you prefer a remote job or an office job? Describe a calm morning routine for your workday.",
+      "targetWords": [
+        "remote",
+        "schedule",
+        "task",
+        "colleague",
+        "manager"
+      ],
+      "minWords": 25
+    }
+  },
+  {
+    "id": "story-shorter-meeting",
+    "title": "The Meeting That Lost Thirty Minutes",
+    "teaser": "A small team trims its weekly status call in half by writing three lines before anyone opens a camera.",
+    "topic": "Work & Meetings",
+    "languageCode": "en",
+    "level": "B1",
+    "readingMinutes": 4,
+    "coverUrl": "/stories/shorter-meeting.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "agenda",
+      "feedback",
+      "workload",
+      "quarterly",
+      "promotion",
+      "branch"
+    ],
+    "paragraphs": [
+      "Every Wednesday, the product team in our small branch spent an entire hour on a status call. Half the time went to repeating updates that were already written in chat.",
+      "Nobody enjoyed it, yet nobody changed it. By Thursday, our weekly workload always felt heavier than it needed to be.",
+      "Before a quarterly review, Nora suggested a quiet experiment. Anyone who wanted to speak had to add a line to a shared agenda by Tuesday evening.",
+      "Routine updates stayed in text, and colleagues left brief feedback right inside the document. Only real questions made it onto the call.",
+      "On Wednesday, the group solved two tricky problems in twenty-five minutes and closed the video window early.",
+      "A few months later, when Nora earned a promotion to team lead, nobody was surprised. She had not worked louder; she had simply protected everyone's time."
+    ],
+    "glossary": {
+      "branch": {
+        "word": "branch",
+        "lemma": "branch",
+        "translation": "филиал, отделение",
+        "partOfSpeech": "noun",
+        "explanation": "A local office that is part of a larger company.",
+        "example": "Our branch has twelve people working on customer tools."
+      },
+      "workload": {
+        "word": "workload",
+        "lemma": "workload",
+        "translation": "рабочая нагрузка",
+        "partOfSpeech": "noun",
+        "explanation": "The total amount of work a person or team must complete.",
+        "example": "A clear plan keeps the weekly workload manageable."
+      },
+      "quarterly": {
+        "word": "quarterly",
+        "lemma": "quarterly",
+        "translation": "ежеквартальный",
+        "partOfSpeech": "adjective",
+        "explanation": "Happening once every three months.",
+        "example": "We set three calm goals during each quarterly review."
+      },
+      "agenda": {
+        "word": "agenda",
+        "lemma": "agenda",
+        "translation": "повестка дня",
+        "partOfSpeech": "noun",
+        "explanation": "A written list of topics to discuss in a meeting.",
+        "example": "No meeting starts without a short agenda."
+      },
+      "feedback": {
+        "word": "feedback",
+        "lemma": "feedback",
+        "translation": "обратная связь",
+        "partOfSpeech": "noun",
+        "explanation": "Helpful comments about work, drafts, or ideas.",
+        "example": "Written feedback gives people time to think."
+      },
+      "promotion": {
+        "word": "promotion",
+        "lemma": "promotion",
+        "translation": "повышение в должности",
+        "partOfSpeech": "noun",
+        "explanation": "A move to a more senior role in the same company.",
+        "example": "She earned a promotion after improving the team's workflow."
+      }
+    },
+    "quiz": [
+      {
+        "id": "shorter-meeting-q1",
+        "question": "Why did the Wednesday status call waste time before the experiment?",
+        "options": [
+          "The internet always failed",
+          "People repeated updates already written in chat",
+          "Too many clients joined the call",
+          "Nobody had a calendar"
+        ],
+        "correctIndex": 1,
+        "explanation": "Half the hour went to repeating updates that were already in chat."
+      },
+      {
+        "id": "shorter-meeting-q2",
+        "question": "What rule did Nora introduce?",
+        "options": [
+          "Cancel all meetings forever",
+          "Add topics to a shared agenda by Tuesday evening",
+          "Turn cameras off for the whole hour",
+          "Move the call to Friday night"
+        ],
+        "correctIndex": 1,
+        "explanation": "Anyone who wanted to speak had to add a line to the shared agenda by Tuesday evening."
+      },
+      {
+        "id": "shorter-meeting-q3",
+        "question": "How long did the new Wednesday meeting take?",
+        "options": [
+          "Ten minutes",
+          "Twenty-five minutes",
+          "Forty-five minutes",
+          "One full hour"
+        ],
+        "correctIndex": 1,
+        "explanation": "The group solved two tricky problems in twenty-five minutes and ended early."
+      },
+      {
+        "id": "shorter-meeting-q4",
+        "question": "Why was nobody surprised by Nora's promotion?",
+        "options": [
+          "She worked the longest hours",
+          "She moved to a new branch",
+          "She had protected everyone's time",
+          "She spoke the loudest in meetings"
+        ],
+        "correctIndex": 2,
+        "explanation": "The story ends saying she had not worked louder; she had simply protected everyone's time."
+      }
+    ],
+    "openPrompt": {
+      "question": "What makes a work meeting genuinely useful instead of tiring? Mention how you prepare for it.",
+      "targetWords": [
+        "agenda",
+        "feedback",
+        "workload",
+        "quarterly",
+        "promotion"
+      ],
+      "minWords": 30
+    }
+  },
+  {
+    "id": "story-quiet-negotiation",
+    "title": "Saying No Without Raising Your Voice",
+    "teaser": "When a project grows beyond its original deadline, laying out clear trade-offs protects both the client and the team.",
+    "topic": "Career & Leadership",
+    "languageCode": "en",
+    "level": "B2",
+    "readingMinutes": 4,
+    "coverUrl": "/stories/quiet-negotiation.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "stakeholder",
+      "scope",
+      "trade-off",
+      "burnout",
+      "delegate",
+      "deliverable"
+    ],
+    "paragraphs": [
+      "Two weeks before launch, a key stakeholder asked if our design team could add a custom reporting page without moving the release date.",
+      "Years ago, Victor would have nodded politely and asked everyone to stay late. That habit never improved the product; it only produced tired eyes and quiet burnout.",
+      "This time, he wrote down the exact scope on a single page. Next to each item, he listed the deliverable, the hours left, and what would slip if the new page arrived today.",
+      "In the meeting, his tone stayed calm and factual. He did not reject the request; he simply showed the trade-off between speed and completeness.",
+      "Once the numbers sat on the table, the decision took five minutes. The reporting page moved into the next phase, and Victor agreed to delegate the routine visual checks to a junior designer.",
+      "Nobody left the room feeling ignored or defeated. Clear boundaries turned an awkward request into a steady, adult conversation."
+    ],
+    "glossary": {
+      "stakeholder": {
+        "word": "stakeholder",
+        "lemma": "stakeholder",
+        "translation": "заинтересованная сторона",
+        "partOfSpeech": "noun",
+        "explanation": "A person with a direct interest in a project's decisions and outcome.",
+        "example": "Every stakeholder reviewed the revised plan before Friday."
+      },
+      "burnout": {
+        "word": "burnout",
+        "lemma": "burnout",
+        "translation": "выгорание",
+        "partOfSpeech": "noun",
+        "explanation": "Deep exhaustion caused by long-term stress and overwork.",
+        "example": "Realistic deadlines are the simplest defense against burnout."
+      },
+      "scope": {
+        "word": "scope",
+        "lemma": "scope",
+        "translation": "объём и границы проекта",
+        "partOfSpeech": "noun",
+        "explanation": "The agreed list of work and features inside a project.",
+        "example": "Adding extra screens expands the scope immediately."
+      },
+      "deliverable": {
+        "word": "deliverable",
+        "lemma": "deliverable",
+        "translation": "результат работы этапа",
+        "partOfSpeech": "noun",
+        "explanation": "A concrete item promised to a client or team at a set milestone.",
+        "example": "The main deliverable this week is an updated prototype."
+      },
+      "trade-off": {
+        "word": "trade-off",
+        "lemma": "trade-off",
+        "translation": "компромисс",
+        "partOfSpeech": "noun",
+        "explanation": "A balance where gaining one benefit means giving up another.",
+        "example": "Shipping early often involves a trade-off in extra features."
+      },
+      "delegate": {
+        "word": "delegate",
+        "lemma": "delegate",
+        "translation": "делегировать",
+        "partOfSpeech": "verb",
+        "explanation": "To pass a task or responsibility to another capable colleague.",
+        "example": "She chose to delegate the slide formatting to a teammate."
+      }
+    },
+    "quiz": [
+      {
+        "id": "quiet-negotiation-q1",
+        "question": "What did the stakeholder request two weeks before launch?",
+        "options": [
+          "To cancel the entire project",
+          "To add a custom reporting page without changing the date",
+          "To replace the junior designer",
+          "To lower the budget by half"
+        ],
+        "correctIndex": 1,
+        "explanation": "The stakeholder asked for a custom reporting page without moving the release date."
+      },
+      {
+        "id": "quiet-negotiation-q2",
+        "question": "How did Victor respond differently from years ago?",
+        "options": [
+          "He asked the team to work weekends",
+          "He ignored the email until launch",
+          "He wrote down the scope, hours, and trade-offs on one page",
+          "He resigned immediately"
+        ],
+        "correctIndex": 2,
+        "explanation": "Instead of saying yes and burning out the team, he mapped the scope and showed what would slip."
+      },
+      {
+        "id": "quiet-negotiation-q3",
+        "question": "What happened to the custom reporting page?",
+        "options": [
+          "It was finished overnight",
+          "It moved into the next phase",
+          "It was outsourced to another country",
+          "It was built without testing"
+        ],
+        "correctIndex": 1,
+        "explanation": "Once the numbers were clear, everyone agreed to move it into the next phase."
+      },
+      {
+        "id": "quiet-negotiation-q4",
+        "question": "Which task did Victor decide to delegate?",
+        "options": [
+          "Talking to the stakeholder",
+          "Routine visual checks",
+          "Writing the company strategy",
+          "Setting the project budget"
+        ],
+        "correctIndex": 1,
+        "explanation": "He agreed to delegate the routine visual checks to a junior designer."
+      }
+    ],
+    "openPrompt": {
+      "question": "Think of a time when you had to protect a deadline or say no at work. How would you explain the trade-off calmly?",
+      "targetWords": [
+        "stakeholder",
+        "scope",
+        "trade-off",
+        "burnout",
+        "delegate"
+      ],
+      "minWords": 35
+    }
+  }
+]

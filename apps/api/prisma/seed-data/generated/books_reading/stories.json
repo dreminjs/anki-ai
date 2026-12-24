@@ -1,0 +1,437 @@
+[
+  {
+    "id": "story-evening-bookshop",
+    "title": "The Little Bookshop Before Closing",
+    "teaser": "A quiet twenty minutes among wooden shelves is enough to turn a long Friday into a calmer weekend.",
+    "topic": "Books & Reading",
+    "languageCode": "en",
+    "level": "A2",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/evening-bookshop.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "shelf",
+      "paperback",
+      "browse",
+      "chapter",
+      "bookmark",
+      "author"
+    ],
+    "paragraphs": [
+      "Every Friday at six, the small bookshop near the station turns on its warm lamps. Outside, people hurry home, yet inside the air smells of paper and wood.",
+      "Elena stops here for twenty minutes before closing. She has no list and no rush. She walks past the front table and begins to browse the quiet aisles.",
+      "Her eyes move along each shelf slowly. Some titles look familiar, while others belong to a new author. When a plain green cover catches her eye, she pulls it out.",
+      "It is a light paperback, small enough for a coat pocket. She reads the back note and sits on a wooden stool to check the first chapter.",
+      "The opening lines are simple and warm. Within minutes, the street noise feels far away, and she decides to take it home.",
+      "At the counter, the clerk wraps it in brown paper and slips a cardboard bookmark between the pages.",
+      "Elena walks to the train holding the bag close. Her weekend has not started, yet she knows how she will spend her first quiet hour."
+    ],
+    "glossary": {
+      "shelf": {
+        "word": "shelf",
+        "lemma": "shelf",
+        "translation": "полка",
+        "partOfSpeech": "noun",
+        "explanation": "A flat horizontal board mounted on a wall or inside a bookcase to hold books.",
+        "example": "Her eyes moved along each wooden shelf slowly."
+      },
+      "paperback": {
+        "word": "paperback",
+        "lemma": "paperback",
+        "translation": "книга в мягкой обложке",
+        "partOfSpeech": "noun",
+        "explanation": "A light book bound with a flexible paper cover.",
+        "example": "She chose a light paperback for her daily train ride."
+      },
+      "browse": {
+        "word": "browse",
+        "lemma": "browse",
+        "translation": "неспешно просматривать",
+        "partOfSpeech": "verb",
+        "explanation": "To look casually through books in a shop without a fixed plan.",
+        "example": "He stopped by the shop to browse for ten minutes."
+      },
+      "chapter": {
+        "word": "chapter",
+        "lemma": "chapter",
+        "translation": "глава",
+        "partOfSpeech": "noun",
+        "explanation": "One of the main numbered sections inside a book.",
+        "example": "The first chapter sets a calm, gentle tone."
+      },
+      "bookmark": {
+        "word": "bookmark",
+        "lemma": "bookmark",
+        "translation": "закладка",
+        "partOfSpeech": "noun",
+        "explanation": "A thin strip of paper or card used to mark your place in a book.",
+        "example": "The clerk slipped a simple bookmark inside the cover."
+      },
+      "author": {
+        "word": "author",
+        "lemma": "author",
+        "translation": "автор",
+        "partOfSpeech": "noun",
+        "explanation": "The person who wrote a book, essay, or article.",
+        "example": "She discovered a new author on the middle shelf."
+      }
+    },
+    "quiz": [
+      {
+        "id": "bookshop-q1",
+        "question": "When does Elena usually visit the bookshop?",
+        "options": [
+          "Early Saturday morning",
+          "Every Friday before closing",
+          "During her Tuesday lunch break",
+          "Late on Sunday evening"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text states she stops there every Friday at six for twenty minutes before closing."
+      },
+      {
+        "id": "bookshop-q2",
+        "question": "Why does the green book suit her daily routine?",
+        "options": [
+          "It has large colorful photographs",
+          "It is a light paperback that fits in a coat pocket",
+          "It comes with an audiobook",
+          "It is very expensive and rare"
+        ],
+        "correctIndex": 1,
+        "explanation": "She notes it is a light paperback, small enough to fit inside a winter coat pocket."
+      },
+      {
+        "id": "bookshop-q3",
+        "question": "What does the clerk put inside the book at the counter?",
+        "options": [
+          "A handwritten receipt",
+          "A cup of tea coupon",
+          "A thin cardboard bookmark",
+          "A small map of the city"
+        ],
+        "correctIndex": 2,
+        "explanation": "The clerk slips a thin cardboard bookmark between the pages."
+      },
+      {
+        "id": "bookshop-q4",
+        "question": "How does Elena feel when she leaves the shop?",
+        "options": [
+          "Worried about finishing work",
+          "Calm and looking forward to reading",
+          "Surprised by the loud street",
+          "Disappointed by the small selection"
+        ],
+        "correctIndex": 1,
+        "explanation": "She leaves knowing happily how she will spend the first quiet hour of her weekend."
+      }
+    ],
+    "openPrompt": {
+      "question": "Describe a bookshop, library, or quiet place where you like to read or browse books.",
+      "targetWords": [
+        "shelf",
+        "browse",
+        "paperback",
+        "chapter",
+        "bookmark"
+      ],
+      "minWords": 25
+    }
+  },
+  {
+    "id": "story-notes-in-the-margin",
+    "title": "Notes Left in the Margin",
+    "teaser": "Buying a secondhand hardcover means sharing a quiet conversation with a reader you will never meet.",
+    "topic": "Books & Reading",
+    "languageCode": "en",
+    "level": "B1",
+    "readingMinutes": 4,
+    "coverUrl": "/stories/notes-in-the-margin.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "hardcover",
+      "edition",
+      "margin",
+      "spine",
+      "reread",
+      "narrator",
+      "skim"
+    ],
+    "paragraphs": [
+      "Last month, Tomas bought a used hardcover from a market table by the river. It was an older edition with a faded spine that opens flat on a desk.",
+      "At first, he planned only to skim the opening pages. Instead, a faint pencil line along the left margin stopped him on page twelve.",
+      "Beside a sentence about memory, someone had written one word: true. Later came short dates, tiny stars, and a question mark next to the narrator.",
+      "Tomas prefers clean pages, yet these marks felt polite. Nothing was loud or highlighted. The previous owner seemed to be listening rather than arguing.",
+      "Over two evenings, reading became a quiet conversation across years. At every pencil note, he paused to reread the line and think it over.",
+      "By the last chapter, he noticed how rarely we share private reactions to books. Most thoughts fade once we close the cover.",
+      "Before shelving it, Tomas sharpened his pencil and added one date beneath the last note, leaving room for the next reader."
+    ],
+    "glossary": {
+      "hardcover": {
+        "word": "hardcover",
+        "lemma": "hardcover",
+        "translation": "книга в твёрдом переплёте",
+        "partOfSpeech": "noun",
+        "explanation": "A sturdy book bound with rigid cardboard covers.",
+        "example": "He found a used hardcover at the weekend market."
+      },
+      "edition": {
+        "word": "edition",
+        "lemma": "edition",
+        "translation": "издание",
+        "partOfSpeech": "noun",
+        "explanation": "A particular published version of a book issued at a specific time.",
+        "example": "This older edition was printed on thick cream paper."
+      },
+      "margin": {
+        "word": "margin",
+        "lemma": "margin",
+        "translation": "поле страницы",
+        "partOfSpeech": "noun",
+        "explanation": "The blank space around the printed text on a page.",
+        "example": "A short date appeared in the left margin."
+      },
+      "spine": {
+        "word": "spine",
+        "lemma": "spine",
+        "translation": "корешок книги",
+        "partOfSpeech": "noun",
+        "explanation": "The narrow edge of a book where the pages are joined.",
+        "example": "The cloth spine had faded to a soft blue."
+      },
+      "reread": {
+        "word": "reread",
+        "lemma": "reread",
+        "translation": "перечитывать",
+        "partOfSpeech": "verb",
+        "explanation": "To read a passage or book again after having read it before.",
+        "example": "The pencil note made him pause and reread the sentence."
+      },
+      "narrator": {
+        "word": "narrator",
+        "lemma": "narrator",
+        "translation": "рассказчик",
+        "partOfSpeech": "noun",
+        "explanation": "The voice or character who tells the story.",
+        "example": "The narrator reflects quietly on past summers."
+      },
+      "skim": {
+        "word": "skim",
+        "lemma": "skim",
+        "translation": "читать бегло",
+        "partOfSpeech": "verb",
+        "explanation": "To read quickly to catch the main ideas without reading every word.",
+        "example": "He planned to skim only the opening pages."
+      }
+    },
+    "quiz": [
+      {
+        "id": "margin-q1",
+        "question": "Where did Tomas find the used hardcover?",
+        "options": [
+          "At an airport kiosk",
+          "At a small market table near the river",
+          "In his office lounge",
+          "At a university archive"
+        ],
+        "correctIndex": 1,
+        "explanation": "He bought it from a small market table near the river."
+      },
+      {
+        "id": "margin-q2",
+        "question": "What made him stop skimming on page twelve?",
+        "options": [
+          "A torn corner",
+          "A printed photograph",
+          "A faint pencil line in the left margin",
+          "A missing chapter"
+        ],
+        "correctIndex": 2,
+        "explanation": "A faint pencil line along the left margin caught his attention."
+      },
+      {
+        "id": "margin-q3",
+        "question": "Why did the previous owner's notes not bother him?",
+        "options": [
+          "They were quiet and thoughtful rather than loud",
+          "They were written in a language he could not read",
+          "They only appeared on the last page",
+          "They were easy to erase completely"
+        ],
+        "correctIndex": 0,
+        "explanation": "Nothing was loud or highlighted in neon ink; the marks felt polite and attentive."
+      },
+      {
+        "id": "margin-q4",
+        "question": "What did Tomas do before putting the book on his shelf?",
+        "options": [
+          "Erased all the old pencil lines",
+          "Lined it up with his new magazines",
+          "Added one date beneath the last note",
+          "Gave the book back to the seller"
+        ],
+        "correctIndex": 2,
+        "explanation": "He added a single date in pencil, leaving space for the next reader."
+      }
+    ],
+    "openPrompt": {
+      "question": "Do you like writing notes in books, or do you prefer clean pages? Explain why.",
+      "targetWords": [
+        "margin",
+        "reread",
+        "edition",
+        "spine",
+        "hardcover"
+      ],
+      "minWords": 30
+    }
+  },
+  {
+    "id": "story-sunday-anthology",
+    "title": "An Hour With an Old Anthology",
+    "teaser": "A rainy Sunday afternoon is the right pace for short prose, light pencil marks, and unhurried attention.",
+    "topic": "Books & Reading",
+    "languageCode": "en",
+    "level": "B2",
+    "readingMinutes": 4,
+    "coverUrl": "/stories/sunday-anthology.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "anthology",
+      "dog-eared",
+      "excerpt",
+      "annotate",
+      "compelling",
+      "prose",
+      "immerse"
+    ],
+    "paragraphs": [
+      "On Sunday afternoons, Anna leaves her phone in the kitchen and reaches for a dog-eared anthology of essays. Short pieces ask for no grand commitment — only an honest hour.",
+      "She opens it at random to a brief excerpt about winter trains. Avoiding heavy metaphors, the spare prose captures wet coats and dim station clocks with ease.",
+      "Halfway down, she uses a dull pencil to annotate a line about patience. A short margin note slows the eye and turns reading into quiet craft.",
+      "Many assume only fast, gripping books hold attention. Yet Anna finds this calm tone far more compelling after a noisy, fragmented week.",
+      "With no alerts interrupting the room, she begins to immerse herself in each sentence's rhythm, noticing how a pause shapes its meaning.",
+      "Outside, rain steadies against the glass. Inside, the room is silent except for the soft turn of one page to the next.",
+      "When her tea cools, she closes the book without rushing on. A good anthology is not a race, but a shelf of small rooms to revisit."
+    ],
+    "glossary": {
+      "anthology": {
+        "word": "anthology",
+        "lemma": "anthology",
+        "translation": "антология, сборник",
+        "partOfSpeech": "noun",
+        "explanation": "A published collection of short stories, poems, or essays by different writers.",
+        "example": "She keeps a quiet anthology of essays near the sofa."
+      },
+      "dog-eared": {
+        "word": "dog-eared",
+        "lemma": "dog-eared",
+        "translation": "с загнутыми уголками",
+        "partOfSpeech": "adjective",
+        "explanation": "Describing a well-used book whose page corners are worn or folded.",
+        "example": "The dog-eared paperback had traveled through three cities."
+      },
+      "excerpt": {
+        "word": "excerpt",
+        "lemma": "excerpt",
+        "translation": "отрывок, фрагмент",
+        "partOfSpeech": "noun",
+        "explanation": "A short passage taken from a longer work.",
+        "example": "She paused to read a short excerpt about winter trains."
+      },
+      "annotate": {
+        "word": "annotate",
+        "lemma": "annotate",
+        "translation": "делать пометки",
+        "partOfSpeech": "verb",
+        "explanation": "To add brief comments or notes to a text while reading.",
+        "example": "He likes to annotate essays with a dull pencil."
+      },
+      "compelling": {
+        "word": "compelling",
+        "lemma": "compelling",
+        "translation": "убедительный, захватывающий",
+        "partOfSpeech": "adjective",
+        "explanation": "Holding attention strongly because it feels vivid or honest.",
+        "example": "Quiet writing can be just as compelling as a thriller."
+      },
+      "prose": {
+        "word": "prose",
+        "lemma": "prose",
+        "translation": "проза",
+        "partOfSpeech": "noun",
+        "explanation": "Written language in ordinary sentence form, often judged by rhythm and clarity.",
+        "example": "Spare prose leaves room for the reader's imagination."
+      },
+      "immerse": {
+        "word": "immerse",
+        "lemma": "immerse",
+        "translation": "погружаться",
+        "partOfSpeech": "verb",
+        "explanation": "To become completely absorbed in an activity or book.",
+        "example": "Without notifications, it is easy to immerse yourself in a page."
+      }
+    },
+    "quiz": [
+      {
+        "id": "anthology-q1",
+        "question": "Why does Anna prefer an anthology on Sunday afternoons?",
+        "options": [
+          "It is required for her Monday meeting",
+          "Short pieces require no grand commitment, only an honest hour",
+          "It is easier to read aloud to guests",
+          "She has already read all her novels"
+        ],
+        "correctIndex": 1,
+        "explanation": "Unlike a long novel, a collection of short pieces asks for no grand commitment — only an honest hour."
+      },
+      {
+        "id": "anthology-q2",
+        "question": "What does annotating lightly with a pencil do for her reading?",
+        "options": [
+          "Helps her finish twice as fast",
+          "Replaces the need to read the ending",
+          "Slows the eye down and turns reading into quiet craft",
+          "Prepares the book for resale"
+        ],
+        "correctIndex": 2,
+        "explanation": "The text states that writing a short phrase beside a paragraph slows the eye down and turns passive reading into quiet craft."
+      },
+      {
+        "id": "anthology-q3",
+        "question": "How does Anna contrast this book with fast, gripping stories?",
+        "options": [
+          "She finds the calm tone more compelling after a noisy week",
+          "She believes gripping books are poorly written",
+          "She only reads fast books in winter",
+          "She prefers listening to podcasts instead"
+        ],
+        "correctIndex": 0,
+        "explanation": "She finds the calm tone far more compelling when the week has been noisy and fragmented."
+      },
+      {
+        "id": "anthology-q4",
+        "question": "What image does the final paragraph use to describe a good anthology?",
+        "options": [
+          "A long road through mountains",
+          "A map of forgotten cities",
+          "A shelf of small rooms you can revisit",
+          "A window into a crowded square"
+        ],
+        "correctIndex": 2,
+        "explanation": "The closing line calls a good anthology a shelf of small rooms you can revisit whenever the weather turns quiet."
+      }
+    ],
+    "openPrompt": {
+      "question": "What makes a piece of prose compelling enough for you to immerse yourself in it? Mention one habit that helps you focus while reading.",
+      "targetWords": [
+        "anthology",
+        "prose",
+        "annotate",
+        "compelling",
+        "immerse"
+      ],
+      "minWords": 35
+    }
+  }
+]

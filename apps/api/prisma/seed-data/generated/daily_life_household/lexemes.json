@@ -1,0 +1,939 @@
+[
+  {
+    "lemma": "laundry",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "laundries", "correctedForm": "laundry", "kind": "FORM" },
+      { "rawInput": "landry", "correctedForm": "laundry", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_laundry_noun",
+        "word": "laundry",
+        "translation": "стирка; грязное или выстиранное бельё",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "Clothes, sheets, and towels that need to be washed or have just been washed.",
+        "explanationTranslation": "Одежда, постельное бельё и полотенца, которые нужно постирать или которые только что постирали.",
+        "synonyms": ["washing", "dirty clothes"],
+        "example": "I usually do the laundry on Sunday morning before lunch.",
+        "exampleTranslation": "Я обычно занимаюсь стиркой в воскресенье утром до обеда."
+      }
+    ]
+  },
+  {
+    "lemma": "grocery",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "groceries", "correctedForm": "groceries", "kind": "FORM" },
+      { "rawInput": "grocry", "correctedForm": "grocery", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_grocery_noun",
+        "word": "groceries",
+        "translation": "продукты (из магазина)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "Food and basic household items bought regularly at a supermarket or local shop.",
+        "explanationTranslation": "Еда и базовые бытовые товары, которые регулярно покупают в супермаркете или магазине у дома.",
+        "synonyms": ["provisions", "food shopping"],
+        "example": "We need to pick up groceries on the way home from work.",
+        "exampleTranslation": "Нам нужно зайти за продуктами по дороге домой с работы."
+      }
+    ]
+  },
+  {
+    "lemma": "kettle",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "kettles", "correctedForm": "kettles", "kind": "FORM" },
+      { "rawInput": "ketle", "correctedForm": "kettle", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_kettle_noun",
+        "word": "kettle",
+        "translation": "чайник (для кипячения воды)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A metal or electric container with a lid and spout used for boiling water.",
+        "explanationTranslation": "Металлический или электрический сосуд с крышкой и носиком для кипячения воды.",
+        "synonyms": ["boiler", "tea kettle"],
+        "example": "She put the kettle on while cutting two slices of bread.",
+        "exampleTranslation": "Она поставила чайник, пока отрезала два ломтика хлеба."
+      }
+    ]
+  },
+  {
+    "lemma": "cupboard",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "cupboards", "correctedForm": "cupboards", "kind": "FORM" },
+      { "rawInput": "cupbord", "correctedForm": "cupboard", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_cupboard_noun",
+        "word": "cupboard",
+        "translation": "шкаф (кухонный или для хранения)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A cabinet with shelves and doors used for storing dishes, food, or household supplies.",
+        "explanationTranslation": "Шкафчик с полками и дверцами для хранения посуды, продуктов или бытовых принадлежностей.",
+        "synonyms": ["cabinet", "closet"],
+        "example": "The extra mugs are on the top shelf of the cupboard.",
+        "exampleTranslation": "Лишние кружки стоят на верхней полке шкафа."
+      }
+    ]
+  },
+  {
+    "lemma": "sink",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "sinks", "correctedForm": "sinks", "kind": "FORM" },
+      { "rawInput": "sank", "correctedForm": "sank", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_sink_basin",
+        "word": "sink",
+        "translation": "раковина",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A fixed basin in a kitchen or bathroom with taps and a drain for water.",
+        "explanationTranslation": "Встроенная раковина на кухне или в ванной с кранами и сливом для воды.",
+        "synonyms": ["basin", "washbasin"],
+        "example": "Please rinse your plate and leave it in the sink.",
+        "exampleTranslation": "Пожалуйста, сполосни тарелку и оставь её в раковине."
+      },
+      {
+        "key": "dl_sink_drop",
+        "word": "sink",
+        "translation": "погружаться, оседать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To move slowly downward into water, a soft surface, or a quiet state.",
+        "explanationTranslation": "Медленно опускаться вниз в воду, мягкую поверхность или спокойное состояние.",
+        "synonyms": ["submerge", "settle"],
+        "example": "After a long shift, he sank into the armchair near the window.",
+        "exampleTranslation": "После долгой смены он опустился в кресло у окна."
+      }
+    ]
+  },
+  {
+    "lemma": "tidy",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "tidied", "correctedForm": "tidied", "kind": "FORM" },
+      { "rawInput": "tidying", "correctedForm": "tidying", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_tidy_verb",
+        "word": "tidy",
+        "translation": "прибирать, наводить порядок",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To put things back in their proper places so a room looks clean and ordered.",
+        "explanationTranslation": "Разложить вещи по местам, чтобы комната выглядела чистой и аккуратной.",
+        "synonyms": ["straighten up", "organize", "neat"],
+        "example": "Let us tidy the living room for ten minutes before guests arrive.",
+        "exampleTranslation": "Давай приберём гостиную десять минут до прихода гостей."
+      },
+      {
+        "key": "dl_tidy_adj",
+        "word": "tidy",
+        "translation": "аккуратный, опрятный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "A2",
+        "explanation": "Arranged neatly with everything kept in order.",
+        "explanationTranslation": "Аккуратно устроенный, когда всё лежит на своих местах.",
+        "synonyms": ["neat", "orderly"],
+        "example": "A tidy desk helps me start work without stress.",
+        "exampleTranslation": "Аккуратный стол помогает мне начинать работу без стресса."
+      }
+    ]
+  },
+  {
+    "lemma": "errand",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "errands", "correctedForm": "errands", "kind": "FORM" },
+      { "rawInput": "erand", "correctedForm": "errand", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_errand_noun",
+        "word": "errand",
+        "translation": "бытовое поручение, мелкое дело (поход по делам)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A short trip outside the home to do a practical task such as mailing a parcel or visiting a pharmacy.",
+        "explanationTranslation": "Короткий выход из дома для практического дела: отправить посылку или зайти в аптеку.",
+        "synonyms": ["task", "job"],
+        "example": "I have a few errands to run before the post office closes.",
+        "exampleTranslation": "У меня есть пара мелких дел до закрытия почты."
+      }
+    ]
+  },
+  {
+    "lemma": "neighbor",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "neighbour", "correctedForm": "neighbor", "kind": "FORM" },
+      { "rawInput": "neighbors", "correctedForm": "neighbors", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_neighbor_noun",
+        "word": "neighbor",
+        "translation": "сосед, соседка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A person who lives next door or very close to your home.",
+        "explanationTranslation": "Человек, живущий в соседней квартире или доме рядом с вами.",
+        "synonyms": ["next-door resident"],
+        "example": "Our neighbor kindly watered the plants while we were away.",
+        "exampleTranslation": "Наша соседка любезно поливала растения, пока нас не было."
+      }
+    ]
+  },
+  {
+    "lemma": "trash",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "trsh", "correctedForm": "trash", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_trash_noun",
+        "word": "trash",
+        "translation": "мусор",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "Household waste or unwanted things that you throw away.",
+        "explanationTranslation": "Бытовые отходы или ненужные вещи, которые выбрасывают.",
+        "synonyms": ["garbage", "rubbish", "waste"],
+        "example": "Could you take the trash out before it starts raining?",
+        "exampleTranslation": "Не мог бы ты вынести мусор, пока не пошёл дождь?"
+      }
+    ]
+  },
+  {
+    "lemma": "pillow",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "pillows", "correctedForm": "pillows", "kind": "FORM" },
+      { "rawInput": "pilow", "correctedForm": "pillow", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_pillow_noun",
+        "word": "pillow",
+        "translation": "подушка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A soft cushion filled with feathers or foam that supports your head when sleeping.",
+        "explanationTranslation": "Мягкая подушка для поддержки головы во время сна.",
+        "synonyms": ["cushion"],
+        "example": "She washed the pillow covers and hung them near the balcony.",
+        "exampleTranslation": "Она постирала наволочки и повесила их рядом с балконом."
+      }
+    ]
+  },
+  {
+    "lemma": "towel",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "towels", "correctedForm": "towels", "kind": "FORM" },
+      { "rawInput": "towl", "correctedForm": "towel", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_towel_noun",
+        "word": "towel",
+        "translation": "полотенце",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A piece of thick, soft cloth used for drying your hands, body, or dishes.",
+        "explanationTranslation": "Кусок мягкой впитывающей ткани для вытирания рук, тела или посуды.",
+        "synonyms": ["cloth", "rag"],
+        "example": "There is a clean towel folded on the bathroom shelf.",
+        "exampleTranslation": "На полке в ванной лежит чистое сложенное полотенце."
+      }
+    ]
+  },
+  {
+    "lemma": "wipe",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "wiped", "correctedForm": "wiped", "kind": "FORM" },
+      { "rawInput": "wiping", "correctedForm": "wiping", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_wipe_verb",
+        "word": "wipe",
+        "translation": "протирать, вытирать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To clean or dry a surface by rubbing it gently with a cloth or sponge.",
+        "explanationTranslation": "Очищать или высушивать поверхность, проводя по ней тряпкой или губкой.",
+        "synonyms": ["clean", "dab"],
+        "example": "He wiped the kitchen counter after preparing dinner.",
+        "exampleTranslation": "Он протёр кухонную столешницу после приготовления ужина."
+      }
+    ]
+  },
+  {
+    "lemma": "iron",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "ironed", "correctedForm": "ironed", "kind": "FORM" },
+      { "rawInput": "ironing", "correctedForm": "ironing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_iron_verb",
+        "word": "iron",
+        "translation": "гладить (одежду)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To make clothes smooth and flat by pressing them with a heated iron.",
+        "explanationTranslation": "Разглаживать складки на одежде с помощью горячего утюга.",
+        "synonyms": ["press", "smooth"],
+        "example": "I still need to iron my shirt for tomorrow's meeting.",
+        "exampleTranslation": "Мне всё ещё нужно погладить рубашку на завтрашнюю встречу."
+      },
+      {
+        "key": "dl_iron_metal",
+        "word": "iron",
+        "translation": "железо; утюг",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A strong common metal, or the household appliance used to press wrinkled clothes.",
+        "explanationTranslation": "Прочный распространённый металл, а также бытовой прибор для глажки одежды.",
+        "synonyms": ["flatiron"],
+        "example": "Be careful, the iron is still hot on the board.",
+        "exampleTranslation": "Осторожно, утюг на доске всё ещё горячий."
+      }
+    ]
+  },
+  {
+    "lemma": "clutter",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "cluttered", "correctedForm": "cluttered", "kind": "FORM" },
+      { "rawInput": "cluter", "correctedForm": "clutter", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_clutter_noun",
+        "word": "clutter",
+        "translation": "захламлённость, беспорядок из лишних вещей",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A messy collection of unnecessary objects lying around and taking up space.",
+        "explanationTranslation": "Скопление лишних вещей, которые лежат повсюду и занимают место.",
+        "synonyms": ["mess", "jumble", "disorder"],
+        "example": "Clearing the clutter from the hallway made the flat feel larger.",
+        "exampleTranslation": "Когда из прихожей убрали лишние вещи, квартира стала казаться больше."
+      },
+      {
+        "key": "dl_clutter_verb",
+        "word": "clutter",
+        "translation": "захламлять, загромождать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To fill a room or surface with too many things in a disorderly way.",
+        "explanationTranslation": "Заполнять комнату или поверхность слишком большим количеством вещей в беспорядке.",
+        "synonyms": ["crowd", "litter"],
+        "example": "Old receipts and cables quickly clutter a kitchen table.",
+        "exampleTranslation": "Старые чеки и провода быстро захламляют кухонный стол."
+      }
+    ]
+  },
+  {
+    "lemma": "appliance",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "appliances", "correctedForm": "appliances", "kind": "FORM" },
+      { "rawInput": "apliance", "correctedForm": "appliance", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_appliance_noun",
+        "word": "appliance",
+        "translation": "бытовой прибор",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "An electrical device designed for a specific job at home, such as a fridge or washing machine.",
+        "explanationTranslation": "Электрическое устройство для домашних задач, например холодильник или стиральная машина.",
+        "synonyms": ["device", "machine"],
+        "example": "Modern kitchen appliances are much quieter than older models.",
+        "exampleTranslation": "Современные кухонные приборы работают гораздо тише старых моделей."
+      }
+    ]
+  },
+  {
+    "lemma": "utensil",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "utensils", "correctedForm": "utensils", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_utensil_noun",
+        "word": "utensil",
+        "translation": "кухонная утварь, прибор",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A simple hand-held tool used in the kitchen, like a spatula, ladle, or peeler.",
+        "explanationTranslation": "Простой ручной инструмент для кухни: лопатка, половник или овощечистка.",
+        "synonyms": ["implement", "tool"],
+        "example": "She keeps all wooden utensils in a ceramic jar by the stove.",
+        "exampleTranslation": "Она хранит всю деревянную утварь в керамической банке у плиты."
+      }
+    ]
+  },
+  {
+    "lemma": "detergent",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "detergents", "correctedForm": "detergents", "kind": "FORM" },
+      { "rawInput": "detergant", "correctedForm": "detergent", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_detergent_noun",
+        "word": "detergent",
+        "translation": "моющее средство, стиральный порошок",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A liquid or powder soap used for washing clothes, dishes, or floors.",
+        "explanationTranslation": "Жидкое или порошковое средство для стирки, мытья посуды или полов.",
+        "synonyms": ["soap", "cleanser"],
+        "example": "We ran out of laundry detergent right before the weekend.",
+        "exampleTranslation": "У нас закончился стиральный порошок прямо перед выходными."
+      }
+    ]
+  },
+  {
+    "lemma": "sweep",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "swept", "correctedForm": "swept", "kind": "FORM" },
+      { "rawInput": "sweeping", "correctedForm": "sweeping", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_sweep_verb",
+        "word": "sweep",
+        "translation": "подметать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To clean dust, crumbs, or leaves from a floor using a broom.",
+        "explanationTranslation": "Убирать пыль, крошки или листья с пола с помощью веника или щётки.",
+        "synonyms": ["brush", "clean"],
+        "example": "He swept the crumbs from under the dining table.",
+        "exampleTranslation": "Он подмёл крошки из-под обеденного стола."
+      }
+    ]
+  },
+  {
+    "lemma": "vacuum",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "vacuumed", "correctedForm": "vacuumed", "kind": "FORM" },
+      { "rawInput": "vacum", "correctedForm": "vacuum", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_vacuum_verb",
+        "word": "vacuum",
+        "translation": "пылесосить",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To clean a carpet, sofa, or floor with a vacuum cleaner.",
+        "explanationTranslation": "Чистить ковёр, диван или пол с помощью пылесоса.",
+        "synonyms": ["hoover"],
+        "example": "I try to vacuum the bedroom rug once a week.",
+        "exampleTranslation": "Я стараюсь пылесосить ковёр в спальне раз в неделю."
+      }
+    ]
+  },
+  {
+    "lemma": "rinse",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "rinsed", "correctedForm": "rinsed", "kind": "FORM" },
+      { "rawInput": "rinsing", "correctedForm": "rinsing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_rinse_verb",
+        "word": "rinse",
+        "translation": "споласкивать, промывать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To wash something quickly with clean water to remove soap or light dirt.",
+        "explanationTranslation": "Быстро промыть что-либо чистой водой, чтобы смыть мыло или лёгкую грязь.",
+        "synonyms": ["flush", "wash off"],
+        "example": "Rinse the glasses under cool water before putting them on the rack.",
+        "exampleTranslation": "Сполосни стаканы под прохладной водой, прежде чем ставить их на сушилку."
+      }
+    ]
+  },
+  {
+    "lemma": "mend",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "mended", "correctedForm": "mended", "kind": "FORM" },
+      { "rawInput": "mending", "correctedForm": "mending", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_mend_verb",
+        "word": "mend",
+        "translation": "чинить, зашивать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To repair something that is broken, torn, or worn out, especially clothing.",
+        "explanationTranslation": "Починить то, что сломалось, порвалось или износилось, особенно одежду.",
+        "synonyms": ["repair", "fix", "patch"],
+        "example": "She sat by the lamp to mend a small tear in her coat sleeve.",
+        "exampleTranslation": "Она села у лампы, чтобы зашить небольшую дырку на рукаве пальто."
+      }
+    ]
+  },
+  {
+    "lemma": "drawer",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "drawers", "correctedForm": "drawers", "kind": "FORM" },
+      { "rawInput": "drawr", "correctedForm": "drawer", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_drawer_noun",
+        "word": "drawer",
+        "translation": "выдвижной ящик",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A box-like compartment that slides in and out of a desk, chest, or kitchen unit.",
+        "explanationTranslation": "Выдвигающееся отделение в столе, комоде или кухонном гарнитуре.",
+        "synonyms": ["compartment"],
+        "example": "Spare batteries and tape are in the top drawer.",
+        "exampleTranslation": "Запасные батарейки и скотч лежат в верхнем ящике."
+      }
+    ]
+  },
+  {
+    "lemma": "faucet",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "faucets", "correctedForm": "faucets", "kind": "FORM" },
+      { "rawInput": "fauset", "correctedForm": "faucet", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_faucet_noun",
+        "word": "faucet",
+        "translation": "кран (водопроводный)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A valve with a handle that controls the flow of water from a pipe.",
+        "explanationTranslation": "Вентиль с ручкой, регулирующий поток воды из трубы.",
+        "synonyms": ["tap", "spigot"],
+        "example": "The bathroom faucet drips softly all night if you do not turn it tightly.",
+        "exampleTranslation": "Кран в ванной тихо капает всю ночь, если не закрутить его плотно."
+      }
+    ]
+  },
+  {
+    "lemma": "outlet",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "outlets", "correctedForm": "outlets", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_outlet_noun",
+        "word": "outlet",
+        "translation": "розетка",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A point in a wall where you plug in an electrical device.",
+        "explanationTranslation": "Разъём в стене, куда подключают электрические приборы.",
+        "synonyms": ["socket", "power point"],
+        "example": "Is there a free outlet behind the sofa for the floor lamp?",
+        "exampleTranslation": "За диваном есть свободная розетка для торшера?"
+      }
+    ]
+  },
+  {
+    "lemma": "landlord",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "landlords", "correctedForm": "landlords", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_landlord_noun",
+        "word": "landlord",
+        "translation": "арендодатель, владелец квартиры",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A person who owns a house or apartment and rents it out to tenants.",
+        "explanationTranslation": "Человек, владеющий домом или квартирой и сдающий их жильцам.",
+        "synonyms": ["property owner"],
+        "example": "We texted the landlord about the broken hinge on the balcony door.",
+        "exampleTranslation": "Мы написали владельцу квартиры о сломанной петле на балконной двери."
+      }
+    ]
+  },
+  {
+    "lemma": "utility",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "utilities", "correctedForm": "utilities", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_utility_bill",
+        "word": "utilities",
+        "translation": "коммунальные услуги",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "Essential home services such as electricity, gas, water, and heating paid for monthly.",
+        "explanationTranslation": "Основные домашние услуги — электричество, газ, вода и отопление, которые оплачивают ежемесячно.",
+        "synonyms": ["public services"],
+        "example": "Rent is reasonable, and utilities are billed separately each month.",
+        "exampleTranslation": "Аренда разумная, а коммунальные услуги оплачиваются отдельно каждый месяц."
+      }
+    ]
+  },
+  {
+    "lemma": "declutter",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "decluttered", "correctedForm": "decluttered", "kind": "FORM" },
+      { "rawInput": "decluttering", "correctedForm": "decluttering", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_declutter_verb",
+        "word": "declutter",
+        "translation": "расхламлять, избавляться от лишнего",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To remove unnecessary items from a living space to make it calmer and more functional.",
+        "explanationTranslation": "Убрать ненужные вещи из жилья, чтобы пространство стало спокойнее и удобнее.",
+        "synonyms": ["clear out", "simplify"],
+        "example": "We spent Saturday afternoon trying to declutter the coat closet.",
+        "exampleTranslation": "Мы провели субботний день, расхламляя шкаф для верхней одежды."
+      }
+    ]
+  },
+  {
+    "lemma": "upkeep",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "upkeeps", "correctedForm": "upkeep", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_upkeep_noun",
+        "word": "upkeep",
+        "translation": "содержание, уход за жильём",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The regular work and cost required to keep a house or object in good condition.",
+        "explanationTranslation": "Регулярный труд и расходы, необходимые для поддержания дома или вещи в хорошем состоянии.",
+        "synonyms": ["maintenance", "care"],
+        "example": "An older apartment requires a bit more upkeep than a new build.",
+        "exampleTranslation": "Старая квартира требует чуть больше ухода, чем новостройка."
+      }
+    ]
+  },
+  {
+    "lemma": "spacious",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "spacios", "correctedForm": "spacious", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_spacious_adj",
+        "word": "spacious",
+        "translation": "просторный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Having plenty of open room to move around comfortably.",
+        "explanationTranslation": "С большим количеством свободного пространства, где удобно двигаться.",
+        "synonyms": ["roomy", "airy"],
+        "example": "The kitchen is modest, but the living room feels bright and spacious.",
+        "exampleTranslation": "Кухня скромная, но гостиная кажется светлой и просторной."
+      }
+    ]
+  },
+  {
+    "lemma": "drafty",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "draughty", "correctedForm": "drafty", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_drafty_adj",
+        "word": "drafty",
+        "translation": "со сквозняками, продуваемый",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Uncomfortably cold inside because streams of outside air slip through gaps.",
+        "explanationTranslation": "Прохладный и неуютный из-за потоков холодного воздуха, проникающих через щели.",
+        "synonyms": ["breezy", "leaky"],
+        "example": "The old window frame gets drafty as soon as November arrives.",
+        "exampleTranslation": "Старая оконная рама начинает продувать, как только наступает ноябрь."
+      }
+    ]
+  },
+  {
+    "lemma": "leaky",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "leaki", "correctedForm": "leaky", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_leaky_adj",
+        "word": "leaky",
+        "translation": "протекающий, подтекающий",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Having a small crack or loose seal that lets water or air escape.",
+        "explanationTranslation": "Имеющий трещину или неплотное соединение, через которое сочится вода или воздух.",
+        "synonyms": ["dripping", "cracked"],
+        "example": "A leaky pipe under the basin soaked the bottom wooden shelf.",
+        "exampleTranslation": "Подтекающая труба под раковиной промочила нижнюю деревянную полку."
+      }
+    ]
+  },
+  {
+    "lemma": "musty",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "mustier", "correctedForm": "musty", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_musty_adj",
+        "word": "musty",
+        "translation": "затхлый, с запахом сырости",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Having a stale, damp smell caused by poor airflow or old stored items.",
+        "explanationTranslation": "С тяжёлым, сыроватым запахом из-за плохого проветривания или давно лежащих вещей.",
+        "synonyms": ["stale", "damp"],
+        "example": "The hallway closet smelled slightly musty after the rainy month.",
+        "exampleTranslation": "Шкаф в прихожей стал слегка пахнуть сыростью после дождливого месяца."
+      }
+    ]
+  },
+  {
+    "lemma": "stain",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "stains", "correctedForm": "stains", "kind": "FORM" },
+      { "rawInput": "stained", "correctedForm": "stained", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_stain_noun",
+        "word": "stain",
+        "translation": "пятно (трудновыводимое)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A discolored mark on fabric, wood, or a surface that is difficult to wash out.",
+        "explanationTranslation": "Въевшийся след на ткани, дереве или другой поверхности, который трудно отмыть.",
+        "synonyms": ["mark", "spot", "smudge"],
+        "example": "Cold water helped remove the coffee stain from the tablecloth.",
+        "exampleTranslation": "Холодная вода помогла вывести пятно от кофе со скатерти."
+      },
+      {
+        "key": "dl_stain_verb",
+        "word": "stain",
+        "translation": "оставлять пятно, пачкать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To leave a lasting colored mark on a material.",
+        "explanationTranslation": "Оставить стойкий след или окрашивание на материале.",
+        "synonyms": ["discolor", "mark"],
+        "example": "Beet juice can easily stain a light wooden cutting board.",
+        "exampleTranslation": "Свекольный сок легко оставляет пятна на светлой деревянной доске."
+      }
+    ]
+  },
+  {
+    "lemma": "scrub",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "scrubbed", "correctedForm": "scrubbed", "kind": "FORM" },
+      { "rawInput": "scrubbing", "correctedForm": "scrubbing", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_scrub_verb",
+        "word": "scrub",
+        "translation": "тереть, оттирать щёткой",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To clean a surface firmly using a stiff brush or rough sponge and soap.",
+        "explanationTranslation": "Тщательно чистить поверхность жёсткой щёткой или губкой с моющим средством.",
+        "synonyms": ["scour", "rub"],
+        "example": "She had to scrub the baking tray after roasting vegetables.",
+        "exampleTranslation": "Ей пришлось оттирать противень после запекания овощей."
+      }
+    ]
+  },
+  {
+    "lemma": "ventilate",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "ventilated", "correctedForm": "ventilated", "kind": "FORM" },
+      { "rawInput": "ventilating", "correctedForm": "ventilating", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_ventilate_verb",
+        "word": "ventilate",
+        "translation": "проветривать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To let fresh outdoor air move freely through an indoor room.",
+        "explanationTranslation": "Запускать свежий воздух с улицы в помещение для обновления воздуха.",
+        "synonyms": ["air out"],
+        "example": "Open the window for five minutes to ventilate the bathroom after a shower.",
+        "exampleTranslation": "Открой окно на пять минут, чтобы проветрить ванную после душа."
+      }
+    ]
+  },
+  {
+    "lemma": "commute",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "commuted", "correctedForm": "commuted", "kind": "FORM" },
+      { "rawInput": "commuting", "correctedForm": "commuting", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_commute_verb",
+        "word": "commute",
+        "translation": "ездить на работу и обратно",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To travel regularly between your home and your workplace.",
+        "explanationTranslation": "Регулярно добираться между домом и местом работы.",
+        "synonyms": ["travel daily"],
+        "example": "He commutes by tram for thirty minutes each morning.",
+        "exampleTranslation": "Он ездит на трамвае по тридцать минут каждое утро."
+      },
+      {
+        "key": "dl_commute_noun",
+        "word": "commute",
+        "translation": "дорога на работу и домой",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The regular journey between home and work, often described by its length or mood.",
+        "explanationTranslation": "Ежедневная поездка между домом и работой.",
+        "synonyms": ["daily trip", "journey"],
+        "example": "A shorter commute leaves more energy for quiet evenings at home.",
+        "exampleTranslation": "Короткая дорога на работу оставляет больше сил на спокойные вечера дома."
+      }
+    ]
+  },
+  {
+    "lemma": "mundane",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "mundanely", "correctedForm": "mundanely", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_mundane_adj",
+        "word": "mundane",
+        "translation": "повседневный, обыденный, будничный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "C1",
+        "explanation": "Ordinary, repetitive, and lacking excitement, typical of daily routines.",
+        "explanationTranslation": "Обычный, повторяющийся и неброский, характерный для ежедневной рутины.",
+        "synonyms": ["ordinary", "routine", "humdrum"],
+        "example": "Folding warm towels is a mundane task, yet it feels oddly calming.",
+        "exampleTranslation": "Складывать тёплые полотенца — дело обыденное, но оно неожиданно успокаивает."
+      }
+    ]
+  },
+  {
+    "lemma": "makeshift",
+    "frequency": "RARE",
+    "aliases": [],
+    "meanings": [
+      {
+        "key": "dl_makeshift_adj",
+        "word": "makeshift",
+        "translation": "временный, сделанный на скорую руку",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "C1",
+        "explanation": "Used as a temporary replacement made from whatever materials are nearby.",
+        "explanationTranslation": "Используемый временно и собранный из подручных материалов.",
+        "synonyms": ["improvised", "temporary"],
+        "example": "He placed a makeshift wooden board across two stools to serve as a desk.",
+        "exampleTranslation": "Он положил временную доску на две табуретки вместо рабочего стола."
+      }
+    ]
+  },
+  {
+    "lemma": "scuff",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "scuffed", "correctedForm": "scuffed", "kind": "FORM" },
+      { "rawInput": "scuffs", "correctedForm": "scuffs", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_scuff_noun",
+        "word": "scuff",
+        "translation": "потёртость, царапина от обуви или мебели",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A shallow mark left on a floor, wall, or shoe by scraping against something.",
+        "explanationTranslation": "Неглубокий след на полу, стене или обуви от трения.",
+        "synonyms": ["scrape", "mark"],
+        "example": "A damp sponge lifted the black scuff near the front door.",
+        "exampleTranslation": "Влажная губка стёрла чёрную потёртость у входной двери."
+      }
+    ]
+  },
+  {
+    "lemma": "immaculate",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "imaculate", "correctedForm": "immaculate", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "dl_immaculate_adj",
+        "word": "immaculate",
+        "translation": "безупречно чистый, идеальный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "C1",
+        "explanation": "Extremely clean, neat, and completely free from marks or disorder.",
+        "explanationTranslation": "Чрезвычайно чистый, аккуратный и совершенно лишённый пятен или беспорядка.",
+        "synonyms": ["spotless", "pristine"],
+        "example": "Nobody expects a lived-in home to stay immaculate every single day.",
+        "exampleTranslation": "Никто не ждёт, что жилой дом будет безупречно чистым каждый день."
+      }
+    ]
+  }
+]

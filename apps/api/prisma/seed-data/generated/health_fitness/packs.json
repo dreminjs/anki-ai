@@ -1,0 +1,80 @@
+[
+  {
+    "key": "pack_health_a2",
+    "name": {
+      "ru": "Здоровье и тело: базовый",
+      "en": "Health & Body Essentials",
+      "de": "Gesundheit & Körper: Basis"
+    },
+    "level": "A2",
+    "interestKey": "health_fitness",
+    "meaningKeys": [
+      "hf_stretch_verb",
+      "hf_symptom_noun",
+      "hf_ache_verb",
+      "hf_ache_noun",
+      "hf_bruise_noun",
+      "hf_warm_up_phrase",
+      "hf_sweat_verb",
+      "hf_sweat_noun",
+      "hf_fit_adj",
+      "hf_diet_noun",
+      "hf_rest_verb",
+      "hf_injury_noun",
+      "hf_pill_noun",
+      "hf_checkup_noun"
+    ]
+  },
+  {
+    "key": "pack_health_b1",
+    "name": {
+      "ru": "Тренировки и восстановление",
+      "en": "Training & Recovery",
+      "de": "Training & Regeneration"
+    },
+    "level": "B1",
+    "interestKey": "health_fitness",
+    "meaningKeys": [
+      "hf_stretch_noun",
+      "hf_workout_noun",
+      "hf_posture_noun",
+      "hf_muscle_noun",
+      "hf_recovery_noun",
+      "hf_hydration_noun",
+      "hf_sore_adj",
+      "hf_balanced_adj",
+      "hf_pulse_noun",
+      "hf_breath_noun",
+      "hf_nutrition_noun",
+      "hf_consistent_adj",
+      "hf_allergy_noun",
+      "hf_prescribe_verb"
+    ]
+  },
+  {
+    "key": "pack_health_b2",
+    "name": {
+      "ru": "Выносливость и долголетие",
+      "en": "Endurance & Longevity",
+      "de": "Ausdauer & Langlebigkeit"
+    },
+    "level": "B2",
+    "interestKey": "health_fitness",
+    "meaningKeys": [
+      "hf_stamina_noun",
+      "hf_flexibility_noun",
+      "hf_fatigue_noun",
+      "hf_sprain_noun",
+      "hf_burnout_noun",
+      "hf_metabolism_noun",
+      "hf_sedentary_adj",
+      "hf_mobility_noun",
+      "hf_dehydrated_adj",
+      "hf_chronic_adj",
+      "hf_supplement_noun",
+      "hf_longevity_noun",
+      "hf_exertion_noun",
+      "hf_recuperate_verb"
+    ]
+  }
+]

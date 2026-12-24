@@ -1,0 +1,81 @@
+[
+  {
+    "key": "pack_culture_a2",
+    "name": {
+      "ru": "Культура и праздники — база",
+      "en": "Culture & Festivals — Basics",
+      "de": "Kultur & Feste — Grundlagen"
+    },
+    "level": "A2",
+    "interestKey": "culture_traditions",
+    "meaningKeys": [
+      "ct_custom_tradition",
+      "ct_tradition_noun",
+      "ct_festival_noun",
+      "ct_celebrate_verb",
+      "ct_parade_noun",
+      "ct_lantern_noun",
+      "ct_candle_noun",
+      "ct_toast_bread",
+      "ct_feast_noun",
+      "ct_host_guest",
+      "ct_guest_noun",
+      "ct_greeting_noun",
+      "ct_handmade_adj",
+      "ct_souvenir_noun"
+    ]
+  },
+  {
+    "key": "pack_culture_b1",
+    "name": {
+      "ru": "Традиции и гостеприимство",
+      "en": "Traditions & Hospitality",
+      "de": "Traditionen & Gastfreundschaft"
+    },
+    "level": "B1",
+    "interestKey": "culture_traditions",
+    "meaningKeys": [
+      "ct_toast_speech",
+      "ct_host_event",
+      "ct_ceremony_noun",
+      "ct_hospitality_noun",
+      "ct_heritage_noun",
+      "ct_craft_skill",
+      "ct_folklore_noun",
+      "ct_ancestor_noun",
+      "ct_harvest_noun",
+      "ct_harvest_verb",
+      "ct_generation_noun",
+      "ct_superstition_noun",
+      "ct_blessing_noun",
+      "ct_pass_down_phrase",
+      "ct_gather_verb"
+    ]
+  },
+  {
+    "key": "pack_culture_b2",
+    "name": {
+      "ru": "Обряды, этикет и ремесло",
+      "en": "Rituals, Etiquette & Craft",
+      "de": "Rituale, Etikette & Handwerk"
+    },
+    "level": "B2",
+    "interestKey": "culture_traditions",
+    "meaningKeys": [
+      "ct_craft_make",
+      "ct_preserve_verb",
+      "ct_ornament_noun",
+      "ct_ritual_noun",
+      "ct_etiquette_noun",
+      "ct_heirloom_noun",
+      "ct_procession_noun",
+      "ct_artisan_noun",
+      "ct_commemorate_verb",
+      "ct_observance_noun",
+      "ct_unspoken_adj",
+      "ct_sacred_adj",
+      "ct_tapestry_cloth",
+      "ct_reverence_noun"
+    ]
+  }
+]

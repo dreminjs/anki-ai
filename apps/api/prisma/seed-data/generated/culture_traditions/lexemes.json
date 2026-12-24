@@ -1,0 +1,885 @@
+[
+  {
+    "lemma": "custom",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "customs", "correctedForm": "customs", "kind": "FORM" },
+      { "rawInput": "custome", "correctedForm": "custom", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_custom_tradition",
+        "word": "custom",
+        "translation": "обычай, принятая традиция",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A way of behaving or doing something that has been shared by a group of people for a long time.",
+        "explanationTranslation": "Способ поведения или действие, которое давно принято в определённом обществе или семье.",
+        "synonyms": ["tradition", "practice", "habit"],
+        "example": "It is a local custom to leave shoes near the front door.",
+        "exampleTranslation": "По местному обычаю обувь оставляют у входной двери."
+      }
+    ]
+  },
+  {
+    "lemma": "tradition",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "traditions", "correctedForm": "traditions", "kind": "FORM" },
+      { "rawInput": "traditon", "correctedForm": "tradition", "kind": "TYPO" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_tradition_noun",
+        "word": "tradition",
+        "translation": "традиция",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A belief, custom, or story passed from older people to younger ones over many years.",
+        "explanationTranslation": "Убеждение, обычай или история, которые передаются от старших к младшим на протяжении многих лет.",
+        "synonyms": ["custom", "heritage", "convention"],
+        "example": "Baking bread on Sunday morning is our oldest family tradition.",
+        "exampleTranslation": "Печь хлеб в воскресенье утром — наша самая старая семейная традиция."
+      }
+    ]
+  },
+  {
+    "lemma": "festival",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "festivals", "correctedForm": "festivals", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_festival_noun",
+        "word": "festival",
+        "translation": "фестиваль, народный праздник",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A special day or period of celebration with music, food, or public events.",
+        "explanationTranslation": "Особый день или период празднований с музыкой, угощениями или городскими событиями.",
+        "synonyms": ["celebration", "fair", "jubilee"],
+        "example": "The autumn harvest festival brings the whole village to the square.",
+        "exampleTranslation": "Осенний праздник урожая собирает всю деревню на площади."
+      }
+    ]
+  },
+  {
+    "lemma": "celebrate",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "celebrated", "correctedForm": "celebrated", "kind": "FORM" },
+      { "rawInput": "celebrating", "correctedForm": "celebrating", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_celebrate_verb",
+        "word": "celebrate",
+        "translation": "праздновать, отмечать",
+        "partOfSpeech": "verb",
+        "cefrLevel": "A2",
+        "explanation": "To do something enjoyable or meaningful to mark an important day or event.",
+        "explanationTranslation": "Делать что-то приятное или торжественное в честь важного дня или события.",
+        "synonyms": ["mark", "honor", "observe"],
+        "example": "They always celebrate the New Year with a quiet dinner at home.",
+        "exampleTranslation": "Они всегда отмечают Новый год тихим ужином дома."
+      }
+    ]
+  },
+  {
+    "lemma": "parade",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "parades", "correctedForm": "parades", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_parade_noun",
+        "word": "parade",
+        "translation": "парад, праздничное шествие",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A public event where people walk or march down a street in celebration.",
+        "explanationTranslation": "Публичное шествие людей по улице во время праздника или памятного дня.",
+        "synonyms": ["procession", "march"],
+        "example": "Children watched the spring parade from the stone steps.",
+        "exampleTranslation": "Дети смотрели весеннее шествие с каменных ступенек."
+      }
+    ]
+  },
+  {
+    "lemma": "lantern",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "lanterns", "correctedForm": "lanterns", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_lantern_noun",
+        "word": "lantern",
+        "translation": "фонарь, бумажный фонарик",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A lamp with a transparent or paper case that holds a light and is often used in festivals.",
+        "explanationTranslation": "Светильник в стеклянном или бумажном корпусе, который часто используют на праздниках.",
+        "synonyms": ["lamp", "beacon"],
+        "example": "Warm paper lanterns hung above the narrow street after sunset.",
+        "exampleTranslation": "После заката над узкой улицей зажглись тёплые бумажные фонарики."
+      }
+    ]
+  },
+  {
+    "lemma": "candle",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "candles", "correctedForm": "candles", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_candle_noun",
+        "word": "candle",
+        "translation": "свеча",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A stick of wax with a string inside that burns to give soft light.",
+        "explanationTranslation": "Восковой стержень с фитилём, который зажигают для мягкого света или в обрядах.",
+        "synonyms": ["taper", "light"],
+        "example": "Each guest lit a small candle before sitting down to eat.",
+        "exampleTranslation": "Каждый гость зажёг небольшую свечу перед тем, как сесть за стол."
+      }
+    ]
+  },
+  {
+    "lemma": "toast",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "toasts", "correctedForm": "toasts", "kind": "FORM" },
+      { "rawInput": "toasted", "correctedForm": "toasted", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_toast_bread",
+        "word": "toast",
+        "translation": "тост (поджаренный хлеб)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "Sliced bread browned by dry heat, commonly served warm at breakfast.",
+        "explanationTranslation": "Ломтик хлеба, подрумяненный в тостере или на сковороде, обычно к завтраку.",
+        "synonyms": ["crisp bread"],
+        "example": "We had rye toast with plum jam after the morning walk.",
+        "exampleTranslation": "После утренней прогулки мы ели ржаные тосты со сливовым вареньем."
+      },
+      {
+        "key": "ct_toast_speech",
+        "word": "toast",
+        "translation": "тост (застольная речь)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A short speech or wish spoken before everyone raises their glasses together.",
+        "explanationTranslation": "Короткая речь или пожелание, которое произносят перед тем, как поднять бокалы.",
+        "synonyms": ["tribute", "salute"],
+        "example": "Her uncle gave a brief, warm toast to the newly married couple.",
+        "exampleTranslation": "Её дядя произнёс короткий тёплый тост за молодожёнов."
+      }
+    ]
+  },
+  {
+    "lemma": "feast",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "feasts", "correctedForm": "feasts", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_feast_noun",
+        "word": "feast",
+        "translation": "пир, праздничное застолье",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A large, special meal prepared for many people on an important occasion.",
+        "explanationTranslation": "Обильный праздничный обед или ужин для большого круга гостей по особому случаю.",
+        "synonyms": ["banquet", "spread"],
+        "example": "They spent two days cooking a traditional feast for their relatives.",
+        "exampleTranslation": "Они два дня готовили традиционный праздничный стол для родственников."
+      }
+    ]
+  },
+  {
+    "lemma": "host",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "hosts", "correctedForm": "hosts", "kind": "FORM" },
+      { "rawInput": "hosted", "correctedForm": "hosted", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_host_guest",
+        "word": "host",
+        "translation": "хозяин (принимающий гостей)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A person who invites visitors to their home or looks after them during a gathering.",
+        "explanationTranslation": "Человек, который приглашает гостей к себе домой и заботится о них во время встречи.",
+        "synonyms": ["entertainer", "keeper"],
+        "example": "Our host poured fresh mint tea as soon as we stepped inside.",
+        "exampleTranslation": "Хозяин налил свежий мятный чай, как только мы переступили порог."
+      },
+      {
+        "key": "ct_host_event",
+        "word": "host",
+        "translation": "проводить, принимать (мероприятие)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To organize and provide the space for a festival, dinner, or cultural event.",
+        "explanationTranslation": "Организовывать и предоставлять площадку для фестиваля, ужина или культурного события.",
+        "synonyms": ["organize", "hold"],
+        "example": "The library will host a poetry evening this Friday.",
+        "exampleTranslation": "В эту пятницу в библиотеке пройдёт поэтический вечер."
+      }
+    ]
+  },
+  {
+    "lemma": "guest",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "guests", "correctedForm": "guests", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_guest_noun",
+        "word": "guest",
+        "translation": "гость",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A person invited to visit someone's home or attend a celebration.",
+        "explanationTranslation": "Человек, приглашённый в дом или на праздник.",
+        "synonyms": ["visitor", "company"],
+        "example": "In many cultures, a guest never arrives empty-handed.",
+        "exampleTranslation": "Во многих культурах гость никогда не приходит с пустыми руками."
+      }
+    ]
+  },
+  {
+    "lemma": "greeting",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "greetings", "correctedForm": "greetings", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_greeting_noun",
+        "word": "greeting",
+        "translation": "приветствие, поздравление",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A polite word, phrase, or gesture used when meeting someone or marking a holiday.",
+        "explanationTranslation": "Вежливое слово, фраза или жест при встрече с человеком или в честь праздника.",
+        "synonyms": ["welcome", "salutation"],
+        "example": "A short bow is still a respectful greeting in Japan.",
+        "exampleTranslation": "Лёгкий поклон до сих пор считается уважительным приветствием в Японии."
+      }
+    ]
+  },
+  {
+    "lemma": "handmade",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "ct_handmade_adj",
+        "word": "handmade",
+        "translation": "ручной работы",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "A2",
+        "explanation": "Made carefully by a person's hands rather than produced in large numbers by machines.",
+        "explanationTranslation": "Сделанный вручную мастером, а не на фабричном конвейере.",
+        "synonyms": ["handcrafted", "artisanal"],
+        "example": "She brought a handmade linen tablecloth back from the market.",
+        "exampleTranslation": "Она привезла с рынка льняную скатерть ручной работы."
+      }
+    ]
+  },
+  {
+    "lemma": "souvenir",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "souvenirs", "correctedForm": "souvenirs", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_souvenir_noun",
+        "word": "souvenir",
+        "translation": "сувенир, памятная вещь",
+        "partOfSpeech": "noun",
+        "cefrLevel": "A2",
+        "explanation": "A small object kept as a reminder of a trip, place, or special day.",
+        "explanationTranslation": "Небольшая вещь, которую хранят на память о поездке, месте или особом дне.",
+        "synonyms": ["keepsake", "memento"],
+        "example": "He prefers a painted ceramic cup to a plastic souvenir.",
+        "exampleTranslation": "Он предпочитает расписную керамическую чашку пластиковому сувениру."
+      }
+    ]
+  },
+  {
+    "lemma": "ceremony",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "ceremonies", "correctedForm": "ceremonies", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_ceremony_noun",
+        "word": "ceremony",
+        "translation": "церемония, торжественный обряд",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A formal event performed in a traditional order to mark an important moment.",
+        "explanationTranslation": "Торжественное мероприятие, проводимое по сложившемуся порядку в честь важного события.",
+        "synonyms": ["rite", "observance"],
+        "example": "The tea ceremony moved at a calm, unhurried pace.",
+        "exampleTranslation": "Чайная церемония проходила спокойно и неспешно."
+      }
+    ]
+  },
+  {
+    "lemma": "hospitality",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "ct_hospitality_noun",
+        "word": "hospitality",
+        "translation": "гостеприимство, радушие",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The friendly and generous way guests and strangers are welcomed and cared for.",
+        "explanationTranslation": "Тёплое и щедрое отношение к гостям и приезжим, умение принять их с душой.",
+        "synonyms": ["warmth", "generosity", "welcome"],
+        "example": "Their quiet hospitality made a rainy evening feel warm.",
+        "exampleTranslation": "Их спокойное гостеприимство сделало дождливый вечер тёплым."
+      }
+    ]
+  },
+  {
+    "lemma": "heritage",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "ct_heritage_noun",
+        "word": "heritage",
+        "translation": "культурное наследие",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Traditions, buildings, art, and values inherited from past generations.",
+        "explanationTranslation": "Традиции, архитектура, искусство и ценности, унаследованные от прошлых поколений.",
+        "synonyms": ["legacy", "birthright", "tradition"],
+        "example": "Wooden chapels are an important part of the region's heritage.",
+        "exampleTranslation": "Деревянные часовни — важная часть наследия этого края."
+      }
+    ]
+  },
+  {
+    "lemma": "craft",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "crafts", "correctedForm": "crafts", "kind": "FORM" },
+      { "rawInput": "crafted", "correctedForm": "crafted", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_craft_skill",
+        "word": "craft",
+        "translation": "ремесло, традиционное мастерство",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A skill involving careful handwork, such as pottery, weaving, or woodworking.",
+        "explanationTranslation": "Умение создавать вещи вручную: гончарное дело, ткачество или резьба по дереву.",
+        "synonyms": ["skill", "trade", "handicraft"],
+        "example": "She learned the craft of basket weaving from her grandmother.",
+        "exampleTranslation": "Она научилась плетению корзин у своей бабушки."
+      },
+      {
+        "key": "ct_craft_make",
+        "word": "craft",
+        "translation": "искусно создавать, мастерить",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To make an object or written piece with patience, attention, and skill.",
+        "explanationTranslation": "Создавать предмет или текст с терпением, вниманием к деталям и мастерством.",
+        "synonyms": ["fashion", "shape", "forge"],
+        "example": "He took all winter to craft a cedar tea tray by hand.",
+        "exampleTranslation": "У него ушла вся зима, чтобы вручную сделать кедровый поднос для чая."
+      }
+    ]
+  },
+  {
+    "lemma": "folklore",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "ct_folklore_noun",
+        "word": "folklore",
+        "translation": "фольклор, народное творчество",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "Traditional stories, songs, sayings, and beliefs kept alive by ordinary people.",
+        "explanationTranslation": "Народные сказки, песни, пословицы и поверья, сохраняемые в устной традиции.",
+        "synonyms": ["mythology", "oral tradition"],
+        "example": "Forest spirits appear again and again in northern folklore.",
+        "exampleTranslation": "Лесные духи снова и снова встречаются в северном фольклоре."
+      }
+    ]
+  },
+  {
+    "lemma": "ancestor",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "ancestors", "correctedForm": "ancestors", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_ancestor_noun",
+        "word": "ancestor",
+        "translation": "предок",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A family member from whom you are descended, usually several generations back.",
+        "explanationTranslation": "Родственник из прошлых поколений, от которого ведётся род семьи.",
+        "synonyms": ["forebear", "forefather"],
+        "example": "Many families light incense in memory of their ancestors.",
+        "exampleTranslation": "Многие семьи зажигают благовония в память о предках."
+      }
+    ]
+  },
+  {
+    "lemma": "harvest",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "harvested", "correctedForm": "harvested", "kind": "FORM" },
+      { "rawInput": "harvesting", "correctedForm": "harvesting", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_harvest_noun",
+        "word": "harvest",
+        "translation": "урожай, пора сбора урожая",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "The season or amount of crops gathered when they are ripe.",
+        "explanationTranslation": "Время года или объём плодов и зерна, собранных по мере созревания.",
+        "synonyms": ["crop", "yield"],
+        "example": "An abundant apple harvest always called for a village fair.",
+        "exampleTranslation": "Богатый урожай яблок всегда становился поводом для деревенской ярмарки."
+      },
+      {
+        "key": "ct_harvest_verb",
+        "word": "harvest",
+        "translation": "собирать урожай",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To pick and collect ripe crops from fields, orchards, or gardens.",
+        "explanationTranslation": "Собирать созревшие плоды или зерно с полей, садов и огородов.",
+        "synonyms": ["gather", "reap"],
+        "example": "Neighbors still help each other harvest grapes in early October.",
+        "exampleTranslation": "Соседи до сих пор помогают друг другу собирать виноград в начале октября."
+      }
+    ]
+  },
+  {
+    "lemma": "generation",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "generations", "correctedForm": "generations", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_generation_noun",
+        "word": "generation",
+        "translation": "поколение",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "People of roughly the same age living at the same time in a family or society.",
+        "explanationTranslation": "Люди примерно одного возраста, живущие в одно время в семье или обществе.",
+        "synonyms": ["age group", "cohort"],
+        "example": "The recipe has changed slightly with each generation.",
+        "exampleTranslation": "Рецепт слегка менялся с каждым поколением."
+      }
+    ]
+  },
+  {
+    "lemma": "superstition",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "superstitions", "correctedForm": "superstitions", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_superstition_noun",
+        "word": "superstition",
+        "translation": "суеверие, народная примета",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A traditional belief about good or bad luck that is not based on science.",
+        "explanationTranslation": "Поверье о удаче или неудаче, не связанное с научным объяснением.",
+        "synonyms": ["omen", "folk belief"],
+        "example": "Sitting down for a moment before a trip is a harmless superstition.",
+        "exampleTranslation": "Присесть на дорожку перед поездкой — безобидная примета."
+      }
+    ]
+  },
+  {
+    "lemma": "blessing",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "blessings", "correctedForm": "blessings", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_blessing_noun",
+        "word": "blessing",
+        "translation": "благословение, доброе пожелание",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B1",
+        "explanation": "A wish for someone's well-being and good fortune, often part of a tradition.",
+        "explanationTranslation": "Пожелание добра, здоровья и удачи, часто связанное с семейным или духовным обычаем.",
+        "synonyms": ["benediction", "good wish"],
+        "example": "Grandparents gave their quiet blessing before the couple moved abroad.",
+        "exampleTranslation": "Бабушка с дедушкой дали своё тихое благословение перед переездом пары за границу."
+      }
+    ]
+  },
+  {
+    "lemma": "pass down",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "passed down", "correctedForm": "passed down", "kind": "FORM" },
+      { "rawInput": "passing down", "correctedForm": "passing down", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_pass_down_phrase",
+        "word": "pass down",
+        "translation": "передавать из поколения в поколение",
+        "partOfSpeech": "phrase",
+        "cefrLevel": "B1",
+        "explanation": "To give an object, skill, or story to younger members of a family or community.",
+        "explanationTranslation": "Передавать вещь, ремесло или историю младшим членам семьи или общины.",
+        "synonyms": ["hand down", "bequeath"],
+        "example": "These wool patterns were passed down from mother to daughter.",
+        "exampleTranslation": "Эти узоры на шерсти передавались от матери к дочери."
+      }
+    ]
+  },
+  {
+    "lemma": "gather",
+    "frequency": "EVERYDAY",
+    "aliases": [
+      { "rawInput": "gathered", "correctedForm": "gathered", "kind": "FORM" },
+      { "rawInput": "gathering", "correctedForm": "gathering", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_gather_verb",
+        "word": "gather",
+        "translation": "собираться вместе",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B1",
+        "explanation": "To come together in one place as a family, group, or community.",
+        "explanationTranslation": "Сходиться в одном месте семьёй, компанией или всем соседством.",
+        "synonyms": ["assemble", "meet"],
+        "example": "Neighbors gather in the courtyard on the longest evening of June.",
+        "exampleTranslation": "Соседи собираются во дворе в самый длинный июньский вечер."
+      }
+    ]
+  },
+  {
+    "lemma": "preserve",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "preserved", "correctedForm": "preserved", "kind": "FORM" },
+      { "rawInput": "preserving", "correctedForm": "preserving", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_preserve_verb",
+        "word": "preserve",
+        "translation": "сохранять, беречь (традицию, культуру)",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To keep a language, custom, or historic craft alive so it is not lost.",
+        "explanationTranslation": "Сохранять язык, обычай или старинное ремесло, чтобы они не исчезли.",
+        "synonyms": ["safeguard", "maintain", "protect"],
+        "example": "Small museums help preserve dialects that fewer people speak today.",
+        "exampleTranslation": "Небольшие музеи помогают сохранять диалекты, на которых сегодня говорят всё реже."
+      }
+    ]
+  },
+  {
+    "lemma": "ornament",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "ornaments", "correctedForm": "ornaments", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_ornament_noun",
+        "word": "ornament",
+        "translation": "украшение, орнамент",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A decorative object or traditional pattern added to make something festive or meaningful.",
+        "explanationTranslation": "Декоративный предмет или традиционный узор, украшающий дом или вещь.",
+        "synonyms": ["decoration", "motif"],
+        "example": "Each painted ornament on the bowl carries its own old meaning.",
+        "exampleTranslation": "Каждый расписной орнамент на чаше хранит собственный старый смысл."
+      }
+    ]
+  },
+  {
+    "lemma": "ritual",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "rituals", "correctedForm": "rituals", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_ritual_noun",
+        "word": "ritual",
+        "translation": "ритуал, устойчивый обряд",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A set of repeated actions done in a fixed order, either formally or in daily life.",
+        "explanationTranslation": "Набор повторяющихся действий в определённом порядке — в культуре или в повседневной жизни.",
+        "synonyms": ["ceremony", "rite", "routine"],
+        "example": "Polishing the brass samovar became a quiet Saturday ritual.",
+        "exampleTranslation": "Чистить латунный самовар стало тихим субботним ритуалом."
+      }
+    ]
+  },
+  {
+    "lemma": "etiquette",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "ct_etiquette_noun",
+        "word": "etiquette",
+        "translation": "этикет, правила хорошего тона",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The polite rules about how to behave in social situations, meals, or ceremonies.",
+        "explanationTranslation": "Принятые правила вежливого поведения в обществе, за столом или на церемониях.",
+        "synonyms": ["protocol", "manners", "decorum"],
+        "example": "Basic table etiquette varies surprisingly from one country to another.",
+        "exampleTranslation": "Базовый застольный этикет удивительно различается в разных странах."
+      }
+    ]
+  },
+  {
+    "lemma": "heirloom",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "heirlooms", "correctedForm": "heirlooms", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_heirloom_noun",
+        "word": "heirloom",
+        "translation": "семейная реликвия",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A valuable or sentimental object kept in a family for several generations.",
+        "explanationTranslation": "Ценная или дорогая сердцу вещь, которая хранится в семье несколько поколений.",
+        "synonyms": ["keepsake", "heritage piece"],
+        "example": "The chipped porcelain teapot is their most treasured heirloom.",
+        "exampleTranslation": "Фарфоровый чайник со сколом — их самая дорогая семейная реликвия."
+      }
+    ]
+  },
+  {
+    "lemma": "procession",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "processions", "correctedForm": "processions", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_procession_noun",
+        "word": "procession",
+        "translation": "процессия, торжественное шествие",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A slow, orderly line of people moving together as part of a ceremony or festival.",
+        "explanationTranslation": "Медленное, упорядоченное движение людей во время церемонии или праздника.",
+        "synonyms": ["parade", "cortege"],
+        "example": "A quiet candlelit procession wound along the old riverbank.",
+        "exampleTranslation": "Тихая процессия со свечами тянулась вдоль старого берега реки."
+      }
+    ]
+  },
+  {
+    "lemma": "artisan",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "artisans", "correctedForm": "artisans", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_artisan_noun",
+        "word": "artisan",
+        "translation": "ремесленник, мастер",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A skilled worker who makes traditional objects, textiles, or foods by hand.",
+        "explanationTranslation": "Опытный мастер, создающий традиционные вещи, ткани или продукты вручную.",
+        "synonyms": ["craftsperson", "maker"],
+        "example": "Local artisans open their workshops to visitors every autumn.",
+        "exampleTranslation": "Каждую осень местные ремесленники открывают свои мастерские для гостей."
+      }
+    ]
+  },
+  {
+    "lemma": "commemorate",
+    "frequency": "COMMON",
+    "aliases": [
+      { "rawInput": "commemorated", "correctedForm": "commemorated", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_commemorate_verb",
+        "word": "commemorate",
+        "translation": "чтить память, отмечать памятную дату",
+        "partOfSpeech": "verb",
+        "cefrLevel": "B2",
+        "explanation": "To honor and remember an important person or historical event through a ceremony.",
+        "explanationTranslation": "Почитать память важного человека или исторического события с помощью церемонии.",
+        "synonyms": ["honor", "memorialize"],
+        "example": "The bell rings at noon to commemorate the founding of the town.",
+        "exampleTranslation": "В полдень звонит колокол в память об основании города."
+      }
+    ]
+  },
+  {
+    "lemma": "solstice",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "solstices", "correctedForm": "solstices", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_solstice_noun",
+        "word": "solstice",
+        "translation": "солнцестояние",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "Either the longest day of summer or the shortest day of winter, often marked by folk customs.",
+        "explanationTranslation": "Самый длинный день лета или самый короткий день зимы, часто отмечаемый народными обычаями.",
+        "synonyms": ["turning of the year"],
+        "example": "Bonfires by the lake have marked the summer solstice for centuries.",
+        "exampleTranslation": "Костры у озера веками отмечают летнее солнцестояние."
+      }
+    ]
+  },
+  {
+    "lemma": "observance",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "ct_observance_noun",
+        "word": "observance",
+        "translation": "соблюдение обычая, обряда",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "The act of faithfully following a religious, cultural, or seasonal custom.",
+        "explanationTranslation": "Внимательное и уважительное соблюдение религиозного, культурного или сезонного обычая.",
+        "synonyms": ["practice", "keeping", "compliance"],
+        "example": "The quiet observance of a minute of silence needs no translation.",
+        "exampleTranslation": "Тихое соблюдение минуты молчания не нуждается в переводе."
+      }
+    ]
+  },
+  {
+    "lemma": "unspoken",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "ct_unspoken_adj",
+        "word": "unspoken",
+        "translation": "негласный, невысказанный",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Understood by everyone in a group without needing to be said out loud.",
+        "explanationTranslation": "Понятный всем участникам общения без необходимости произносить это вслух.",
+        "synonyms": ["tacit", "implicit", "unwritten"],
+        "example": "There is an unspoken rule that elders are served tea first.",
+        "exampleTranslation": "Существует негласное правило: старшим наливают чай первыми."
+      }
+    ]
+  },
+  {
+    "lemma": "sacred",
+    "frequency": "COMMON",
+    "meanings": [
+      {
+        "key": "ct_sacred_adj",
+        "word": "sacred",
+        "translation": "священный, глубоко почитаемый",
+        "partOfSpeech": "adjective",
+        "cefrLevel": "B2",
+        "explanation": "Connected with religion or regarded with deep respect as something untouchable.",
+        "explanationTranslation": "Связанный с религией или окружённый глубоким почтением и бережным отношением.",
+        "synonyms": ["hallowed", "revered"],
+        "example": "For them, the quiet hour of Sunday dinner remained sacred.",
+        "exampleTranslation": "Для них тихий час воскресного ужина оставался священным."
+      }
+    ]
+  },
+  {
+    "lemma": "reverence",
+    "frequency": "RARE",
+    "meanings": [
+      {
+        "key": "ct_reverence_noun",
+        "word": "reverence",
+        "translation": "глубокое почтение, благоговение",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A calm, deep feeling of respect toward a tradition, place, or older craft.",
+        "explanationTranslation": "Тихое, глубокое чувство уважения к традиции, месту или старинному ремеслу.",
+        "synonyms": ["veneration", "awe", "deep respect"],
+        "example": "He handled the centuries-old woodcut with quiet reverence.",
+        "exampleTranslation": "Он держал старинную гравюру на дереве с тихим почтением."
+      }
+    ]
+  },
+  {
+    "lemma": "tapestry",
+    "frequency": "RARE",
+    "aliases": [
+      { "rawInput": "tapestries", "correctedForm": "tapestries", "kind": "FORM" }
+    ],
+    "meanings": [
+      {
+        "key": "ct_tapestry_cloth",
+        "word": "tapestry",
+        "translation": "гобелен, тканый ковёр",
+        "partOfSpeech": "noun",
+        "cefrLevel": "B2",
+        "explanation": "A thick woven fabric with pictures or patterns, traditionally hung on a wall.",
+        "explanationTranslation": "Плотное тканое полотно с сюжетами или узорами, которое традиционно вешают на стену.",
+        "synonyms": ["wall hanging", "woven cloth"],
+        "example": "A faded wool tapestry hung above the oak bench.",
+        "exampleTranslation": "Над дубовой скамьёй висел выцветший шерстяной гобелен."
+      },
+      {
+        "key": "ct_tapestry_culture",
+        "word": "tapestry",
+        "translation": "переплетение (традиций, культур)",
+        "partOfSpeech": "noun",
+        "cefrLevel": "C1",
+        "explanation": "A rich mixture of different customs, stories, and influences woven together over time.",
+        "explanationTranslation": "Богатое сочетание разных обычаев, историй и влияний, сплетённых воедино со временем.",
+        "synonyms": ["mosaic", "fabric"],
+        "example": "The coastal town grew into a quiet tapestry of maritime traditions.",
+        "exampleTranslation": "Прибрежный город сложился в спокойное переплетение морских традиций."
+      }
+    ]
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "key": "pack_business_a2",
+    "name": {
+      "ru": "Работа и офис: базовый уровень",
+      "en": "Work & Office Essentials",
+      "de": "Arbeit & Büro: Grundlagen"
+    },
+    "level": "A2",
+    "interestKey": "business_career",
+    "meaningKeys": [
+      "bc_meeting",
+      "bc_colleague",
+      "bc_salary",
+      "bc_resume",
+      "bc_client",
+      "bc_task",
+      "bc_hire",
+      "bc_offer_job",
+      "bc_offer_propose",
+      "bc_schedule_plan",
+      "bc_interview_job",
+      "bc_remote_work",
+      "bc_shift_work",
+      "bc_manager"
+    ]
+  },
+  {
+    "key": "pack_business_b1",
+    "name": {
+      "ru": "Встречи, рост и рабочие процессы",
+      "en": "Meetings, Growth & Workflows",
+      "de": "Meetings, Wachstum & Abläufe"
+    },
+    "level": "B1",
+    "interestKey": "business_career",
+    "meaningKeys": [
+      "bc_schedule_verb",
+      "bc_interview_ask",
+      "bc_agenda",
+      "bc_feedback",
+      "bc_promotion",
+      "bc_resign",
+      "bc_workload",
+      "bc_pitch_noun",
+      "bc_contract_noun",
+      "bc_brief_adj",
+      "bc_branch",
+      "bc_mentor_noun",
+      "bc_quarterly",
+      "bc_in_charge_of"
+    ]
+  },
+  {
+    "key": "pack_business_b2",
+    "name": {
+      "ru": "Переговоры, проекты и управление",
+      "en": "Negotiation, Projects & Leadership",
+      "de": "Verhandlung, Projekte & Führung"
+    },
+    "level": "B2",
+    "interestKey": "business_career",
+    "meaningKeys": [
+      "bc_shift_change",
+      "bc_pitch_verb",
+      "bc_brief_verb",
+      "bc_mentor_verb",
+      "bc_negotiate",
+      "bc_stakeholder",
+      "bc_delegate_verb",
+      "bc_burnout",
+      "bc_layoff",
+      "bc_onboarding",
+      "bc_scope",
+      "bc_deliverable",
+      "bc_outsource",
+      "bc_trade_off"
+    ]
+  }
+]

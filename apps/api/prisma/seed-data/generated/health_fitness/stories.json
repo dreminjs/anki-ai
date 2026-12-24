@@ -1,0 +1,391 @@
+[
+  {
+    "id": "story-morning-stretch-routine",
+    "title": "Five Quiet Minutes Before the Desk",
+    "teaser": "A short morning stretch and a glass of water do more for a stiff back than an expensive office chair.",
+    "topic": "Health & Fitness",
+    "languageCode": "en",
+    "level": "A2",
+    "readingMinutes": 2,
+    "coverUrl": "/stories/morning-stretch-routine.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "stretch",
+      "ache",
+      "warm up",
+      "rest",
+      "fit"
+    ],
+    "paragraphs": [
+      "Every morning at seven, Lena opens her bedroom window before she checks her phone. The room is still cool, and the street outside is quiet.",
+      "For a long time, her shoulders began to ache before lunch. She bought a better chair, yet the dull pain always came back on busy weeks.",
+      "Then her doctor asked a simple question: how long do you sit without moving? Lena realized she barely left her desk from nine until one.",
+      "Now she starts with five slow minutes on the floor. She takes a few deep breaths, rolls her neck, and lets her arms warm up before coffee.",
+      "A gentle stretch feels small, almost too easy to count. Still, she does not skip it on rainy days or after a late evening.",
+      "By noon her back feels lighter, and she does not need to rub her neck every hour. Staying fit turns out to be mostly about small, quiet choices.",
+      "When the day ends, she remembers to rest instead of starting another project. Her body responds better to calm care than to sudden rules."
+    ],
+    "glossary": {
+      "stretch": {
+        "word": "stretch",
+        "lemma": "stretch",
+        "translation": "растяжка",
+        "partOfSpeech": "noun",
+        "explanation": "A gentle movement that lengthens muscles and releases tightness.",
+        "example": "A gentle stretch before breakfast wakes up your back."
+      },
+      "ache": {
+        "word": "ache",
+        "lemma": "ache",
+        "translation": "ныть, болеть",
+        "partOfSpeech": "verb",
+        "explanation": "To feel a steady, dull pain in a muscle or joint.",
+        "example": "My shoulders ache after six hours at the laptop."
+      },
+      "warm up": {
+        "word": "warm up",
+        "lemma": "warm up",
+        "translation": "размяться",
+        "partOfSpeech": "phrase",
+        "explanation": "To do light movements that prepare your body for the day or exercise.",
+        "example": "Take five minutes to warm up your joints before walking."
+      },
+      "rest": {
+        "word": "rest",
+        "lemma": "rest",
+        "translation": "отдыхать",
+        "partOfSpeech": "verb",
+        "explanation": "To pause work or effort so your body can recharge.",
+        "example": "She always tries to rest properly after a long week."
+      },
+      "fit": {
+        "word": "fit",
+        "lemma": "fit",
+        "translation": "в хорошей форме",
+        "partOfSpeech": "adjective",
+        "explanation": "Healthy and strong from regular movement and good habits.",
+        "example": "Daily walks help him stay fit without a gym."
+      }
+    },
+    "quiz": [
+      {
+        "id": "stretch-q1",
+        "question": "What did Lena do first before changing her morning routine?",
+        "options": [
+          "She bought a better office chair",
+          "She stopped drinking coffee",
+          "She joined a swimming pool",
+          "She moved her desk to the kitchen"
+        ],
+        "correctIndex": 0,
+        "explanation": "She bought a better chair, yet the dull pain always came back on busy weeks."
+      },
+      {
+        "id": "stretch-q2",
+        "question": "What simple question did her doctor ask?",
+        "options": [
+          "How much coffee she drank",
+          "How long she sat without moving",
+          "How many steps she walked on Sunday",
+          "What time she went to bed"
+        ],
+        "correctIndex": 1,
+        "explanation": "Her doctor asked how long she sat without moving."
+      },
+      {
+        "id": "stretch-q3",
+        "question": "How long is Lena's morning routine on the floor?",
+        "options": [
+          "Twenty minutes",
+          "Half an hour",
+          "Five slow minutes",
+          "One minute"
+        ],
+        "correctIndex": 2,
+        "explanation": "She starts with five slow minutes on the floor before coffee."
+      },
+      {
+        "id": "stretch-q4",
+        "question": "What helps Lena's body most at the end of the day?",
+        "options": [
+          "Starting another project",
+          "Checking messages in bed",
+          "Doing a heavy run at midnight",
+          "Remembering to rest"
+        ],
+        "correctIndex": 3,
+        "explanation": "She remembers to rest instead of starting another project."
+      }
+    ],
+    "openPrompt": {
+      "question": "What small five-minute movement could you add to your morning before opening your laptop or phone?",
+      "targetWords": [
+        "stretch",
+        "ache",
+        "warm up",
+        "rest",
+        "fit"
+      ],
+      "minWords": 25
+    }
+  },
+  {
+    "id": "story-recovery-after-illness",
+    "title": "Learning to Pace a Recovery Week",
+    "teaser": "Returning to normal workouts too quickly often turns a mild week of rest into a longer setback.",
+    "topic": "Health & Fitness",
+    "languageCode": "en",
+    "level": "B1",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/recovery-after-illness.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "recovery",
+      "hydration",
+      "pulse",
+      "consistent",
+      "posture"
+    ],
+    "paragraphs": [
+      "After five days of a winter cold, Mark felt ready to return to his regular workout. The fever was gone, and staying indoors had made him restless.",
+      "On his first run back, his legs felt heavy within ten minutes. His pulse climbed faster than usual even though he was jogging slower than his normal pace.",
+      "At home, he realized that feeling better at a desk is not the same as being ready for hard effort. Full recovery takes a few quiet days longer than patience wants.",
+      "He switched to simple goals for the rest of the week. Steady hydration, warm meals, and twenty-minute walks replaced the intervals he had written on the calendar.",
+      "He also noticed his posture had softened after days on the sofa. Two short breaks to stand tall and breathe slowly felt surprisingly good.",
+      "By Monday, his energy returned without the usual crash. Being consistent did not mean pushing through fatigue — it meant keeping the rhythm gentle enough to last."
+    ],
+    "glossary": {
+      "recovery": {
+        "word": "recovery",
+        "lemma": "recovery",
+        "translation": "восстановление",
+        "partOfSpeech": "noun",
+        "explanation": "The process of rebuilding strength after illness, stress, or hard training.",
+        "example": "Patient recovery prevents small setbacks from lingering."
+      },
+      "hydration": {
+        "word": "hydration",
+        "lemma": "hydration",
+        "translation": "водный баланс",
+        "partOfSpeech": "noun",
+        "explanation": "Drinking enough water so the body works smoothly.",
+        "example": "Good hydration helps clear brain fog after a cold."
+      },
+      "pulse": {
+        "word": "pulse",
+        "lemma": "pulse",
+        "translation": "пульс",
+        "partOfSpeech": "noun",
+        "explanation": "The rate at which your heart beats, felt at the wrist or neck.",
+        "example": "Her pulse rose quickly on the steep part of the hill."
+      },
+      "consistent": {
+        "word": "consistent",
+        "lemma": "consistent",
+        "translation": "регулярный, последовательный",
+        "partOfSpeech": "adjective",
+        "explanation": "Keeping a steady, repeatable pattern over time.",
+        "example": "Consistent walking beats rare, exhausting gym days."
+      },
+      "posture": {
+        "word": "posture",
+        "lemma": "posture",
+        "translation": "осанка",
+        "partOfSpeech": "noun",
+        "explanation": "How you hold your back and shoulders while sitting or standing.",
+        "example": "Relaxed posture makes breathing deeper and easier."
+      }
+    },
+    "quiz": [
+      {
+        "id": "recovery-q1",
+        "question": "What happened during Mark's first run after his cold?",
+        "options": [
+          "He set a personal record",
+          "His pulse rose faster than usual despite running slowly",
+          "He twisted his ankle on wet leaves",
+          "He stopped because it started to snow"
+        ],
+        "correctIndex": 1,
+        "explanation": "His pulse climbed faster than usual even though he was jogging slower than normal."
+      },
+      {
+        "id": "recovery-q2",
+        "question": "What replaced Mark's planned interval workouts?",
+        "options": [
+          "Long evening bike rides",
+          "Skipping dinner for two days",
+          "Hydration, warm meals, and twenty-minute walks",
+          "Working out twice as hard in the morning"
+        ],
+        "correctIndex": 2,
+        "explanation": "Steady hydration, warm meals, and twenty-minute walks replaced the intervals."
+      },
+      {
+        "id": "recovery-q3",
+        "question": "Why did Mark pay attention to his posture?",
+        "options": [
+          "It had softened after days on the sofa",
+          "His trainer asked for a photo",
+          "He was preparing for a dance class",
+          "He had bought a new standing desk"
+        ],
+        "correctIndex": 0,
+        "explanation": "He noticed his posture had softened after days resting on the sofa."
+      },
+      {
+        "id": "recovery-q4",
+        "question": "What did being consistent mean to Mark by the end?",
+        "options": [
+          "Never missing a hard workout",
+          "Following an online challenge strictly",
+          "Ignoring his pulse during exercise",
+          "Keeping the rhythm gentle enough to last"
+        ],
+        "correctIndex": 3,
+        "explanation": "Consistency meant keeping the rhythm gentle enough to last."
+      }
+    ],
+    "openPrompt": {
+      "question": "How do you ease back into your normal routine after a week of feeling unwell or tired?",
+      "targetWords": [
+        "recovery",
+        "hydration",
+        "pulse",
+        "consistent",
+        "posture"
+      ],
+      "minWords": 30
+    }
+  },
+  {
+    "id": "story-desk-bound-mobility",
+    "title": "Why Endurance Starts With How You Sit",
+    "teaser": "A long, sedentary workday quietly drains stamina long before you ever lace up your shoes.",
+    "topic": "Health & Fitness",
+    "languageCode": "en",
+    "level": "B2",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/desk-bound-mobility.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "sedentary",
+      "stamina",
+      "mobility",
+      "fatigue",
+      "burnout"
+    ],
+    "paragraphs": [
+      "People often treat fitness as something that happens only between six and seven in the evening. They ignore the ten sedentary hours that come before it.",
+      "Nora noticed this pattern while training for a charity half-marathon. Her legs felt fine on Saturday mornings, yet Wednesday runs ended in surprising fatigue.",
+      "The difference was not her shoes or her mileage. On weekdays she stayed seated through back-to-back calls, leaving her hips stiff and her breathing shallow.",
+      "Gradually, she added small mobility breaks between meetings — standing to stretch her calves, opening her chest, and walking to the kitchen for water.",
+      "Those quiet pauses preserved her stamina for the evening without adding a single extra workout. She felt sharper during late afternoon calls as well.",
+      "Over time, the bigger shift was mental. Treating the workday as part of her health routine reduced the quiet edge of burnout she had assumed was normal.",
+      "Longevity rarely comes from dramatic weekend effort. It grows out of how kindly you move through an ordinary Tuesday."
+    ],
+    "glossary": {
+      "sedentary": {
+        "word": "sedentary",
+        "lemma": "sedentary",
+        "translation": "сидячий, малоподвижный",
+        "partOfSpeech": "adjective",
+        "explanation": "Involving long hours of sitting with very little physical movement.",
+        "example": "Short walks help counter a sedentary office schedule."
+      },
+      "stamina": {
+        "word": "stamina",
+        "lemma": "stamina",
+        "translation": "выносливость",
+        "partOfSpeech": "noun",
+        "explanation": "The capacity to sustain physical or mental effort over time.",
+        "example": "Steady daytime energy supports evening stamina."
+      },
+      "mobility": {
+        "word": "mobility",
+        "lemma": "mobility",
+        "translation": "подвижность суставов",
+        "partOfSpeech": "noun",
+        "explanation": "Free, controlled movement in your joints during everyday tasks.",
+        "example": "Five minutes of hip mobility softens stiffness after flights."
+      },
+      "fatigue": {
+        "word": "fatigue",
+        "lemma": "fatigue",
+        "translation": "усталость, переутомление",
+        "partOfSpeech": "noun",
+        "explanation": "Deep tiredness resulting from prolonged effort or poor recovery.",
+        "example": "Midweek fatigue dropped once she began moving between calls."
+      },
+      "burnout": {
+        "word": "burnout",
+        "lemma": "burnout",
+        "translation": "выгорание",
+        "partOfSpeech": "noun",
+        "explanation": "Emotional and physical depletion caused by sustained stress.",
+        "example": "Respecting pauses helps keep burnout from building up."
+      }
+    },
+    "quiz": [
+      {
+        "id": "mobility-q1",
+        "question": "When did Nora's legs feel fresh compared to tired?",
+        "options": [
+          "Fresh on Saturday mornings, tired on Wednesday runs",
+          "Fresh on Mondays, tired on Sundays",
+          "Fresh at night, tired at dawn",
+          "Tired only on rainy mornings"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her legs felt fine on Saturday mornings, yet Wednesday runs ended in fatigue."
+      },
+      {
+        "id": "mobility-q2",
+        "question": "What caused the difference between weekday and weekend runs?",
+        "options": [
+          "Different running shoes",
+          "Back-to-back seated calls leaving her hips stiff",
+          "Eating less breakfast on Wednesdays",
+          "Running on a steeper hill midweek"
+        ],
+        "correctIndex": 1,
+        "explanation": "On weekdays she stayed seated through back-to-back calls, leaving her hips stiff."
+      },
+      {
+        "id": "mobility-q3",
+        "question": "What did Nora do between meetings?",
+        "options": [
+          "Lifted heavy weights in her room",
+          "Drank an extra espresso",
+          "Took small mobility breaks and walked for water",
+          "Answered emails while standing on one leg"
+        ],
+        "correctIndex": 2,
+        "explanation": "She added small mobility breaks — stretching calves, opening her chest, and walking for water."
+      },
+      {
+        "id": "mobility-q4",
+        "question": "What was the main mental shift Nora experienced?",
+        "options": [
+          "She decided to stop training for the half-marathon",
+          "She learned to ignore afternoon tiredness",
+          "She started working only four days a week",
+          "Treating the workday as part of her health reduced burnout"
+        ],
+        "correctIndex": 3,
+        "explanation": "Treating the workday as part of her health routine reduced the quiet edge of burnout."
+      }
+    ],
+    "openPrompt": {
+      "question": "How does a long workday affect your energy, and what small break helps you reset?",
+      "targetWords": [
+        "sedentary",
+        "stamina",
+        "mobility",
+        "fatigue",
+        "burnout"
+      ],
+      "minWords": 30
+    }
+  }
+]

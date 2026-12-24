@@ -1,0 +1,409 @@
+[
+  {
+    "id": "story-sunday-keys",
+    "title": "The Spare Key on the Kitchen Hook",
+    "teaser": "A quiet Sunday visit shows how small acts of trust keep a family close without big speeches.",
+    "topic": "Family & Trust",
+    "languageCode": "en",
+    "level": "A2",
+    "readingMinutes": 2,
+    "coverUrl": "/stories/sunday-keys.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "relative",
+      "sibling",
+      "trust",
+      "invite",
+      "forgive",
+      "get along"
+    ],
+    "paragraphs": [
+      "On Sunday mornings, Elena always puts the kettle on at nine. She lives twenty minutes away from her parents, in a small bright flat on the fourth floor.",
+      "Next to the front door hangs a spare key on a wooden hook. It belongs to her younger brother, Tomas, her only sibling.",
+      "They did not always get along when they were teenagers. They used to argue about music, bathroom time, and borrowed sweaters.",
+      "Now things are quieter. Every few weeks, Elena decides to invite Tomas for breakfast, and he brings warm bread from the bakery near his stop.",
+      "Once, he forgot to lock the balcony door after watering her plants. She felt annoyed for an hour, then decided to forgive him over coffee.",
+      "Giving someone a key is a small way to show trust. You do not need a long speech to tell a relative they are welcome."
+    ],
+    "glossary": {
+      "relative": {
+        "word": "relative",
+        "lemma": "relative",
+        "translation": "родственник",
+        "partOfSpeech": "noun",
+        "explanation": "A person who belongs to the same family.",
+        "example": "Every relative brought one dish to the table."
+      },
+      "sibling": {
+        "word": "sibling",
+        "lemma": "sibling",
+        "translation": "брат или сестра",
+        "partOfSpeech": "noun",
+        "explanation": "A neutral word for a brother or sister.",
+        "example": "She is the oldest sibling in the family."
+      },
+      "trust": {
+        "word": "trust",
+        "lemma": "trust",
+        "translation": "доверие",
+        "partOfSpeech": "noun",
+        "explanation": "The firm belief that someone is honest and reliable.",
+        "example": "Trust grows through small everyday actions."
+      },
+      "invite": {
+        "word": "invite",
+        "lemma": "invite",
+        "translation": "приглашать",
+        "partOfSpeech": "verb",
+        "explanation": "To ask someone to come to your home or a meal.",
+        "example": "We invited our neighbors for tea on Sunday."
+      },
+      "forgive": {
+        "word": "forgive",
+        "lemma": "forgive",
+        "translation": "прощать",
+        "partOfSpeech": "verb",
+        "explanation": "To stop feeling angry after someone makes a mistake.",
+        "example": "It was easy to forgive him once he said sorry."
+      },
+      "get along": {
+        "word": "get along",
+        "lemma": "get along",
+        "translation": "ладить друг с другом",
+        "partOfSpeech": "phrase",
+        "explanation": "To have a friendly, easy relationship.",
+        "example": "They get along much better as adults."
+      }
+    },
+    "quiz": [
+      {
+        "id": "sunday-keys-q1",
+        "question": "Who owns the spare key hanging next to Elena's door?",
+        "options": [
+          "Her neighbor from the third floor",
+          "Her younger brother Tomas",
+          "Her parents' old friend",
+          "A colleague from her office"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text says the spare key belongs to her younger brother, Tomas."
+      },
+      {
+        "id": "sunday-keys-q2",
+        "question": "How did Elena and Tomas behave as teenagers?",
+        "options": [
+          "They lived in different countries",
+          "They never spoke to each other",
+          "They did not always get along and used to argue",
+          "They worked at the same bakery"
+        ],
+        "correctIndex": 2,
+        "explanation": "They used to argue about music, bathroom time, and borrowed sweaters."
+      },
+      {
+        "id": "sunday-keys-q3",
+        "question": "What does Tomas usually bring when Elena invites him over?",
+        "options": [
+          "Fresh flowers",
+          "Warm bread from a bakery",
+          "Coffee beans",
+          "A new plant"
+        ],
+        "correctIndex": 1,
+        "explanation": "He brings warm bread from the bakery near his stop."
+      },
+      {
+        "id": "sunday-keys-q4",
+        "question": "What does the spare key represent at the end of the story?",
+        "options": [
+          "A simple sign of trust and welcome",
+          "A rule about watering plants",
+          "A reminder to lock the balcony",
+          "A plan to move into a bigger flat"
+        ],
+        "correctIndex": 0,
+        "explanation": "Giving someone a key is a small way to show trust and tell a relative they are welcome."
+      }
+    ],
+    "openPrompt": {
+      "question": "Who is someone in your family or circle that you trust? Describe one small habit you share.",
+      "targetWords": ["trust", "sibling", "relative", "invite", "get along"],
+      "minWords": 25
+    }
+  },
+  {
+    "id": "story-meeting-halfway",
+    "title": "Two Schedules and One Dinner Table",
+    "teaser": "Learning to compromise on ordinary weeknights keeps a shared home calm and warm.",
+    "topic": "Everyday Relationships",
+    "languageCode": "en",
+    "level": "B1",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/meeting-halfway.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "household",
+      "compromise",
+      "rely on",
+      "apologize",
+      "keep in touch",
+      "catch up"
+    ],
+    "paragraphs": [
+      "When Mark and Nora moved into the same apartment, their routines clashed immediately. He woke up at six and liked silence; she worked late and cooked at nine.",
+      "During the first month, both felt tired. Neither wanted to criticize the other, yet small frustrations kept piling up beside the sink.",
+      "One Thursday, Nora arrived home late and snapped about an unwashed pan. Ten minutes later, she sat down and chose to apologize before the evening turned cold.",
+      "That short talk changed how their household worked. They wrote a simple list: weekday dinners stayed light, headphones came out after ten, and Sundays belonged to no alarms.",
+      "It was a modest compromise, not a perfect plan. Still, it meant each of them could rely on the other for peace after a long shift.",
+      "They also started calling friends once a month to keep in touch. Over pasta and tea, they could finally catch up on life outside their own busy rooms.",
+      "A calm home rarely happens by luck. It is built quietly, one honest conversation at a time."
+    ],
+    "glossary": {
+      "household": {
+        "word": "household",
+        "lemma": "household",
+        "translation": "семья (живущая вместе), домохозяйство",
+        "partOfSpeech": "noun",
+        "explanation": "All the people living under one roof and sharing daily life.",
+        "example": "Every household has its own quiet evening rhythm."
+      },
+      "compromise": {
+        "word": "compromise",
+        "lemma": "compromise",
+        "translation": "компромисс",
+        "partOfSpeech": "noun",
+        "explanation": "An agreement where both people give up a little to meet halfway.",
+        "example": "A fair compromise keeps small tensions from growing."
+      },
+      "rely on": {
+        "word": "rely on",
+        "lemma": "rely on",
+        "translation": "полагаться на кого-то",
+        "partOfSpeech": "phrase",
+        "explanation": "To count on someone to keep their word or offer steady support.",
+        "example": "You can rely on her to listen without interrupting."
+      },
+      "apologize": {
+        "word": "apologize",
+        "lemma": "apologize",
+        "translation": "извиняться",
+        "partOfSpeech": "verb",
+        "explanation": "To say you are sorry sincerely for something hurtful you said or did.",
+        "example": "She decided to apologize before the silence lasted all night."
+      },
+      "keep in touch": {
+        "word": "keep in touch",
+        "lemma": "keep in touch",
+        "translation": "поддерживать связь",
+        "partOfSpeech": "phrase",
+        "explanation": "To continue talking or messaging someone regularly.",
+        "example": "A quick call once a month helps old friends keep in touch."
+      },
+      "catch up": {
+        "word": "catch up",
+        "lemma": "catch up",
+        "translation": "наверстать новости, поболтать",
+        "partOfSpeech": "phrase",
+        "explanation": "To talk and share what has happened since you last met.",
+        "example": "We stayed an hour longer just to catch up."
+      }
+    },
+    "quiz": [
+      {
+        "id": "meeting-halfway-q1",
+        "question": "Why did Mark and Nora's routines clash at first?",
+        "options": [
+          "They lived far from each other",
+          "He woke up early for silence while she worked and cooked late",
+          "They both disliked cooking",
+          "Their neighbors played loud music"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mark woke up at six and liked silence, while Nora worked late and cooked at nine."
+      },
+      {
+        "id": "meeting-halfway-q2",
+        "question": "What did Nora do ten minutes after snapping about the pan?",
+        "options": [
+          "She left the apartment for the night",
+          "She bought a dishwasher",
+          "She sat down and chose to apologize",
+          "She called her parents"
+        ],
+        "correctIndex": 2,
+        "explanation": "She chose to apologize before the evening turned cold."
+      },
+      {
+        "id": "meeting-halfway-q3",
+        "question": "Which agreement was part of their compromise?",
+        "options": [
+          "No cooking on weekdays at all",
+          "Headphones after ten and quiet Sunday mornings",
+          "Moving into a bigger kitchen",
+          "Waking up together at six"
+        ],
+        "correctIndex": 1,
+        "explanation": "Weekday dinners stayed light, headphones came out after ten, and Sundays had no alarms."
+      },
+      {
+        "id": "meeting-halfway-q4",
+        "question": "Why did they start calling friends once a month?",
+        "options": [
+          "To keep in touch and catch up on life outside work",
+          "To ask for help cleaning the flat",
+          "To borrow kitchen tools",
+          "To plan a big party every week"
+        ],
+        "correctIndex": 0,
+        "explanation": "They called friends once a month to keep in touch and catch up."
+      }
+    ],
+    "openPrompt": {
+      "question": "Describe a small compromise that made living or working with someone easier.",
+      "targetWords": ["compromise", "household", "rely on", "apologize"],
+      "minWords": 30
+    }
+  },
+  {
+    "id": "story-quiet-boundaries",
+    "title": "The Art of Saying Not This Weekend",
+    "teaser": "Clear, kind boundaries protect closeness far better than quiet resentment.",
+    "topic": "Relationships & Growth",
+    "languageCode": "en",
+    "level": "B2",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/quiet-boundaries.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "boundary",
+      "resentment",
+      "upfront",
+      "take for granted",
+      "drift apart",
+      "reconcile",
+      "rapport"
+    ],
+    "paragraphs": [
+      "For years, Clara answered every family message within minutes and attended every dinner, even when she was exhausted. She worried that saying no would feel selfish.",
+      "Gradually, however, her warmth thinned. Without intending to, she began to take her own energy for granted and carried a quiet resentment into rooms she once loved.",
+      "The turning point was a short phone call with her aunt. Instead of inventing an excuse, Clara was upfront: she loved the family, but she needed one quiet weekend each month.",
+      "Her aunt paused, then laughed softly. Setting a clear boundary had felt dangerous to Clara, yet it turned out her aunt respected the honesty far more than polite fatigue.",
+      "Old friendships require the same care. People rarely drift apart in a single afternoon; distance grows when everyone pretends to have endless time.",
+      "When two people finally name what they need, it becomes easier to reconcile small misunderstandings and keep a real rapport alive.",
+      "Closeness does not disappear when you protect your rest. Often, that is the only way it stays genuine."
+    ],
+    "glossary": {
+      "boundary": {
+        "word": "boundary",
+        "lemma": "boundary",
+        "translation": "личная граница",
+        "partOfSpeech": "noun",
+        "explanation": "A clear limit set to protect your time, energy, and mutual respect.",
+        "example": "A gentle boundary can prevent years of unspoken stress."
+      },
+      "resentment": {
+        "word": "resentment",
+        "lemma": "resentment",
+        "translation": "затаённая обида, недовольство",
+        "partOfSpeech": "noun",
+        "explanation": "Quiet bitterness that builds up when frustration stays unspoken.",
+        "example": "Unspoken expectations often turn into resentment."
+      },
+      "upfront": {
+        "word": "upfront",
+        "lemma": "upfront",
+        "translation": "открытый, прямолинейный",
+        "partOfSpeech": "adjective",
+        "explanation": "Honest and direct about your feelings or limits from the start.",
+        "example": "Being upfront saved them both from guessing."
+      },
+      "take for granted": {
+        "word": "take for granted",
+        "lemma": "take for granted",
+        "translation": "принимать как должное",
+        "partOfSpeech": "phrase",
+        "explanation": "To stop noticing the value of someone's effort or your own energy.",
+        "example": "Do not take your quiet patience for granted."
+      },
+      "drift apart": {
+        "word": "drift apart",
+        "lemma": "drift apart",
+        "translation": "отдалиться друг от друга",
+        "partOfSpeech": "phrase",
+        "explanation": "To slowly lose closeness over time without a dramatic fight.",
+        "example": "Busy seasons can make close friends drift apart."
+      },
+      "reconcile": {
+        "word": "reconcile",
+        "lemma": "reconcile",
+        "translation": "примиряться, мирить",
+        "partOfSpeech": "verb",
+        "explanation": "To restore warm, respectful understanding after tension or distance.",
+        "example": "Honest listening helped them reconcile quickly."
+      },
+      "rapport": {
+        "word": "rapport",
+        "lemma": "rapport",
+        "translation": "взаимопонимание, тёплый контакт",
+        "partOfSpeech": "noun",
+        "explanation": "A natural, easy sense of mutual trust and understanding.",
+        "example": "They kept a warm rapport even after moving cities."
+      }
+    },
+    "quiz": [
+      {
+        "id": "quiet-boundaries-q1",
+        "question": "Why did Clara attend every family dinner even when exhausted?",
+        "options": [
+          "She lived in the same house as her aunt",
+          "She worried that saying no would feel selfish",
+          "She did not have any other plans",
+          "She wanted to avoid phone calls"
+        ],
+        "correctIndex": 1,
+        "explanation": "Clara attended every dinner because she worried saying no would feel selfish."
+      },
+      {
+        "id": "quiet-boundaries-q2",
+        "question": "What happened as she kept ignoring her own rest?",
+        "options": [
+          "She moved to another city",
+          "She carried a quiet resentment into family gatherings",
+          "She forgot her aunt's birthday",
+          "She stopped answering emails at work"
+        ],
+        "correctIndex": 1,
+        "explanation": "She took her own energy for granted and carried a quiet resentment into rooms she once loved."
+      },
+      {
+        "id": "quiet-boundaries-q3",
+        "question": "How did Clara's aunt react when Clara was upfront?",
+        "options": [
+          "She hung up immediately",
+          "She respected the honesty more than polite fatigue",
+          "She stopped inviting Clara to dinners",
+          "She argued for an hour"
+        ],
+        "correctIndex": 1,
+        "explanation": "Her aunt laughed softly and respected the honesty far more than polite fatigue."
+      },
+      {
+        "id": "quiet-boundaries-q4",
+        "question": "What is the main message of the story?",
+        "options": [
+          "Family dinners should happen only once a year",
+          "Friends always drift apart after university",
+          "Clear, kind boundaries help keep closeness genuine",
+          "Polite excuses are better than direct answers"
+        ],
+        "correctIndex": 2,
+        "explanation": "Closeness does not disappear when you protect your rest; clear boundaries keep it genuine."
+      }
+    ],
+    "openPrompt": {
+      "question": "When is it hardest for you to set a boundary with family or friends? How can you phrase it kindly?",
+      "targetWords": ["boundary", "resentment", "upfront", "rapport"],
+      "minWords": 35
+    }
+  }
+]

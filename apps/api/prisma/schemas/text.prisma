@@ -60,6 +60,7 @@ enum TextJobStatus {
 model TextGenerationJob {
   id               String        @id @default(uuid()) @db.Uuid
   userId           String        @db.Uuid
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   lexemeMeaningIds String[]      @default([])
   level            CefrLevel
   topic            String

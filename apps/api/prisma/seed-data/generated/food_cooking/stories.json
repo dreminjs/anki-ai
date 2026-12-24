@@ -1,0 +1,430 @@
+[
+  {
+    "id": "story-sunday-soup",
+    "title": "A Quiet Pot of Sunday Soup",
+    "teaser": "Making a simple vegetable soup without a strict recipe teaches you to trust heat, timing, and your own spoon.",
+    "topic": "Food & Cooking",
+    "languageCode": "en",
+    "level": "A2",
+    "readingMinutes": 3,
+    "coverUrl": "/stories/sunday-soup.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "peel",
+      "chop",
+      "stir",
+      "simmer",
+      "pour",
+      "slice"
+    ],
+    "paragraphs": [
+      "Every Sunday afternoon, Elena makes a large pot of vegetable soup. She does not open a cookbook or set a timer on her phone.",
+      "First, she puts on her linen apron and chooses what is in the fridge. Today there are two carrots, one onion, a few potatoes, and a piece of celery.",
+      "She begins to peel the carrots and potatoes slowly near the window. Then she uses a sharp knife to chop every vegetable into small, even pieces.",
+      "In a heavy pot, she warms a little olive oil. When the onion turns soft and golden, she adds the carrots and continues to stir with a wooden spoon.",
+      "Next, she decides to pour in warm water with a pinch of salt and black pepper. Once the liquid starts to bubble, she turns the heat down low.",
+      "The pot begins to simmer gently under the lid. Over the next twenty minutes, the kitchen fills with a calm, familiar smell.",
+      "Finally, Elena cuts a thick slice of dark bread and pours herself a bowl. The soup is simple, warm, and ready for the week ahead."
+    ],
+    "glossary": {
+      "peel": {
+        "word": "peel",
+        "lemma": "peel",
+        "translation": "чистить от кожуры",
+        "partOfSpeech": "verb",
+        "explanation": "To remove the outer skin from a fruit or vegetable.",
+        "example": "Peel the carrots before cutting them into rounds."
+      },
+      "chop": {
+        "word": "chop",
+        "lemma": "chop",
+        "translation": "нарезать, рубить",
+        "partOfSpeech": "verb",
+        "explanation": "To cut food into small or medium pieces with a knife.",
+        "example": "Chop the onion finely for the soup base."
+      },
+      "stir": {
+        "word": "stir",
+        "lemma": "stir",
+        "translation": "помешивать",
+        "partOfSpeech": "verb",
+        "explanation": "To move a spoon around in a pot so food cooks evenly.",
+        "example": "Stir the vegetables every couple of minutes."
+      },
+      "simmer": {
+        "word": "simmer",
+        "lemma": "simmer",
+        "translation": "томить на медленном огне",
+        "partOfSpeech": "verb",
+        "explanation": "To cook gently just below boiling with tiny bubbles.",
+        "example": "Let the soup simmer for twenty minutes."
+      },
+      "pour": {
+        "word": "pour",
+        "lemma": "pour",
+        "translation": "наливать",
+        "partOfSpeech": "verb",
+        "explanation": "To make a liquid flow smoothly from a container.",
+        "example": "Pour warm water into the pot slowly."
+      },
+      "slice": {
+        "word": "slice",
+        "lemma": "slice",
+        "translation": "ломтик",
+        "partOfSpeech": "noun",
+        "explanation": "A flat piece cut from bread, cheese, or vegetables.",
+        "example": "Serve the soup with a slice of bread."
+      }
+    },
+    "quiz": [
+      {
+        "id": "sunday-soup-q1",
+        "question": "What does Elena do before she starts cooking?",
+        "options": [
+          "She opens a cookbook and writes a list",
+          "She puts on her apron and checks the fridge",
+          "She buys fresh bread from the bakery",
+          "She boils water in a kettle"
+        ],
+        "correctIndex": 1,
+        "explanation": "She puts on her linen apron and chooses what is already in the fridge."
+      },
+      {
+        "id": "sunday-soup-q2",
+        "question": "Why does she turn the heat down low?",
+        "options": [
+          "So the soup can simmer gently under the lid",
+          "Because the oil is too cold",
+          "To keep the bread crisp",
+          "To make the water evaporate fast"
+        ],
+        "correctIndex": 0,
+        "explanation": "Once the liquid bubbles, she lowers the heat so the soup simmers gently."
+      },
+      {
+        "id": "sunday-soup-q3",
+        "question": "Which tool does Elena use to stir the vegetables?",
+        "options": [
+          "A metal whisk",
+          "A sharp knife",
+          "A wooden spoon",
+          "A large fork"
+        ],
+        "correctIndex": 2,
+        "explanation": "The text states she continues to stir with a wooden spoon."
+      },
+      {
+        "id": "sunday-soup-q4",
+        "question": "What does she eat with the warm soup?",
+        "options": [
+          "A small bowl of rice",
+          "A slice of dark bread",
+          "Roasted nuts",
+          "Fresh green salad"
+        ],
+        "correctIndex": 1,
+        "explanation": "At the end, she cuts a thick slice of dark bread."
+      }
+    ],
+    "openPrompt": {
+      "question": "Describe how you make your favorite simple meal at home. What do you chop, stir, or simmer?",
+      "targetWords": [
+        "peel",
+        "chop",
+        "stir",
+        "simmer",
+        "pour"
+      ],
+      "minWords": 25
+    }
+  },
+  {
+    "id": "story-cast-iron-skillet",
+    "title": "The Cast-Iron Skillet on the Second Shelf",
+    "teaser": "A heavy pan passed down from an aunt turns an ordinary Tuesday dinner into something slower and warmer.",
+    "topic": "Food & Cooking",
+    "languageCode": "en",
+    "level": "B1",
+    "readingMinutes": 4,
+    "coverUrl": "/stories/cast-iron-skillet.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "skillet",
+      "tender",
+      "crunchy",
+      "seasoning",
+      "garnish",
+      "leftovers"
+    ],
+    "paragraphs": [
+      "For two years, the heavy black skillet stayed on the second shelf behind the bowls. Mark usually grabbed his lighter pan because dinner felt rushed.",
+      "One Tuesday evening, after a quiet rain cooled the room, he pulled it down. He rinsed it, dried it, and set it over medium heat.",
+      "While the iron warmed, he sliced mushrooms, yellow pepper, and tofu that had rested in soy sauce since lunch.",
+      "The first sizzle sounded calmer than he expected. He left space between the pieces so they could turn crisp and slightly crunchy at the edges.",
+      "Minutes later, he lowered the heat and checked the mushrooms. They were tender inside yet firm enough to hold their shape.",
+      "He tasted from the spatula and adjusted the seasoning with cracked pepper and a squeeze of lemon.",
+      "With a quick parsley garnish and a glass of water, the plate felt completely different from takeout.",
+      "The extra mushrooms became welcome leftovers for Wednesday lunch, still fragrant when warmed in the same skillet."
+    ],
+    "glossary": {
+      "skillet": {
+        "word": "skillet",
+        "lemma": "skillet",
+        "translation": "сковорода (часто чугунная)",
+        "partOfSpeech": "noun",
+        "explanation": "A heavy, shallow frying pan that holds heat evenly.",
+        "example": "A cast-iron skillet lasts for decades with simple care."
+      },
+      "tender": {
+        "word": "tender",
+        "lemma": "tender",
+        "translation": "нежный, мягкий",
+        "partOfSpeech": "adjective",
+        "explanation": "Soft and easy to bite or cut after careful cooking.",
+        "example": "Cook the mushrooms until they are golden and tender."
+      },
+      "crunchy": {
+        "word": "crunchy",
+        "lemma": "crunchy",
+        "translation": "хрустящий",
+        "partOfSpeech": "adjective",
+        "explanation": "Firm and crisp enough to make a light sound when bitten.",
+        "example": "Leave space in the pan so the edges stay crunchy."
+      },
+      "seasoning": {
+        "word": "seasoning",
+        "lemma": "seasoning",
+        "translation": "приправа, специи",
+        "partOfSpeech": "noun",
+        "explanation": "Salt, pepper, and herbs used to balance a dish's taste.",
+        "example": "Always taste and check the seasoning before serving."
+      },
+      "garnish": {
+        "word": "garnish",
+        "lemma": "garnish",
+        "translation": "украшение блюда",
+        "partOfSpeech": "noun",
+        "explanation": "A small edible topping like herbs placed on a finished plate.",
+        "example": "Fresh parsley makes a bright garnish."
+      },
+      "leftovers": {
+        "word": "leftovers",
+        "lemma": "leftovers",
+        "translation": "остатки еды",
+        "partOfSpeech": "noun",
+        "explanation": "Cooked food saved from one meal to eat later.",
+        "example": "I brought yesterday's leftovers to the office."
+      }
+    },
+    "quiz": [
+      {
+        "id": "skillet-q1",
+        "question": "Why did Mark avoid the cast-iron skillet for two years?",
+        "options": [
+          "It was broken and rusty",
+          "Dinner felt rushed, so he used a lighter pan",
+          "He did not know how to cook mushrooms",
+          "It was too small for one person"
+        ],
+        "correctIndex": 1,
+        "explanation": "He kept reaching for a lighter nonstick pan because dinner felt rushed."
+      },
+      {
+        "id": "skillet-q2",
+        "question": "Why did he leave space between the pieces in the pan?",
+        "options": [
+          "To keep them crunchy at the edges",
+          "To cool the skillet down faster",
+          "Because he had only a few slices",
+          "So he could wash the pan sooner"
+        ],
+        "correctIndex": 0,
+        "explanation": "Leaving space let the pieces turn crisp and slightly crunchy at the edges."
+      },
+      {
+        "id": "skillet-q3",
+        "question": "How did he adjust the seasoning before serving?",
+        "options": [
+          "With sugar and cinnamon",
+          "With butter and salt",
+          "With cracked pepper and lemon",
+          "With cold soy sauce"
+        ],
+        "correctIndex": 2,
+        "explanation": "He adjusted the seasoning with cracked pepper and a squeeze of lemon."
+      },
+      {
+        "id": "skillet-q4",
+        "question": "What happened to the extra mushrooms?",
+        "options": [
+          "He gave them to a neighbor",
+          "He threw them away",
+          "They became leftovers for Wednesday lunch",
+          "He used them in a soup on Sunday"
+        ],
+        "correctIndex": 2,
+        "explanation": "The remaining mushrooms became leftovers for Wednesday lunch."
+      }
+    ],
+    "openPrompt": {
+      "question": "Is there a kitchen tool you rarely use or really value? Explain how you cook with it and what textures or flavors you like.",
+      "targetWords": [
+        "skillet",
+        "tender",
+        "crunchy",
+        "seasoning",
+        "leftovers"
+      ],
+      "minWords": 30
+    }
+  },
+  {
+    "id": "story-slow-fermentation",
+    "title": "Patience in a Glass Jar",
+    "teaser": "A jar of salted cabbage on the counter shows how time, salt, and quiet chemistry build flavors heat cannot imitate.",
+    "topic": "Food & Cooking",
+    "languageCode": "en",
+    "level": "B2",
+    "readingMinutes": 4,
+    "coverUrl": "/stories/slow-fermentation.jpg",
+    "isDaily": false,
+    "unknownWords": [
+      "ferment",
+      "brine",
+      "aroma",
+      "umami",
+      "zest",
+      "from scratch",
+      "palate"
+    ],
+    "paragraphs": [
+      "Most modern recipes promise speed: dinner in twenty minutes. Fermentation keeps a quieter clock, asking only for jars, patience, and trust.",
+      "Last autumn, Sofia made sauerkraut from scratch for the first time. She shredded pale green cabbage and rubbed it with sea salt until it softened.",
+      "Within an hour, the cabbage released its own brine. She pressed the ribbons into a glass jar so every leaf stayed beneath the liquid.",
+      "Over the next week, tiny bubbles climbed the glass. It felt strange to watch food ferment silently on the counter without a stove.",
+      "By day ten, a clean, tangy aroma met her in the kitchen. Unlike vinegar, it carried a softer, almost floral note.",
+      "She tasted a forkful beside warm mushroom broth. Together they created a deep sense of umami that lifted the simple meal.",
+      "A pinch of lemon zest finished the bowl. Suddenly even a modest lunch felt balanced and awake on the palate.",
+      "That jar changed her view of cooking. Not every flavor comes from heat; some arrive only when you give ingredients time."
+    ],
+    "glossary": {
+      "ferment": {
+        "word": "ferment",
+        "lemma": "ferment",
+        "translation": "ферментировать",
+        "partOfSpeech": "verb",
+        "explanation": "To transform food slowly with beneficial bacteria or yeast.",
+        "example": "Let the cabbage ferment for a week at room temperature."
+      },
+      "brine": {
+        "word": "brine",
+        "lemma": "brine",
+        "translation": "рассол",
+        "partOfSpeech": "noun",
+        "explanation": "A salty liquid used to preserve or ferment vegetables and meat.",
+        "example": "Keep the vegetables submerged beneath the brine."
+      },
+      "aroma": {
+        "word": "aroma",
+        "lemma": "aroma",
+        "translation": "аромат",
+        "partOfSpeech": "noun",
+        "explanation": "A pleasant, distinctive smell of food or spices.",
+        "example": "The aroma of warm herbs filled the kitchen."
+      },
+      "umami": {
+        "word": "umami",
+        "lemma": "umami",
+        "translation": "умами (пятый вкус)",
+        "partOfSpeech": "noun",
+        "explanation": "A deep, savory flavor found in mushrooms, broth, and fermented foods.",
+        "example": "Mushroom broth brings natural umami to simple grains."
+      },
+      "zest": {
+        "word": "zest",
+        "lemma": "zest",
+        "translation": "цедра",
+        "partOfSpeech": "noun",
+        "explanation": "The finely grated outer peel of a citrus fruit.",
+        "example": "Lemon zest adds brightness without extra acidity."
+      },
+      "from scratch": {
+        "word": "from scratch",
+        "lemma": "from scratch",
+        "translation": "с нуля",
+        "partOfSpeech": "phrase",
+        "explanation": "Prepared completely from basic ingredients rather than pre-made products.",
+        "example": "She prefers making soup broth from scratch."
+      },
+      "palate": {
+        "word": "palate",
+        "lemma": "palate",
+        "translation": "вкус, восприятие вкуса",
+        "partOfSpeech": "noun",
+        "explanation": "One's sense and appreciation of subtle flavors and balance.",
+        "example": "Citrus leaves a clean finish on the palate."
+      }
+    },
+    "quiz": [
+      {
+        "id": "ferment-q1",
+        "question": "How did Sofia create the brine for the cabbage?",
+        "options": [
+          "She boiled vinegar with sugar",
+          "She rubbed shredded cabbage with sea salt until it released liquid",
+          "She poured mushroom broth over the leaves",
+          "She soaked the cabbage in lemon juice"
+        ],
+        "correctIndex": 1,
+        "explanation": "Rubbing the cabbage with sea salt caused it to release its own brine."
+      },
+      {
+        "id": "ferment-q2",
+        "question": "Why did she press the cabbage tightly into the jar?",
+        "options": [
+          "To keep every leaf submerged beneath the brine",
+          "To fit two heads into a small cup",
+          "To dry the leaves quickly",
+          "To stop any bubbles from forming"
+        ],
+        "correctIndex": 0,
+        "explanation": "Every leaf needed to stay beneath the liquid line while fermenting."
+      },
+      {
+        "id": "ferment-q3",
+        "question": "How did the fermented cabbage smell by day ten?",
+        "options": [
+          "Like burnt sugar and smoke",
+          "Sharp like plain vinegar",
+          "Clean and tangy with a rounder, almost floral note",
+          "It had no smell at all"
+        ],
+        "correctIndex": 2,
+        "explanation": "The text describes a clean, tangy aroma without vinegar's sharp bite."
+      },
+      {
+        "id": "ferment-q4",
+        "question": "What lesson did Sofia take from the experience?",
+        "options": [
+          "Only hot ovens create good taste",
+          "Some flavors appear only when you give ingredients time",
+          "Store-bought jars are always better",
+          "Spices are unnecessary in every meal"
+        ],
+        "correctIndex": 1,
+        "explanation": "Not every flavor comes from heat or spice; some arrive with time."
+      }
+    ],
+    "openPrompt": {
+      "question": "Have you ever made something from scratch that required waiting? Describe how its aroma or flavor changed over time.",
+      "targetWords": [
+        "from scratch",
+        "ferment",
+        "brine",
+        "aroma",
+        "palate"
+      ],
+      "minWords": 35
+    }
+  }
+]

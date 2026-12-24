@@ -1,0 +1,80 @@
+[
+  {
+    "key": "pack_it_a2",
+    "name": {
+      "ru": "IT и технологии: базовый",
+      "en": "IT & Technology: Basics",
+      "de": "IT & Technologie: Grundlagen"
+    },
+    "level": "A2",
+    "interestKey": "it_technology",
+    "meaningKeys": [
+      "it_backup_copy",
+      "it_folder_dir",
+      "it_shortcut_key",
+      "it_browser_app",
+      "it_download_file",
+      "it_upload_file",
+      "it_password_secret",
+      "it_update_software",
+      "it_update_release",
+      "it_search_query",
+      "it_click_button",
+      "it_screen_display",
+      "it_keyboard_input",
+      "it_settings_menu"
+    ]
+  },
+  {
+    "key": "pack_it_b1",
+    "name": {
+      "ru": "IT и технологии: средний",
+      "en": "IT & Technology: Everyday Tech",
+      "de": "IT & Technologie: Alltag"
+    },
+    "level": "B1",
+    "interestKey": "it_technology",
+    "meaningKeys": [
+      "it_bug_defect",
+      "it_feature_capability",
+      "it_database_storage",
+      "it_interface_ui",
+      "it_network_connection",
+      "it_server_host",
+      "it_cloud_computing",
+      "it_notification_alert",
+      "it_debug_issue",
+      "it_patch_fix",
+      "it_sync_data",
+      "it_credential_auth",
+      "it_queue_tasks",
+      "it_prompt_instruction"
+    ]
+  },
+  {
+    "key": "pack_it_b2",
+    "name": {
+      "ru": "IT и технологии: уверенный",
+      "en": "IT & Technology: Engineering",
+      "de": "IT & Technologie: Entwicklung"
+    },
+    "level": "B2",
+    "interestKey": "it_technology",
+    "meaningKeys": [
+      "it_patch_apply",
+      "it_latency_delay",
+      "it_bandwidth_capacity",
+      "it_encryption_security",
+      "it_scalable_system",
+      "it_outage_downtime",
+      "it_rollback_revert",
+      "it_refactor_code",
+      "it_endpoint_api",
+      "it_webhook_event",
+      "it_throughput_rate",
+      "it_deprecated_feature",
+      "it_idempotent_operation",
+      "it_observability_monitoring"
+    ]
+  }
+]

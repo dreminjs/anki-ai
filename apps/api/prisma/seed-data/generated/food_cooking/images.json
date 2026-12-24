@@ -1,0 +1,38 @@
+[
+  {
+    "file": "/stories/sunday-soup.jpg",
+    "prompt": "Soft warm-oat and muted matcha editorial illustration of a ceramic pot simmering gently on a calm kitchen stove, sliced carrots and herbs on a wooden board, morning window light, flat gouache texture, minimal composition, no text, no people faces."
+  },
+  {
+    "file": "/stories/cast-iron-skillet.jpg",
+    "prompt": "Soft warm-oat and muted matcha editorial illustration of a cast-iron skillet holding golden mushrooms, green herbs, and a wedge of lemon on a linen napkin, gentle steam rising, minimal flat editorial art style, no text, no people faces."
+  },
+  {
+    "file": "/stories/slow-fermentation.jpg",
+    "prompt": "Soft warm-oat and muted matcha editorial illustration of a clear glass jar filled with pale green fermented cabbage resting on a warm wooden kitchen counter beside a ceramic bowl, soft daylight shadows, minimal gouache style, no text, no people faces."
+  },
+  {
+    "file": "/vocab/simmer.jpg",
+    "prompt": "Minimal soft warm-oat and matcha editorial illustration of a small saucepan with gentle tiny bubbles and wisps of steam, muted sage background, clean flat shapes, no text, no people faces."
+  },
+  {
+    "file": "/vocab/skillet.jpg",
+    "prompt": "Minimal soft warm-oat and matcha editorial illustration of an empty seasoned cast-iron skillet angled cleanly on a pale linen surface, subtle botanical accent, warm gouache grain, no text, no people faces."
+  },
+  {
+    "file": "/vocab/zest.jpg",
+    "prompt": "Minimal soft warm-oat and matcha editorial illustration of a fresh lemon beside fine ribbons of bright citrus zest and a simple metal microplane grater, warm oat background, flat editorial style, no text, no people faces."
+  },
+  {
+    "file": "/vocab/broth.jpg",
+    "prompt": "Minimal soft warm-oat and matcha editorial illustration of a handmade ceramic bowl of clear golden broth garnished with a sprig of thyme and delicate steam lines, warm muted palette, no text, no people faces."
+  },
+  {
+    "file": "/vocab/knead.jpg",
+    "prompt": "Minimal soft warm-oat and matcha editorial illustration of a soft round mound of bread dough dusted with flour on a pale wooden board beside a ceramic ramekin, warm oat and matcha tones, no text, no people faces."
+  },
+  {
+    "file": "/vocab/apron.jpg",
+    "prompt": "Minimal soft warm-oat and matcha editorial illustration of a neatly folded muted sage linen kitchen apron hanging from a simple wooden peg on a cream plaster wall, soft shadow, no text, no people faces."
+  }
+]

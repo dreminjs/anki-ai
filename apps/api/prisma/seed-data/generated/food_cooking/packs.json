@@ -1,0 +1,79 @@
+[
+  {
+    "key": "pack_food_a2",
+    "name": {
+      "ru": "Еда и готовка: основы кухни",
+      "en": "Food & Cooking: Kitchen Basics",
+      "de": "Essen & Kochen: Grundlagen"
+    },
+    "level": "A2",
+    "interestKey": "food_cooking",
+    "meaningKeys": [
+      "fc_chop_verb",
+      "fc_stir_verb",
+      "fc_boil_verb",
+      "fc_bake_verb",
+      "fc_fry_verb",
+      "fc_roast_verb",
+      "fc_peel_verb",
+      "fc_slice_verb",
+      "fc_slice_noun",
+      "fc_pour_verb",
+      "fc_recipe_noun",
+      "fc_ingredient_noun",
+      "fc_spicy_adj",
+      "fc_sour_adj"
+    ]
+  },
+  {
+    "key": "pack_food_b1",
+    "name": {
+      "ru": "Еда и готовка: домашние техники",
+      "en": "Food & Cooking: Home Techniques",
+      "de": "Essen & Kochen: Heimtechniken"
+    },
+    "level": "B1",
+    "interestKey": "food_cooking",
+    "meaningKeys": [
+      "fc_simmer_verb",
+      "fc_marinate_verb",
+      "fc_whisk_verb",
+      "fc_whisk_noun",
+      "fc_grate_verb",
+      "fc_knead_verb",
+      "fc_garnish_verb",
+      "fc_seasoning_noun",
+      "fc_crunchy_adj",
+      "fc_tender_adj",
+      "fc_savory_adj",
+      "fc_leftovers_noun",
+      "fc_apron_noun",
+      "fc_skillet_noun"
+    ]
+  },
+  {
+    "key": "pack_food_b2",
+    "name": {
+      "ru": "Еда и готовка: вкус и мастерство",
+      "en": "Food & Cooking: Flavor & Craft",
+      "de": "Essen & Kochen: Geschmack & Kunst"
+    },
+    "level": "B2",
+    "interestKey": "food_cooking",
+    "meaningKeys": [
+      "fc_caramelize_verb",
+      "fc_ferment_verb",
+      "fc_blanch_verb",
+      "fc_braise_verb",
+      "fc_deglaze_verb",
+      "fc_broth_noun",
+      "fc_zest_noun",
+      "fc_aroma_noun",
+      "fc_from_scratch_phrase",
+      "fc_umami_noun",
+      "fc_palate_noun",
+      "fc_brine_verb",
+      "fc_emulsify_verb"
+    ]
+  }
+]
