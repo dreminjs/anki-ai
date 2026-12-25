@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.EvaluateLevelBatchResultSchema = exports.EvaluateLevelBatchSchema = exports.EvaluateLevelSchema = exports.BatchLevelCefrSchema = exports.GenerateAffectionateNameResultSchema = exports.GenerateAffectionateNameSchema = exports.GenerateStorySchema = exports.AI_PATTERNS = exports.AI_QUEUE = void 0;
+exports.RephraseTranslationResultSchema = exports.RephraseTranslationSchema = exports.EvaluateLevelBatchResultSchema = exports.EvaluateLevelBatchSchema = exports.EvaluateLevelSchema = exports.BatchLevelCefrSchema = exports.GenerateAffectionateNameResultSchema = exports.GenerateAffectionateNameSchema = exports.GenerateStorySchema = exports.AI_PATTERNS = exports.AI_QUEUE = void 0;
 const zod_1 = __importDefault(require("zod"));
 exports.AI_QUEUE = "ai_queue";
 exports.AI_PATTERNS = {
@@ -12,6 +12,7 @@ exports.AI_PATTERNS = {
     GENERATE_AFFECTIONATE_NAME: "user.name.affectionate",
     EVALUATE_LEVEL: "progress.level.evaluate",
     EVALUATE_LEVEL_BATCH: "progress.level.evaluate-batch",
+    REPHRASE_TRANSLATION: "card.translation.rephrase",
 };
 exports.GenerateStorySchema = zod_1.default.object({
     level: zod_1.default.string(),
@@ -50,5 +51,19 @@ exports.EvaluateLevelBatchResultSchema = zod_1.default.object({
         naturalness: zod_1.default.number().min(0).max(100),
     }),
     verdictSummary: zod_1.default.string().min(1),
+});
+exports.RephraseTranslationSchema = zod_1.default.object({
+    word: zod_1.default.string().trim().min(1).max(120),
+    currentTranslation: zod_1.default.string().trim().min(1).max(240),
+    targetLanguageCode: zod_1.default.string().trim().min(2).max(16),
+    nativeLanguageCode: zod_1.default.string().trim().min(2).max(16),
+    partOfSpeech: zod_1.default.string().trim().max(32).optional(),
+    contextSentence: zod_1.default.string().trim().max(500).optional(),
+    userNote: zod_1.default.string().trim().max(300).optional(),
+});
+exports.RephraseTranslationResultSchema = zod_1.default.object({
+    shouldUpdate: zod_1.default.boolean().default(true),
+    translation: zod_1.default.string().trim().min(1),
+    note: zod_1.default.string().trim().optional(),
 });
 // export type TSendVerificationMailDto = z.infer<typeof SendVerificationMailSchema>

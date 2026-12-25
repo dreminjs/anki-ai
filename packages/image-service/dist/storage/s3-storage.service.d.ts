@@ -10,6 +10,9 @@ export declare class S3StorageService {
     private readonly bucket;
     private readonly endpoint?;
     private readonly publicBaseUrl?;
+    private readonly storageMode;
+    private readonly localDir;
+    private readonly localPublicPrefix;
     constructor(configService: ConfigService);
     uploadImage(params: {
         folder: string;

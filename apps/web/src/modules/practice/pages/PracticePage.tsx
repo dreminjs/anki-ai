@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useLocation } from 'react-router';
 import { RetryBox } from '../../../shared/ui';
 import { useActiveLanguageStore } from '../../user/store/active-language.store';
@@ -11,7 +11,10 @@ import { usePracticeAnswersQuery } from '../queries/use-practice-answers.query';
 import { usePracticeQuestionsQuery } from '../queries/use-practice-questions.query';
 import { PracticeChatComposer } from '../ui/PracticeChatComposer/PracticeChatComposer';
 import { PracticeChatHeader } from '../ui/PracticeChatHeader/PracticeChatHeader';
-import { PracticeChatThread } from '../ui/PracticeChatThread/PracticeChatThread';
+import {
+  PracticeChatThread,
+  type PendingSubmission,
+} from '../ui/PracticeChatThread/PracticeChatThread';
 import styles from './PracticePage.module.css';
 
 export function PracticePage() {
@@ -23,6 +26,8 @@ export function PracticePage() {
   const answersQuery = usePracticeAnswersQuery();
   const questionsQuery = usePracticeQuestionsQuery(activeLanguageCode);
   const submitMutation = useSubmitPracticeAnswerMutation();
+  const [pendingSubmission, setPendingSubmission] =
+    useState<PendingSubmission | null>(null);
 
   const questions = useMemo(
     () => questionsQuery.data?.items ?? [],
@@ -42,15 +47,28 @@ export function PracticePage() {
   });
 
   const bottomRef = useChatAutoScroll(
-    exchanges.length,
-    Boolean(activeQuestion),
+    exchanges.length + (pendingSubmission ? 1 : 0),
+    Boolean(activeQuestion || pendingSubmission),
   );
 
   const handleSend = (text: string) => {
     if (!activeQuestion) return;
+    const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+    setPendingSubmission({
+      questionText: activeQuestion.question,
+      level: activeQuestion.level,
+      answer: text,
+      wordCount,
+      createdAt: new Date().toISOString(),
+    });
+
     submitMutation.mutate(
       { questionId: activeQuestion.id, answer: text },
-      { onSuccess: resetManualQuestion },
+      {
+        onSuccess: resetManualQuestion,
+        onSettled: () => setPendingSubmission(null),
+      },
     );
   };
 
@@ -74,6 +92,7 @@ export function PracticePage() {
         <PracticeChatThread
           exchanges={exchanges}
           activeQuestion={activeQuestion}
+          pendingSubmission={pendingSubmission}
           hasNextPage={Boolean(answersQuery.hasNextPage)}
           isFetchingNextPage={answersQuery.isFetchingNextPage}
           canRotateQuestion={canRotateQuestion}
@@ -84,7 +103,7 @@ export function PracticePage() {
       )}
 
       <PracticeChatComposer
-        disabled={!activeQuestion}
+        disabled={!activeQuestion || Boolean(pendingSubmission)}
         isSending={submitMutation.isPending}
         autoStartVoice={Boolean(routeState?.autoVoice)}
         onSend={handleSend}

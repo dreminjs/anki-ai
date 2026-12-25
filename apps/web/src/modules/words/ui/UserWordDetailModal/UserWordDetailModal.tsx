@@ -7,6 +7,7 @@ import type { UserWordCard } from '../../models/words.interface';
 import { SpeakButton } from '../SpeakButton';
 import trashIcon from '../UserWordCardItem/trash.svg';
 import closeIcon from './close.svg';
+import { ReportTranslationControl } from './ReportTranslationControl';
 import styles from './UserWordDetailModal.module.css';
 
 export interface UserWordDetailModalProps {
@@ -197,6 +198,8 @@ export function UserWordDetailModal({
             )}
 
             <footer className={styles.footer}>
+              <ReportTranslationControl key={card.id} cardId={card.id} />
+
               <button
                 type="button"
                 className={styles.deleteButton}

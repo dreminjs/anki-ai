@@ -20,6 +20,7 @@ import { NotFoundError } from '../../classes/app.error.js';
 import { buildCursorPage } from '../../helpers/cursor-pagination.js';
 import { AI_SERVICE } from '../app/app-microservices.js';
 import { REDIS_KEYS } from '../infra/redis/redis.keys.js';
+import { enforceAiWritingTokenomics } from '../infra/redis/ai-rate-limit.helper.js';
 import { RedisService } from '../infra/redis/redis.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ProgressService } from '../progress/progress.service.js';
@@ -474,6 +475,13 @@ export class TextsService {
     idOrSlug: string,
     answer: string,
   ): Promise<TLevelEvaluation> {
+    const trimmedAnswer = await enforceAiWritingTokenomics(
+      this.redisService,
+      userId,
+      answer,
+      'story-open-answer',
+    );
+
     const text = await this.prisma.text.findFirst({
       where: isUuid(idOrSlug) ? { id: idOrSlug } : { slug: idOrSlug },
       select: {
@@ -499,7 +507,7 @@ export class TextsService {
     });
 
     const payload: TEvaluateLevelDto = {
-      userText: answer.trim(),
+      userText: trimmedAnswer,
       nativeLanguage: userInfo?.nativeLanguage?.name ?? 'Russian',
       question: text.openQuestion ?? undefined,
       targetWords: text.words.map((item) => item.word),

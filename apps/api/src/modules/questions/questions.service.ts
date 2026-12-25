@@ -15,6 +15,8 @@ import { NotFoundError } from '../../classes/app.error.js';
 import { buildCursorPage } from '../../helpers/cursor-pagination.js';
 import { isUuid } from '../../helpers/is-uuid.js';
 import { AI_SERVICE } from '../app/app-microservices.js';
+import { enforceAiWritingTokenomics } from '../infra/redis/ai-rate-limit.helper.js';
+import { RedisService } from '../infra/redis/redis.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ProgressService } from '../progress/progress.service.js';
 
@@ -39,6 +41,7 @@ export class QuestionsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly progressService: ProgressService,
+    private readonly redisService: RedisService,
     @Inject(AI_SERVICE) private readonly aiClient: ClientProxy,
   ) {}
 
@@ -127,7 +130,12 @@ export class QuestionsService {
   }
 
   async submitAnswer(userId: string, questionIdOrSlug: string, answer: string) {
-    const trimmed = answer.trim();
+    const trimmed = await enforceAiWritingTokenomics(
+      this.redisService,
+      userId,
+      answer,
+      'daily-question',
+    );
     const question = await this.prisma.dailyQuestion.findFirst({
       where: isUuid(questionIdOrSlug)
         ? { id: questionIdOrSlug }

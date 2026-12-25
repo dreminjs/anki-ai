@@ -50,6 +50,7 @@ model LexemeMeaning {
     exampleTranslation     String // перевод примера на родной язык
     ipa                    String? // IPA транскрипция для данного значения (омографы)
     audioUrl               String? // ссылка на TTS-аудио в S3
+    imageUrl               String? // ссылка на иллюстрацию-превью в S3
     position               Int            @default(0) // порядок по частотности (0 — самое частое)
     cardPackCards          CardPackCard[]
     userCards              UserCard[]

@@ -18,9 +18,11 @@ import {
   AddUserCardsFromPackSchema,
   CreateUserCardSchema,
   ListUserCardsQuerySchema,
+  ReportTranslationBodySchema,
   type TAddUserCardsFromPackDto,
   type TCreateUserCardDto,
   type TListUserCardsQueryDto,
+  type TReportTranslationBodyDto,
 } from 'types';
 import { UserCardsService } from './user-cards.service.js';
 
@@ -85,6 +87,16 @@ export class UserCardsController {
   // ) {
   //   return this.userCardsService.updateOne(id, userId, dto);
   // }
+
+  @Post(':id/report-translation')
+  async reportTranslation(
+    @CurrentUser('id') userId: string,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body({ schema: ReportTranslationBodySchema })
+    body: TReportTranslationBodyDto,
+  ) {
+    return this.userCardsService.reportTranslation(id, userId, body?.note);
+  }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)

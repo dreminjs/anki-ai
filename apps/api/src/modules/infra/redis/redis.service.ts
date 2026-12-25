@@ -68,4 +68,20 @@ export class RedisService {
   ): Promise<void> {
     await this.del(def.build(params));
   }
+
+  /**
+   * Atomically increments a typed integer counter and sets TTL on first hit.
+   */
+  async incrTyped<TParams>(
+    def: RedisKeyDef<TParams, number>,
+    params: TParams,
+    ttlSeconds: number = def.ttlSeconds,
+  ): Promise<number> {
+    const key = def.build(params);
+    const count = await this.redis.incr(key);
+    if (count === 1 && ttlSeconds > 0) {
+      await this.redis.expire(key, ttlSeconds);
+    }
+    return count;
+  }
 }

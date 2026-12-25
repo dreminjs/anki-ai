@@ -3,14 +3,24 @@ import type {
   PracticeAnswerItem,
   PracticeQuestionItem,
 } from '../../models/practice.interface';
+import { MessageLoader } from '../MessageLoader/MessageLoader';
 import { GlimFeedbackBubble } from '../PracticeMessageBubble/GlimFeedbackBubble';
 import { GlimQuestionBubble } from '../PracticeMessageBubble/GlimQuestionBubble';
 import { UserAnswerBubble } from '../PracticeMessageBubble/UserAnswerBubble';
 import styles from './PracticeChatThread.module.css';
 
+export interface PendingSubmission {
+  questionText: string;
+  level: string;
+  answer: string;
+  wordCount: number;
+  createdAt: string;
+}
+
 export interface PracticeChatThreadProps {
   exchanges: PracticeAnswerItem[];
   activeQuestion: PracticeQuestionItem | null;
+  pendingSubmission: PendingSubmission | null;
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
   canRotateQuestion: boolean;
@@ -22,6 +32,7 @@ export interface PracticeChatThreadProps {
 export function PracticeChatThread({
   exchanges,
   activeQuestion,
+  pendingSubmission,
   hasNextPage,
   isFetchingNextPage,
   canRotateQuestion,
@@ -63,14 +74,29 @@ export function PracticeChatThread({
         </Fragment>
       ))}
 
-      {activeQuestion && (
-        <GlimQuestionBubble
-          question={activeQuestion.question}
-          level={activeQuestion.level}
-          starterHint={activeQuestion.starterHint}
-          isActive
-          onRotate={canRotateQuestion ? onRotateQuestion : undefined}
-        />
+      {pendingSubmission ? (
+        <div className={styles.exchangeGroup}>
+          <GlimQuestionBubble
+            question={pendingSubmission.questionText}
+            level={pendingSubmission.level}
+          />
+          <UserAnswerBubble
+            answer={pendingSubmission.answer}
+            wordCount={pendingSubmission.wordCount}
+            createdAt={pendingSubmission.createdAt}
+          />
+          <MessageLoader />
+        </div>
+      ) : (
+        activeQuestion && (
+          <GlimQuestionBubble
+            question={activeQuestion.question}
+            level={activeQuestion.level}
+            starterHint={activeQuestion.starterHint}
+            isActive
+            onRotate={canRotateQuestion ? onRotateQuestion : undefined}
+          />
+        )
       )}
 
       <div ref={bottomRef} className={styles.bottomAnchor} />

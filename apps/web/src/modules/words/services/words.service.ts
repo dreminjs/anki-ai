@@ -4,6 +4,7 @@ import { useActiveLanguageStore } from '../../user/store/active-language.store';
 import type {
   SaveWordCardItem,
   UserCardsPageResponse,
+  UserWordCard,
   UserWordStatus,
 } from '../models/words.interface';
 
@@ -88,4 +89,19 @@ export async function getMyCards(params?: {
 
 export async function deleteUserCard(id: string): Promise<void> {
   await apiClient.delete(`/user-cards/${id}`);
+}
+
+export async function reportCardTranslation(
+  id: string,
+  note?: string,
+): Promise<{ card: UserWordCard; updated: boolean; note: string | null }> {
+  const { data } = await apiClient.post<{
+    card: UserWordCard;
+    updated: boolean;
+    note: string | null;
+  }>(
+    `/user-cards/${id}/report-translation`,
+    note?.trim() ? { note: note.trim() } : {},
+  );
+  return data;
 }

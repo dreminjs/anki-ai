@@ -2,6 +2,7 @@ import type {
   AnswerFeedback,
   AnswerReviewStatus,
 } from '../../models/practice.interface';
+import { MessageLoader } from '../MessageLoader/MessageLoader';
 import { GlimAvatar } from './GlimAvatar';
 import styles from './PracticeMessageBubble.module.css';
 
@@ -16,21 +17,7 @@ export function GlimFeedbackBubble({
   feedback,
 }: GlimFeedbackBubbleProps) {
   if (status === 'PENDING') {
-    return (
-      <div className={styles.rowLeft}>
-        <GlimAvatar show phase="writing" />
-        <div className={styles.glimBubble}>
-          <div className={styles.typingRow} aria-live="polite">
-            <span className={styles.dots} aria-hidden="true">
-              <span className={styles.dot} />
-              <span className={styles.dot} />
-              <span className={styles.dot} />
-            </span>
-            <span>Читаю и проверяю ответ…</span>
-          </div>
-        </div>
-      </div>
-    );
+    return <MessageLoader />;
   }
 
   if (status === 'FAILED') {

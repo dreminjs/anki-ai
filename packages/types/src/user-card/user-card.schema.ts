@@ -38,3 +38,7 @@ export const ListUserCardsQuerySchema = z.object({
   cursor: z.uuid().optional(),
   limit: z.coerce.number().int().min(1).max(50).optional(),
 });
+
+export const ReportTranslationBodySchema = z.object({
+  note: z.string().trim().max(300).optional(),
+});

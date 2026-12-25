@@ -5,6 +5,7 @@ import {
   AI_PATTERNS,
   IMAGE_PATTERNS,
   type TEnrichCustomWordEvent,
+  type TGeneratedImageResult,
   type TGenerateWordIllustrationDto,
 } from 'contracts';
 import type {
@@ -121,7 +122,8 @@ export class LexemeService {
         const ids = await this.lexemeRepository.saveNativeToTarget(aiResult);
         this.enqueueWordIllustrations(
           aiResult.targetLanguageCode,
-          aiResult.translations.map((item) => ({
+          aiResult.translations.map((item, index) => ({
+            id: ids[index],
             word: item.word,
             meaning: item.translation,
             example: item.example,
@@ -146,6 +148,7 @@ export class LexemeService {
         this.enqueueWordIllustrations(
           lexeme.targetLanguageCode,
           lexeme.meanings.map((item) => ({
+            id: item.id,
             word: item.word,
             meaning: item.translation,
             example: item.example,
@@ -225,6 +228,7 @@ export class LexemeService {
   private enqueueWordIllustrations(
     languageCode: string,
     items: Array<{
+      id?: string;
       word: string;
       meaning: string;
       example?: string;
@@ -232,6 +236,8 @@ export class LexemeService {
     }>,
   ): void {
     for (const item of items) {
+      if (!item.id) continue;
+
       const payload: TGenerateWordIllustrationDto = {
         word: item.word,
         meaning: item.meaning,
@@ -241,12 +247,26 @@ export class LexemeService {
         aspectRatio: '1:1',
       };
 
+      const meaningId = item.id;
       this.imageClient
-        .emit(IMAGE_PATTERNS.GENERATE_WORD_ILLUSTRATION, payload)
+        .send<TGeneratedImageResult, TGenerateWordIllustrationDto>(
+          IMAGE_PATTERNS.GENERATE_WORD_ILLUSTRATION,
+          payload,
+        )
         .subscribe({
+          next: (result) => {
+            if (!result?.url) return;
+            void this.lexemeRepository
+              .updateMeaningImageUrl(meaningId, result.url)
+              .catch((err) =>
+                this.logger.warn(
+                  `Failed to save imageUrl for "${item.word}": ${err instanceof Error ? err.message : String(err)}`,
+                ),
+              );
+          },
           error: (err) =>
             this.logger.warn(
-              `Failed to enqueue illustration for "${item.word}": ${err instanceof Error ? err.message : String(err)}`,
+              `Failed to generate illustration for "${item.word}": ${err instanceof Error ? err.message : String(err)}`,
             ),
         });
     }

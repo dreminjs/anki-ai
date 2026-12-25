@@ -7,10 +7,12 @@ import {
   EvaluateLevelSchema,
   GenerateAffectionateNameSchema,
   GenerateStorySchema,
+  RephraseTranslationSchema,
   type TEvaluateLevelBatchDto,
   type TEvaluateLevelDto,
   type TGenerateAffectionateNameDto,
   type TGenerateStoryDto,
+  type TRephraseTranslationDto,
 } from 'contracts';
 import { CheckCardCorrectnessSchema, type TCheckCardCorrectnessDto } from 'types';
 
@@ -64,5 +66,13 @@ export class AppController {
     dto: TEvaluateLevelBatchDto,
   ) {
     return await this.aiContentService.evaluateEnglishLevelBatch(dto);
+  }
+
+  @MessagePattern(AI_PATTERNS.REPHRASE_TRANSLATION)
+  async rephraseTranslation(
+    @Body({ schema: RephraseTranslationSchema })
+    dto: TRephraseTranslationDto,
+  ) {
+    return await this.aiContentService.rephraseTranslation(dto);
   }
 }

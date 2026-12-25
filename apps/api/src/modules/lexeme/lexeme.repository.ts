@@ -24,6 +24,14 @@ const meaningKey = (translation: string, partOfSpeech: string) =>
 export class LexemeRepository {
   constructor(private readonly prisma: PrismaService) { }
 
+  async updateMeaningImageUrl(id: string, imageUrl: string) {
+    return this.prisma.lexemeMeaning.update({
+      where: { id },
+      data: { imageUrl },
+      select: { id: true, imageUrl: true },
+    });
+  }
+
   async findAlias(
     targetLanguageCode: string,
     nativeLanguageCode: string,

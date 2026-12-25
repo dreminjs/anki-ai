@@ -5,6 +5,7 @@ import {
   CreateUserCardReviewSchema,
   CreateUserCardSchema,
   ListUserCardsQuerySchema,
+  ReportTranslationBodySchema,
   UserCardStatusSchema,
 } from "./user-card.schema";
 import { TLanguage, TPartOfSpeech } from "../language/language.interface";
@@ -23,6 +24,9 @@ export type TAddUserCardsFromPackDto = z.infer<
   typeof AddUserCardsFromPackSchema
 >;
 export type TListUserCardsQueryDto = z.infer<typeof ListUserCardsQuerySchema>;
+export type TReportTranslationBodyDto = z.infer<
+  typeof ReportTranslationBodySchema
+>;
 
 // export interface ICreateUserCardDto {
 //   id?: string;

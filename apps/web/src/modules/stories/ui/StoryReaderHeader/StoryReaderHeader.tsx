@@ -10,6 +10,17 @@ import bookmarkIcon from '../icons/bookmark.svg';
 import shareIcon from '../icons/share.svg';
 import styles from './StoryReaderHeader.module.css';
 
+const SPEECH_RATES = [0.75, 0.9, 1, 1.25] as const;
+const SPEECH_RATE_STORAGE_KEY = 'senso:story-speech-rate';
+
+function getInitialSpeechRate(): number {
+  if (typeof window === 'undefined') return 0.9;
+  const saved = Number(window.localStorage.getItem(SPEECH_RATE_STORAGE_KEY));
+  return SPEECH_RATES.includes(saved as (typeof SPEECH_RATES)[number])
+    ? saved
+    : 0.9;
+}
+
 export interface StoryReaderHeaderProps {
   story: StoryItem;
   speakText: string;
@@ -26,6 +37,16 @@ export function StoryReaderHeader({
   const { t } = useTranslation('stories');
   const favoriteMutation = useToggleStoryFavoriteMutation();
   const [copied, setCopied] = useState(false);
+  const [speechRate, setSpeechRate] = useState<number>(getInitialSpeechRate);
+
+  const handleCycleSpeed = () => {
+    const currentIdx = SPEECH_RATES.indexOf(
+      speechRate as (typeof SPEECH_RATES)[number],
+    );
+    const nextRate = SPEECH_RATES[(currentIdx + 1) % SPEECH_RATES.length];
+    setSpeechRate(nextRate);
+    window.localStorage.setItem(SPEECH_RATE_STORAGE_KEY, String(nextRate));
+  };
 
   const handleShare = async () => {
     const shareText = t('actions.shareMessage', { title: story.title });
@@ -105,11 +126,23 @@ export function StoryReaderHeader({
         </button>
 
         {showSpeakButton && (
-          <SpeakButton
-            text={speakText}
-            languageCode={story.languageCode}
-            ariaLabel={t('reader.listenPage')}
-          />
+          <>
+            <button
+              type="button"
+              className={styles.rateButton}
+              aria-label={`Скорость озвучки ${speechRate}x`}
+              title="Скорость озвучки"
+              onClick={handleCycleSpeed}
+            >
+              {speechRate}×
+            </button>
+            <SpeakButton
+              text={speakText}
+              languageCode={story.languageCode}
+              rate={speechRate}
+              ariaLabel={t('reader.listenPage')}
+            />
+          </>
         )}
       </div>
     </header>

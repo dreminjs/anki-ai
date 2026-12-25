@@ -29,6 +29,25 @@ const userCardInclude = {
 export class UserCardsRepository {
   constructor(private readonly prisma: PrismaService, ) {}
 
+  async updateMeaning(id: string, userId: string, meaning: string) {
+    return this.prisma.userCard.update({
+      where: { id, userId },
+      data: { meaning },
+      include: userCardInclude,
+    });
+  }
+
+  async findUserNativeLanguageCode(userId: string): Promise<string> {
+    const info = await this.prisma.userInfo.findUnique({
+      where: { userId },
+      select: {
+        uiLocale: true,
+        nativeLanguage: { select: { code: true } },
+      },
+    });
+    return info?.nativeLanguage?.code ?? info?.uiLocale ?? 'ru';
+  }
+
   async findManyByUser(userId: string, filters: TListUserCardsQueryDto) {
     const limit = Math.min(Math.max(filters.limit ?? 20, 1), 50);
     const trimmedSearch = filters.search?.trim();

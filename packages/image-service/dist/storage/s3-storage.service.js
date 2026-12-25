@@ -9,6 +9,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 var S3StorageService_1;
 import { randomUUID } from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
@@ -19,8 +21,19 @@ let S3StorageService = S3StorageService_1 = class S3StorageService {
     bucket;
     endpoint;
     publicBaseUrl;
+    storageMode;
+    localDir;
+    localPublicPrefix;
     constructor(configService) {
         this.configService = configService;
+        this.storageMode = this.configService
+            .get('S3_STORAGE_MODE', 's3')
+            .trim()
+            .toLowerCase();
+        this.localDir = this.configService.get('LOCAL_MEDIA_DIR', path.resolve(process.cwd(), '../../apps/web/public/generated'));
+        this.localPublicPrefix = this.configService
+            .get('LOCAL_MEDIA_PUBLIC_PREFIX', '/generated')
+            .replace(/\/+$/, '');
         const region = this.configService.get('S3_REGION', 'us-east-1');
         this.endpoint = this.configService.get('S3_ENDPOINT');
         this.bucket = this.configService.get('S3_BUCKET', 'senso-media');
@@ -41,6 +54,15 @@ let S3StorageService = S3StorageService_1 = class S3StorageService {
         const ext = this.extensionForMimeType(params.mimeType);
         const safeSlug = this.sanitizeSlug(params.slug);
         const key = `${params.folder}/${safeSlug}-${randomUUID()}.${ext}`;
+        if (this.storageMode === 'local') {
+            const targetPath = path.join(this.localDir, key);
+            await fs.mkdir(path.dirname(targetPath), { recursive: true });
+            await fs.writeFile(targetPath, params.buffer);
+            return {
+                key,
+                url: `${this.localPublicPrefix}/${key}`,
+            };
+        }
         try {
             await this.s3Client.send(new PutObjectCommand({
                 Bucket: this.bucket,

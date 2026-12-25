@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import clsx from 'clsx';
 import {
   isSpeechSupported,
@@ -13,6 +13,7 @@ export interface SpeakButtonProps {
   languageCode: string;
   ariaLabel: string;
   size?: 'sm' | 'md';
+  rate?: number;
   className?: string;
 }
 
@@ -21,11 +22,13 @@ export function SpeakButton({
   languageCode,
   ariaLabel,
   size = 'md',
+  rate,
   className,
 }: SpeakButtonProps) {
+  const ownerId = useId();
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  useEffect(() => () => stopSpeaking(), []);
+  useEffect(() => () => stopSpeaking(ownerId), [ownerId]);
 
   if (!isSpeechSupported() || !text.trim()) {
     return null;
@@ -35,12 +38,14 @@ export function SpeakButton({
     event.stopPropagation();
 
     if (isSpeaking) {
-      stopSpeaking();
+      stopSpeaking(ownerId);
       setIsSpeaking(false);
       return;
     }
 
     const started = speakText(text, languageCode, {
+      ownerId,
+      rate,
       onEnd: () => setIsSpeaking(false),
       onError: () => setIsSpeaking(false),
     });

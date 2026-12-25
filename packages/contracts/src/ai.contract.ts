@@ -8,6 +8,7 @@ export const AI_PATTERNS = {
   GENERATE_AFFECTIONATE_NAME: "user.name.affectionate",
   EVALUATE_LEVEL: "progress.level.evaluate",
   EVALUATE_LEVEL_BATCH: "progress.level.evaluate-batch",
+  REPHRASE_TRANSLATION: "card.translation.rephrase",
 } as const;
 
 export const GenerateStorySchema = z.object({
@@ -71,6 +72,28 @@ export const EvaluateLevelBatchResultSchema = z.object({
 
 export type TEvaluateLevelBatchResult = z.infer<
   typeof EvaluateLevelBatchResultSchema
+>;
+
+export const RephraseTranslationSchema = z.object({
+  word: z.string().trim().min(1).max(120),
+  currentTranslation: z.string().trim().min(1).max(240),
+  targetLanguageCode: z.string().trim().min(2).max(16),
+  nativeLanguageCode: z.string().trim().min(2).max(16),
+  partOfSpeech: z.string().trim().max(32).optional(),
+  contextSentence: z.string().trim().max(500).optional(),
+  userNote: z.string().trim().max(300).optional(),
+});
+
+export type TRephraseTranslationDto = z.infer<typeof RephraseTranslationSchema>;
+
+export const RephraseTranslationResultSchema = z.object({
+  shouldUpdate: z.boolean().default(true),
+  translation: z.string().trim().min(1),
+  note: z.string().trim().optional(),
+});
+
+export type TRephraseTranslationResult = z.infer<
+  typeof RephraseTranslationResultSchema
 >;
 
 

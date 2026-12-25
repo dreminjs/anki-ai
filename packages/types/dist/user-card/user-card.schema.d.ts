@@ -59,4 +59,7 @@ export declare const ListUserCardsQuerySchema: z.ZodObject<{
     cursor: z.ZodOptional<z.ZodUUID>;
     limit: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
 }, z.core.$strip>;
+export declare const ReportTranslationBodySchema: z.ZodObject<{
+    note: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
 //# sourceMappingURL=user-card.schema.d.ts.map

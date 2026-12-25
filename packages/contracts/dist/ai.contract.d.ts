@@ -6,6 +6,7 @@ export declare const AI_PATTERNS: {
     readonly GENERATE_AFFECTIONATE_NAME: "user.name.affectionate";
     readonly EVALUATE_LEVEL: "progress.level.evaluate";
     readonly EVALUATE_LEVEL_BATCH: "progress.level.evaluate-batch";
+    readonly REPHRASE_TRANSLATION: "card.translation.rephrase";
 };
 export declare const GenerateStorySchema: z.ZodObject<{
     level: z.ZodString;
@@ -93,4 +94,20 @@ export declare const EvaluateLevelBatchResultSchema: z.ZodObject<{
     verdictSummary: z.ZodString;
 }, z.core.$strip>;
 export type TEvaluateLevelBatchResult = z.infer<typeof EvaluateLevelBatchResultSchema>;
+export declare const RephraseTranslationSchema: z.ZodObject<{
+    word: z.ZodString;
+    currentTranslation: z.ZodString;
+    targetLanguageCode: z.ZodString;
+    nativeLanguageCode: z.ZodString;
+    partOfSpeech: z.ZodOptional<z.ZodString>;
+    contextSentence: z.ZodOptional<z.ZodString>;
+    userNote: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export type TRephraseTranslationDto = z.infer<typeof RephraseTranslationSchema>;
+export declare const RephraseTranslationResultSchema: z.ZodObject<{
+    shouldUpdate: z.ZodDefault<z.ZodBoolean>;
+    translation: z.ZodString;
+    note: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export type TRephraseTranslationResult = z.infer<typeof RephraseTranslationResultSchema>;
 //# sourceMappingURL=ai.contract.d.ts.map

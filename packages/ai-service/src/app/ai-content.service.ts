@@ -25,15 +25,19 @@ import {
 import {
   EvaluateLevelBatchResultSchema,
   GenerateAffectionateNameResultSchema,
+  RephraseTranslationResultSchema,
   type TEvaluateLevelBatchDto,
   type TEvaluateLevelBatchResult,
   type TEvaluateLevelDto,
   type TGenerateAffectionateNameDto,
   type TGenerateAffectionateNameResult,
   type TGenerateStoryDto,
+  type TRephraseTranslationDto,
+  type TRephraseTranslationResult,
 } from 'contracts';
 import { buildCheckWordPrompt } from './prompts/word.prompt.js';
 import { buildAffectionateNamePrompt } from './prompts/affectionate-name.prompt.js';
+import { buildRephraseTranslationPrompt } from './prompts/rephrase-translation.prompt.js';
 @Injectable()
 export class AiContentService {
   constructor(@InjectAiService() private readonly ai: AiService) { }
@@ -156,6 +160,17 @@ export class AiContentService {
       ...prompt,
       schema: GenerateAffectionateNameResultSchema,
       temperature: 0.4,
+    });
+  }
+
+  rephraseTranslation(
+    dto: TRephraseTranslationDto,
+  ): Promise<TRephraseTranslationResult> {
+    const prompt = buildRephraseTranslationPrompt(dto);
+    return this.ai.generateJson({
+      ...prompt,
+      schema: RephraseTranslationResultSchema,
+      temperature: 0.35,
     });
   }
 }
