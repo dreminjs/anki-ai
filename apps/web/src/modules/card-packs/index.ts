@@ -24,6 +24,7 @@ export type {
   CardPackLevelFilter,
   CardPackLocalizedName,
   CardPackMeaningCard,
+  CardPacksPageResponse,
   CardPacksState,
   GetCardPacksParams,
 } from './models/card-pack.interface';
@@ -34,6 +35,7 @@ export {
   getCardPacks,
 } from './services/card-packs.service';
 export { useAddCardsFromPackMutation } from './queries/use-add-cards-from-pack.mutation';
+export { useCardPacksInfiniteQuery } from './queries/use-card-packs-infinite.query';
 export { useGetCardPackQuery } from './queries/use-get-card-pack.query';
 export { useGetCardPacksQuery } from './queries/use-get-card-packs.query';
 export { CardPacksPage } from './pages/CardPacksPage';

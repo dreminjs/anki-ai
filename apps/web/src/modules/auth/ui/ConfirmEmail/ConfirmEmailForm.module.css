@@ -70,7 +70,7 @@
 
 .otpSlotActive {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(46, 111, 94, 0.14);
+  box-shadow: 0 0 0 3px rgba(79, 117, 96, 0.14);
 }
 
 .otpCaret {

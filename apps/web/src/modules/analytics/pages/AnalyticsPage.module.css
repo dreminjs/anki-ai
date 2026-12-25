@@ -184,9 +184,9 @@
   align-items: flex-start;
   gap: 12px;
   padding: 16px;
-  border: 1px solid rgba(46, 111, 94, 0.22);
+  border: 1px solid rgba(79, 117, 96, 0.22);
   border-radius: var(--radius-lg);
-  background: #eaf3ef;
+  background: rgba(79, 117, 96, 0.10);
 }
 
 .mascot {

@@ -54,6 +54,8 @@ export declare const WordTranslationOptionSchema: z.ZodObject<{
     synonyms: z.ZodArray<z.ZodString>;
     example: z.ZodString;
     exampleTranslation: z.ZodString;
+    inVocabulary: z.ZodOptional<z.ZodBoolean>;
+    existingUserCardId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
 }, z.core.$strip>;
 export declare const WordCollocationSchema: z.ZodObject<{
     phrase: z.ZodString;
@@ -121,6 +123,8 @@ export declare const CheckCardCorrectnessResultSchema: z.ZodObject<{
         synonyms: z.ZodArray<z.ZodString>;
         example: z.ZodString;
         exampleTranslation: z.ZodString;
+        inVocabulary: z.ZodOptional<z.ZodBoolean>;
+        existingUserCardId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     }, z.core.$strip>>;
 }, z.core.$strip>;
 export declare const AddCardExampleSchema: z.ZodObject<{

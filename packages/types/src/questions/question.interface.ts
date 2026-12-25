@@ -3,6 +3,8 @@ import {
   CorrectionSchema,
   DailyQuestionSchema,
   LevelEvaluationSchema,
+  ListDailyQuestionsQuerySchema,
+  ListUserAnswersQuerySchema,
   QuizQuestionSchema,
   QuizSchema,
   SubmitDailyAnswerBodySchema,
@@ -19,4 +21,10 @@ export type TCorrection = z.infer<typeof CorrectionSchema>;
 export type TLevelEvaluation = z.infer<typeof LevelEvaluationSchema>;
 export type TSubmitDailyAnswerBodyDto = z.infer<
   typeof SubmitDailyAnswerBodySchema
+>;
+export type TListDailyQuestionsQueryDto = z.infer<
+  typeof ListDailyQuestionsQuerySchema
+>;
+export type TListUserAnswersQueryDto = z.infer<
+  typeof ListUserAnswersQuerySchema
 >;

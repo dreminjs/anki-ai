@@ -2,23 +2,23 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  gap: 11px;
-  padding: 16px 18px;
+  gap: 12px;
+  padding: 18px 20px;
   background: var(--color-surface-container-lowest);
   border: 1px solid var(--color-outline-variant);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
   text-decoration: none;
   color: inherit;
   cursor: pointer;
   transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 .card:hover {
   border-color: var(--color-outline);
-  box-shadow: 0 4px 14px rgba(31, 36, 33, 0.07);
+  background: var(--color-surface-container-lowest);
 }
 
 .topRow {
@@ -37,47 +37,47 @@
 }
 
 .confidenceNote {
-  font-size: 12px;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
   color: var(--color-text-muted);
 }
 
 .levelHeading {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 700;
-  line-height: 1.1;
+  font-weight: 500;
+  line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--color-primary);
+  color: var(--accent-primary);
 }
 
 .calibratingHeading {
   font-family: var(--font-display);
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.015em;
-  color: var(--color-primary);
+  color: var(--color-on-surface);
 }
 
 .levelArrow {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 20px;
-  opacity: 0.85;
+  display: block;
+  flex-shrink: 0;
+  transform: translateY(-0.08em);
 }
 
 .analyticsHint {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
-  color: var(--color-on-surface-variant);
-  transition: color 0.15s ease;
+  color: var(--color-text-muted);
+  transition: color 140ms ease;
 }
 
 .card:hover .analyticsHint {
@@ -96,8 +96,8 @@
 }
 
 .totalWords {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--color-on-surface);
   margin-right: 2px;
@@ -106,33 +106,36 @@
 .weeklyBadge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
-  border-radius: var(--radius-full);
-  background: #e5f3ed;
-  color: var(--color-primary);
-  font-size: 12px;
-  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface);
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  line-height: 1.3;
+  line-height: 1.4;
 }
 
 .streakBadge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 9px;
-  border-radius: var(--radius-full);
-  background: #f8ecdc;
-  color: #b45309;
-  font-size: 12px;
-  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  line-height: 1.3;
+  line-height: 1.4;
 }
 
 .flameIcon {
   flex-shrink: 0;
-  color: #d97706;
 }
 
 .progressRow {
@@ -144,9 +147,9 @@
 
 .progressTrack {
   flex: 1;
-  height: 8px;
+  height: 4px;
   border-radius: var(--radius-full);
-  background: var(--color-surface-container);
+  background: var(--color-surface-container-high);
   overflow: hidden;
 }
 
@@ -154,13 +157,14 @@
   height: 100%;
   border-radius: var(--radius-full);
   background: var(--color-primary);
-  transition: width 0.25s ease;
+  transition: width 240ms ease;
 }
 
 .percentValue {
   flex-shrink: 0;
-  font-size: 13px;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--color-primary);
+  color: var(--color-on-surface-variant);
 }

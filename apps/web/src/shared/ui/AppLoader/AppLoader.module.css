@@ -79,7 +79,7 @@
   display: block;
   user-select: none;
   pointer-events: none;
-  filter: drop-shadow(0 8px 16px rgba(31, 36, 33, 0.08));
+  filter: drop-shadow(0 8px 16px rgba(20, 20, 19, 0.08));
   animation: loaderFloat 2.2s ease-in-out infinite;
   will-change: transform;
 }

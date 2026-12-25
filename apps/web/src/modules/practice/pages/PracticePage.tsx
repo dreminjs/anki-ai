@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { apiClient } from '../../infra/api';
 import { GhostMascot } from '../../home';
 import { Grid, RetryBox } from '../../../shared/ui';
@@ -27,23 +27,36 @@ interface PracticeAnswerItem {
   createdAt: string;
 }
 
+interface PracticeAnswersPage {
+  items: PracticeAnswerItem[];
+  nextCursor: string | null;
+  hasMore: boolean;
+}
+
 export function PracticePage() {
-  const answersQuery = useQuery({
+  const answersQuery = useInfiniteQuery({
     queryKey: ['practice', 'answers'],
-    queryFn: async () => {
-      const { data } =
-        await apiClient.get<PracticeAnswerItem[]>('/questions/answers');
+    initialPageParam: undefined as string | undefined,
+    queryFn: async ({ pageParam }) => {
+      const { data } = await apiClient.get<PracticeAnswersPage>(
+        '/questions/answers',
+        {
+          params: pageParam ? { cursor: pageParam } : undefined,
+        },
+      );
       return data;
     },
+    getNextPageParam: (lastPage) =>
+      lastPage.hasMore ? (lastPage.nextCursor ?? undefined) : undefined,
     refetchInterval: (query) => {
-      const hasPending = query.state.data?.some(
-        (item) => item.status === 'PENDING',
+      const hasPending = query.state.data?.pages.some((page) =>
+        page.items.some((item) => item.status === 'PENDING'),
       );
       return hasPending ? 2500 : false;
     },
   });
 
-  const items = answersQuery.data ?? [];
+  const items = answersQuery.data?.pages.flatMap((page) => page.items) ?? [];
 
   return (
     <Grid as="main" columns={1} gap="md" className={styles.page}>

@@ -56,4 +56,13 @@ export declare const SubmitDailyAnswerBodySchema: z.ZodObject<{
     questionId: z.ZodString;
     answer: z.ZodString;
 }, z.core.$strip>;
+export declare const ListDailyQuestionsQuerySchema: z.ZodObject<{
+    languageCode: z.ZodOptional<z.ZodString>;
+    cursor: z.ZodOptional<z.ZodUUID>;
+    limit: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
+}, z.core.$strip>;
+export declare const ListUserAnswersQuerySchema: z.ZodObject<{
+    cursor: z.ZodOptional<z.ZodUUID>;
+    limit: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
+}, z.core.$strip>;
 //# sourceMappingURL=question.schema.d.ts.map

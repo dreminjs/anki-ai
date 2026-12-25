@@ -33,7 +33,7 @@
 .progressTrack {
   height: 4px;
   border-radius: 999px;
-  background: rgba(46, 111, 94, 0.14);
+  background: rgba(79, 117, 96, 0.14);
   overflow: hidden;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .feedbackCorrect {
-  background: #eaf3ef;
+  background: rgba(79, 117, 96, 0.10);
 }
 
 .feedbackWrong {
@@ -139,7 +139,7 @@
 }
 
 .nextButton:hover {
-  background: #255a4c;
+  background: #436452;
 }
 
 @media (prefers-reduced-motion: reduce) {

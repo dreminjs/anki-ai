@@ -6,7 +6,7 @@
   align-items: flex-end;
   justify-content: center;
   padding: 16px;
-  background: rgba(31, 36, 33, 0.36);
+  background: rgba(20, 20, 19, 0.36);
 }
 
 @media (min-width: 640px) {
@@ -24,7 +24,7 @@
   background: var(--color-surface);
   border: 1px solid var(--color-outline-variant);
   border-radius: var(--radius-xl);
-  box-shadow: 0 16px 40px rgba(31, 36, 33, 0.14);
+  box-shadow: 0 16px 40px rgba(20, 20, 19, 0.14);
   overflow: hidden;
 }
 
@@ -170,7 +170,7 @@
 }
 
 .addButton:hover:not(:disabled) {
-  background: #255b4d;
+  background: #436452;
 }
 
 .addButton:disabled {

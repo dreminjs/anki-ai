@@ -36,7 +36,7 @@
 }
 
 .customTriggerButton:hover {
-  background: #eef6f2;
+  background: #F4F3EF;
   border-color: var(--color-primary);
 }
 
@@ -57,7 +57,7 @@
 }
 
 .submitButton:hover:not(:disabled) {
-  background: #255b4d;
+  background: #436452;
 }
 
 .submitButton:disabled {

@@ -10,6 +10,7 @@ Follow these rules whenever creating, editing, or refactoring code in this repos
 ## 1. React / UI Decomposition (`apps/web`)
 
 - **Small, single-purpose components:** Split distinct visual regions into dedicated files inside the feature folder (`*Header`, `*Footer`, `*TopMeta`, `*List`, `*ListItem`, `*Skeleton`, `*CompletedCard`, `Meta`, `BackButton`).
+- **Separate View from logic (MVC style):** Prefer clear MVC boundaries: **Model** (`models/`, `services/`, `queries/`, `store/`), **Controller** (`hooks/`, selectors, handlers, `helpers/`), and **View** (`ui/`, `pages/` — presentation-only JSX + props).
 - **CSS Modules only:** Place component styles in `*.module.css` next to the component. Share common auth/form styles via `auth-common.module.css` and shared primitives via `src/shared/ui` (`Grid`, `Input`, `Select`, `RetryBox`). Use `clsx` for conditional class names.
 - **Domain ownership:** Reusable domain UI (e.g., `CardPackList`, `CardPackListItem`) lives inside its own module (`modules/<domain>/ui/`), never trapped inside `modules/auth/ui/` or a single page.
 - **Shared actions:** Extract repeated buttons/states (`AuthSubmitButton`, `RetryBox`) instead of duplicating markup across forms.
@@ -27,6 +28,7 @@ Follow these rules whenever creating, editing, or refactoring code in this repos
 - **No monolithic hooks:** Never bundle unrelated queries, `Set` conversions, title resolution, and stats calculations into one big hook. Split into small, focused hooks and selectors (`useSelectedPackIdsSet`, `useIsPackSelected`, `useCardPackTitle`, `useCardPackStats`).
 - **Single source of truth:** Keep server entities (`user`, `interests`, `cardPacks`) in **TanStack Query**, never duplicated in Zustand. Keep Zustand stores minimal (draft/UI state only: `pendingEmail`, `resendAvailableAt`, `onboardingDraft`, `selectedPackIds`, `excludedCardIds`, `selectedCardIds`).
 - **Safe Zustand `persist` hydration:** Always define a `merge` function in `persist` options that spreads defaults and validates arrays (`Array.isArray(...)`) so older `localStorage` snapshots never produce `undefined`.
+- **No `setState` inside `useEffect`:** Never call `setState` in `useEffect` to reset or derive state when props/IDs change. Reset state from event handlers, compute derived values during render (or `useMemo`), or pass `key={entity.id}` to remount the subtree with fresh initial state. Reserve `useEffect` strictly for syncing with external systems (e.g. `window.scrollTo`, subscriptions, timers).
 - **Prefetch via `useQuery`:** Prefer `useQuery({ ..., notifyOnChangeProps: [] })` over `useEffect` + `queryClient.prefetchQuery` for background cache warming. Expose `{ enabled = true }` on query hooks when callers need lazy/manual fetching.
 - **Page hooks:** Keep page components thin by extracting submit/navigation logic into hooks (`useLogin`, `useRegister`, `useCompleteOnboarding`).
 
@@ -38,6 +40,7 @@ Follow these rules whenever creating, editing, or refactoring code in this repos
 ## 5. Backend, Auth & Shared Packages (`apps/api`, `packages/*`)
 
 - **Shared schemas:** Keep Zod schemas and DTO types in `packages/types` and `packages/contracts`. Rebuild (`npm run build`) after any schema change.
+- **Dedicated response mappers (`apps/api`):** Extract reusable entity-to-DTO mapping and `Public*` types into `*.mapper.ts` (e.g., `texts.mapper.ts` with `PublicText` and `toPublicText(...)`) instead of duplicating inline object literals across service methods.
 - **Auth for Web + React Native:** Support both `Authorization: Bearer <token>` and `httpOnly` cookies. Return `{ user, accessToken }` from login/confirm-email (`accessToken: null` if email is not confirmed, issuing tokens only after confirmation).
 - **Single transactional setup:** Batch onboarding operations (profile + language + interests + `starterPacks`) inside one transactional `POST /user/setup` call rather than N client requests.
 - **Dedicated RMQ controllers:** Put `@EventPattern` queue consumers in separate controllers (e.g. `UserQueueController`) without HTTP auth guards (`AccessTokenGuard`).
@@ -55,8 +58,9 @@ Follow these rules whenever creating, editing, or refactoring code in this repos
   - Always keep visible `:focus-visible` outlines and `@media (prefers-reduced-motion: reduce)`.
   - Avoid `transform: scale(...)` on hover/active; use color, border, or shadow feedback.
 
-## 7. Local Environment & Communication
+## 7. Local Environment, Git & Communication
 
+- **Git workflow:** Never push directly to `main`. Create dedicated `feature/[task-slug]` or `fix/[bug-slug]` branches and push small, focused changes incrementally so the user can review each branch separately and run AI review over it.
 - **Windows networking:** Use `127.0.0.1` instead of `localhost` for Postgres, Vite proxy, and Mailpit to avoid IPv6 `::1` timeouts.
 - **Verification:** Check changed apps/packages with `npx tsc --noEmit` (or `npx tsc -p tsconfig.build.json --noEmit` in `apps/api`) and `npm run build` for shared packages. Mention pre-existing unrelated errors explicitly without silently modifying unrelated files.
 - **Responses:** Keep replies concise, in Russian, with clickable `file:///` Markdown links for referenced files.

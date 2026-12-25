@@ -7,8 +7,10 @@ updated: 2026-07-12
 # Project Conventions
 
 ## Git Workflow
-- Always create a new dedicated branch for major code changes.
+- **Never push directly to `main`** (and avoid committing new feature/fix work directly on `main`).
+- Always create a new dedicated branch for each change set (small, focused branches so the user can review them separately and run AI code review on top).
 - Branch name format should follow: `feature/[task-slug]` or `fix/[bug-slug]`.
+- Keep commits and pushes small and incremental per branch.
 
 ## Supported AI platforms (AG Kit)
 - AG Kit **only supports Gemini CLI and Google Antigravity**.

@@ -4,6 +4,7 @@ import { chevronRightIcon } from '../../../../shared/ui';
 import { formatDueCountLabel } from '../../helpers/format-due-count-label';
 import { formatStreakDays } from '../../helpers/format-streak-days';
 import type { LevelProgressSummary } from '../../models/home.interface';
+import arrowRightLongIcon from './arrow-right-long.svg';
 import flameIcon from './flame.svg';
 import styles from './LevelProgressCard.module.css';
 
@@ -49,9 +50,14 @@ export function LevelProgressCard({
             <>
               <span className={styles.levelHeading}>
                 {summary.currentLevel}
-                <span className={styles.levelArrow} aria-hidden="true">
-                  →
-                </span>
+                <img
+                  src={arrowRightLongIcon}
+                  alt=""
+                  width={26}
+                  height={11}
+                  aria-hidden="true"
+                  className={styles.levelArrow}
+                />
                 {summary.targetLevel}
               </span>
               {summary.levelConfidence === 'PROVISIONAL' && (

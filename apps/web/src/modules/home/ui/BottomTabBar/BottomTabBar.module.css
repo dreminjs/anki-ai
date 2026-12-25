@@ -5,7 +5,7 @@
   bottom: 0;
   z-index: 20;
   background: var(--color-surface-container-lowest);
-  border-top: 1px solid var(--color-outline-variant);
+  border-top: 1px solid var(--color-divider);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -14,41 +14,53 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 6px 8px 8px;
+  padding: 0 8px 6px;
 }
 
 .tabLink {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-height: 48px;
-  padding: 4px 6px;
+  min-height: 50px;
+  padding: 6px 6px 4px;
   border-radius: var(--radius-sm);
-  color: var(--color-on-surface-variant);
+  color: var(--color-text-muted);
   text-decoration: none;
   cursor: pointer;
   transition:
-    color 0.15s ease,
-    background-color 0.15s ease;
+    color 140ms ease,
+    background-color 140ms ease;
 }
 
 .tabLink:hover {
   color: var(--color-on-surface);
-  background: var(--color-surface-container-low);
+  background: var(--color-surface-container);
 }
 
 .tabLinkActive {
   color: var(--color-primary);
 }
 
+.tabLinkActive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 2px;
+  background: var(--color-primary);
+}
+
 .tabLinkActive:hover {
   color: var(--color-primary);
+  background: transparent;
 }
 
 .tabLabel {
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 500;
   line-height: 1.2;
 }

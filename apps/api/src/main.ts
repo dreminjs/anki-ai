@@ -30,14 +30,16 @@ async function bootstrap() {
     createRmqClientOptions(USER_QUEUE),
   );
 
-  const config = new DocumentBuilder()
-    .setTitle('Anki AI API')
-    .setDescription('API documentation')
-    .setVersion('1.0')
-    .addCookieAuth('accessToken')
-    .build();
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('docs', app, document);
+  if (process.env.NODE_ENV !== 'production') {
+    const config = new DocumentBuilder()
+      .setTitle('Anki AI API')
+      .setDescription('API documentation')
+      .setVersion('1.0')
+      .addCookieAuth('accessToken')
+      .build();
+    const document = SwaggerModule.createDocument(app, config);
+    SwaggerModule.setup('docs', app, document);
+  }
 
   await app.startAllMicroservices();
   await app.listen(Number(process.env.PORT ?? 3000), '0.0.0.0');

@@ -29,11 +29,46 @@
   color: var(--color-on-surface-variant);
 }
 
+.groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+}
+
+.categoryGroup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+
+.categoryTitle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+}
+
 .list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   min-width: 0;
+}
+
+.sentinel {
+  width: 100%;
+  height: 1px;
+}
+
+.loadingMore {
+  padding: 12px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
 }
 
 .skeletonList {

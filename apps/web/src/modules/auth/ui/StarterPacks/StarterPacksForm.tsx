@@ -44,6 +44,8 @@ export interface StarterPacksFormProps {
     } = useGetCardPacksQuery(
       {
         interestIds,
+        languageCode: onboardingDraft.learningLanguage,
+        sortBy: 'category',
         limit: STARTER_PACKS_LIMIT,
       },
       interestIds.length > 0,

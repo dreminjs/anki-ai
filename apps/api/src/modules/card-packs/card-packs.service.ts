@@ -1,18 +1,22 @@
 import { Injectable } from '@nestjs/common';
 import { CardPacksRepository } from './card-packs.repository.js';
 import { NotFoundError } from '../../classes/app.error.js';
-import { TFindManyCardPacksQueryParams } from 'types';
+import type { TFindManyCardPacksQueryParams } from 'types';
 
 @Injectable()
 export class CardPacksService {
-  constructor(private readonly cardPacksRepository: CardPacksRepository) { }
+  constructor(private readonly cardPacksRepository: CardPacksRepository) {}
 
   async findMany(query: TFindManyCardPacksQueryParams) {
-    const packs = await this.cardPacksRepository.findMany(query);
-    return packs.map(({ _count, ...pack }) => ({
-      ...pack,
-      wordsCount: _count.cardPackCards,
-    }));
+    const page = await this.cardPacksRepository.findMany(query);
+    return {
+      items: page.items.map(({ _count, ...pack }) => ({
+        ...pack,
+        wordsCount: _count.cardPackCards,
+      })),
+      nextCursor: page.nextCursor,
+      hasMore: page.hasMore,
+    };
   }
 
   async findOneById(id: string) {

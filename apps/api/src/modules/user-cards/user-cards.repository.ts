@@ -278,10 +278,15 @@ export class UserCardsRepository {
     return cards;
   }
 
-  async countIntroducedSince(userId: string, since: Date): Promise<number> {
+  async countIntroducedSince(
+    userId: string,
+    since: Date,
+    userLanguageId?: string,
+  ): Promise<number> {
     return this.prisma.userCard.count({
       where: {
         userLanguage: { userId },
+        ...(userLanguageId ? { userLanguageId } : {}),
         introducedAt: { gte: since },
       },
     });

@@ -28,7 +28,7 @@
 }
 
 .packsLink:hover {
-  background: rgba(46, 111, 94, 0.14);
+  background: rgba(79, 117, 96, 0.14);
 }
 
 .title {
@@ -53,12 +53,12 @@
   border-radius: 999px;
   background: var(--color-primary);
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(46, 111, 94, 0.22);
+  box-shadow: 0 2px 8px rgba(79, 117, 96, 0.22);
   transition: background-color 150ms ease, transform 120ms ease;
 }
 
 .addButton:hover {
-  background: #255a4c;
+  background: #436452;
 }
 
 .addButton:active {

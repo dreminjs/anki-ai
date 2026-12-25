@@ -10,6 +10,7 @@ export const useGetCardPacksQuery = (
   useQuery({
     queryKey: cardPacksKeys.list(params),
     queryFn: () => getCardPacks(params),
+    select: (page) => page.items,
     enabled,
     staleTime: 1000 * 60 * 5,
   });

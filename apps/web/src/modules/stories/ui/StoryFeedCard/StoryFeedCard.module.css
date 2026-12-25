@@ -16,7 +16,7 @@
 
 .card:hover {
   border-color: var(--color-outline);
-  box-shadow: 0 4px 16px rgba(31, 36, 33, 0.07);
+  box-shadow: 0 4px 16px rgba(20, 20, 19, 0.07);
 }
 
 .openArea {
@@ -53,7 +53,7 @@
   align-items: center;
   gap: 8px;
   padding-top: 8px;
-  border-top: 1px solid rgba(31, 36, 33, 0.06);
+  border-top: 1px solid rgba(20, 20, 19, 0.06);
 }
 
 .actionButton {
@@ -75,12 +75,12 @@
 }
 
 .actionButton:hover:not(:disabled) {
-  background: #eaf3ef;
+  background: rgba(79, 117, 96, 0.10);
   color: var(--color-primary);
 }
 
 .actionButtonActive {
-  background: #e5f3ed;
+  background: rgba(79, 117, 96, 0.10);
   color: var(--color-primary);
 }
 
@@ -90,8 +90,8 @@
 }
 
 .cardFeatured {
-  background: #eaf3ef;
-  border-color: rgba(46, 111, 94, 0.22);
+  background: rgba(79, 117, 96, 0.10);
+  border-color: rgba(79, 117, 96, 0.22);
   padding: 18px;
   gap: 10px;
 }
@@ -154,7 +154,7 @@
 }
 
 .readBadge {
-  background: #e5f3ed;
+  background: rgba(79, 117, 96, 0.10);
   color: var(--color-primary);
 }
 

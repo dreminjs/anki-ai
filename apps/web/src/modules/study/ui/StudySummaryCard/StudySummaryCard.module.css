@@ -6,7 +6,7 @@
   gap: 18px;
   padding: 28px 20px;
   border: 1px solid var(--color-outline-variant);
-  border-radius: 24px;
+  border-radius: 12px;
   background: var(--color-surface-container-lowest);
   box-shadow: var(--shadow-card);
 }
@@ -37,7 +37,7 @@
   justify-content: space-between;
   padding: 12px 16px;
   border-radius: 14px;
-  background: #eaf3ef;
+  background: rgba(79, 117, 96, 0.10);
 }
 
 .speedLabel {

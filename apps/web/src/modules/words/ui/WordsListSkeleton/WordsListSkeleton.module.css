@@ -9,7 +9,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   padding: 16px;
-  border-radius: 16px;
+  border-radius: 10px;
   background: var(--color-surface-container-lowest);
 }
 

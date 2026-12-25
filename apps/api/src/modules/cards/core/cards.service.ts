@@ -57,20 +57,57 @@ export class CardsService {
 
   async checkWordCorrectness(
     body: TCheckCardCorrectnessDto,
+    userId: string,
   ): Promise<TCheckCardCorrectnessResultDto> {
     const cached = await this.lexemeService.findCached(body);
-    if (cached) {
-      return cached;
+    const result =
+      cached ??
+      (await this.lexemeService.saveFromAi(
+        body.content,
+        await firstValueFrom(
+          this.client.send<
+            TCheckCardCorrectnessResultDto,
+            TCheckCardCorrectnessDto
+          >(AI_PATTERNS.CHECK_WORD_CORRECTNESS, body),
+        ),
+      ));
+
+    return this.attachVocabularyStatus(result, userId);
+  }
+
+  private async attachVocabularyStatus(
+    result: TCheckCardCorrectnessResultDto,
+    userId: string,
+  ): Promise<TCheckCardCorrectnessResultDto> {
+    const meaningIds = result.translations
+      .map((item) => item.id)
+      .filter((id): id is string => Boolean(id));
+
+    if (meaningIds.length === 0) {
+      return result;
     }
 
-    const aiResult = await firstValueFrom(
-      this.client.send<
-        TCheckCardCorrectnessResultDto,
-        TCheckCardCorrectnessDto
-      >(AI_PATTERNS.CHECK_WORD_CORRECTNESS, body),
-    );
+    const existingByMeaningId =
+      await this.cardsRepository.findExistingUserCardIdsByMeanings(
+        userId,
+        result.targetLanguageCode,
+        meaningIds,
+      );
 
-    return this.lexemeService.saveFromAi(body.content, aiResult);
+    return {
+      ...result,
+      translations: result.translations.map((item) => {
+        const existingUserCardId = item.id
+          ? (existingByMeaningId.get(item.id) ?? null)
+          : null;
+
+        return {
+          ...item,
+          inVocabulary: Boolean(existingUserCardId),
+          existingUserCardId,
+        };
+      }),
+    };
   }
 
   async addCards(userId: string, dto: TAddCardsDto) {

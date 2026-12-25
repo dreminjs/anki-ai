@@ -1,45 +1,55 @@
 :root {
-    /* === Цвета (Matcha & Warm Oat): Поверхности и фоны === */
-    --color-surface: #fbf9f2;
-    --color-surface-alt: #f6f5ee;
-    --color-surface-bright: #fbf9f2;
-    --color-surface-dim: #dbdad3;
-    --color-surface-container-lowest: #ffffff;
-    --color-surface-container-low: #f5f4ed;
-    --color-surface-container: #ebe9df;
-    --color-surface-container-high: #e5e3da;
+    /* === Primary Editorial Accent: Botanical Sage === */
+    --accent-primary: #4F7560;
+    --accent-primary-hover: #436452;
+    --accent-primary-tint: rgba(79, 117, 96, 0.10);
+    --accent-on-primary: #FFFFFF;
 
-    /* === Цвета: Акценты === */
-    --color-primary: #2e6f5e;
-    --color-on-primary: #ffffff;
-    --color-primary-container: #a7e3cf;
-    --color-on-primary-container: #11382e;
-    --color-accent-honey: #e69d45;
+    /* === Editorial Paper & Ink: Surfaces === */
+    --color-surface: #F9F8F6;
+    --color-surface-alt: #F4F3EF;
+    --color-surface-bright: #FFFFFF;
+    --color-surface-dim: #E5E3DC;
+    --color-surface-container-lowest: #FFFFFF;
+    --color-surface-container-low: #F4F3EF;
+    --color-surface-container: #EFEDE7;
+    --color-surface-container-high: #E5E3DC;
 
-    /* === Цвета: Текст === */
-    --color-on-surface: #1f2421;
-    --color-on-surface-variant: #505854;
-    --color-text-muted: #555d59;
+    /* === Semantic Aliases (mapped to Primary Editorial Accent) === */
+    --color-primary: var(--accent-primary);
+    --color-primary-hover: var(--accent-primary-hover);
+    --color-on-primary: var(--accent-on-primary);
+    --color-primary-container: var(--accent-primary-tint);
+    --color-on-primary-container: #365242;
+    --color-accent-honey: var(--accent-primary);
 
-    /* === Цвета: Границы === */
-    --color-outline: #c4c2b8;
-    --color-outline-variant: #e5e3da;
+    /* === Ink & Slate Text (WCAG AA/AAA) === */
+    --color-on-surface: #141413;
+    --color-on-surface-variant: #46443F;
+    --color-text-muted: #5C5A55;
 
-    /* === Типографика === */
-    --font-display: 'Fraunces', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    /* === Hairline Borders & Dividers === */
+    --color-outline: rgba(20, 20, 19, 0.22);
+    --color-outline-variant: #E5E3DC;
+    --color-divider: rgba(20, 20, 19, 0.12);
 
-    /* === Скругления === */
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 20px;
+    /* === Typography Hierarchy === */
+    --font-display: 'Newsreader', Georgia, serif;
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* === Editorial Radii (Architectural) === */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 12px;
     --radius-full: 9999px;
 
-    /* === Тени === */
-    --shadow-card: 0 2px 8px rgba(31, 36, 33, 0.04);
-    --shadow-button: 0 3px 0 #1f4f42;
+    /* === Flat Layering (No Heavy Drop Shadows) === */
+    --shadow-card: none;
+    --shadow-button: none;
+    --shadow-popover: 0 4px 16px rgba(20, 20, 19, 0.08);
 }
 
 *,
@@ -57,10 +67,11 @@ body,
     color: var(--color-on-surface);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
 }
 

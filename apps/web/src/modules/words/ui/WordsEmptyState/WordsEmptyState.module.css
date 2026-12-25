@@ -39,7 +39,7 @@
 }
 
 .primaryButton:hover {
-  background: #255a4c;
+  background: #436452;
 }
 
 .secondaryButton {
@@ -48,7 +48,7 @@
   padding: 0 16px;
   border: none;
   border-radius: 12px;
-  background: rgba(46, 111, 94, 0.1);
+  background: rgba(79, 117, 96, 0.1);
   color: var(--color-primary);
   font-family: inherit;
   font-size: 13.5px;
@@ -58,5 +58,5 @@
 }
 
 .secondaryButton:hover {
-  background: rgba(46, 111, 94, 0.16);
+  background: rgba(79, 117, 96, 0.16);
 }

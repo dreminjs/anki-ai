@@ -1,3 +1,4 @@
+import type { TCardPackSortBy } from 'types';
 import type { InterestWithCategory } from '../../interests';
 
 export type CardPackLocalizedName = Record<string, string>;
@@ -13,6 +14,12 @@ export interface CardPackItem {
   languageId: string;
   wordsCount: number;
   interest: InterestWithCategory;
+}
+
+export interface CardPacksPageResponse {
+  items: CardPackItem[];
+  nextCursor: string | null;
+  hasMore: boolean;
 }
 
 export interface CardPackMeaningCard {
@@ -36,6 +43,11 @@ export interface CardPackDetail extends CardPackItem {
 export interface GetCardPacksParams {
   interestId?: string;
   interestIds?: string[];
+  interestCategoryId?: string;
+  languageId?: string;
+  languageCode?: string;
+  level?: string;
+  sortBy?: TCardPackSortBy;
   cursor?: string;
   limit?: number;
 }

@@ -49,3 +49,14 @@ export const SubmitDailyAnswerBodySchema = z.object({
   questionId: z.string().trim().min(1),
   answer: z.string().trim().min(1).max(2000),
 });
+
+export const ListDailyQuestionsQuerySchema = z.object({
+  languageCode: z.string().trim().min(1).max(16).optional(),
+  cursor: z.uuid().optional(),
+  limit: z.coerce.number().int().min(1).max(50).optional(),
+});
+
+export const ListUserAnswersQuerySchema = z.object({
+  cursor: z.uuid().optional(),
+  limit: z.coerce.number().int().min(1).max(50).optional(),
+});

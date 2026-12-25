@@ -13,7 +13,7 @@
 
 .cardSelected {
   border: 1.5px solid var(--color-primary);
-  box-shadow: 0 4px 14px rgba(46, 111, 94, 0.08);
+  box-shadow: 0 4px 14px rgba(79, 117, 96, 0.08);
 }
 
 .cardContent {
@@ -158,7 +158,7 @@
 }
 
 .addNoteChip:hover {
-  background: #e7f3ed;
+  background: rgba(79, 117, 96, 0.10);
 }
 
 .userNoteBox {

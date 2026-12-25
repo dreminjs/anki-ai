@@ -2,15 +2,15 @@ import type { TAddUserCardsFromPackDto } from 'types';
 import { apiClient } from '../../infra/api';
 import type {
   CardPackDetail,
-  CardPackItem,
+  CardPacksPageResponse,
   GetCardPacksParams,
 } from '../models/card-pack.interface';
 
 export const getCardPacks = async (
   params: GetCardPacksParams,
-): Promise<CardPackItem[]> => {
+): Promise<CardPacksPageResponse> => {
   const { interestIds, ...rest } = params;
-  const { data } = await apiClient.get<CardPackItem[]>('/card-packs', {
+  const { data } = await apiClient.get<CardPacksPageResponse>('/card-packs', {
     params: {
       ...rest,
       ...(interestIds?.length ? { interestIds: interestIds.join(',') } : {}),

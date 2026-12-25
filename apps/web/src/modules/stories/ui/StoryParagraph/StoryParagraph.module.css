@@ -20,11 +20,11 @@
 }
 
 .word:hover {
-  background: rgba(46, 111, 94, 0.08);
+  background: rgba(79, 117, 96, 0.08);
 }
 
 .wordUnknown {
-  border-bottom: 1.5px dashed rgba(46, 111, 94, 0.55);
+  border-bottom: 1.5px dashed rgba(79, 117, 96, 0.55);
   border-radius: 3px 3px 0 0;
   color: #1c4c3f;
   font-weight: 500;
@@ -40,7 +40,7 @@
 }
 
 .wordSelected {
-  background: rgba(46, 111, 94, 0.22);
+  background: rgba(79, 117, 96, 0.22);
   color: var(--color-primary);
   border-radius: 6px;
 }

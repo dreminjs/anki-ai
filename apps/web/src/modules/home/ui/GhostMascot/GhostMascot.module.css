@@ -32,7 +32,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 6px 12px rgba(31, 36, 33, 0.08));
+  filter: drop-shadow(0 6px 12px rgba(20, 20, 19, 0.08));
 }
 
 .character {
@@ -46,7 +46,7 @@
 }
 
 .floatShadow {
-  fill: #1f2421;
+  fill: #141413;
   opacity: 0.1;
   transform-origin: 60px 111px;
   animation: shadowBreathe 3.4s ease-in-out infinite;

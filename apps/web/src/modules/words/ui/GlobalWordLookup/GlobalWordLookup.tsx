@@ -114,7 +114,8 @@ export function GlobalWordLookup() {
   const frequencyLabel = frequency
     ? t(`addWord.frequency.${frequency}` as 'addWord.frequency.EVERYDAY')
     : null;
-  const isSaved = savedPhrase === selectedPhrase;
+  const isAlreadyInVocabulary = Boolean(firstMeaning?.inVocabulary);
+  const isSaved = savedPhrase === selectedPhrase || isAlreadyInVocabulary;
 
   const handleSave = async () => {
     if (!firstMeaning || isSaved || addCardMutation.isPending) return;

@@ -17,7 +17,7 @@
 .progressTrack {
   height: 4px;
   border-radius: 999px;
-  background: rgba(46, 111, 94, 0.14);
+  background: rgba(79, 117, 96, 0.14);
   overflow: hidden;
 }
 
@@ -86,7 +86,7 @@
 }
 
 .nextButton:hover {
-  background: #255a4c;
+  background: #436452;
 }
 
 .nextButton:active {

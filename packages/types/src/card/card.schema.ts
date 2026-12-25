@@ -39,6 +39,8 @@ export const WordTranslationOptionSchema = z.object({
   synonyms: z.array(z.string()),       // 0–3 частых синонима для этого значения на targetLanguageCode
   example: z.string(),                 // Пример предложения на изучаемом языке
   exampleTranslation: z.string(),      // Перевод примера на nativeLanguageCode
+  inVocabulary: z.boolean().optional(),
+  existingUserCardId: z.uuid().nullable().optional(),
 });
 
 export const WordCollocationSchema = z.object({

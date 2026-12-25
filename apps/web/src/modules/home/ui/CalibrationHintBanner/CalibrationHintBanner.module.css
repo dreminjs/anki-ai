@@ -5,7 +5,7 @@
   gap: 10px;
   padding: 10px 12px 10px 14px;
   border-radius: var(--radius-md, 12px);
-  border: 1px solid rgba(46, 111, 94, 0.18);
+  border: 1px solid rgba(79, 117, 96, 0.18);
   background: #eff6f3;
 }
 
@@ -33,7 +33,7 @@
 }
 
 .closeButton:hover {
-  background: rgba(46, 111, 94, 0.1);
+  background: rgba(79, 117, 96, 0.1);
   color: var(--color-primary);
 }
 

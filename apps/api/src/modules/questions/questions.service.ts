@@ -1,14 +1,21 @@
 import { Injectable } from '@nestjs/common';
+import type {
+  TListDailyQuestionsQueryDto,
+  TListUserAnswersQueryDto,
+} from 'types';
 import {
   AnswerReviewStatus,
   LevelEventType,
 } from '../../../generated/prisma/enums.js';
 import { NotFoundError } from '../../classes/app.error.js';
+import { buildCursorPage } from '../../helpers/cursor-pagination.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ProgressService } from '../progress/progress.service.js';
 
 const MIN_WORDS_FOR_POINTS = 15;
 const MAX_WRITTEN_POINTS_PER_DAY = 2;
+const DEFAULT_PAGE_LIMIT = 20;
+const MAX_PAGE_LIMIT = 50;
 
 export interface ThreeLayerFeedback {
   summary: string;
@@ -30,25 +37,54 @@ export class QuestionsService {
     private readonly progressService: ProgressService,
   ) {}
 
-  async listDailyQuestions(languageCode?: string) {
-    const normalizedLang = languageCode?.trim().toLowerCase();
+  async listDailyQuestions(query: TListDailyQuestionsQueryDto = {}) {
+    const normalizedLang = query.languageCode?.trim().toLowerCase();
+    const limit = Math.min(
+      Math.max(query.limit ?? DEFAULT_PAGE_LIMIT, 1),
+      MAX_PAGE_LIMIT,
+    );
+    const validCursor =
+      query.cursor && isUuid(query.cursor) ? query.cursor : undefined;
+
     const rows = await this.prisma.dailyQuestion.findMany({
       where: normalizedLang ? { languageCode: normalizedLang } : undefined,
-      orderBy: { createdAt: 'asc' },
-      take: 50,
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      take: limit + 1,
+      ...(validCursor
+        ? {
+            cursor: { id: validCursor },
+            skip: 1,
+          }
+        : {}),
     });
 
-    return rows.map((row) => ({
-      id: row.slug,
-      dbId: row.id,
-      question: row.question,
-      level: row.level,
-      languageCode: row.languageCode,
-      starterHint: row.starterHint,
-    }));
+    const page = buildCursorPage(rows, limit, (row) => row.id);
+
+    return {
+      items: page.items.map((row) => ({
+        id: row.slug,
+        dbId: row.id,
+        question: row.question,
+        level: row.level,
+        languageCode: row.languageCode,
+        starterHint: row.starterHint,
+      })),
+      nextCursor: page.nextCursor,
+      hasMore: page.hasMore,
+    };
   }
 
-  async listUserAnswers(userId: string) {
+  async listUserAnswers(
+    userId: string,
+    query: TListUserAnswersQueryDto = {},
+  ) {
+    const limit = Math.min(
+      Math.max(query.limit ?? DEFAULT_PAGE_LIMIT, 1),
+      MAX_PAGE_LIMIT,
+    );
+    const validCursor =
+      query.cursor && isUuid(query.cursor) ? query.cursor : undefined;
+
     const rows = await this.prisma.dailyQuestionAnswer.findMany({
       where: { userId },
       include: {
@@ -56,21 +92,33 @@ export class QuestionsService {
           select: { slug: true, question: true, level: true },
         },
       },
-      orderBy: { createdAt: 'desc' },
-      take: 30,
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: limit + 1,
+      ...(validCursor
+        ? {
+            cursor: { id: validCursor },
+            skip: 1,
+          }
+        : {}),
     });
 
-    return rows.map((row) => ({
-      id: row.id,
-      questionId: row.question.slug,
-      questionText: row.question.question,
-      level: row.question.level,
-      answer: row.answer,
-      wordCount: row.wordCount,
-      status: row.status,
-      feedback: row.feedback as ThreeLayerFeedback | null,
-      createdAt: row.createdAt.toISOString(),
-    }));
+    const page = buildCursorPage(rows, limit, (row) => row.id);
+
+    return {
+      items: page.items.map((row) => ({
+        id: row.id,
+        questionId: row.question.slug,
+        questionText: row.question.question,
+        level: row.question.level,
+        answer: row.answer,
+        wordCount: row.wordCount,
+        status: row.status,
+        feedback: row.feedback as ThreeLayerFeedback | null,
+        createdAt: row.createdAt.toISOString(),
+      })),
+      nextCursor: page.nextCursor,
+      hasMore: page.hasMore,
+    };
   }
 
   async submitAnswer(userId: string, questionIdOrSlug: string, answer: string) {

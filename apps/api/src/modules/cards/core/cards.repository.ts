@@ -93,6 +93,36 @@ export class CardsRepository {
     });
   }
 
+  async findExistingUserCardIdsByMeanings(
+    userId: string,
+    targetLanguageCode: string,
+    meaningIds: string[],
+  ): Promise<Map<string, string>> {
+    if (meaningIds.length === 0) {
+      return new Map();
+    }
+
+    const existing = await this.prisma.userCard.findMany({
+      where: {
+        userId,
+        lexemeMeaningId: { in: meaningIds },
+        language: { code: targetLanguageCode },
+      },
+      select: {
+        id: true,
+        lexemeMeaningId: true,
+      },
+    });
+
+    const byMeaningId = new Map<string, string>();
+    for (const card of existing) {
+      if (card.lexemeMeaningId) {
+        byMeaningId.set(card.lexemeMeaningId, card.id);
+      }
+    }
+    return byMeaningId;
+  }
+
   async findUserNativeLanguageCode(userId: string): Promise<string> {
     const info = await this.prisma.userInfo.findUnique({
       where: { userId },

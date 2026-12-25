@@ -59,7 +59,7 @@
 
 .optionRecommended {
   border: 1.5px solid var(--color-primary);
-  background: #eaf3ef;
+  background: rgba(79, 117, 96, 0.10);
 }
 
 .optionRecommended:hover {

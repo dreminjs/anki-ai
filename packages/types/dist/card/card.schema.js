@@ -39,6 +39,8 @@ exports.WordTranslationOptionSchema = zod_1.default.object({
     synonyms: zod_1.default.array(zod_1.default.string()), // 0–3 частых синонима для этого значения на targetLanguageCode
     example: zod_1.default.string(), // Пример предложения на изучаемом языке
     exampleTranslation: zod_1.default.string(), // Перевод примера на nativeLanguageCode
+    inVocabulary: zod_1.default.boolean().optional(),
+    existingUserCardId: zod_1.default.uuid().nullable().optional(),
 });
 exports.WordCollocationSchema = zod_1.default.object({
     phrase: zod_1.default.string(),

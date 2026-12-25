@@ -5,9 +5,9 @@ import { hashPassword, comparePasswords } from './helpers/hash.js';
 import { FastifyReply } from 'fastify';
 import {
   BadRequestError,
-  ForbiddenError,
   NotFoundError,
   TooManyRequestsError,
+  UnauthorizedError,
 } from '../../classes/app.error.js';
 import {
   TAuthDto,
@@ -54,11 +54,17 @@ export class AuthService {
 
   async login(dto: TAuthDto, res: FastifyReply): Promise<TAuthResponse> {
     const user = await this.userService.findAuthByEmail(dto.email);
-    if (!user) {
-      throw new NotFoundError('User not found');
+    if (!user || !user.passwordHash) {
+      throw new UnauthorizedError('Invalid email or password');
     }
 
-    await comparePasswords(dto.password, user.passwordHash!);
+    const isPasswordValid = await comparePasswords(
+      dto.password,
+      user.passwordHash,
+    );
+    if (!isPasswordValid) {
+      throw new UnauthorizedError('Invalid email or password');
+    }
 
     const safeUser = UserSchema.parse(user);
 
@@ -78,7 +84,10 @@ export class AuthService {
   }
 
   async register(dto: TAuthDto): Promise<TStandartResponse> {
-    await this.loginValidate({ email: dto.email, isUserRequired: false });
+    const existing = await this.userService.findOneByEmail(dto.email);
+    if (existing) {
+      return { message: 'Verification code sent to email' };
+    }
     const hashedPassword = await hashPassword(dto.password);
     const newUser = await this.userService.createOne({
       email: dto.email,

@@ -105,7 +105,7 @@
 .levelBadge {
   padding: 2px 8px;
   border-radius: 999px;
-  background: #eaf3ef;
+  background: rgba(79, 117, 96, 0.10);
   color: var(--color-primary);
   font-size: 11px;
   font-weight: 700;
@@ -146,7 +146,7 @@
   display: grid;
   gap: 10px;
   padding-top: 8px;
-  border-top: 1px solid rgba(31, 36, 33, 0.08);
+  border-top: 1px solid rgba(20, 20, 19, 0.08);
 }
 
 .summary {

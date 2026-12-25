@@ -1,32 +1,91 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Grid, RetryBox } from '../../../shared/ui';
+import { useActiveLanguageStore } from '../../user/store/active-language.store';
 import type {
   CardPackItem,
   CardPackLevelFilter,
 } from '../models/card-pack.interface';
-import { useGetCardPacksQuery } from '../queries/use-get-card-packs.query';
+import { useCardPacksInfiniteQuery } from '../queries/use-card-packs-infinite.query';
 import { CardPackCatalogCard } from '../ui/CardPackCatalogCard/CardPackCatalogCard';
 import { CardPackLevelTabs } from '../ui/CardPackLevelTabs/CardPackLevelTabs';
 import { CardPackPreviewModal } from '../ui/CardPackPreviewModal/CardPackPreviewModal';
 import styles from './CardPacksPage.module.css';
 
+interface CardPackCategoryGroup {
+  id: string;
+  name: string;
+  items: CardPackItem[];
+}
+
 export function CardPacksPage() {
   const { t, i18n } = useTranslation('cardPacks');
+  const activeLanguageCode = useActiveLanguageStore(
+    (state) => state.activeLanguageCode,
+  );
   const [levelFilter, setLevelFilter] = useState<CardPackLevelFilter>('ALL');
   const [selectedPack, setSelectedPack] = useState<CardPackItem | null>(null);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const locale = i18n.language.slice(0, 2);
-  const { data: packs, isLoading, isError, isFetching, refetch } =
-    useGetCardPacksQuery({});
+  const levelParam = levelFilter === 'ALL' ? undefined : levelFilter;
 
-  const filteredPacks = useMemo(() => {
-    const items = packs ?? [];
-    if (levelFilter === 'ALL') {
-      return items;
+  const {
+    data,
+    isLoading,
+    isError,
+    isFetching,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
+    refetch,
+  } = useCardPacksInfiniteQuery({
+    languageCode: activeLanguageCode ?? undefined,
+    level: levelParam,
+    sortBy: 'category',
+  });
+
+  const packs = useMemo(
+    () => data?.pages.flatMap((page) => page.items) ?? [],
+    [data],
+  );
+
+  const groups = useMemo<CardPackCategoryGroup[]>(() => {
+    const byCategory = new Map<string, CardPackCategoryGroup>();
+
+    for (const pack of packs) {
+      const category = pack.interest.interestCategory;
+      const existing = byCategory.get(category.id);
+      if (existing) {
+        existing.items.push(pack);
+      } else {
+        byCategory.set(category.id, {
+          id: category.id,
+          name: category.name,
+          items: [pack],
+        });
+      }
     }
-    return items.filter((pack) => pack.level === levelFilter);
-  }, [packs, levelFilter]);
+
+    return Array.from(byCategory.values());
+  }, [packs]);
+
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || !hasNextPage) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && hasNextPage && !isFetchingNextPage) {
+          void fetchNextPage();
+        }
+      },
+      { rootMargin: '200px' },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   return (
     <Grid as="main" columns={1} gap="md" className={styles.page}>
@@ -54,29 +113,35 @@ export function CardPacksPage() {
         />
       )}
 
-      {!isLoading && !isError && (!packs || packs.length === 0) && (
-        <p className={styles.empty}>{t('page.empty')}</p>
+      {!isLoading && !isError && packs.length === 0 && (
+        <p className={styles.empty}>
+          {levelFilter === 'ALL' ? t('page.empty') : t('page.emptyLevel')}
+        </p>
       )}
 
-      {!isLoading &&
-        !isError &&
-        packs &&
-        packs.length > 0 &&
-        filteredPacks.length === 0 && (
-          <p className={styles.empty}>{t('page.emptyLevel')}</p>
-        )}
-
-      {!isLoading && !isError && filteredPacks.length > 0 && (
-        <section className={styles.list}>
-          {filteredPacks.map((pack) => (
-            <CardPackCatalogCard
-              key={pack.id}
-              pack={pack}
-              locale={locale}
-              onOpen={setSelectedPack}
-            />
+      {!isLoading && !isError && groups.length > 0 && (
+        <div className={styles.groups}>
+          {groups.map((group) => (
+            <section key={group.id} className={styles.categoryGroup}>
+              <h2 className={styles.categoryTitle}>{group.name}</h2>
+              <div className={styles.list}>
+                {group.items.map((pack) => (
+                  <CardPackCatalogCard
+                    key={pack.id}
+                    pack={pack}
+                    locale={locale}
+                    onOpen={setSelectedPack}
+                  />
+                ))}
+              </div>
+            </section>
           ))}
-        </section>
+        </div>
+      )}
+
+      {hasNextPage && <div ref={sentinelRef} className={styles.sentinel} />}
+      {isFetchingNextPage && (
+        <div className={styles.loadingMore}>{t('page.loading')}</div>
       )}
 
       {selectedPack && (

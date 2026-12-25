@@ -171,11 +171,11 @@ export class ProgressOverviewService {
         userLanguageId: params.userLanguageId,
         status: UserCardStatus.REVIEW,
       }),
-      this.userCardsService.countRecentReviews({
-        userId: params.userId,
-        userLanguageId: params.userLanguageId,
-        since: params.weekAgo,
-      }),
+      this.userCardsService.countIntroducedSince(
+        params.userId,
+        params.weekAgo,
+        params.userLanguageId,
+      ),
       this.userCardsService.findRecentReviewDates({
         userId: params.userId,
         userLanguageId: params.userLanguageId,

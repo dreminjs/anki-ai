@@ -2,24 +2,14 @@ import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { TTokenResponse } from 'types';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL ?? '/api';
-const ACCESS_TOKEN_STORAGE_KEY = 'anki-ai-access-token';
 
-let accessTokenMemory: string | null =
-  typeof window !== 'undefined'
-    ? window.localStorage.getItem(ACCESS_TOKEN_STORAGE_KEY)
-    : null;
+// Keep accessToken strictly in memory on web (httpOnly cookie handles reloads)
+let accessTokenMemory: string | null = null;
 
 export const getAccessToken = (): string | null => accessTokenMemory;
 
 export const setAccessToken = (token: string | null): void => {
   accessTokenMemory = token;
-  if (typeof window === 'undefined') return;
-
-  if (token) {
-    window.localStorage.setItem(ACCESS_TOKEN_STORAGE_KEY, token);
-  } else {
-    window.localStorage.removeItem(ACCESS_TOKEN_STORAGE_KEY);
-  }
 };
 
 export const clearAccessToken = (): void => {

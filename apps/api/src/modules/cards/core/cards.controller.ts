@@ -17,9 +17,10 @@ export class CardsController {
 
   @Post('check-word')
   async checkWordCorrectness(
+    @CurrentUser('id') userId: string,
     @Body({ schema: CheckCardCorrectnessSchema }) body: TCheckCardCorrectnessDto,
   ): Promise<TCheckCardCorrectnessResultDto> {
-    return await this.cardsService.checkWordCorrectness(body);
+    return await this.cardsService.checkWordCorrectness(body, userId);
   }
 
   @Post()

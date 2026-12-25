@@ -51,12 +51,12 @@
 
 .chip:hover:not(:disabled) {
   border-color: var(--color-outline);
-  background: #eaf3ef;
+  background: rgba(79, 117, 96, 0.10);
 }
 
 .chipActive {
   border-color: var(--color-primary);
-  background: #e5f3ed;
+  background: rgba(79, 117, 96, 0.10);
   color: var(--color-primary);
 }
 

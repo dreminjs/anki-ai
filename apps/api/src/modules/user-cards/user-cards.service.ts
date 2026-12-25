@@ -82,8 +82,16 @@ export class UserCardsService {
     return this.userCardsRepository.findStudyQueue(userId, limit);
   }
 
-  async countIntroducedSince(userId: string, since: Date): Promise<number> {
-    return this.userCardsRepository.countIntroducedSince(userId, since);
+  async countIntroducedSince(
+    userId: string,
+    since: Date,
+    userLanguageId?: string,
+  ): Promise<number> {
+    return this.userCardsRepository.countIntroducedSince(
+      userId,
+      since,
+      userLanguageId,
+    );
   }
 
   async findNewCardsByUser(userId: string, limit: number) {

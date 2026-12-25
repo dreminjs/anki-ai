@@ -26,12 +26,12 @@
 }
 
 .tab:hover {
-  background: rgba(46, 111, 94, 0.07);
+  background: rgba(79, 117, 96, 0.07);
   color: var(--color-on-surface);
 }
 
 .tabActive {
-  background: rgba(46, 111, 94, 0.13);
+  background: rgba(79, 117, 96, 0.13);
   color: var(--color-primary);
   font-weight: 600;
 }

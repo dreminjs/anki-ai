@@ -1,21 +1,19 @@
 .card {
   border: 1px solid var(--color-outline-variant);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   background: var(--color-surface-container-lowest);
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
   overflow: hidden;
   min-width: 0;
   break-inside: avoid;
   page-break-inside: avoid;
   transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease,
-    transform 120ms ease;
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 .card:hover {
   border-color: var(--color-outline);
-  box-shadow: 0 6px 18px rgba(31, 36, 33, 0.08);
 }
 
 .mediaSurface {
@@ -33,41 +31,41 @@
 .mediaSurface:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: -2px;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
 }
 
-/* Gentle Pinterest-like visual height rhythm for cards without images */
+/* Subtle architectural height rhythm for cards without images */
 .heightCompact {
-  min-height: 142px;
+  min-height: 132px;
 }
 
 .heightMedium {
-  min-height: 176px;
+  min-height: 162px;
 }
 
 .heightTall {
-  min-height: 214px;
+  min-height: 194px;
 }
 
-/* Editorial warm-oat & matcha palette surfaces */
-.toneMatcha {
-  background: linear-gradient(160deg, #e5f2ec 0%, #d4e8df 100%);
+/* Flat paper & neutral editorial swatches */
+.toneMatcha,
+.toneSage,
+.toneOat,
+.toneClay,
+.toneMist {
+  background: var(--color-surface-container-lowest);
 }
 
 .toneSage {
-  background: linear-gradient(160deg, #eef4ef 0%, #dde9df 100%);
+  background: var(--color-surface-alt);
 }
 
 .toneOat {
-  background: linear-gradient(160deg, #f6f1e4 0%, #ebe2cc 100%);
+  background: var(--color-surface);
 }
 
 .toneClay {
-  background: linear-gradient(160deg, #f5ebe5 0%, #ebd9ce 100%);
-}
-
-.toneMist {
-  background: linear-gradient(160deg, #ebf0ee 0%, #dae4e1 100%);
+  background: var(--color-surface-container);
 }
 
 .pinTrigger {
@@ -80,13 +78,13 @@
 .pinTrigger:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: -2px;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
 }
 
 .imageFrame {
   position: relative;
   width: 100%;
-  background: #fbf9f2;
+  background: var(--color-surface-alt);
   overflow: hidden;
 }
 
@@ -110,14 +108,15 @@
 }
 
 .speakFloating {
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 2px 6px rgba(31, 36, 33, 0.1);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--color-outline-variant);
 }
 
 .caption {
   display: grid;
   gap: 3px;
   padding: 10px 12px 12px;
+  border-top: 1px solid var(--color-divider);
   background: var(--color-surface-container-lowest);
 }
 
@@ -136,44 +135,48 @@
   align-items: center;
   gap: 5px;
   max-width: calc(100% - 34px);
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--color-on-surface-variant);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .statusPillOnImage {
-  background: rgba(22, 27, 24, 0.56);
-  color: #f6f8f7;
+  border-color: transparent;
+  background: rgba(20, 20, 19, 0.68);
+  color: #FFFFFF;
 }
 
 .speakOnImage {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.9);
 }
 
 .statusDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
   flex-shrink: 0;
 }
 
 .statusNEW {
-  background: #6f9487;
+  background: #5C5A55;
 }
 
 .statusLEARNING {
-  background: #c88a3b;
+  background: var(--color-primary);
 }
 
 .statusREVIEW {
-  background: var(--color-primary);
+  background: #141413;
 }
 
 .overlayContent {
@@ -186,19 +189,19 @@
 }
 
 .overlayOnImage .word {
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 .overlayOnImage .meaning {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .word {
   margin: 0;
   font-family: var(--font-display);
   font-size: 20px;
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 500;
+  line-height: 1.18;
   letter-spacing: -0.015em;
   color: var(--color-on-surface);
   overflow-wrap: anywhere;
@@ -207,8 +210,8 @@
 .meaning {
   margin: 0;
   font-size: 13px;
-  font-weight: 500;
-  line-height: 1.32;
+  font-weight: 400;
+  line-height: 1.35;
   color: var(--color-on-surface-variant);
   overflow-wrap: anywhere;
 }

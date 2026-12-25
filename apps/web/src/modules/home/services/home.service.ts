@@ -67,11 +67,17 @@ export interface HomeContextData {
   dailyStory: DailyStoryPreview | null;
 }
 
+interface DailyQuestionsPage {
+  items: DailyQuestionItem[];
+  nextCursor: string | null;
+  hasMore: boolean;
+}
+
 export async function fetchHomeContext(): Promise<HomeContextData> {
   const { activeLanguageCode } = useActiveLanguageStore.getState();
 
   const [questionsRes, dailyStoryRes] = await Promise.allSettled([
-    apiClient.get<DailyQuestionItem[]>('/questions/daily', {
+    apiClient.get<DailyQuestionsPage>('/questions/daily', {
       params: activeLanguageCode ? { languageCode: activeLanguageCode } : undefined,
     }),
     apiClient.get<DailyStoryPreview | null>('/texts/daily', {
@@ -81,8 +87,9 @@ export async function fetchHomeContext(): Promise<HomeContextData> {
 
   return {
     initialQuestions:
-      questionsRes.status === 'fulfilled' && Array.isArray(questionsRes.value.data)
-        ? questionsRes.value.data
+      questionsRes.status === 'fulfilled' &&
+      Array.isArray(questionsRes.value.data?.items)
+        ? questionsRes.value.data.items
         : [],
     dailyStory:
       dailyStoryRes.status === 'fulfilled' ? dailyStoryRes.value.data : null,
