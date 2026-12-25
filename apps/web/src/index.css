@@ -37,7 +37,7 @@
     --font-display: 'Newsreader', Georgia, serif;
     --font-serif: 'Newsreader', Georgia, serif;
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-mono: 'Inter', system-ui, -apple-system, sans-serif;
 
     /* === Editorial Radii (Architectural) === */
     --radius-sm: 6px;

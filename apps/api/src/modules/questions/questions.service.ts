@@ -1,5 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { ClientProxy } from '@nestjs/microservices';
+import { AI_PATTERNS, type TEvaluateLevelDto } from 'contracts';
+import { firstValueFrom, timeout } from 'rxjs';
 import type {
+  TLevelEvaluation,
   TListDailyQuestionsQueryDto,
   TListUserAnswersQueryDto,
 } from 'types';
@@ -9,6 +13,8 @@ import {
 } from '../../../generated/prisma/enums.js';
 import { NotFoundError } from '../../classes/app.error.js';
 import { buildCursorPage } from '../../helpers/cursor-pagination.js';
+import { isUuid } from '../../helpers/is-uuid.js';
+import { AI_SERVICE } from '../app/app-microservices.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ProgressService } from '../progress/progress.service.js';
 
@@ -16,6 +22,8 @@ const MIN_WORDS_FOR_POINTS = 15;
 const MAX_WRITTEN_POINTS_PER_DAY = 2;
 const DEFAULT_PAGE_LIMIT = 20;
 const MAX_PAGE_LIMIT = 50;
+const AI_REVIEW_TIMEOUT_MS = 25_000;
+const TARGET_LANG_FEEDBACK_LEVELS = new Set(['B2', 'C1', 'C2']);
 
 export interface ThreeLayerFeedback {
   summary: string;
@@ -24,17 +32,14 @@ export interface ThreeLayerFeedback {
   praisedPhrases: string[];
 }
 
-function isUuid(value: string): boolean {
-  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-    value,
-  );
-}
-
 @Injectable()
 export class QuestionsService {
+  private readonly logger = new Logger(QuestionsService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly progressService: ProgressService,
+    @Inject(AI_SERVICE) private readonly aiClient: ClientProxy,
   ) {}
 
   async listDailyQuestions(query: TListDailyQuestionsQueryDto = {}) {
@@ -135,17 +140,24 @@ export class QuestionsService {
 
     const wordCount = trimmed ? trimmed.split(/\s+/).length : 0;
 
+    const { status, feedback } = await this.evaluateAnswerWithAi(
+      trimmed,
+      question.question,
+      question.level,
+    );
+
     const record = await this.prisma.dailyQuestionAnswer.create({
       data: {
         userId,
         questionId: question.id,
         answer: trimmed,
         wordCount,
-        status: AnswerReviewStatus.PENDING,
+        status,
+        ...(feedback ? { feedback: feedback as unknown as object } : {}),
       },
     });
 
-    // Award level points asynchronously (max 2/day, >= 15 words)
+    // Award level points (max 2/day, >= 15 words)
     if (wordCount >= MIN_WORDS_FOR_POINTS) {
       const startOfDay = new Date();
       startOfDay.setUTCHours(0, 0, 0, 0);
@@ -171,72 +183,67 @@ export class QuestionsService {
     // Background calibration signal (does not require writing to finish)
     await this.progressService.registerPracticeSignal(userId);
 
-    // Background 3-layer review (non-blocking for user)
-    void this.buildBackgroundFeedback(record.id, trimmed, wordCount);
-
-    return record;
+    return {
+      id: record.id,
+      questionId: question.slug,
+      questionText: question.question,
+      level: question.level,
+      answer: record.answer,
+      wordCount: record.wordCount,
+      status: record.status,
+      feedback: (record.feedback as ThreeLayerFeedback | null) ?? null,
+      createdAt: record.createdAt.toISOString(),
+    };
   }
 
-  private async buildBackgroundFeedback(
-    answerId: string,
+  private async evaluateAnswerWithAi(
     answer: string,
-    wordCount: number,
-  ): Promise<void> {
+    questionText: string,
+    level: string,
+  ): Promise<{
+    status: AnswerReviewStatus;
+    feedback: ThreeLayerFeedback | null;
+  }> {
     try {
-      const corrections: ThreeLayerFeedback['corrections'] = [];
+      const feedbackLanguage = TARGET_LANG_FEEDBACK_LEVELS.has(
+        level.toUpperCase(),
+      )
+        ? 'English'
+        : 'Russian';
 
-      if (/\bi\b/.test(answer)) {
-        corrections.push({
-          before: 'i',
-          after: 'I',
-          note: 'Местоимение «I» в английском всегда пишется с заглавной буквы.',
-        });
-      }
-
-      const praisedPhrases: string[] = [];
-      for (const phrase of [
-        'go hand in hand',
-        'figure out',
-        'peer pressure',
-        'overwhelmed',
-        'procrastinate',
-        'momentum',
-        'because',
-        'actually',
-      ]) {
-        if (answer.toLowerCase().includes(phrase)) {
-          praisedPhrases.push(phrase);
-        }
-      }
-
-      const normalizedSentence =
-        answer.length > 0
-          ? answer.charAt(0).toUpperCase() +
-            answer.slice(1).replace(/\bi\b/g, 'I')
-          : answer;
-
-      const feedback: ThreeLayerFeedback = {
-        summary:
-          wordCount >= MIN_WORDS_FOR_POINTS
-            ? 'Хороший развёрнутый ответ — мысль понятна и звучит естественно.'
-            : 'Неплохое начало! Попробуй добавить ещё пару деталей (15+ слов для бонусных очков).',
-        corrections,
-        nativeRewrite: normalizedSentence,
-        praisedPhrases,
+      const payload: TEvaluateLevelDto = {
+        userText: answer,
+        question: questionText,
+        nativeLanguage: feedbackLanguage,
+        currentLevel: level as TEvaluateLevelDto['currentLevel'],
       };
 
-      await this.prisma.dailyQuestionAnswer.update({
-        where: { id: answerId },
-        data: {
-          status: AnswerReviewStatus.READY,
-          feedback: feedback as unknown as object,
-        },
-      });
-    } catch {
-      await this.prisma.dailyQuestionAnswer.update({
-        where: { id: answerId },
-        data: { status: AnswerReviewStatus.FAILED },
-      });
+      const evalResult = await firstValueFrom(
+        this.aiClient
+          .send<TLevelEvaluation, TEvaluateLevelDto>(
+            AI_PATTERNS.EVALUATE_LEVEL,
+            payload,
+          )
+          .pipe(timeout(AI_REVIEW_TIMEOUT_MS)),
+      );
+
+      const feedback: ThreeLayerFeedback = {
+        summary: evalResult.praise,
+        corrections: evalResult.corrections.map((c) => ({
+          before: c.original,
+          after: c.improved,
+          note: c.reason,
+        })),
+        nativeRewrite: evalResult.nativeRewrite,
+        praisedPhrases: [],
+      };
+
+      return { status: AnswerReviewStatus.READY, feedback };
+    } catch (error) {
+      this.logger.warn(
+        `AI answer review failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return { status: AnswerReviewStatus.FAILED, feedback: null };
     }
   }
 }
