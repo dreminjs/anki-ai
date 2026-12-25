@@ -50,6 +50,11 @@ export {
   type WordsPageHeaderProps,
 } from './WordsPageHeader';
 export {
+  WordsSectionSwitch,
+  type WordsSectionId,
+  type WordsSectionSwitchProps,
+} from './WordsSectionSwitch';
+export {
   WordsStatusTabs,
   type WordsStatusTabsProps,
 } from './WordsStatusTabs';

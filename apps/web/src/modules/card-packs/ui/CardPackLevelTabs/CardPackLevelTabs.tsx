@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { CardPackLevelFilter } from '../../models/card-pack.interface';
 import styles from './CardPackLevelTabs.module.css';
 
-const LEVEL_TABS: CardPackLevelFilter[] = ['ALL', 'A2', 'B1', 'B2', 'C1'];
+const LEVEL_TABS: CardPackLevelFilter[] = ['ALL', 'A1', 'A2', 'B1', 'B2', 'C1'];
 
 export interface CardPackLevelTabsProps {
   activeLevel: CardPackLevelFilter;

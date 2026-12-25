@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { chevronDownIcon } from '../../../../shared/ui';
 import type { WordBreakdown, WordCollocation } from '../../models/words.interface';
+import openLookupIcon from './open-lookup.svg';
 import sparkIcon from './spark.svg';
 import styles from './WordBreakdownCard.module.css';
 
@@ -10,12 +11,14 @@ export interface WordBreakdownCardProps {
   breakdown: WordBreakdown;
   targetLanguageCode?: string;
   onSelectCollocation?: (collocation: WordCollocation) => void;
+  onLookupCollocation?: (phrase: string) => void;
 }
 
 export function WordBreakdownCard({
   breakdown,
   targetLanguageCode = 'en',
   onSelectCollocation,
+  onLookupCollocation,
 }: WordBreakdownCardProps) {
   const { t } = useTranslation('words');
   const [isExpanded, setIsExpanded] = useState(false);
@@ -71,21 +74,49 @@ export function WordBreakdownCard({
                 {t('addWord.breakdown.collocationsLabel')}
               </span>
               <div className={styles.collocationsList}>
-                {breakdown.collocations.map((item) => (
-                  <button
-                    key={item.phrase}
-                    type="button"
-                    className={styles.collocationChip}
-                    onClick={() => onSelectCollocation?.(item)}
-                  >
-                    <span className={styles.collocationPhrase} lang="en">
-                      {item.phrase}
-                    </span>
-                    <span className={styles.collocationTranslation}>
-                      {item.translation}
-                    </span>
-                  </button>
-                ))}
+                {breakdown.collocations.map((item) => {
+                  const lookupLabel = t(
+                    'addWord.breakdown.lookupCollocationAria',
+                    { phrase: item.phrase },
+                  );
+                  return (
+                    <div key={item.phrase} className={styles.collocationGroup}>
+                      <button
+                        type="button"
+                        className={styles.collocationChip}
+                        onClick={() => onSelectCollocation?.(item)}
+                      >
+                        <span
+                          className={styles.collocationPhrase}
+                          lang={targetLanguageCode}
+                        >
+                          {item.phrase}
+                        </span>
+                        <span className={styles.collocationTranslation}>
+                          {item.translation}
+                        </span>
+                      </button>
+
+                      {onLookupCollocation && (
+                        <button
+                          type="button"
+                          className={styles.collocationLookupButton}
+                          aria-label={lookupLabel}
+                          title={lookupLabel}
+                          onClick={() => onLookupCollocation(item.phrase)}
+                        >
+                          <img
+                            src={openLookupIcon}
+                            alt=""
+                            width={13}
+                            height={13}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}

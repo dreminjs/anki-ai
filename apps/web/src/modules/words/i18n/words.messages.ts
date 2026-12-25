@@ -28,6 +28,7 @@ export const wordsResources = {
         collapsedSummaryCoreOnly: 'core idea',
         collocationsLabel: 'Collocations',
         usageNoteLabel: 'Tip',
+        lookupCollocationAria: 'Открыть разбор фразы «{{phrase}}»',
       },
       meaning: {
         addCustomExample: '+ Добавить свой пример',
@@ -59,6 +60,10 @@ export const wordsResources = {
     },
     myWords: {
       title: 'Слова',
+      sections: {
+        myWords: 'Мои слова',
+        packs: 'Наборы',
+      },
       addWordButton: '+ Слово',
       searchPlaceholder: 'Поиск по словарю...',
       tabs: {
@@ -118,6 +123,7 @@ export const wordsResources = {
         collapsedSummaryCoreOnly: 'core idea',
         collocationsLabel: 'Common collocations',
         usageNoteLabel: 'Nuance',
+        lookupCollocationAria: 'Open full breakdown for "{{phrase}}"',
       },
       meaning: {
         addCustomExample: '+ Add your example',
@@ -149,6 +155,10 @@ export const wordsResources = {
     },
     myWords: {
       title: 'Words',
+      sections: {
+        myWords: 'My words',
+        packs: 'Packs',
+      },
       addWordButton: '+ Word',
       searchPlaceholder: 'Search your vocabulary...',
       tabs: {
@@ -208,6 +218,7 @@ export const wordsResources = {
         collapsedSummaryCoreOnly: 'Kernidee',
         collocationsLabel: 'Häufige Verbindungen',
         usageNoteLabel: 'Nuance',
+        lookupCollocationAria: 'Vollständige Analyse für „{{phrase}}“ öffnen',
       },
       meaning: {
         addCustomExample: '+ Eigenes Beispiel',
@@ -239,6 +250,10 @@ export const wordsResources = {
     },
     myWords: {
       title: 'Wörter',
+      sections: {
+        myWords: 'Meine Wörter',
+        packs: 'Sets',
+      },
       addWordButton: '+ Wort',
       searchPlaceholder: 'Wortschatz durchsuchen...',
       tabs: {

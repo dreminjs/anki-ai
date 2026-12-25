@@ -23,6 +23,8 @@ model CardPack {
   name          Json
   key           String         @unique
   level         String
+  coverUrl      String?
+  categoryTag   String?
   interest      Interest       @relation(fields: [interestId], references: [id], onDelete: Cascade)
   interestId    String         @db.Uuid
   language      Language       @relation(fields: [languageId], references: [id], onDelete: Cascade)

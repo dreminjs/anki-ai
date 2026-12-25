@@ -3,6 +3,7 @@ import type { TAddCardExampleDto } from 'types';
 import { PrismaService } from '../../prisma/prisma.service';
 import {
   CardOrigin,
+  CardState,
   PartOfSpeech,
   UserCardStatus,
 } from '../../../../generated/prisma/enums';
@@ -105,6 +106,7 @@ export class CardsRepository {
     const existing = await this.prisma.userCard.findMany({
       where: {
         userId,
+        isExcluded: false,
         lexemeMeaningId: { in: meaningIds },
         language: { code: targetLanguageCode },
       },
@@ -168,12 +170,24 @@ export class CardsRepository {
           const basePos = existing._count.userCardExamples;
 
           if (
+            existing.isExcluded ||
             (item.hasCustomTranslation && existing.meaning !== item.meaning) ||
             (item.examples && item.examples.length > 0)
           ) {
             await tx.userCard.update({
               where: { id: existing.id },
               data: {
+                ...(existing.isExcluded
+                  ? {
+                    isExcluded: false,
+                    status: UserCardStatus.NEW,
+                    state: CardState.NEW,
+                    selfMarkedKnown: false,
+                    knownVerifiedAt: null,
+                    introducedAt: null,
+                    due: null,
+                  }
+                  : {}),
                 ...(item.hasCustomTranslation ? { meaning: item.meaning } : {}),
                 ...(item.examples && item.examples.length > 0
                   ? {

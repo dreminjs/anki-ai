@@ -6,7 +6,7 @@ import {
   type ComponentType,
   type ReactNode,
 } from 'react';
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 import { AppLoader } from '../../shared/ui/AppLoader';
 import { GuestOnlyGuard } from '../auth/guards/GuestOnlyGuard';
 import { RegistrationStepGuard } from '../auth/guards/RegistrationStepGuard';
@@ -52,10 +52,6 @@ const WordsPage = lazyNamed(() => import('../words/pages/WordsPage'), 'WordsPage
 const AddWordPage = lazyNamed(
   () => import('../words/pages/AddWordPage'),
   'AddWordPage',
-);
-const CardPacksPage = lazyNamed(
-  () => import('../card-packs/pages/CardPacksPage'),
-  'CardPacksPage',
 );
 const PracticePage = lazyNamed(
   () => import('../practice/pages/PracticePage'),
@@ -161,7 +157,7 @@ export const router = createBrowserRouter([
       },
       {
         path: '/packs',
-        element: <CardPacksPage />,
+        element: <Navigate to="/words?tab=packs" replace />,
       },
       {
         path: '/practice',

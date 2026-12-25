@@ -3,11 +3,13 @@ import { MessagePattern } from '@nestjs/microservices';
 import { AiContentService } from './ai-content.service.js';
 import {
   AI_PATTERNS,
+  AuditLexemeSchema,
   EvaluateLevelBatchSchema,
   EvaluateLevelSchema,
   GenerateAffectionateNameSchema,
   GenerateStorySchema,
   RephraseTranslationSchema,
+  type TAuditLexemeDto,
   type TEvaluateLevelBatchDto,
   type TEvaluateLevelDto,
   type TGenerateAffectionateNameDto,
@@ -74,5 +76,13 @@ export class AppController {
     dto: TRephraseTranslationDto,
   ) {
     return await this.aiContentService.rephraseTranslation(dto);
+  }
+
+  @MessagePattern(AI_PATTERNS.AUDIT_LEXEME)
+  async auditLexeme(
+    @Body({ schema: AuditLexemeSchema })
+    dto: TAuditLexemeDto,
+  ) {
+    return await this.aiContentService.auditLexeme(dto);
   }
 }

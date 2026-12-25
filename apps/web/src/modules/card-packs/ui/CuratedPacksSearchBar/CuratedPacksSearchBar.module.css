@@ -1,0 +1,120 @@
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.inputBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 12px;
+  background: var(--color-surface-container-lowest);
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+.inputBox:focus-within {
+  border-color: var(--color-primary);
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.3;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.clearButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin-left: 6px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container-low);
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.clearButton:hover {
+  background: var(--color-surface-container);
+}
+
+.lookupBridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid rgba(79, 117, 96, 0.24);
+  border-radius: 10px;
+  background: var(--color-primary-container);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.lookupBridge:hover {
+  background: rgba(79, 117, 96, 0.16);
+  border-color: rgba(79, 117, 96, 0.38);
+}
+
+.lookupText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-on-surface-variant);
+}
+
+.lookupQuery {
+  font-weight: 700;
+  color: var(--color-on-primary-container);
+}
+
+.lookupCta {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--color-on-primary-container);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inputBox,
+  .clearButton,
+  .lookupBridge {
+    transition: none;
+  }
+}

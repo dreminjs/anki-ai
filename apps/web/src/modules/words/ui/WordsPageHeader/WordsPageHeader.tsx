@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 import plusIcon from './plus.svg';
 import styles from './WordsPageHeader.module.css';
 
@@ -15,10 +14,6 @@ export function WordsPageHeader({ onAddWord }: WordsPageHeaderProps) {
       <h1 className={styles.title}>{t('myWords.title')}</h1>
 
       <div className={styles.actions}>
-        <Link to="/packs" className={styles.packsLink}>
-          {t('myWords.packsLink', 'Наборы')}
-        </Link>
-
         <button
           type="button"
           className={styles.addButton}

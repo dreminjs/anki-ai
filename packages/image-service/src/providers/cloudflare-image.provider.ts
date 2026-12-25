@@ -20,6 +20,7 @@ export class CloudflareImageProvider implements ImageGeneratorProvider {
   private readonly accountId: string;
   private readonly apiToken: string;
   private readonly model: string;
+  private quotaExhaustedUntilMs = 0;
 
   readonly providerName: string;
 
@@ -39,10 +40,28 @@ export class CloudflareImageProvider implements ImageGeneratorProvider {
     this.providerName = `cloudflare:${this.model}`;
   }
 
+  private getNextUtcMidnightMs(): number {
+    const now = new Date();
+    return Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate() + 1,
+      0,
+      5,
+      0,
+    );
+  }
+
   async generate(request: GenerateImageRequest): Promise<GeneratedImageBuffer> {
     if (!this.accountId || !this.apiToken) {
       throw new Error(
         'CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN must be configured for image-service',
+      );
+    }
+
+    if (Date.now() < this.quotaExhaustedUntilMs) {
+      throw new Error(
+        'Cloudflare Workers AI daily quota exhausted — paused until 00:05 UTC',
       );
     }
 
@@ -62,9 +81,20 @@ export class CloudflareImageProvider implements ImageGeneratorProvider {
 
     if (!response.ok) {
       const errorText = await response.text();
-      this.logger.error(
-        `Cloudflare Workers AI failed (${response.status}): ${errorText.slice(0, 400)}`,
-      );
+      if (
+        response.status === 429 &&
+        (errorText.includes('4006') ||
+          errorText.toLowerCase().includes('daily free allocation'))
+      ) {
+        this.quotaExhaustedUntilMs = this.getNextUtcMidnightMs();
+        this.logger.warn(
+          `Cloudflare Workers AI daily neuron quota exhausted (429). Pausing image generation until ${new Date(this.quotaExhaustedUntilMs).toISOString()}.`,
+        );
+      } else {
+        this.logger.error(
+          `Cloudflare Workers AI failed (${response.status}): ${errorText.slice(0, 400)}`,
+        );
+      }
       throw new Error(`Cloudflare Workers AI error: ${response.status}`);
     }
 

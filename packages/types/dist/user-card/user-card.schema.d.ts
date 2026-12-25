@@ -48,6 +48,13 @@ export declare const AddUserCardsFromPackSchema: z.ZodObject<{
     cardPackId: z.ZodUUID;
     cardsIds: z.ZodArray<z.ZodUUID>;
 }, z.core.$strip>;
+export declare const ImportPackCardsBodySchema: z.ZodObject<{
+    packId: z.ZodUUID;
+    profileId: z.ZodOptional<z.ZodUUID>;
+    toLearnCardIds: z.ZodDefault<z.ZodArray<z.ZodUUID>>;
+    knownCardIds: z.ZodDefault<z.ZodArray<z.ZodUUID>>;
+    excludedCardIds: z.ZodDefault<z.ZodArray<z.ZodUUID>>;
+}, z.core.$strip>;
 export declare const ListUserCardsQuerySchema: z.ZodObject<{
     languageCode: z.ZodString;
     status: z.ZodOptional<z.ZodEnum<{

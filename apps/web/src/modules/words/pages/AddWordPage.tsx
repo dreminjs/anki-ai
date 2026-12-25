@@ -51,6 +51,7 @@ export function AddWordPage() {
                 breakdown={flow.lookupResult.wordBreakdown}
                 targetLanguageCode={flow.targetLanguageCode}
                 onSelectCollocation={flow.addCollocationMeaning}
+                onLookupCollocation={flow.setQuery}
               />
             )}
 

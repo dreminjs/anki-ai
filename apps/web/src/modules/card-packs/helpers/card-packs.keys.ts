@@ -4,6 +4,8 @@ const normalizeListParams = (params: GetCardPacksParams) => ({
   interestId: params.interestId,
   interestIds: params.interestIds ? [...params.interestIds].sort() : undefined,
   interestCategoryId: params.interestCategoryId,
+  category: params.category,
+  profileId: params.profileId,
   languageId: params.languageId,
   languageCode: params.languageCode,
   level: params.level,
@@ -21,5 +23,6 @@ export const cardPacksKeys = {
     ] as const,
   infinite: (params: Omit<GetCardPacksParams, 'cursor'>) =>
     [...cardPacksKeys.all, 'infinite', normalizeListParams(params)] as const,
-  detail: (id: string) => [...cardPacksKeys.all, 'detail', id] as const,
+  detail: (id: string, profileId?: string | null) =>
+    [...cardPacksKeys.all, 'detail', id, profileId ?? 'anon'] as const,
 };

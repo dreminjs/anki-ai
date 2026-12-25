@@ -12,7 +12,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
-import { GenerateStoryCoverSchema, GenerateWordIllustrationSchema, IMAGE_PATTERNS, } from 'contracts';
+import { GeneratePackCoverSchema, GenerateStoryCoverSchema, GenerateWordIllustrationSchema, IMAGE_PATTERNS, } from 'contracts';
 import { ImageGenerationService } from './image-generation.service.js';
 let ImageGenerationController = class ImageGenerationController {
     imageGenerationService;
@@ -26,6 +26,10 @@ let ImageGenerationController = class ImageGenerationController {
     async handleGenerateWordIllustration(payload) {
         const dto = GenerateWordIllustrationSchema.parse(payload);
         return this.imageGenerationService.generateWordIllustration(dto);
+    }
+    async handleGeneratePackCover(payload) {
+        const dto = GeneratePackCoverSchema.parse(payload);
+        return this.imageGenerationService.generatePackCover(dto);
     }
 };
 __decorate([
@@ -42,6 +46,13 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], ImageGenerationController.prototype, "handleGenerateWordIllustration", null);
+__decorate([
+    MessagePattern(IMAGE_PATTERNS.GENERATE_PACK_COVER),
+    __param(0, Payload()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ImageGenerationController.prototype, "handleGeneratePackCover", null);
 ImageGenerationController = __decorate([
     Controller(),
     __metadata("design:paramtypes", [ImageGenerationService])

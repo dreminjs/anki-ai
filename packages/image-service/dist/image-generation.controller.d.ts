@@ -5,4 +5,5 @@ export declare class ImageGenerationController {
     constructor(imageGenerationService: ImageGenerationService);
     handleGenerateStoryCover(payload: unknown): Promise<TGeneratedImageResult>;
     handleGenerateWordIllustration(payload: unknown): Promise<TGeneratedImageResult>;
+    handleGeneratePackCover(payload: unknown): Promise<TGeneratedImageResult>;
 }

@@ -19,20 +19,42 @@ enum PartOfSpeech {
     other
 }
 
+enum LexemeAuditTrigger {
+    SCHEDULED_AUDIT
+    USER_REPORT
+}
+
+enum LexemeAuditStatus {
+    OK
+    APPLIED
+    NEEDS_REVIEW
+    REJECTED
+}
+
+enum AuditConfidence {
+    HIGH
+    MEDIUM
+    LOW
+}
+
 model Lexeme {
-    id                 String          @id @default(uuid()) @db.Uuid
+    id                 String           @id @default(uuid()) @db.Uuid
     lemma              String // базовая словарная форма: "charge", "go"
     targetLanguageCode String // изучаемый язык ("en")
     nativeLanguageCode String // родной язык ("ru")
     frequency          WordFrequency?
-    meaningsComplete   Boolean         @default(false) // true — значения получены полным разбором слова (TARGET_TO_NATIVE), можно отдавать из кэша
+    meaningsComplete   Boolean          @default(false) // true — значения получены полным разбором слова (TARGET_TO_NATIVE), можно отдавать из кэша
     wordBreakdown      Json?
+    auditedAt          DateTime?
+    auditVersion       Int              @default(0)
     meanings           LexemeMeaning[]
     aliases            LexemeAlias[]
-    createdAt          DateTime        @default(now())
-    updatedAt          DateTime        @updatedAt
+    auditLogs          LexemeAuditLog[]
+    createdAt          DateTime         @default(now())
+    updatedAt          DateTime         @updatedAt
 
     @@unique([targetLanguageCode, nativeLanguageCode, lemma])
+    @@index([targetLanguageCode, nativeLanguageCode, auditVersion, auditedAt])
 }
 
 model LexemeMeaning {
@@ -72,4 +94,20 @@ model LexemeAlias {
     createdAt          DateTime      @default(now())
 
     @@unique([targetLanguageCode, nativeLanguageCode, rawInput])
+}
+
+model LexemeAuditLog {
+    id         String             @id @default(uuid()) @db.Uuid
+    lexemeId   String             @db.Uuid
+    lexeme     Lexeme             @relation(fields: [lexemeId], references: [id], onDelete: Cascade)
+    trigger    LexemeAuditTrigger
+    status     LexemeAuditStatus
+    confidence AuditConfidence?
+    reason     String?
+    beforeJson Json?
+    afterJson  Json?
+    createdAt  DateTime           @default(now())
+
+    @@index([lexemeId, createdAt])
+    @@index([status, createdAt])
 }

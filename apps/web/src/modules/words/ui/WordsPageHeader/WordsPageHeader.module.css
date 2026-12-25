@@ -13,24 +13,6 @@
   flex-shrink: 0;
 }
 
-.packsLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: var(--color-surface-alt);
-  color: var(--color-primary);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background-color 140ms ease;
-}
-
-.packsLink:hover {
-  background: rgba(79, 117, 96, 0.14);
-}
-
 .title {
   margin: 0;
   font-family: var(--font-display);
@@ -54,7 +36,7 @@
   background: var(--color-primary);
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(79, 117, 96, 0.22);
-  transition: background-color 150ms ease, transform 120ms ease;
+  transition: background-color 140ms ease;
 }
 
 .addButton:hover {
@@ -62,7 +44,7 @@
 }
 
 .addButton:active {
-  transform: scale(0.95);
+  background: #395747;
 }
 
 .addButton:focus-visible {

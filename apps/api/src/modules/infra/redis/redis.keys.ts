@@ -56,4 +56,52 @@ export const REDIS_KEYS = {
     60 * 60 * 24,
     ({ userId, date }) => `card:rephrase:daily:${userId}:${date}`,
   ),
+  /** Daily cap of new (uncached) AI word lookups per user. */
+  aiCheckWordDailyQuota: defineRedisKey<{ userId: string; date: string }, number>(
+    'ai:check-word:daily',
+    60 * 60 * 24,
+    ({ userId, date }) => `ai:check-word:daily:${userId}:${date}`,
+  ),
+  /** Global daily cap of auto-generated word illustrations (protects Cloudflare free tier). */
+  aiImageGenDailyQuota: defineRedisKey<{ date: string }, number>(
+    'ai:image-gen:daily',
+    60 * 60 * 24,
+    ({ date }) => `ai:image-gen:daily:${date}`,
+  ),
+  /** Distributed lock so only one API replica runs the image backfill tick. */
+  imageBackfillLock: defineRedisKey<Record<string, never>, { lockedAt: number }>(
+    'image:backfill:lock',
+    60 * 9,
+    () => 'image:backfill:lock',
+  ),
+  /** Distributed lock so only one API replica runs the curated pack cover backfill tick. */
+  packCoverBackfillLock: defineRedisKey<
+    Record<string, never>,
+    { lockedAt: number }
+  >(
+    'pack:cover-backfill:lock',
+    60 * 4,
+    () => 'pack:cover-backfill:lock',
+  ),
+  /** Distributed lock so only one API replica runs the CEFR lexeme seed backfill tick. */
+  lexemeSeedBackfillLock: defineRedisKey<
+    Record<string, never>,
+    { lockedAt: number }
+  >(
+    'lexeme:seed-backfill:lock',
+    60 * 9,
+    () => 'lexeme:seed-backfill:lock',
+  ),
+  /** Distributed lock so only one API replica runs the autonomous lexeme audit tick. */
+  lexemeAuditLock: defineRedisKey<Record<string, never>, { lockedAt: number }>(
+    'lexeme:audit:lock',
+    60 * 9,
+    () => 'lexeme:audit:lock',
+  ),
+  /** Global daily cap of autonomous LLM calls made by lexeme backfill/audit workers. */
+  lexemeWorkerDailyQuota: defineRedisKey<{ date: string }, number>(
+    'lexeme:worker:daily',
+    60 * 60 * 24,
+    ({ date }) => `lexeme:worker:daily:${date}`,
+  ),
 } as const;

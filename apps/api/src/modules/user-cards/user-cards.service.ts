@@ -11,6 +11,8 @@ import { UserCardsRepository } from './user-cards.repository.js';
 import type {
   TAddUserCardsFromPackDto,
   TCreateUserCardDto,
+  TImportPackCardsBodyDto,
+  TImportPackCardsResultDto,
   TListUserCardsQueryDto,
   // TUpdateUserCardDto,
 } from 'types';
@@ -87,6 +89,73 @@ export class UserCardsService {
     );
 
     return foundCardsToCreateUserCards;
+  }
+
+  @Transactional()
+  async importFromPack(
+    dto: TImportPackCardsBodyDto,
+    userId: string,
+  ): Promise<TImportPackCardsResultDto> {
+    const pack = await this.userCardsRepository.findCardPackWithCards(
+      dto.packId,
+    );
+    if (!pack) {
+      throw new NotFoundError('CardPack');
+    }
+
+    const userLanguage = dto.profileId
+      ? await this.userCardsRepository.findOwnedUserLanguage(
+          dto.profileId,
+          userId,
+          pack.languageId,
+        )
+      : await this.userCardsRepository.findUserLanguageByUserAndLanguage(
+          userId,
+          pack.languageId,
+        );
+
+    if (!userLanguage) {
+      throw new NotFoundError('UserLanguage');
+    }
+
+    const meaningById = new Map(
+      pack.cardPackCards.map((item) => [
+        item.lexemeMeaningId,
+        item.lexemeMeaning,
+      ]),
+    );
+
+    const toLearnSet = new Set(
+      dto.toLearnCardIds.filter((id) => meaningById.has(id)),
+    );
+    const knownSet = new Set(
+      dto.knownCardIds.filter((id) => meaningById.has(id) && !toLearnSet.has(id)),
+    );
+    const excludedSet = new Set(
+      dto.excludedCardIds.filter(
+        (id) => meaningById.has(id) && !toLearnSet.has(id) && !knownSet.has(id),
+      ),
+    );
+
+    const pickMeanings = (ids: Set<string>) =>
+      Array.from(ids)
+        .map((id) => meaningById.get(id))
+        .filter((m): m is NonNullable<typeof m> => Boolean(m));
+
+    const stats = await this.userCardsRepository.upsertCuratedPackDecisions({
+      userId,
+      userLanguageId: userLanguage.id,
+      languageId: pack.languageId,
+      toLearnMeanings: pickMeanings(toLearnSet),
+      knownMeanings: pickMeanings(knownSet),
+      excludedMeanings: pickMeanings(excludedSet),
+    });
+
+    return {
+      packId: pack.id,
+      profileId: userLanguage.id,
+      ...stats,
+    };
   }
 
   // async updateOne(id: string, userId: string, dto: TUpdateUserCardDto) {

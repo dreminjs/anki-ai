@@ -13,6 +13,8 @@ import type {
   TCheckCardCorrectnessResultDto,
 } from 'types';
 import { AI_SERVICE, IMAGE_SERVICE } from '../app/app-microservices';
+import { REDIS_KEYS } from '../infra/redis/redis.keys';
+import { RedisService } from '../infra/redis/redis.service';
 import { LexemeRepository } from './lexeme.repository';
 import { WordAliasKind } from '../../../generated/prisma/enums';
 import { normalizeWordInput } from './utils/normalize-word-input';
@@ -64,6 +66,7 @@ export class LexemeService {
 
   constructor(
     private readonly lexemeRepository: LexemeRepository,
+    private readonly redisService: RedisService,
     @Inject(AI_SERVICE) private readonly aiClient: ClientProxy,
     @Inject(IMAGE_SERVICE) private readonly imageClient: ClientProxy,
   ) { }
@@ -106,6 +109,7 @@ export class LexemeService {
   async saveFromAi(
     input: string,
     rawAiResult: TCheckCardCorrectnessResultDto,
+    options?: { enqueueIllustrations?: boolean },
   ): Promise<TCheckCardCorrectnessResultDto> {
     if (
       rawAiResult.valid === 'INVALID' ||
@@ -114,22 +118,25 @@ export class LexemeService {
       return rawAiResult;
     }
 
+    const shouldEnqueueImages = options?.enqueueIllustrations !== false;
     const aiResult = normalizeTranslationDirection(rawAiResult);
     const rawInput = normalizeWordInput(input);
 
     try {
       if (aiResult.direction === 'NATIVE_TO_TARGET') {
         const ids = await this.lexemeRepository.saveNativeToTarget(aiResult);
-        this.enqueueWordIllustrations(
-          aiResult.targetLanguageCode,
-          aiResult.translations.map((item, index) => ({
-            id: ids[index],
-            word: item.word,
-            meaning: item.translation,
-            example: item.example,
-            partOfSpeech: item.partOfSpeech,
-          })),
-        );
+        if (shouldEnqueueImages) {
+          this.enqueueWordIllustrations(
+            aiResult.targetLanguageCode,
+            aiResult.translations.map((item, index) => ({
+              id: ids[index],
+              word: item.word,
+              meaning: item.translation,
+              example: item.example,
+              partOfSpeech: item.partOfSpeech,
+            })),
+          );
+        }
         return {
           ...aiResult,
           translations: aiResult.translations.map((item, index) => ({
@@ -145,16 +152,18 @@ export class LexemeService {
           normalizeWordInput(aiResult.lemma),
           aiResult,
         );
-        this.enqueueWordIllustrations(
-          lexeme.targetLanguageCode,
-          lexeme.meanings.map((item) => ({
-            id: item.id,
-            word: item.word,
-            meaning: item.translation,
-            example: item.example,
-            partOfSpeech: item.partOfSpeech,
-          })),
-        );
+        if (shouldEnqueueImages) {
+          this.enqueueWordIllustrations(
+            lexeme.targetLanguageCode,
+            lexeme.meanings.map((item) => ({
+              id: item.id,
+              word: item.word,
+              meaning: item.translation,
+              example: item.example,
+              partOfSpeech: item.partOfSpeech,
+            })),
+          );
+        }
         return toCheckWordResult(
           aiResult.input,
           lexeme,
@@ -225,7 +234,7 @@ export class LexemeService {
     }
   }
 
-  private enqueueWordIllustrations(
+  async enqueueWordIllustrations(
     languageCode: string,
     items: Array<{
       id?: string;
@@ -234,9 +243,28 @@ export class LexemeService {
       example?: string;
       partOfSpeech?: string;
     }>,
-  ): void {
+  ): Promise<void> {
+    const utcDate = new Date().toISOString().slice(0, 10);
+    const parsedCap = Number.parseInt(
+      process.env.IMAGE_GEN_DAILY_LIMIT ?? '',
+      10,
+    );
+    const dailyCap =
+      Number.isFinite(parsedCap) && parsedCap > 0 ? parsedCap : 65;
+
     for (const item of items) {
       if (!item.id) continue;
+
+      const usedToday = await this.redisService.incrTyped(
+        REDIS_KEYS.aiImageGenDailyQuota,
+        { date: utcDate },
+      );
+      if (usedToday > dailyCap) {
+        this.logger.warn(
+          `Daily global image generation cap (${dailyCap}) reached — skipping remaining illustrations.`,
+        );
+        return;
+      }
 
       const payload: TGenerateWordIllustrationDto = {
         word: item.word,

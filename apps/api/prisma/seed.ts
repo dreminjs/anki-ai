@@ -36,6 +36,15 @@ interface SeedMeaning {
   exampleTranslation: string;
 }
 
+interface SeedCardPack {
+  key: string;
+  level: string;
+  interestKey: string;
+  categoryTag?: string;
+  name: { en: string; ru: string };
+  meaningKeys: readonly string[];
+}
+
 interface SeedLexeme {
   lemma: string;
   frequency: WordFrequency;
@@ -1049,13 +1058,1123 @@ const LEXEMES_EN_RU: SeedLexeme[] = [
       },
     ],
   },
+  // --- Phrases: Do vs Make ---
+  {
+    lemma: 'make a decision',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'made a decision', correctedForm: 'made a decision', kind: WordAliasKind.FORM },
+      { rawInput: 'making a decision', correctedForm: 'making a decision', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_make_a_decision',
+        word: 'make a decision',
+        translation: 'принять решение',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'Standard collocation for choosing one option after thinking. Always uses "make", never "do".',
+        explanationTranslation:
+          'Устойчивое выражение для выбора после раздумий. Всегда используется с глаголом make, а не do.',
+        synonyms: ['decide', 'choose'],
+        example: 'We need to make a decision before Friday.',
+        exampleTranslation: 'Нам нужно принять решение до пятницы.',
+      },
+    ],
+  },
+  {
+    lemma: 'make a mistake',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'made a mistake', correctedForm: 'made a mistake', kind: WordAliasKind.FORM },
+      { rawInput: 'making a mistake', correctedForm: 'making a mistake', kind: WordAliasKind.FORM },
+      { rawInput: 'make mistakes', correctedForm: 'make mistakes', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_make_a_mistake',
+        word: 'make a mistake',
+        translation: 'совершить ошибку',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'Everyday collocation for doing something wrong unintentionally. Always uses "make", not "do".',
+        explanationTranslation:
+          'Повседневное выражение для случайной ошибки. Всегда употребляется с make, а не с do.',
+        synonyms: ['slip up', 'mess up'],
+        example: 'Everyone makes a mistake when learning a new language.',
+        exampleTranslation: 'Каждый совершает ошибки, когда учит новый язык.',
+      },
+    ],
+  },
+  {
+    lemma: 'make sense',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'makes sense', correctedForm: 'makes sense', kind: WordAliasKind.FORM },
+      { rawInput: 'made sense', correctedForm: 'made sense', kind: WordAliasKind.FORM },
+      { rawInput: 'making sense', correctedForm: 'making sense', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_make_sense',
+        word: 'make sense',
+        translation: 'иметь смысл, быть логичным',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'Used when an idea, explanation, or plan feels logical and easy to understand.',
+        explanationTranslation:
+          'Используется, когда мысль, объяснение или план кажутся логичными и понятными.',
+        synonyms: ['be logical', 'add up'],
+        example: 'Your explanation finally makes sense to me.',
+        exampleTranslation: 'Твоё объяснение наконец-то стало мне понятно.',
+      },
+    ],
+  },
+  {
+    lemma: 'do a favor',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'did a favor', correctedForm: 'did a favor', kind: WordAliasKind.FORM },
+      { rawInput: 'doing a favor', correctedForm: 'doing a favor', kind: WordAliasKind.FORM },
+      { rawInput: 'do a favour', correctedForm: 'do a favour', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_do_a_favor',
+        word: 'do a favor',
+        translation: 'оказать услугу, помочь',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'Polite everyday collocation for asking someone for help or helping someone out.',
+        explanationTranslation:
+          'Вежливое повседневное выражение, когда просят о помощи или делают что-то доброе для другого.',
+        synonyms: ['help out'],
+        example: 'Could you do me a favor and water my plants?',
+        exampleTranslation: 'Не мог бы ты оказать мне услугу и полить мои растения?',
+      },
+    ],
+  },
+  {
+    lemma: 'do your best',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'do my best', correctedForm: 'do my best', kind: WordAliasKind.FORM },
+      { rawInput: 'did my best', correctedForm: 'did my best', kind: WordAliasKind.FORM },
+      { rawInput: 'doing my best', correctedForm: 'doing my best', kind: WordAliasKind.FORM },
+      { rawInput: 'did your best', correctedForm: 'did your best', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_do_your_best',
+        word: 'do your best',
+        translation: 'сделать всё возможное, постараться изо всех сил',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'Encouraging phrase meaning to try as hard as you can, regardless of the final result.',
+        explanationTranslation:
+          'Ободряющее выражение со смыслом «выложиться по максимуму», независимо от результата.',
+        synonyms: ['try your hardest', 'give it your all'],
+        example: 'Do not worry about perfection—just do your best.',
+        exampleTranslation: 'Не переживай об идеале — просто сделай всё, что в твоих силах.',
+      },
+    ],
+  },
+  {
+    lemma: 'do the dishes',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'did the dishes', correctedForm: 'did the dishes', kind: WordAliasKind.FORM },
+      { rawInput: 'doing the dishes', correctedForm: 'doing the dishes', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_do_the_dishes',
+        word: 'do the dishes',
+        translation: 'помыть посуду',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'Household chores typically take "do" in English (do the dishes, do the laundry, do the shopping).',
+        explanationTranslation:
+          'Домашние дела в английском обычно идут с глаголом do (помыть посуду, постирать, сходить за покупками).',
+        synonyms: ['wash up', 'wash the dishes'],
+        example: 'If you cook dinner, I will do the dishes.',
+        exampleTranslation: 'Если ты приготовишь ужин, я помою посуду.',
+      },
+    ],
+  },
+  // --- Phrases: Everyday Get ---
+  {
+    lemma: 'get rid of',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'got rid of', correctedForm: 'got rid of', kind: WordAliasKind.FORM },
+      { rawInput: 'getting rid of', correctedForm: 'getting rid of', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_get_rid_of',
+        word: 'get rid of',
+        translation: 'избавиться от',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Used when throwing away unwanted things or ending an annoying habit or problem.',
+        explanationTranslation:
+          'Используется, когда выбрасывают ненужные вещи или избавляются от привычки или проблемы.',
+        synonyms: ['throw away', 'eliminate'],
+        example: 'I finally got rid of those old cables in the drawer.',
+        exampleTranslation: 'Я наконец избавился от тех старых проводов в ящике.',
+      },
+    ],
+  },
+  {
+    lemma: 'get along with',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'got along with', correctedForm: 'got along with', kind: WordAliasKind.FORM },
+      { rawInput: 'getting along with', correctedForm: 'getting along with', kind: WordAliasKind.FORM },
+      { rawInput: 'get on with', correctedForm: 'get on with', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_get_along_with',
+        word: 'get along with',
+        translation: 'ладить с кем-либо',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Describes having a friendly, smooth relationship with a colleague, neighbor, or family member.',
+        explanationTranslation:
+          'Описывает хорошие, спокойные отношения с коллегами, соседями или близкими.',
+        synonyms: ['hit it off', 'get on with'],
+        example: 'She gets along well with everyone on the new team.',
+        exampleTranslation: 'Она отлично ладит со всеми в новой команде.',
+      },
+    ],
+  },
+  {
+    lemma: 'get used to',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'got used to', correctedForm: 'got used to', kind: WordAliasKind.FORM },
+      { rawInput: 'getting used to', correctedForm: 'getting used to', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_get_used_to',
+        word: 'get used to',
+        translation: 'привыкнуть к чему-либо',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Describes the process of adapting to something unfamiliar until it feels normal. Followed by a noun or -ing verb.',
+        explanationTranslation:
+          'Описывает процесс адаптации к новому, пока оно не станет привычным. После фразы идёт существительное или глагол с -ing.',
+        synonyms: ['adapt to', 'adjust to'],
+        example: 'It took me a few weeks to get used to waking up early.',
+        exampleTranslation: 'Мне понадобилось несколько недель, чтобы привыкнуть рано вставать.',
+      },
+    ],
+  },
+  {
+    lemma: 'get over',
+    frequency: WordFrequency.COMMON,
+    aliases: [
+      { rawInput: 'got over', correctedForm: 'got over', kind: WordAliasKind.FORM },
+      { rawInput: 'getting over', correctedForm: 'getting over', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_get_over',
+        word: 'get over',
+        translation: 'пережить, оправиться от',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Used for recovering from an illness, a breakup, or a disappointment.',
+        explanationTranslation:
+          'Используется, когда человек восстанавливается после болезни, расставания или разочарования.',
+        synonyms: ['recover from', 'move past'],
+        example: 'It took him months to get over the disappointment.',
+        exampleTranslation: 'Ему понадобились месяцы, чтобы оправиться от разочарования.',
+      },
+    ],
+  },
+  {
+    lemma: 'get in touch',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'got in touch', correctedForm: 'got in touch', kind: WordAliasKind.FORM },
+      { rawInput: 'getting in touch', correctedForm: 'getting in touch', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_get_in_touch',
+        word: 'get in touch',
+        translation: 'связаться (написать или позвонить)',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'Friendly and natural way to say "contact someone" in both casual and work situations.',
+        explanationTranslation:
+          'Естественный способ сказать «связаться с кем-то» и в дружеской, и в деловой переписке.',
+        synonyms: ['reach out', 'contact'],
+        example: 'Feel free to get in touch if you have any questions.',
+        exampleTranslation: 'Смело связывайся со мной, если появятся вопросы.',
+      },
+    ],
+  },
+  {
+    lemma: 'get out of hand',
+    frequency: WordFrequency.COMMON,
+    aliases: [
+      { rawInput: 'got out of hand', correctedForm: 'got out of hand', kind: WordAliasKind.FORM },
+      { rawInput: 'getting out of hand', correctedForm: 'getting out of hand', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_get_out_of_hand',
+        word: 'get out of hand',
+        translation: 'выйти из-под контроля',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B2,
+        explanation:
+          'Idiomatic phrase describing a situation, cost, or argument that becomes difficult to manage.',
+        explanationTranslation:
+          'Идиома для ситуации, расходов или спора, которые перестают поддаваться контролю.',
+        synonyms: ['spiral out of control'],
+        example: 'The renovation budget quickly got out of hand.',
+        exampleTranslation: 'Бюджет на ремонт быстро вышел из-под контроля.',
+      },
+    ],
+  },
+  // --- Phrases: Take, Have & Give ---
+  {
+    lemma: 'take care of',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'took care of', correctedForm: 'took care of', kind: WordAliasKind.FORM },
+      { rawInput: 'taking care of', correctedForm: 'taking care of', kind: WordAliasKind.FORM },
+      { rawInput: 'taken care of', correctedForm: 'taken care of', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_take_care_of',
+        word: 'take care of',
+        translation: 'заботиться о; взять на себя задачу',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'Used both for looking after people/pets and for handling a practical task.',
+        explanationTranslation:
+          'Употребляется и для заботы о людях или питомцах, и для решения бытовых или рабочих задач.',
+        synonyms: ['look after', 'handle'],
+        example: 'Do not worry about the tickets—I will take care of them.',
+        exampleTranslation: 'Не переживай о билетах — я ими займусь.',
+      },
+    ],
+  },
+  {
+    lemma: 'take for granted',
+    frequency: WordFrequency.COMMON,
+    aliases: [
+      { rawInput: 'took for granted', correctedForm: 'took for granted', kind: WordAliasKind.FORM },
+      { rawInput: 'taking for granted', correctedForm: 'taking for granted', kind: WordAliasKind.FORM },
+      { rawInput: 'taken for granted', correctedForm: 'taken for granted', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_take_for_granted',
+        word: 'take for granted',
+        translation: 'принимать как должное',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B2,
+        explanation:
+          'Used when someone stops appreciating something good because it has always been there.',
+        explanationTranslation:
+          'Используется, когда перестают ценить что-то хорошее просто потому, что оно всегда рядом.',
+        synonyms: ['underappreciate'],
+        example: 'We often take good health for granted until we get sick.',
+        exampleTranslation: 'Мы часто принимаем хорошее здоровье как должное, пока не заболеем.',
+      },
+    ],
+  },
+  {
+    lemma: 'take place',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'took place', correctedForm: 'took place', kind: WordAliasKind.FORM },
+      { rawInput: 'taking place', correctedForm: 'taking place', kind: WordAliasKind.FORM },
+      { rawInput: 'takes place', correctedForm: 'takes place', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_take_place',
+        word: 'take place',
+        translation: 'происходить, состояться',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Slightly more structured than "happen", commonly used for planned events, meetings, or festivals.',
+        explanationTranslation:
+          'Чаще всего используется для запланированных событий, встреч, концертов или конференций.',
+        synonyms: ['happen', 'occur'],
+        example: 'The conference will take place in Lisbon next spring.',
+        exampleTranslation: 'Конференция состоится в Лиссабоне следующей весной.',
+      },
+    ],
+  },
+  {
+    lemma: 'have a point',
+    frequency: WordFrequency.COMMON,
+    aliases: [
+      { rawInput: 'has a point', correctedForm: 'has a point', kind: WordAliasKind.FORM },
+      { rawInput: 'had a point', correctedForm: 'had a point', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_have_a_point',
+        word: 'have a point',
+        translation: 'быть правым (в аргументе), говорить дело',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Polite way to acknowledge that someone made a valid or convincing observation.',
+        explanationTranslation:
+          'Естественный способ признать, что собеседник высказал здравую и убедительную мысль.',
+        synonyms: ['be right', 'make a valid argument'],
+        example: 'I did not agree at first, but you actually have a point.',
+        exampleTranslation: 'Сначала я не соглашался, но ты действительно прав.',
+      },
+    ],
+  },
+  {
+    lemma: 'give up',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'gave up', correctedForm: 'gave up', kind: WordAliasKind.FORM },
+      { rawInput: 'giving up', correctedForm: 'giving up', kind: WordAliasKind.FORM },
+      { rawInput: 'given up', correctedForm: 'given up', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_give_up',
+        word: 'give up',
+        translation: 'сдаться; бросить (привычку)',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'High-frequency phrasal verb meaning to stop trying or to quit an unhealthy habit.',
+        explanationTranslation:
+          'Очень частый фразовый глагол: прекратить попытки или отказаться от привычки.',
+        synonyms: ['quit', 'surrender'],
+        example: 'She almost gave up, but one more try solved the bug.',
+        exampleTranslation: 'Она почти сдалась, но ещё одна попытка помогла исправить баг.',
+      },
+    ],
+  },
+  {
+    lemma: 'give it a try',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'gave it a try', correctedForm: 'gave it a try', kind: WordAliasKind.FORM },
+      { rawInput: 'give a try', correctedForm: 'give a try', kind: WordAliasKind.FORM },
+      { rawInput: 'giving it a try', correctedForm: 'giving it a try', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_give_it_a_try',
+        word: 'give it a try',
+        translation: 'попробовать (попытать удачу)',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'Warm, casual phrase encouraging someone to test something new without pressure.',
+        explanationTranslation:
+          'Неформальное и дружелюбное выражение, чтобы предложить попробовать что-то новое без страха ошибиться.',
+        synonyms: ['give it a shot', 'try out'],
+        example: 'I have never tried pottery, but I would love to give it a try.',
+        exampleTranslation: 'Я никогда не пробовал лепить из глины, но с удовольствием попробую.',
+      },
+    ],
+  },
+  // --- Phrases: Top Phrasal Verbs ---
+  {
+    lemma: 'figure out',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'figured out', correctedForm: 'figured out', kind: WordAliasKind.FORM },
+      { rawInput: 'figuring out', correctedForm: 'figuring out', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_figure_out',
+        word: 'figure out',
+        translation: 'разобраться, понять, найти решение',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Everyday phrasal verb for solving a problem or understanding something after thinking about it.',
+        explanationTranslation:
+          'Повседневный фразовый глагол для ситуации, когда удаётся разобраться в задаче или понять причину.',
+        synonyms: ['work out', 'solve'],
+        example: 'We will figure out the best route once we arrive.',
+        exampleTranslation: 'Мы разберёмся с лучшим маршрутом, как только приедем.',
+      },
+    ],
+  },
+  {
+    lemma: 'look forward to',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'looking forward to', correctedForm: 'looking forward to', kind: WordAliasKind.FORM },
+      { rawInput: 'looked forward to', correctedForm: 'looked forward to', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_look_forward_to',
+        word: 'look forward to',
+        translation: 'с нетерпением ждать',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Used to express excitement about a future event. Always followed by a noun or -ing verb.',
+        explanationTranslation:
+          'Выражает радостное ожидание будущего события. После "to" идёт существительное или глагол с -ing.',
+        synonyms: ['anticipate', 'cannot wait for'],
+        example: 'I am really looking forward to seeing you this weekend.',
+        exampleTranslation: 'Я очень жду нашей встречи в эти выходные.',
+      },
+    ],
+  },
+  {
+    lemma: 'run out of',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'ran out of', correctedForm: 'ran out of', kind: WordAliasKind.FORM },
+      { rawInput: 'running out of', correctedForm: 'running out of', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_run_out_of',
+        word: 'run out of',
+        translation: 'закончиться (о запасах, времени, идеях)',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Used when you have none left of something you need, such as coffee, battery, or time.',
+        explanationTranslation:
+          'Используется, когда что-то нужное полностью закончилось: кофе, заряд батареи или время.',
+        synonyms: ['use up', 'be out of'],
+        example: 'We ran out of milk, so I stopped by the corner shop.',
+        exampleTranslation: 'У нас закончилось молоко, поэтому я зашёл в магазин за углом.',
+      },
+    ],
+  },
+  {
+    lemma: 'come up with',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'came up with', correctedForm: 'came up with', kind: WordAliasKind.FORM },
+      { rawInput: 'coming up with', correctedForm: 'coming up with', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_come_up_with',
+        word: 'come up with',
+        translation: 'придумать (идею, план, ответ)',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Common phrasal verb for inventing or suggesting a creative idea, solution, or excuse.',
+        explanationTranslation:
+          'Частый фразовый глагол, когда нужно придумать идею, решение задачи или отговорку.',
+        synonyms: ['think of', 'invent'],
+        example: 'She came up with a clever way to cut loading time in half.',
+        exampleTranslation: 'Она придумала остроумный способ сократить время загрузки вдвое.',
+      },
+    ],
+  },
+  {
+    lemma: 'put off',
+    frequency: WordFrequency.COMMON,
+    aliases: [
+      { rawInput: 'putting off', correctedForm: 'putting off', kind: WordAliasKind.FORM },
+      { rawInput: 'puts off', correctedForm: 'puts off', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_put_off',
+        word: 'put off',
+        translation: 'откладывать на потом',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Everyday phrasal verb for delaying a task or appointment to a later time.',
+        explanationTranslation:
+          'Разговорный фразовый глагол для переноса дела или встречи на более поздний срок.',
+        synonyms: ['postpone', 'delay'],
+        example: 'Stop putting off that dentist appointment.',
+        exampleTranslation: 'Хватит откладывать этот визит к стоматологу.',
+      },
+    ],
+  },
+  {
+    lemma: 'turn out',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'turned out', correctedForm: 'turned out', kind: WordAliasKind.FORM },
+      { rawInput: 'turning out', correctedForm: 'turning out', kind: WordAliasKind.FORM },
+      { rawInput: 'turns out', correctedForm: 'turns out', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'phrase_turn_out',
+        word: 'turn out',
+        translation: 'оказаться (в итоге)',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Used when the final result or truth is different from what was first expected.',
+        explanationTranslation:
+          'Используется, когда итоговый результат или правда отличаются от первоначальных ожиданий.',
+        synonyms: ['prove to be', 'end up'],
+        example: 'It turned out that we lived on the same street.',
+        exampleTranslation: 'Оказалось, что мы жили на одной улице.',
+      },
+    ],
+  },
+  // --- Live Speech, Media & Phrasal Momentum ---
+  {
+    lemma: 'break the ice',
+    frequency: WordFrequency.COMMON,
+    aliases: [
+      { rawInput: 'broke the ice', correctedForm: 'broke the ice', kind: WordAliasKind.FORM },
+      { rawInput: 'breaking the ice', correctedForm: 'breaking the ice', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'break_the_ice',
+        word: 'break the ice',
+        translation: 'разрядить обстановку при знакомстве',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Said when starting a friendly conversation to make people feel relaxed in a new group.',
+        explanationTranslation:
+          'Начать непринуждённый разговор, чтобы убрать неловкость при первом знакомстве.',
+        synonyms: ['start talking', 'warm up'],
+        example: 'A simple joke helped break the ice at the dinner table.',
+        exampleTranslation: 'Простая шутка помогла разрядить обстановку за ужином.',
+      },
+    ],
+  },
+  {
+    lemma: 'by the way',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [{ rawInput: 'btw', correctedForm: 'by the way', kind: WordAliasKind.FORM }],
+    meanings: [
+      {
+        key: 'by_the_way',
+        word: 'by the way',
+        translation: 'кстати, между прочим',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'Natural discourse marker used to introduce an extra thought or shift the topic smoothly.',
+        explanationTranslation:
+          'Разговорная связка, чтобы плавно добавить деталь к беседе или сменить тему.',
+        synonyms: ['incidentally'],
+        example: 'By the way, did you hear back from Anna?',
+        exampleTranslation: 'Кстати, Анна тебе уже ответила?',
+      },
+    ],
+  },
+  {
+    lemma: 'relieved',
+    frequency: WordFrequency.COMMON,
+    meanings: [
+      {
+        key: 'relieved_adj',
+        word: 'relieved',
+        translation: 'испытавший облегчение',
+        partOfSpeech: PartOfSpeech.adjective,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Describes the calm, happy feeling when something stressful turns out fine.',
+        explanationTranslation:
+          'Чувство спокойствия и выдоха, когда тревожная ситуация закончилась хорошо.',
+        synonyms: ['reassured', 'thankful'],
+        example: 'I felt so relieved when I found my passport in my coat pocket.',
+        exampleTranslation: 'Я испытал огромное облегчение, когда нашёл паспорт в кармане пальто.',
+      },
+    ],
+  },
+  {
+    lemma: 'thrilled',
+    frequency: WordFrequency.COMMON,
+    meanings: [
+      {
+        key: 'thrilled_adj',
+        word: 'thrilled',
+        translation: 'в восторге, очень рад',
+        partOfSpeech: PartOfSpeech.adjective,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Stronger and warmer than "happy", used when genuinely excited about good news.',
+        explanationTranslation:
+          'Сильнее и эмоциональнее, чем просто happy — искренний восторг от хороших новостей.',
+        synonyms: ['delighted', 'overjoyed'],
+        example: 'She was thrilled to get an invitation to the studio.',
+        exampleTranslation: 'Она была в восторге, получив приглашение в студию.',
+      },
+    ],
+  },
+  {
+    lemma: 'hang out',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'hung out', correctedForm: 'hung out', kind: WordAliasKind.FORM },
+      { rawInput: 'hanging out', correctedForm: 'hanging out', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'hang_out_phrase',
+        word: 'hang out',
+        translation: 'проводить время вместе, тусоваться',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.A2,
+        explanation:
+          'Everyday casual phrasal verb for relaxing with friends without a strict plan.',
+        explanationTranslation:
+          'Неформальный фразовый глагол: спокойно проводить время с друзьями без особого плана.',
+        synonyms: ['chill', 'spend time'],
+        example: 'We usually hang out at the park on Sunday afternoons.',
+        exampleTranslation: 'По воскресеньям днём мы обычно зависаем в парке.',
+      },
+    ],
+  },
+  {
+    lemma: 'no big deal',
+    frequency: WordFrequency.EVERYDAY,
+    meanings: [
+      {
+        key: 'no_big_deal_phrase',
+        word: 'no big deal',
+        translation: 'ничего страшного, пустяки',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Casual spoken phrase to reassure someone that a mistake or favor is minor.',
+        explanationTranslation:
+          'Живая разговорная фраза, чтобы успокоить собеседника: «не страшно, ерунда».',
+        synonyms: ['no worries', 'not a problem'],
+        example: 'If you are five minutes late, it is really no big deal.',
+        exampleTranslation: 'Если опоздаешь на пять минут — вообще ничего страшного.',
+      },
+    ],
+  },
+  {
+    lemma: 'catch up',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'caught up', correctedForm: 'caught up', kind: WordAliasKind.FORM },
+      { rawInput: 'catching up', correctedForm: 'catching up', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'catch_up_phrase',
+        word: 'catch up',
+        translation: 'поболтать и обменяться новостями',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Very common phrase for meeting a friend you have not seen in a while to share life updates.',
+        explanationTranslation:
+          'Очень частая фраза о встрече со старым другом, чтобы рассказать друг другу новости.',
+        synonyms: ['reconnect', 'chat'],
+        example: 'Let us grab coffee this week and catch up properly.',
+        exampleTranslation: 'Давай выпьем кофе на этой неделе и нормально поболтаем.',
+      },
+    ],
+  },
+  {
+    lemma: 'carry on',
+    frequency: WordFrequency.COMMON,
+    aliases: [
+      { rawInput: 'carried on', correctedForm: 'carried on', kind: WordAliasKind.FORM },
+      { rawInput: 'carrying on', correctedForm: 'carrying on', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'carry_on_phrase',
+        word: 'carry on',
+        translation: 'продолжать (несмотря ни на что)',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Phrasal verb meaning to continue doing something even after an interruption or difficulty.',
+        explanationTranslation:
+          'Продолжать начатое дело после паузы или вопреки трудностям.',
+        synonyms: ['continue', 'keep going'],
+        example: 'Sorry for interrupting—please carry on with your story.',
+        exampleTranslation: 'Извини, что перебил — пожалуйста, продолжай рассказ.',
+      },
+    ],
+  },
+  {
+    lemma: 'end up',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'ended up', correctedForm: 'ended up', kind: WordAliasKind.FORM },
+      { rawInput: 'ending up', correctedForm: 'ending up', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'end_up_phrase',
+        word: 'end up',
+        translation: 'в итоге оказаться / закончить чем-то',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Describes an unplanned final situation or decision, often followed by an -ing verb.',
+        explanationTranslation:
+          'Описывает неожиданный итог ситуации («в конце концов мы...»), часто с глаголом на -ing.',
+        synonyms: ['wind up'],
+        example: 'We missed the bus and ended up walking home along the river.',
+        exampleTranslation: 'Мы пропустили автобус и в итоге пошли домой пешком вдоль реки.',
+      },
+    ],
+  },
+  {
+    lemma: 'work out',
+    frequency: WordFrequency.EVERYDAY,
+    aliases: [
+      { rawInput: 'worked out', correctedForm: 'worked out', kind: WordAliasKind.FORM },
+      { rawInput: 'working out', correctedForm: 'working out', kind: WordAliasKind.FORM },
+    ],
+    meanings: [
+      {
+        key: 'work_out_phrase',
+        word: 'work out',
+        translation: 'сложиться удачно; сработать',
+        partOfSpeech: PartOfSpeech.phrase,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Used when a plan, relationship, or situation develops successfully in the end.',
+        explanationTranslation:
+          'Употребляется, когда план или ситуация в итоге складываются благополучно.',
+        synonyms: ['succeed', 'go well'],
+        example: 'Everything worked out better than we expected.',
+        exampleTranslation: 'Всё сложилось даже лучше, чем мы ожидали.',
+      },
+    ],
+  },
+  {
+    lemma: 'plot twist',
+    frequency: WordFrequency.COMMON,
+    meanings: [
+      {
+        key: 'plot_twist_noun',
+        word: 'plot twist',
+        translation: 'неожиданный поворот сюжета',
+        partOfSpeech: PartOfSpeech.noun,
+        cefrLevel: CefrLevel.B1,
+        explanation:
+          'Sudden surprise in a movie, book, or real-life story that changes everything you assumed.',
+        explanationTranslation:
+          'Резкий поворот в книге, сериале или жизненной истории, меняющий всё представление о событиях.',
+        synonyms: ['surprise turn'],
+        example: 'Nobody saw that final plot twist coming.',
+        exampleTranslation: 'Никто не ожидал такого финального поворота сюжета.',
+      },
+    ],
+  },
 ];
 
-const CARD_PACKS = [
+const CARD_PACKS: readonly SeedCardPack[] = [
+  // 1. Живое общение (live_speech)
+  {
+    key: 'en_live_small_talk_a2',
+    level: 'A2',
+    interestKey: 'relationships_family',
+    categoryTag: 'live_speech',
+    name: {
+      en: 'First Meetings & Small Talk',
+      ru: 'Знакомство и лёгкий разговор',
+    },
+    meaningKeys: [
+      'break_the_ice',
+      'by_the_way',
+      'phrase_get_in_touch',
+      'phrase_get_along_with',
+      'age3_6_polite',
+      'age6_12_curious',
+    ],
+  },
+  {
+    key: 'en_live_emotions_b1',
+    level: 'B1',
+    interestKey: 'psychology_self_development',
+    categoryTag: 'live_speech',
+    name: {
+      en: 'Emotions & Honest Reactions',
+      ru: 'Эмоции и живые реакции',
+    },
+    meaningKeys: [
+      'relieved_adj',
+      'thrilled_adj',
+      'age12_16_overwhelmed',
+      'age12_16_awkward',
+      'age12_16_insecure',
+      'age6_12_stubborn',
+    ],
+  },
+  {
+    key: 'en_live_casual_b1',
+    level: 'B1',
+    interestKey: 'culture_traditions',
+    categoryTag: 'live_speech',
+    name: {
+      en: 'Casual Spoken English',
+      ru: 'Разговорный язык с друзьями',
+    },
+    meaningKeys: [
+      'hang_out_phrase',
+      'no_big_deal_phrase',
+      'catch_up_phrase',
+      'age12_16_peer_pressure',
+      'phrase_give_it_a_try',
+    ],
+  },
+
+  // 2. Фразовые глаголы (phrasal_verbs)
+  {
+    key: 'en_phrasal_verbs_b1',
+    level: 'B1',
+    interestKey: 'daily_life_household',
+    categoryTag: 'phrasal_verbs',
+    name: {
+      en: 'Top Everyday Phrasal Verbs',
+      ru: 'Топ фразовых глаголов',
+    },
+    meaningKeys: [
+      'phrase_figure_out',
+      'phrase_look_forward_to',
+      'phrase_run_out_of',
+      'phrase_come_up_with',
+      'phrase_put_off',
+      'phrase_turn_out',
+    ],
+  },
+  {
+    key: 'en_phrases_get_b1',
+    level: 'B1',
+    interestKey: 'daily_life_household',
+    categoryTag: 'phrasal_verbs',
+    name: {
+      en: 'Everyday Get Phrases',
+      ru: 'Фразы с get на каждый день',
+    },
+    meaningKeys: [
+      'phrase_get_rid_of',
+      'phrase_get_along_with',
+      'phrase_get_used_to',
+      'phrase_get_over',
+      'phrase_get_in_touch',
+      'phrase_get_out_of_hand',
+    ],
+  },
+  {
+    key: 'en_phrasal_momentum_b1',
+    level: 'B1',
+    interestKey: 'psychology_self_development',
+    categoryTag: 'phrasal_verbs',
+    name: {
+      en: 'Action & Momentum Phrasals',
+      ru: 'Движение, планы и результат',
+    },
+    meaningKeys: [
+      'phrase_give_up',
+      'follow_up_phrase',
+      'carry_on_phrase',
+      'end_up_phrase',
+      'work_out_phrase',
+    ],
+  },
+
+  // 3. Глаголы и связки (collocations)
+  {
+    key: 'en_phrases_do_make_a2',
+    level: 'A2',
+    interestKey: 'daily_life_household',
+    categoryTag: 'collocations',
+    name: {
+      en: 'Do vs Make: Essential Collocations',
+      ru: 'Do vs Make: главные выражения',
+    },
+    meaningKeys: [
+      'phrase_make_a_decision',
+      'phrase_make_a_mistake',
+      'phrase_make_sense',
+      'phrase_do_a_favor',
+      'phrase_do_your_best',
+      'phrase_do_the_dishes',
+    ],
+  },
+  {
+    key: 'en_phrases_take_have_give_b1',
+    level: 'B1',
+    interestKey: 'daily_life_household',
+    categoryTag: 'collocations',
+    name: {
+      en: 'Take, Have & Give Collocations',
+      ru: 'Связки с take, have и give',
+    },
+    meaningKeys: [
+      'phrase_take_care_of',
+      'phrase_take_for_granted',
+      'phrase_take_place',
+      'phrase_have_a_point',
+      'phrase_give_up',
+      'phrase_give_it_a_try',
+    ],
+  },
+  {
+    key: 'en_everyday_polysemy_a2',
+    level: 'A2',
+    interestKey: 'daily_life_household',
+    categoryTag: 'collocations',
+    name: {
+      en: 'Everyday Multi-Meaning Verbs',
+      ru: 'Многозначные базовые глаголы',
+    },
+    meaningKeys: [
+      'charge_power',
+      'charge_accusation',
+      'book_noun',
+      'book_verb',
+      'run_move',
+    ],
+  },
+
+  // 4. Фильмы, книги и сериалы (media_books)
+  {
+    key: 'en_movies_series_b2',
+    level: 'B2',
+    interestKey: 'movies_tv_music',
+    categoryTag: 'media_books',
+    name: {
+      en: 'Movies & TV Series',
+      ru: 'Кино и сериалы в оригинале',
+    },
+    meaningKeys: [
+      'cliffhanger_noun',
+      'binge_watch_verb',
+      'plot_twist_noun',
+      'subtle_adj',
+    ],
+  },
+  {
+    key: 'en_books_story_b1',
+    level: 'B1',
+    interestKey: 'books_reading',
+    categoryTag: 'media_books',
+    name: {
+      en: 'Plot & Characters',
+      ru: 'Сюжет и персонажи',
+    },
+    meaningKeys: [
+      'plot_twist_noun',
+      'age6_12_adventure',
+      'age3_6_pretend',
+      'age3_6_whisper',
+      'age16_18_perspective',
+    ],
+  },
+  {
+    key: 'en_media_dialogues_b1',
+    level: 'B1',
+    interestKey: 'movies_tv_music',
+    categoryTag: 'media_books',
+    name: {
+      en: 'Screen Dialogues & Replies',
+      ru: 'Живые диалоги и реплики',
+    },
+    meaningKeys: [
+      'phrase_have_a_point',
+      'phrase_make_sense',
+      'phrase_take_for_granted',
+      'phrase_turn_out',
+      'by_the_way',
+    ],
+  },
+
+  // 5. Экзамены и учёба (exams)
+  {
+    key: 'en_exams_base_a2',
+    level: 'A2',
+    interestKey: 'news_society',
+    categoryTag: 'exams',
+    name: {
+      en: 'Exams: School & Daily Topics',
+      ru: 'Экзамены: школа и базовые темы',
+    },
+    meaningKeys: [
+      'phrase_make_a_decision',
+      'phrase_make_a_mistake',
+      'age6_12_borrow',
+      'age6_12_chore',
+      'phrase_do_your_best',
+    ],
+  },
+  {
+    key: 'en_exams_essays_b2',
+    level: 'B2',
+    interestKey: 'science_inventions',
+    categoryTag: 'exams',
+    name: {
+      en: 'Essays & Argumentation',
+      ru: 'Эссе и сильные аргументы',
+    },
+    meaningKeys: [
+      'age16_18_consequence',
+      'age16_18_perspective',
+      'age16_18_articulate',
+      'subtle_adj',
+      'resilient_adj',
+    ],
+  },
+  {
+    key: 'en_exams_study_b1',
+    level: 'B1',
+    interestKey: 'psychology_self_development',
+    categoryTag: 'exams',
+    name: {
+      en: 'Study & Focus Habits',
+      ru: 'Учёба, фокус и дедлайны',
+    },
+    meaningKeys: [
+      'age12_16_procrastinate',
+      'age16_18_ambitious',
+      'deadline_noun',
+      'phrase_figure_out',
+      'phrase_put_off',
+    ],
+  },
+
+  // 6. Работа и IT (work_it)
   {
     key: 'en_it_essentials_b2',
     level: 'B2',
     interestKey: 'it_technology',
+    categoryTag: 'work_it',
     name: {
       en: 'IT & Software Engineering',
       ru: 'Английский для IT и разработки',
@@ -1069,25 +2188,10 @@ const CARD_PACKS = [
     ],
   },
   {
-    key: 'en_travel_airport_a2',
-    level: 'A2',
-    interestKey: 'travel',
-    name: {
-      en: 'Airport & Travel Survival',
-      ru: 'В аэропорту и путешествиях',
-    },
-    meaningKeys: [
-      'book_verb',
-      'boarding_pass',
-      'luggage_noun',
-      'layover_noun',
-      'charge_money',
-    ],
-  },
-  {
     key: 'en_work_meetings_b2',
     level: 'B2',
     interestKey: 'business_career',
+    categoryTag: 'work_it',
     name: {
       en: 'Standups & Work Meetings',
       ru: 'Рабочие созвоны и стендапы',
@@ -1100,35 +2204,83 @@ const CARD_PACKS = [
     ],
   },
   {
-    key: 'en_everyday_polysemy_a2',
-    level: 'A2',
-    interestKey: 'daily_life_household',
+    key: 'en_work_career_b1',
+    level: 'B1',
+    interestKey: 'business_career',
+    categoryTag: 'work_it',
     name: {
-      en: 'Everyday Multi-Meaning Words',
-      ru: 'Многозначные слова на каждый день',
+      en: 'Career & Collaboration',
+      ru: 'Карьера и договорённости',
     },
     meaningKeys: [
-      'charge_power',
-      'charge_accusation',
-      'book_noun',
+      'age16_18_ambitious',
+      'age16_18_mindset',
+      'phrase_make_a_decision',
+      'phrase_take_care_of',
+      'phrase_get_in_touch',
+    ],
+  },
+
+  // 7. Путешествия и быт (travel_daily)
+  {
+    key: 'en_travel_airport_a2',
+    level: 'A2',
+    interestKey: 'travel',
+    categoryTag: 'travel_daily',
+    name: {
+      en: 'Airport & Travel Survival',
+      ru: 'В аэропорту и поездках',
+    },
+    meaningKeys: [
       'book_verb',
-      'run_move',
+      'boarding_pass',
+      'luggage_noun',
+      'layover_noun',
+      'charge_money',
     ],
   },
   {
-    key: 'en_movies_series_b2',
-    level: 'B2',
-    interestKey: 'movies_tv_music',
+    key: 'en_daily_home_a2',
+    level: 'A2',
+    interestKey: 'daily_life_household',
+    categoryTag: 'travel_daily',
     name: {
-      en: 'Movies & TV Series',
-      ru: 'Кино и сериалы в оригинале',
+      en: 'Cozy Home & Chores',
+      ru: 'Дом и повседневные дела',
     },
-    meaningKeys: ['cliffhanger_noun', 'binge_watch_verb', 'subtle_adj'],
+    meaningKeys: [
+      'phrase_do_the_dishes',
+      'age6_12_chore',
+      'age0_3_blanket',
+      'charge_power',
+      'phrase_get_rid_of',
+      'phrase_run_out_of',
+    ],
   },
+  {
+    key: 'en_daily_city_a2',
+    level: 'A2',
+    interestKey: 'food_cooking',
+    categoryTag: 'travel_daily',
+    name: {
+      en: 'City Cafés & Errands',
+      ru: 'Кафе, город и просьбы',
+    },
+    meaningKeys: [
+      'book_verb',
+      'charge_money',
+      'age6_12_borrow',
+      'age3_6_polite',
+      'phrase_do_a_favor',
+    ],
+  },
+
+  // 8. Речь носителя по возрастам (native_age)
   {
     key: 'en_age_0_3_a1',
     level: 'A1',
     interestKey: 'relationships_family',
+    categoryTag: 'native_age',
     name: {
       en: 'Native Child Vocabulary: Ages 0–3',
       ru: 'Слова ребёнка 0–3 лет',
@@ -1145,6 +2297,7 @@ const CARD_PACKS = [
     key: 'en_age_3_6_a1',
     level: 'A1',
     interestKey: 'relationships_family',
+    categoryTag: 'native_age',
     name: {
       en: 'Native Child Vocabulary: Ages 3–6',
       ru: 'Слова ребёнка 3–6 лет',
@@ -1161,6 +2314,7 @@ const CARD_PACKS = [
     key: 'en_age_6_12_a2',
     level: 'A2',
     interestKey: 'relationships_family',
+    categoryTag: 'native_age',
     name: {
       en: 'Native Schoolkid Vocabulary: Ages 6–12',
       ru: 'Слова ребёнка 6–12 лет',
@@ -1177,6 +2331,7 @@ const CARD_PACKS = [
     key: 'en_age_12_16_b1',
     level: 'B1',
     interestKey: 'relationships_family',
+    categoryTag: 'native_age',
     name: {
       en: 'Native Teen Vocabulary: Ages 12–16',
       ru: 'Слова подростка 12–16 лет',
@@ -1193,6 +2348,7 @@ const CARD_PACKS = [
     key: 'en_age_16_18_b2',
     level: 'B2',
     interestKey: 'relationships_family',
+    categoryTag: 'native_age',
     name: {
       en: 'Native Young Adult Vocabulary: Ages 16–18',
       ru: 'Слова выпускника 16–18 лет',
@@ -1205,7 +2361,7 @@ const CARD_PACKS = [
       'age16_18_articulate',
     ],
   },
-] as const;
+];
 
 async function upsertInterestGraph() {
   const interestIdByKey = new Map<string, string>();
@@ -1414,6 +2570,7 @@ async function main() {
         level: pack.level,
         interestId,
         languageId: englishId,
+        ...(pack.categoryTag ? { categoryTag: pack.categoryTag } : {}),
       },
       create: {
         key: pack.key,
@@ -1421,6 +2578,7 @@ async function main() {
         level: pack.level,
         interestId,
         languageId: englishId,
+        ...(pack.categoryTag ? { categoryTag: pack.categoryTag } : {}),
       },
     });
     packIdByKey.set(pack.key, savedPack.id);

@@ -1,7 +1,11 @@
 import { Injectable } from '@nestjs/common';
+import type { TAuditLexemeResult } from 'contracts';
 import type { TCheckCardCorrectnessResultDto } from 'types';
 import { PrismaService } from '../prisma/prisma.service';
 import {
+  AuditConfidence,
+  LexemeAuditStatus,
+  LexemeAuditTrigger,
   PartOfSpeech,
   WordAliasKind,
   WordFrequency,
@@ -30,6 +34,36 @@ export class LexemeRepository {
       data: { imageUrl },
       select: { id: true, imageUrl: true },
     });
+  }
+
+  async findMissingImageMeanings(limit: number) {
+    const userWords = await this.prisma.lexemeMeaning.findMany({
+      where: {
+        imageUrl: null,
+        userCards: { some: {} },
+      },
+      include: { lexeme: { select: { targetLanguageCode: true } } },
+      orderBy: [{ position: 'asc' }, { createdAt: 'asc' }],
+      take: limit,
+    });
+
+    if (userWords.length >= limit) {
+      return userWords;
+    }
+
+    const remaining = limit - userWords.length;
+    const excludeIds = userWords.map((item) => item.id);
+    const otherWords = await this.prisma.lexemeMeaning.findMany({
+      where: {
+        imageUrl: null,
+        ...(excludeIds.length > 0 ? { id: { notIn: excludeIds } } : {}),
+      },
+      include: { lexeme: { select: { targetLanguageCode: true } } },
+      orderBy: [{ position: 'asc' }, { createdAt: 'asc' }],
+      take: remaining,
+    });
+
+    return [...userWords, ...otherWords];
   }
 
   async findAlias(
@@ -79,13 +113,21 @@ export class LexemeRepository {
       aiResult.valid === 'TYPO' ? WordAliasKind.TYPO : WordAliasKind.FORM;
 
     return this.prisma.$transaction(async (tx) => {
+      const incomingBreakdown = aiResult.wordBreakdown
+        ? (aiResult.wordBreakdown as Prisma.InputJsonValue)
+        : undefined;
+
       const lexeme = await this.upsertLexeme(
         tx,
         targetLanguageCode,
         nativeLanguageCode,
         lemma,
         aiResult.frequency,
+        incomingBreakdown,
       );
+
+      const shouldFillBreakdown =
+        incomingBreakdown !== undefined && lexeme.wordBreakdown === null;
 
       if (!lexeme.meaningsComplete) {
         await this.ensureMeanings(tx, lexeme.id, aiResult.translations);
@@ -94,7 +136,13 @@ export class LexemeRepository {
           data: {
             meaningsComplete: true,
             frequency: aiResult.frequency ?? lexeme.frequency,
+            ...(shouldFillBreakdown ? { wordBreakdown: incomingBreakdown } : {}),
           },
+        });
+      } else if (shouldFillBreakdown) {
+        await tx.lexeme.update({
+          where: { id: lexeme.id },
+          data: { wordBreakdown: incomingBreakdown },
         });
       }
 
@@ -154,6 +202,7 @@ export class LexemeRepository {
     nativeLanguageCode: string,
     lemma: string,
     frequency: WordFrequency | null,
+    wordBreakdown?: Prisma.InputJsonValue,
   ) {
     return tx.lexeme.upsert({
       where: {
@@ -164,7 +213,13 @@ export class LexemeRepository {
         },
       },
       update: {},
-      create: { lemma, targetLanguageCode, nativeLanguageCode, frequency },
+      create: {
+        lemma,
+        targetLanguageCode,
+        nativeLanguageCode,
+        frequency,
+        ...(wordBreakdown !== undefined ? { wordBreakdown } : {}),
+      },
     });
   }
 
@@ -251,6 +306,133 @@ export class LexemeRepository {
           lexemeMeaningId: params.lexemeMeaningId,
           ...(card.partOfSpeech === null
             ? { partOfSpeech: params.partOfSpeech }
+            : {}),
+        },
+      });
+    });
+  }
+
+  async findExistingCompleteLemmas(
+    targetLanguageCode: string,
+    nativeLanguageCode: string,
+    lemmas: string[],
+  ): Promise<Set<string>> {
+    if (lemmas.length === 0) return new Set();
+
+    const rows = await this.prisma.lexeme.findMany({
+      where: {
+        targetLanguageCode,
+        nativeLanguageCode,
+        meaningsComplete: true,
+        lemma: { in: lemmas },
+      },
+      select: { lemma: true },
+    });
+
+    return new Set(rows.map((row) => row.lemma));
+  }
+
+  async findLexemesPendingAudit(params: {
+    targetLanguageCode: string;
+    nativeLanguageCode: string;
+    currentAuditVersion: number;
+    limit: number;
+  }) {
+    return this.prisma.lexeme.findMany({
+      where: {
+        targetLanguageCode: params.targetLanguageCode,
+        nativeLanguageCode: params.nativeLanguageCode,
+        meanings: { some: {} },
+        OR: [
+          { auditedAt: null },
+          { auditVersion: { lt: params.currentAuditVersion } },
+        ],
+      },
+      include: meaningsInclude,
+      orderBy: [{ auditVersion: 'asc' }, { updatedAt: 'asc' }],
+      take: params.limit,
+    });
+  }
+
+  async applyAuditOutcome(params: {
+    lexemeId: string;
+    currentAuditVersion: number;
+    trigger: LexemeAuditTrigger;
+    status: LexemeAuditStatus;
+    confidence: AuditConfidence;
+    reason: string;
+    beforeJson: Prisma.InputJsonValue;
+    afterJson?: Prisma.InputJsonValue;
+    frequency?: WordFrequency | null;
+    patches?: TAuditLexemeResult['patches'];
+  }) {
+    return this.prisma.$transaction(async (tx) => {
+      if (params.status === LexemeAuditStatus.APPLIED && params.patches?.length) {
+        const ownedMeanings = await tx.lexemeMeaning.findMany({
+          where: { lexemeId: params.lexemeId },
+          select: { id: true },
+        });
+        const ownedIds = new Set(ownedMeanings.map((item) => item.id));
+
+        for (const patch of params.patches) {
+          if (!ownedIds.has(patch.id)) continue;
+
+          await tx.lexemeMeaning.update({
+            where: { id: patch.id },
+            data: {
+              ...(patch.word !== undefined ? { word: patch.word } : {}),
+              ...(patch.translation !== undefined
+                ? { translation: patch.translation }
+                : {}),
+              ...(patch.partOfSpeech !== undefined
+                ? { partOfSpeech: patch.partOfSpeech }
+                : {}),
+              ...(patch.cefrLevel !== undefined
+                ? { cefrLevel: patch.cefrLevel }
+                : {}),
+              ...(patch.explanation !== undefined
+                ? { explanation: patch.explanation }
+                : {}),
+              ...(patch.explanationTranslation !== undefined
+                ? { explanationTranslation: patch.explanationTranslation }
+                : {}),
+              ...(patch.synonyms !== undefined
+                ? { synonyms: patch.synonyms }
+                : {}),
+              ...(patch.example !== undefined
+                ? { example: patch.example }
+                : {}),
+              ...(patch.exampleTranslation !== undefined
+                ? { exampleTranslation: patch.exampleTranslation }
+                : {}),
+              ...(patch.ipa !== undefined ? { ipa: patch.ipa } : {}),
+            },
+          });
+        }
+      }
+
+      await tx.lexeme.update({
+        where: { id: params.lexemeId },
+        data: {
+          auditedAt: new Date(),
+          auditVersion: params.currentAuditVersion,
+          ...(params.status === LexemeAuditStatus.APPLIED &&
+          params.frequency !== undefined
+            ? { frequency: params.frequency }
+            : {}),
+        },
+      });
+
+      await tx.lexemeAuditLog.create({
+        data: {
+          lexemeId: params.lexemeId,
+          trigger: params.trigger,
+          status: params.status,
+          confidence: params.confidence,
+          reason: params.reason,
+          beforeJson: params.beforeJson,
+          ...(params.afterJson !== undefined
+            ? { afterJson: params.afterJson }
             : {}),
         },
       });

@@ -6,7 +6,9 @@ export declare class CloudflareImageProvider implements ImageGeneratorProvider {
     private readonly accountId;
     private readonly apiToken;
     private readonly model;
+    private quotaExhaustedUntilMs;
     readonly providerName: string;
     constructor(configService: ConfigService);
+    private getNextUtcMidnightMs;
     generate(request: GenerateImageRequest): Promise<GeneratedImageBuffer>;
 }

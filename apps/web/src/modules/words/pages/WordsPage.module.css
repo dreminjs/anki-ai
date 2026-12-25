@@ -3,12 +3,20 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: calc(74px + env(safe-area-inset-top, 0px)) 0 24px;
+  padding: calc(118px + env(safe-area-inset-top, 0px)) 0 24px;
   min-width: 0;
 }
 
 .pageWithControls {
-  padding-top: calc(176px + env(safe-area-inset-top, 0px));
+  padding-top: calc(220px + env(safe-area-inset-top, 0px));
+}
+
+.pagePacks {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: calc(64px + env(safe-area-inset-top, 0px)) 0 28px;
+  min-width: 0;
 }
 
 .topBar {
@@ -28,7 +36,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
-  padding: 14px 16px 10px;
+  padding: 12px 16px 10px;
 }
 
 .controls {

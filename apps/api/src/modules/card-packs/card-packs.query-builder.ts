@@ -1,8 +1,13 @@
 import { Prisma } from '../../../generated/prisma/client.js';
-import type { TCardPackSortBy } from 'types';
+import type { TCardPackSortBy, TCuratedPackCategory } from 'types';
+import {
+  INTEREST_KEYS_BY_CATEGORY,
+  KEY_SNIPPETS_BY_CATEGORY,
+  LEGACY_TAGS_BY_CATEGORY,
+} from './card-packs.mapper.js';
 
-export const DEFAULT_CARD_PACKS_LIMIT = 12;
-export const MAX_CARD_PACKS_LIMIT = 50;
+export const DEFAULT_CARD_PACKS_LIMIT = 40;
+export const MAX_CARD_PACKS_LIMIT = 60;
 
 export class CardPackQueryBuilder {
   private readonly where: Prisma.CardPackWhereInput = {};
@@ -44,6 +49,94 @@ export class CardPackQueryBuilder {
         interestCategoryId,
       };
     }
+    return this;
+  }
+
+  withCuratedCategory(category?: TCuratedPackCategory): this {
+    if (!category) return this;
+
+    const interestKeys = [...INTEREST_KEYS_BY_CATEGORY[category]];
+    const ownSnippets = KEY_SNIPPETS_BY_CATEGORY[category];
+    const legacyTags = LEGACY_TAGS_BY_CATEGORY[category] ?? [];
+
+    const allOtherSnippets = (
+      Object.entries(KEY_SNIPPETS_BY_CATEGORY) as Array<
+        [TCuratedPackCategory, readonly string[]]
+      >
+    )
+      .filter(([cat]) => cat !== category)
+      .flatMap(([, snippets]) => snippets);
+
+    const orClauses: Prisma.CardPackWhereInput[] = [
+      { categoryTag: category },
+    ];
+
+    if (ownSnippets.length > 0) {
+      orClauses.push({
+        AND: [
+          {
+            OR: [
+              { categoryTag: null },
+              { categoryTag: { in: ['students', 'exams', 'slang', 'daily'] } },
+            ],
+          },
+          {
+            OR: ownSnippets.map((snippet) => ({
+              key: { contains: snippet, mode: 'insensitive' as const },
+            })),
+          },
+        ],
+      });
+    }
+
+    if (legacyTags.length > 0) {
+      orClauses.push({
+        AND: [
+          { categoryTag: { in: [...legacyTags] } },
+          ...(allOtherSnippets.length > 0
+            ? [
+                {
+                  NOT: {
+                    OR: allOtherSnippets.map((snippet) => ({
+                      key: { contains: snippet, mode: 'insensitive' as const },
+                    })),
+                  },
+                },
+              ]
+            : []),
+        ],
+      });
+    }
+
+    if (interestKeys.length > 0) {
+      orClauses.push({
+        AND: [
+          { categoryTag: null },
+          { interest: { key: { in: interestKeys } } },
+          ...(allOtherSnippets.length > 0
+            ? [
+                {
+                  NOT: {
+                    OR: allOtherSnippets.map((snippet) => ({
+                      key: { contains: snippet, mode: 'insensitive' as const },
+                    })),
+                  },
+                },
+              ]
+            : []),
+        ],
+      });
+    }
+
+    const condition: Prisma.CardPackWhereInput = { OR: orClauses };
+
+    const existingAnd = Array.isArray(this.where.AND)
+      ? this.where.AND
+      : this.where.AND
+        ? [this.where.AND]
+        : [];
+
+    this.where.AND = [...existingAnd, condition];
     return this;
   }
 

@@ -58,6 +58,7 @@ model UserCard {
   introducedAt     DateTime? // null => waiting in daily new-word queue
   selfMarkedKnown  Boolean           @default(false)
   knownVerifiedAt  DateTime?
+  isExcluded       Boolean           @default(false)
   // Relations
   user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId           String            @db.Uuid
@@ -72,6 +73,7 @@ model UserCard {
 
   @@unique([userLanguageId, lexemeMeaningId])
   @@index([userId, due])
+  @@index([userLanguageId, isExcluded])
 }
 
 enum CardState {

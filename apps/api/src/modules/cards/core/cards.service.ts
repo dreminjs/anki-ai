@@ -1,7 +1,12 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { CardsRepository, type SaveUserCardInput } from './cards.repository';
-import { NotFoundError } from '../../../classes/app.error';
+import {
+  NotFoundError,
+  TooManyRequestsError,
+} from '../../../classes/app.error';
 import { AI_SERVICE, LEXEME_SERVICE } from '../../app/app-microservices';
+import { REDIS_KEYS } from '../../infra/redis/redis.keys';
+import { RedisService } from '../../infra/redis/redis.service';
 import { ClientProxy } from '@nestjs/microservices';
 import {
   TAddCardsDto,
@@ -31,6 +36,7 @@ export class CardsService {
   constructor(
     private readonly cardsRepository: CardsRepository,
     private readonly lexemeService: LexemeService,
+    private readonly redisService: RedisService,
     @Inject(AI_SERVICE) private readonly client: ClientProxy,
     @Inject(LEXEME_SERVICE) private readonly lexemeQueueClient: ClientProxy,
   ) { }
@@ -60,19 +66,30 @@ export class CardsService {
     userId: string,
   ): Promise<TCheckCardCorrectnessResultDto> {
     const cached = await this.lexemeService.findCached(body);
-    const result =
-      cached ??
-      (await this.lexemeService.saveFromAi(
-        body.content,
-        await firstValueFrom(
-          this.client.send<
-            TCheckCardCorrectnessResultDto,
-            TCheckCardCorrectnessDto
-          >(AI_PATTERNS.CHECK_WORD_CORRECTNESS, body),
-        ),
-      ));
+    if (cached) {
+      return this.attachVocabularyStatus(cached, userId);
+    }
 
-    return this.attachVocabularyStatus(result, userId);
+    const utcDate = new Date().toISOString().slice(0, 10);
+    const usedToday = await this.redisService.incrTyped(
+      REDIS_KEYS.aiCheckWordDailyQuota,
+      { userId, date: utcDate },
+    );
+    if (usedToday > 60) {
+      throw new TooManyRequestsError(
+        'Дневной лимит AI-проверок новых слов (60) исчерпан. Попробуй завтра.',
+      );
+    }
+
+    const aiResult = await firstValueFrom(
+      this.client.send<
+        TCheckCardCorrectnessResultDto,
+        TCheckCardCorrectnessDto
+      >(AI_PATTERNS.CHECK_WORD_CORRECTNESS, body),
+    );
+
+    const saved = await this.lexemeService.saveFromAi(body.content, aiResult);
+    return this.attachVocabularyStatus(saved, userId);
   }
 
   private async attachVocabularyStatus(

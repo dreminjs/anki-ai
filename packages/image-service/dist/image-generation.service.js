@@ -67,6 +67,27 @@ let ImageGenerationService = ImageGenerationService_1 = class ImageGenerationSer
             provider: generated.provider,
         };
     }
+    async generatePackCover(dto) {
+        const prompt = this.promptBuilder.buildPackCoverPrompt(dto);
+        this.logger.log(`Generating pack cover for packKey=${dto.packKey} (${dto.category})`);
+        const generated = await this.imageProvider.generate({
+            prompt,
+            aspectRatio: dto.aspectRatio ?? '1:1',
+        });
+        const uploaded = await this.s3Storage.uploadImage({
+            folder: `packs/${dto.category.toLowerCase()}`,
+            slug: dto.packKey,
+            buffer: generated.buffer,
+            mimeType: generated.mimeType,
+        });
+        return {
+            key: uploaded.key,
+            url: uploaded.url,
+            mimeType: generated.mimeType,
+            promptUsed: prompt,
+            provider: generated.provider,
+        };
+    }
 };
 ImageGenerationService = ImageGenerationService_1 = __decorate([
     Injectable(),

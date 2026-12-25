@@ -10,6 +10,7 @@ import {
   useGetMyCardsQuery,
   useSetPrefillQuery,
 } from '../../words';
+import { normalizePhraseText } from '../helpers/verb-lemmas';
 import type { StoryGlossaryEntry, StoryItem } from '../models/stories.interface';
 
 export interface SelectedStoryWord {
@@ -38,7 +39,7 @@ export function useStoryWordSelection(story: StoryItem) {
   const shouldLookupLive = Boolean(selectedWord && !selectedWord.entry);
 
   const liveLookupQuery = useCheckWordQuery({
-    content: selectedWord?.displayWord ?? '',
+    content: selectedWord?.normalizedWord || selectedWord?.displayWord || '',
     targetLanguageCode: story.languageCode,
     nativeLanguageCode,
     enabled: shouldLookupLive,
@@ -69,36 +70,50 @@ export function useStoryWordSelection(story: StoryItem) {
     };
   }, [selectedWord, liveLookupQuery.data]);
 
-  const unknownWordsSet = useMemo(
-    () =>
-      new Set(
-        story.unknownWords.map((word) => word.trim().toLowerCase()),
-      ),
-    [story.unknownWords],
-  );
+  const unknownWordsSet = useMemo(() => {
+    const next = new Set<string>();
+    for (const word of story.unknownWords) {
+      const normalized = normalizePhraseText(word);
+      if (normalized) next.add(normalized);
+    }
+    for (const glossaryKey of Object.keys(story.glossary)) {
+      const normalized = normalizePhraseText(glossaryKey);
+      if (normalized) next.add(normalized);
+    }
+    return next;
+  }, [story.unknownWords, story.glossary]);
 
   const vocabWordsSet = useMemo(() => {
     const next = new Set<string>();
     if (hasToken && myCardsQuery.data?.pages) {
       for (const page of myCardsQuery.data.pages) {
         for (const card of page.items) {
-          const normalized = card.word.trim().toLowerCase();
+          const normalized = normalizePhraseText(card.word);
           if (normalized) next.add(normalized);
-          const lexemeWord = card.lexemeMeaning?.word?.trim().toLowerCase();
+          const lexemeWord = card.lexemeMeaning?.word
+            ? normalizePhraseText(card.lexemeMeaning.word)
+            : '';
           if (lexemeWord) next.add(lexemeWord);
         }
       }
     }
     for (const word of savedWords) {
-      next.add(word.toLowerCase());
+      const normalized = normalizePhraseText(word);
+      if (normalized) next.add(normalized);
     }
     return next;
   }, [hasToken, myCardsQuery.data, savedWords]);
 
   const selectWord = (normalizedWord: string, displayWord: string) => {
-    const entry = story.glossary[normalizedWord] ?? null;
+    const normalizedKey = normalizePhraseText(normalizedWord);
+    const displayKey = normalizePhraseText(displayWord);
+    const entry =
+      story.glossary[normalizedKey] ??
+      story.glossary[displayKey] ??
+      story.glossary[normalizedWord] ??
+      null;
     setSelectedWord({
-      normalizedWord,
+      normalizedWord: normalizedKey,
       displayWord,
       entry,
     });

@@ -23,9 +23,12 @@ import {
   CheckCardCorrectnessResultSchema,
 } from 'types';
 import {
+  AuditLexemeResultSchema,
   EvaluateLevelBatchResultSchema,
   GenerateAffectionateNameResultSchema,
   RephraseTranslationResultSchema,
+  type TAuditLexemeDto,
+  type TAuditLexemeResult,
   type TEvaluateLevelBatchDto,
   type TEvaluateLevelBatchResult,
   type TEvaluateLevelDto,
@@ -38,6 +41,7 @@ import {
 import { buildCheckWordPrompt } from './prompts/word.prompt.js';
 import { buildAffectionateNamePrompt } from './prompts/affectionate-name.prompt.js';
 import { buildRephraseTranslationPrompt } from './prompts/rephrase-translation.prompt.js';
+import { buildAuditLexemePrompt } from './prompts/audit-lexeme.prompt.js';
 @Injectable()
 export class AiContentService {
   constructor(@InjectAiService() private readonly ai: AiService) { }
@@ -171,6 +175,15 @@ export class AiContentService {
       ...prompt,
       schema: RephraseTranslationResultSchema,
       temperature: 0.35,
+    });
+  }
+
+  auditLexeme(dto: TAuditLexemeDto): Promise<TAuditLexemeResult> {
+    const prompt = buildAuditLexemePrompt(dto);
+    return this.ai.generateJson({
+      ...prompt,
+      schema: AuditLexemeResultSchema,
+      temperature: 0.15,
     });
   }
 }

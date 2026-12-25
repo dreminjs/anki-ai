@@ -31,6 +31,23 @@ export const AddUserCardsFromPackSchema = z.object({
   cardsIds: z.array(z.uuid()).min(1),
 });
 
+export const ImportPackCardsBodySchema = z
+  .object({
+    packId: z.uuid(),
+    profileId: z.uuid().optional(),
+    toLearnCardIds: z.array(z.uuid()).max(200).default([]),
+    knownCardIds: z.array(z.uuid()).max(200).default([]),
+    excludedCardIds: z.array(z.uuid()).max(200).default([]),
+  })
+  .refine(
+    (val) =>
+      val.toLearnCardIds.length +
+        val.knownCardIds.length +
+        val.excludedCardIds.length >
+      0,
+    { message: "At least one card decision is required" },
+  );
+
 export const ListUserCardsQuerySchema = z.object({
   languageCode: z.string().trim().min(1).max(16),
   status: UserCardStatusSchema.optional(),

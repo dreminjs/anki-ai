@@ -214,7 +214,7 @@ export class ProgressService {
     const langCode = activeLang.language?.code;
 
     const cardsPromise = this.prisma.userCard.findMany({
-      where: { userLanguageId: activeLang.id },
+      where: { userLanguageId: activeLang.id, isExcluded: false },
       select: {
         reps: true,
         lapses: true,

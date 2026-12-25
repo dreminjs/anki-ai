@@ -1,6 +1,7 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import {
+  GeneratePackCoverSchema,
   GenerateStoryCoverSchema,
   GenerateWordIllustrationSchema,
   IMAGE_PATTERNS,
@@ -28,5 +29,13 @@ export class ImageGenerationController {
   ): Promise<TGeneratedImageResult> {
     const dto = GenerateWordIllustrationSchema.parse(payload);
     return this.imageGenerationService.generateWordIllustration(dto);
+  }
+
+  @MessagePattern(IMAGE_PATTERNS.GENERATE_PACK_COVER)
+  async handleGeneratePackCover(
+    @Payload() payload: unknown,
+  ): Promise<TGeneratedImageResult> {
+    const dto = GeneratePackCoverSchema.parse(payload);
+    return this.imageGenerationService.generatePackCover(dto);
   }
 }

@@ -17,10 +17,12 @@ import { CurrentUser } from '../user/decorators/user.decorator.js';
 import {
   AddUserCardsFromPackSchema,
   CreateUserCardSchema,
+  ImportPackCardsBodySchema,
   ListUserCardsQuerySchema,
   ReportTranslationBodySchema,
   type TAddUserCardsFromPackDto,
   type TCreateUserCardDto,
+  type TImportPackCardsBodyDto,
   type TListUserCardsQueryDto,
   type TReportTranslationBodyDto,
 } from 'types';
@@ -75,6 +77,14 @@ export class UserCardsController {
     @Body({ schema: AddUserCardsFromPackSchema }) body: TAddUserCardsFromPackDto
   ) {
     return this.userCardsService.addFromPack(body, userId);
+  }
+
+  @Post('import-pack')
+  async importFromPack(
+    @CurrentUser('id') userId: string,
+    @Body({ schema: ImportPackCardsBodySchema }) body: TImportPackCardsBodyDto,
+  ) {
+    return this.userCardsService.importFromPack(body, userId);
   }
 
   // @Patch(':id')

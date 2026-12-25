@@ -9,6 +9,7 @@ export const AI_PATTERNS = {
   EVALUATE_LEVEL: "progress.level.evaluate",
   EVALUATE_LEVEL_BATCH: "progress.level.evaluate-batch",
   REPHRASE_TRANSLATION: "card.translation.rephrase",
+  AUDIT_LEXEME: "lexeme.audit",
 } as const;
 
 export const GenerateStorySchema = z.object({
@@ -95,6 +96,71 @@ export const RephraseTranslationResultSchema = z.object({
 export type TRephraseTranslationResult = z.infer<
   typeof RephraseTranslationResultSchema
 >;
+
+export const AuditLexemePartOfSpeechSchema = z.enum([
+  "noun",
+  "verb",
+  "adjective",
+  "adverb",
+  "phrase",
+  "other",
+]);
+
+export const AuditLexemeFrequencySchema = z.enum([
+  "EVERYDAY",
+  "COMMON",
+  "RARE",
+  "ARCHAIC",
+]);
+
+export const AuditLexemeMeaningInputSchema = z.object({
+  id: z.string().uuid(),
+  word: z.string(),
+  translation: z.string(),
+  partOfSpeech: AuditLexemePartOfSpeechSchema,
+  cefrLevel: BatchLevelCefrSchema,
+  explanation: z.string(),
+  explanationTranslation: z.string(),
+  synonyms: z.array(z.string()),
+  example: z.string(),
+  exampleTranslation: z.string(),
+  ipa: z.string().nullable().optional(),
+});
+
+export const AuditLexemeSchema = z.object({
+  lemma: z.string().trim().min(1).max(120),
+  targetLanguageCode: z.string().trim().min(2).max(16),
+  nativeLanguageCode: z.string().trim().min(2).max(16),
+  frequency: AuditLexemeFrequencySchema.nullable().optional(),
+  detectedIssues: z.array(z.string()).max(20).optional(),
+  meanings: z.array(AuditLexemeMeaningInputSchema).min(1).max(12),
+});
+
+export type TAuditLexemeDto = z.infer<typeof AuditLexemeSchema>;
+
+export const AuditLexemeMeaningPatchSchema = z.object({
+  id: z.string().uuid(),
+  word: z.string().trim().min(1).optional(),
+  translation: z.string().trim().min(1).optional(),
+  partOfSpeech: AuditLexemePartOfSpeechSchema.optional(),
+  cefrLevel: BatchLevelCefrSchema.optional(),
+  explanation: z.string().trim().min(1).optional(),
+  explanationTranslation: z.string().trim().min(1).optional(),
+  synonyms: z.array(z.string().trim().min(1)).max(5).optional(),
+  example: z.string().trim().min(1).optional(),
+  exampleTranslation: z.string().trim().min(1).optional(),
+  ipa: z.string().trim().min(1).nullable().optional(),
+});
+
+export const AuditLexemeResultSchema = z.object({
+  status: z.enum(["ok", "fix"]),
+  confidence: z.enum(["high", "medium", "low"]),
+  reason: z.string().trim().min(1).max(500),
+  frequency: AuditLexemeFrequencySchema.nullable().optional(),
+  patches: z.array(AuditLexemeMeaningPatchSchema).default([]),
+});
+
+export type TAuditLexemeResult = z.infer<typeof AuditLexemeResultSchema>;
 
 
 // export type TSendVerificationMailDto = z.infer<typeof SendVerificationMailSchema>

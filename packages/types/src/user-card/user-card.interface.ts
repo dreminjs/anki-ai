@@ -4,6 +4,7 @@ import {
   BatchCreateUserCardReviewsSchema,
   CreateUserCardReviewSchema,
   CreateUserCardSchema,
+  ImportPackCardsBodySchema,
   ListUserCardsQuerySchema,
   ReportTranslationBodySchema,
   UserCardStatusSchema,
@@ -23,6 +24,14 @@ export type TCreateUserCardDto = z.infer<typeof CreateUserCardSchema>;
 export type TAddUserCardsFromPackDto = z.infer<
   typeof AddUserCardsFromPackSchema
 >;
+export type TImportPackCardsBodyDto = z.infer<typeof ImportPackCardsBodySchema>;
+export interface TImportPackCardsResultDto {
+  packId: string;
+  profileId: string;
+  addedToLearnCount: number;
+  markedKnownCount: number;
+  excludedCount: number;
+}
 export type TListUserCardsQueryDto = z.infer<typeof ListUserCardsQuerySchema>;
 export type TReportTranslationBodyDto = z.infer<
   typeof ReportTranslationBodySchema

@@ -43,16 +43,17 @@ Return valid JSON:
 }
 Rules:
 - "valid": "VALID" if spelled right, "TYPO" if misspelled ("output"=corrected), "INVALID" if gibberish (null fields, "wordBreakdown":null, "translations":[]).
-- "lemma": dictionary base form of "output" in input language.
+- "lemma": dictionary base form of "output" in input language. For multi-word expressions (collocations, phrasal verbs, idioms), normalize to canonical base form: base verb + fixed particle/preposition/noun without variable possessive pronouns or dummy objects (e.g. "made a mistake" -> "make a mistake", "getting rid of it" -> "get rid of", "did my homework" -> "do homework", "gave up" -> "give up").
+- For multi-word expressions (collocations, phrasal verbs, idioms), set "partOfSpeech" to "phrase" and keep the canonical expression in "word".
 - In every item of "translations", "word" MUST ALWAYS be written in ${targetLanguageCode} (the target language being learned) and "translation" MUST ALWAYS be written in ${nativeLanguageCode} (the native language). Never put the ${nativeLanguageCode} word into "word".
-- "wordBreakdown": compact mnemonic breakdown strictly in ${targetLanguageCode} (null if INVALID):
-  - "coreIdea": 1-2 short sentences in ${targetLanguageCode} ONLY explaining the single underlying mental image/logic connecting the meanings (do NOT just list translations and do NOT use ${nativeLanguageCode}).
-  - "collocations": 2-4 high-frequency real-life phrases/prepositions in ${targetLanguageCode} with short ${targetLanguageCode} glosses in "translation" (no ${nativeLanguageCode} words; e.g. "free of charge" -> "at no cost", "in charge of" -> "responsible for").
-  - "usageNote": 1 concise nuance or "don't confuse with..." tip strictly in ${targetLanguageCode} (e.g. "Use 'charge' for a service fee, 'price' for a product tag"), or null if there is no notable confusion.
+- "wordBreakdown": compact mnemonic breakdown (null if INVALID):
+  - "coreIdea": 1-2 short sentences strictly in ${targetLanguageCode} explaining the single underlying mental image/logic connecting the meanings (do NOT just list translations and do NOT use ${nativeLanguageCode}).
+  - "collocations": 2-4 high-frequency real-life phrases/collocations/phrasal verbs in ${targetLanguageCode} ("phrase" in ${targetLanguageCode}) with concise natural translations in ${nativeLanguageCode} in "translation" (e.g. for en->ru: "free of charge" -> "бесплатно", "make a mistake" -> "совершить ошибку", "get rid of" -> "избавиться от").
+  - "usageNote": 1 concise nuance or "don't confuse with..." tip strictly in ${targetLanguageCode} (e.g. "Use 'make' when creating a result, 'do' for actions and tasks"), or null if there is no notable confusion.
 - "translations": 1-4 genuinely distinct meanings/equivalents, strictly ordered by real-world frequency (most common first). Never split synonyms/diminutives of the same meaning (return 1 item if 1 core meaning). Multiple items only for distinct concepts or parts of speech.
 - "explanation": concise 1-2 sentences in ${targetLanguageCode} (meaning, register, usage); "explanationTranslation": in ${nativeLanguageCode}.
 - "synonyms": 0-3 common ${targetLanguageCode} synonyms for this meaning ([] if none).
-- "example": natural sentence strictly in ${targetLanguageCode} using "word" (never in ${nativeLanguageCode}); "exampleTranslation": "".`,
+- "example": natural sentence strictly in ${targetLanguageCode} using "word" (never in ${nativeLanguageCode}); "exampleTranslation": concise translation of "example" in ${nativeLanguageCode}.`,
     user: `Input: "${word.trim()}"`,
   };
 };

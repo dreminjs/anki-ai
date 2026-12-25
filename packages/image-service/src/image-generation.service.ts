@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import type {
   TGeneratedImageResult,
+  TGeneratePackCoverDto,
   TGenerateStoryCoverDto,
   TGenerateWordIllustrationDto,
 } from 'contracts';
@@ -65,6 +66,35 @@ export class ImageGenerationService {
     const uploaded = await this.s3Storage.uploadImage({
       folder: `words/${dto.languageCode.toLowerCase()}`,
       slug: dto.word,
+      buffer: generated.buffer,
+      mimeType: generated.mimeType,
+    });
+
+    return {
+      key: uploaded.key,
+      url: uploaded.url,
+      mimeType: generated.mimeType,
+      promptUsed: prompt,
+      provider: generated.provider,
+    };
+  }
+
+  async generatePackCover(
+    dto: TGeneratePackCoverDto,
+  ): Promise<TGeneratedImageResult> {
+    const prompt = this.promptBuilder.buildPackCoverPrompt(dto);
+    this.logger.log(
+      `Generating pack cover for packKey=${dto.packKey} (${dto.category})`,
+    );
+
+    const generated = await this.imageProvider.generate({
+      prompt,
+      aspectRatio: dto.aspectRatio ?? '1:1',
+    });
+
+    const uploaded = await this.s3Storage.uploadImage({
+      folder: `packs/${dto.category.toLowerCase()}`,
+      slug: dto.packKey,
       buffer: generated.buffer,
       mimeType: generated.mimeType,
     });

@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ReportTranslationBodySchema = exports.ListUserCardsQuerySchema = exports.AddUserCardsFromPackSchema = exports.CreateUserCardSchema = exports.BatchCreateUserCardReviewsSchema = exports.CreateUserCardReviewSchema = exports.UserCardStatusSchema = void 0;
+exports.ReportTranslationBodySchema = exports.ListUserCardsQuerySchema = exports.ImportPackCardsBodySchema = exports.AddUserCardsFromPackSchema = exports.CreateUserCardSchema = exports.BatchCreateUserCardReviewsSchema = exports.CreateUserCardReviewSchema = exports.UserCardStatusSchema = void 0;
 const zod_1 = __importDefault(require("zod"));
 const language_schema_1 = require("../language/language.schema");
 const swipeDirSchema = zod_1.default.enum(["RIGHT", "LEFT"]);
@@ -30,6 +30,18 @@ exports.AddUserCardsFromPackSchema = zod_1.default.object({
     cardPackId: zod_1.default.uuid(),
     cardsIds: zod_1.default.array(zod_1.default.uuid()).min(1),
 });
+exports.ImportPackCardsBodySchema = zod_1.default
+    .object({
+    packId: zod_1.default.uuid(),
+    profileId: zod_1.default.uuid().optional(),
+    toLearnCardIds: zod_1.default.array(zod_1.default.uuid()).max(200).default([]),
+    knownCardIds: zod_1.default.array(zod_1.default.uuid()).max(200).default([]),
+    excludedCardIds: zod_1.default.array(zod_1.default.uuid()).max(200).default([]),
+})
+    .refine((val) => val.toLearnCardIds.length +
+    val.knownCardIds.length +
+    val.excludedCardIds.length >
+    0, { message: "At least one card decision is required" });
 exports.ListUserCardsQuerySchema = zod_1.default.object({
     languageCode: zod_1.default.string().trim().min(1).max(16),
     status: exports.UserCardStatusSchema.optional(),

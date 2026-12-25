@@ -6,7 +6,9 @@ import type {
   TUserCardStatus,
 } from 'types';
 import {
+  CardOrigin,
   CardState,
+  PartOfSpeech,
   UserCardStatus,
 } from '../../../generated/prisma/enums.js';
 import { ConflictError, NotFoundError } from '../../classes/app.error.js';
@@ -54,6 +56,7 @@ export class UserCardsRepository {
     const normalizedLanguageCode = filters.languageCode.trim().toLowerCase();
 
     const baseWhere = {
+      isExcluded: false,
       userLanguage: {
         userId,
         language: { code: normalizedLanguageCode },
@@ -212,6 +215,197 @@ export class UserCardsRepository {
     });
   }
 
+  async findOwnedUserLanguage(
+    profileId: string,
+    userId: string,
+    languageId: string,
+  ) {
+    return this.prisma.userLanguage.findFirst({
+      where: {
+        id: profileId,
+        userId,
+        languageId,
+      },
+      select: { id: true },
+    });
+  }
+
+  async upsertCuratedPackDecisions(params: {
+    userId: string;
+    userLanguageId: string;
+    languageId: string;
+    toLearnMeanings: Array<{
+      id: string;
+      word: string;
+      translation: string;
+      partOfSpeech: PartOfSpeech;
+    }>;
+    knownMeanings: Array<{
+      id: string;
+      word: string;
+      translation: string;
+      partOfSpeech: PartOfSpeech;
+    }>;
+    excludedMeanings: Array<{
+      id: string;
+      word: string;
+      translation: string;
+      partOfSpeech: PartOfSpeech;
+    }>;
+  }) {
+    const allIds = Array.from(
+      new Set([
+        ...params.toLearnMeanings.map((m) => m.id),
+        ...params.knownMeanings.map((m) => m.id),
+        ...params.excludedMeanings.map((m) => m.id),
+      ]),
+    );
+
+    const existingRows =
+      allIds.length > 0
+        ? await this.prisma.userCard.findMany({
+            where: {
+              userLanguageId: params.userLanguageId,
+              lexemeMeaningId: { in: allIds },
+            },
+            select: {
+              id: true,
+              lexemeMeaningId: true,
+              isExcluded: true,
+              selfMarkedKnown: true,
+              introducedAt: true,
+            },
+          })
+        : [];
+
+    const existingByMeaningId = new Map(
+      existingRows
+        .filter((row) => row.lexemeMeaningId !== null)
+        .map((row) => [row.lexemeMeaningId!, row]),
+    );
+
+    const now = new Date();
+    const verifyDue = new Date(now.getTime() + 4 * 24 * 60 * 60 * 1000);
+
+    let addedToLearnCount = 0;
+    let markedKnownCount = 0;
+    let excludedCount = 0;
+
+    for (const m of params.toLearnMeanings) {
+      const existing = existingByMeaningId.get(m.id);
+      if (existing) {
+        if (!existing.isExcluded) continue;
+        await this.prisma.userCard.update({
+          where: { id: existing.id },
+          data: {
+            isExcluded: false,
+            introducedAt: null,
+            selfMarkedKnown: false,
+            knownVerifiedAt: null,
+            due: null,
+            status: UserCardStatus.NEW,
+            state: CardState.NEW,
+          },
+        });
+        addedToLearnCount += 1;
+        continue;
+      }
+
+      await this.prisma.userCard.create({
+        data: {
+          userId: params.userId,
+          userLanguageId: params.userLanguageId,
+          languageId: params.languageId,
+          lexemeMeaningId: m.id,
+          word: m.word,
+          meaning: m.translation,
+          partOfSpeech: m.partOfSpeech,
+          origin: CardOrigin.PACK,
+          status: UserCardStatus.NEW,
+          state: CardState.NEW,
+          introducedAt: null,
+          selfMarkedKnown: false,
+          isExcluded: false,
+        },
+      });
+      addedToLearnCount += 1;
+    }
+
+    for (const m of params.knownMeanings) {
+      const existing = existingByMeaningId.get(m.id);
+      if (existing) {
+        if (!existing.isExcluded && existing.selfMarkedKnown) continue;
+        await this.prisma.userCard.update({
+          where: { id: existing.id },
+          data: {
+            isExcluded: false,
+            selfMarkedKnown: true,
+            knownVerifiedAt: null,
+            introducedAt: existing.introducedAt ?? now,
+            due: verifyDue,
+            status: UserCardStatus.REVIEW,
+            ...(existing.isExcluded ? { state: CardState.REVIEW } : {}),
+          },
+        });
+        markedKnownCount += 1;
+        continue;
+      }
+
+      await this.prisma.userCard.create({
+        data: {
+          userId: params.userId,
+          userLanguageId: params.userLanguageId,
+          languageId: params.languageId,
+          lexemeMeaningId: m.id,
+          word: m.word,
+          meaning: m.translation,
+          partOfSpeech: m.partOfSpeech,
+          origin: CardOrigin.PACK,
+          status: UserCardStatus.REVIEW,
+          state: CardState.REVIEW,
+          introducedAt: now,
+          due: verifyDue,
+          selfMarkedKnown: true,
+          knownVerifiedAt: null,
+          isExcluded: false,
+        },
+      });
+      markedKnownCount += 1;
+    }
+
+    for (const m of params.excludedMeanings) {
+      const existing = existingByMeaningId.get(m.id);
+      if (existing) {
+        continue;
+      }
+
+      await this.prisma.userCard.create({
+        data: {
+          userId: params.userId,
+          userLanguageId: params.userLanguageId,
+          languageId: params.languageId,
+          lexemeMeaningId: m.id,
+          word: m.word,
+          meaning: m.translation,
+          partOfSpeech: m.partOfSpeech,
+          origin: CardOrigin.PACK,
+          status: UserCardStatus.NEW,
+          state: CardState.NEW,
+          introducedAt: null,
+          selfMarkedKnown: false,
+          isExcluded: true,
+        },
+      });
+      excludedCount += 1;
+    }
+
+    return {
+      addedToLearnCount,
+      markedKnownCount,
+      excludedCount,
+    };
+  }
+
   // async findCards(userLanguageId: string, cardIds: string[]) {
   //  return await this.prisma.userCard.findMany({
   //     where: {
@@ -284,6 +478,7 @@ export class UserCardsRepository {
     const cards = await this.prisma.userCard.findMany({
       where: {
         userLanguage: { userId },
+        isExcluded: false,
       },
       include: userCardInclude,
       orderBy: [
@@ -305,6 +500,7 @@ export class UserCardsRepository {
     return this.prisma.userCard.count({
       where: {
         userLanguage: { userId },
+        isExcluded: false,
         ...(userLanguageId ? { userLanguageId } : {}),
         introducedAt: { gte: since },
       },
@@ -315,6 +511,7 @@ export class UserCardsRepository {
     return this.prisma.userCard.findMany({
       where: {
         userLanguage: { userId },
+        isExcluded: false,
         state: CardState.NEW,
       },
       include: userCardInclude,
@@ -326,6 +523,7 @@ export class UserCardsRepository {
     return this.prisma.userCard.findMany({
       where: {
         userLanguage: { userId },
+        isExcluded: false,
         state: { not: CardState.NEW },
       },
       include: userCardInclude,
@@ -343,6 +541,7 @@ export class UserCardsRepository {
         ...(params.userLanguageId
           ? { userLanguageId: params.userLanguageId }
           : { userLanguage: { userId: params.userId } }),
+        isExcluded: false,
         ...(params.status ? { status: params.status } : {}),
       },
     });

@@ -408,6 +408,7 @@ export class ReviewService {
     const matchingCards = await this.prisma.userCard.findMany({
       where: {
         userLanguage: { userId },
+        isExcluded: false,
         word: { in: normalized, mode: 'insensitive' },
       },
     });
